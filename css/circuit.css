@@ -68,6 +68,16 @@
 .tc-dose-row { display: flex; align-items: baseline; gap: 0.6rem; }
 .tc-dose-row .who { min-width: 92px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
 .tc-dose-row b { font-family: var(--mono); font-size: 1.3rem; font-weight: 500; color: var(--ink); }
+.tc-watch { margin-top: 0.5rem; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.tc-watch > div { display: flex; gap: 0.6rem; padding: 0.42rem 0.65rem; font-size: 0.92rem; line-height: 1.4; color: var(--ink-soft); }
+.tc-watch > div + div { border-top: 1px solid var(--rule); background: rgba(111,143,116,0.12); }
+.tc-watch b { flex: 0 0 4.6rem; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); padding-top: 0.2rem; }
+.tc-items .w { display: block; font-size: 0.86rem; color: var(--ink-faint); margin-top: 0.1rem; }
+.tc-items .w i { font-style: normal; font-weight: 700; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.tc-how { margin-top: 0.45rem; font-size: 0.9rem; color: var(--ink-soft); }
+.tc-how summary { cursor: pointer; font-weight: 600; color: var(--gold); min-height: 32px; display: flex; align-items: center; }
+.tc-how p { margin-top: 0.25rem; line-height: 1.5; }
+.tc-how b { color: var(--ink); }
 .tc-meta { font-size: 0.84rem; color: var(--ink-faint); margin-top: 0.45rem; }
 .tc-alt { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.45; margin-top: 0.45rem; padding: 0.45rem 0.65rem; border: 1px dashed var(--border); border-radius: 8px; }
 .tc-alt b { color: var(--ink); }
@@ -150,6 +160,12 @@
   .tc-dose-row b { font-size: 15pt !important; font-weight: 700; }
   .pp-cue { background: #fff !important; border: 1pt solid #777 !important; }
   .tc-alt { border: 1pt dashed #555; padding: 3pt 5pt; margin-top: 3pt; }
+  .tc-watch { border: 1pt solid #000; border-radius: 0; margin-top: 3pt; }
+  .tc-watch > div { padding: 2pt 4pt; font-size: 8.5pt; }
+  .tc-watch > div + div { background: #fff !important; border-top: 0.5pt solid #777; }
+  .tc-watch b { flex-basis: 44pt; font-size: 6.5pt; }
+  .tc-how { display: none; }
+  .tc-items .w { display: block; margin-left: 0; font-size: 8pt; }
   .tc-rules li { font-size: 8pt !important; padding: 2pt 0 2pt 9pt; }
   .tc-rules li::before { background: #000; top: 6pt; width: 4pt; height: 4pt; }
   .tc-src, .pp-note { font-size: 7.5pt !important; }
@@ -164,11 +180,15 @@
   .tc-card-n { width: 1.05in; height: 1.05in; flex-shrink: 0; border: 3pt solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 46pt; font-weight: 700; }
   .tc-card-l { font-size: 9.5pt; letter-spacing: 0.12em; text-transform: uppercase; }
   .tc-card h2 { font-family: Helvetica, Arial, sans-serif; font-size: 27pt; font-weight: 700; line-height: 1.08; margin-top: 3pt; }
-  .tc-card .tc-dose { margin: 0.2in 0 0.1in; gap: 4pt; }
+  .tc-card .tc-dose { margin: 0.14in 0 0.08in; gap: 4pt; }
   .tc-card .tc-dose-row { border-bottom: 1pt solid #000; padding-bottom: 3pt; align-items: center; }
   .tc-card .tc-dose-row .who { min-width: 1.7in; font-size: 13pt !important; color: #000 !important; }
   .tc-card .tc-dose-row b { font-family: Helvetica, Arial, sans-serif; font-size: 34pt !important; font-weight: 700; color: #000 !important; }
-  .tc-card-cue { font-size: 21pt; font-style: italic; margin-top: 0.08in; }
+  .tc-card-cue { font-size: 19pt; font-style: italic; margin-top: 0.04in; }
+  .tc-card-watch { margin-top: 0.1in; border: 1.5pt solid #000; }
+  .tc-card-watch > div { display: flex; gap: 0.15in; padding: 4pt 7pt; font-size: 13pt; line-height: 1.25; }
+  .tc-card-watch > div + div { border-top: 1pt solid #000; }
+  .tc-card-watch b { flex: 0 0 1in; font-size: 9pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 2pt; }
   .tc-card-meta, .tc-card-alt { font-size: 11pt; margin-top: 6pt; line-height: 1.35; }
   .tc-card-foot { margin-top: auto; font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; }
 }

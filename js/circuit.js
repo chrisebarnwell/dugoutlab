@@ -104,8 +104,16 @@
   }
   function itemsHtml(items) {
     return '<ul class="tc-items">' + items.map(function (it) {
-      return '<li><b>' + esc(it.name) + '</b><span class="d">' + esc(it.dose) + '</span><span class="c">' + esc(it.cue) + '</span>' + (it.how ? '<span class="h">' + esc(it.how) + '</span>' : '') + '</li>';
+      var w = watchOf(it.id);
+      return '<li><b>' + esc(it.name) + '</b><span class="d">' + esc(it.dose) + '</span><span class="c">' + esc(it.cue) + '</span>' + (it.how ? '<span class="h">' + esc(it.how) + '</span>' : '') +
+        (w.length ? '<span class="w"><i>Watch for</i> ' + esc(w[0]) + '. <i>Fix</i> ' + esc(w[1]) + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
+  }
+  function watchOf(id) { return (window.DL_WATCH || {})[id] || []; }
+  function howOf(id) { return (window.DL_HOWTO || {})[id] || []; }
+  function watchHtml(id, cls) {
+    var w = watchOf(id); if (!w.length) return '';
+    return '<div class="' + cls + '"><div><b>Watch for</b><span>' + esc(w[0]) + '</span></div><div><b>Fix</b><span>' + esc(w[1]) + '</span></div></div>';
   }
   function stationHtml(s, p) {
     return '<li class="tc-station' + (s.coach ? ' coach' : '') + '">' +
@@ -115,6 +123,8 @@
         '<h4>' + esc(s.name) + '</h4>' +
         doseHtml(s) +
         '<div class="pp-cue"><span>Cue</span> ' + esc(s.cue) + '</div>' +
+        watchHtml(s.id, 'tc-watch') +
+        (howOf(s.id)[1] ? '<details class="tc-how"><summary>How to do it</summary><p><b>Set up.</b> ' + esc(howOf(s.id)[0]) + '</p><p><b>Do it.</b> ' + esc(howOf(s.id)[1]) + '</p></details>' : '') +
         '<div class="tc-meta">' + esc(s.gearLabel) + (p.rounds > 1 ? ' &middot; one set per visit, ' + p.rounds + ' visits' : '') + '</div>' +
         (s.bag ? '<div class="tc-alt"><b>Fill:</b> ' + esc(s.bag) + '</div>' : '') +
         (s.alt ? '<div class="tc-alt"><b>No-jump option:</b> ' + esc(s.alt.name) + ', ' + esc(s.alt.dose) + '. For a sore knee or heel, or a kid growing fast.</div>' : '') +
@@ -157,6 +167,7 @@
       return '<section class="tc-card"><div class="tc-card-top"><span class="tc-card-n">' + s.n + '</span><div><div class="tc-card-l">Station ' + s.n + ' of ' + p.stationCount + ' &middot; ' + esc(s.label) + '</div><h2>' + esc(s.name) + '</h2></div></div>' +
         doseHtml(s, true) +
         '<p class="tc-card-cue">' + esc(s.cue) + '</p>' +
+        watchHtml(s.id, 'tc-card-watch') +
         '<p class="tc-card-meta">' + esc(s.gearLabel) + (s.coach ? ' &middot; Coach stands here' : '') + ' &middot; One works, one counts, then switch &middot; Next: station ' + (s.n % p.stationCount + 1) + '</p>' +
         (s.bag ? '<p class="tc-card-alt"><b>Fill:</b> ' + esc(s.bag) + '</p>' : '') +
         (s.alt ? '<p class="tc-card-alt"><b>No-jump option:</b> ' + esc(s.alt.name) + ', ' + esc(s.alt.dose) + '</p>' : '') +

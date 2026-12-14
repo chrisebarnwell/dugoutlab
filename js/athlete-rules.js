@@ -125,6 +125,7 @@ window.DL_RULES = (function () {
     noThrow: { src: ['ours'], why: 'No throwing or pitching work lives in this plan. Throwing volume has to be managed by someone who can see the athlete and the real game schedule.' },
     tests: { src: ['alphafit', 'fitnessgram', 'ours'], why: 'Test day opens every 4-week block: six quick tests, about 10 minutes. Each kid beats only their own last number. No norms, no rankings, no comparing kids.' },
     rotate: { src: ['ours'], why: 'Moves rotate every 4-week block and differ between sessions. Each move stays put for a block, long enough to beat last week, then a new variation keeps it fresh.' },
+    watch: { src: ['mandelbaum2005', 'ours'], why: 'Each move lists one common fault and one fix. These are standard coaching points, summarized by DugoutLab, not findings from one study. Knees caving in on a landing is the fault ACL prevention warm-ups train against, so the landing station gets the adult.' },
     teamDose: { src: ['nsca2009', 'ours'], why: 'Team mode runs every station at the starting dose for each age band: the easy end of every range, one set per visit. One coach cannot judge every kid at once, so nobody starts heavy. Form slips, the set is over.' },
     teamWatch: { src: ['nsca2009', 'ours'], why: 'The adult stands at the landing station. Jumping and landing is where technique matters most, so it gets the eyes. Every other station is one a pair can run alone.' },
     teamNoLoad: { src: ['nsca2009', 'ours'], why: 'No dumbbells in team mode at any age. A loaded set needs an adult watching it, and a circuit cannot promise that at every station.' },
@@ -667,7 +668,7 @@ window.DL_RULES = (function () {
     /* groups: pairs are the unit; a group is the kids who share a station */
     var groups = Math.min(N, Math.max(1, Math.floor(players / 2))), lo = Math.floor(players / groups), hi = Math.ceil(players / groups);
 
-    var W = [why('teamDose'), why('teamWatch'), why('teamPairs'), why('teamAlt'), why('warm'), why('move'), why('bodyweight')];
+    var W = [why('teamDose'), why('teamWatch'), why('watch'), why('teamPairs'), why('teamAlt'), why('warm'), why('move'), why('bodyweight')];
     if (stations.some(function (s) { return s.bag; })) W.push(why('teamBag'));
     else if (stations.some(function (s) { return s.gear === 'medball'; })) W.push(why('medball'));
     if (teen || (o.gear || []).indexOf('db') >= 0) W.push(why('teamNoLoad'));
