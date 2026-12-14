@@ -1,0 +1,174 @@
+/* Team Circuit. Builds on css/practice.css (question cards, option chips, the run dialog). Paper surface; tokens cover dark mode. */
+.pp-q-label .t i { font-family: var(--sans); font-style: normal; font-size: 0.82rem; font-weight: 500; color: var(--ink-faint); margin-left: 0.4rem; }
+.tc-hint { clear: both; font-size: 0.88rem; color: var(--ink-faint); margin-top: 0.55rem; min-height: 1.2em; }
+.tc-step { clear: both; display: inline-grid; grid-template-columns: 56px minmax(84px, auto) 56px; align-items: center; gap: 0.5rem; }
+.tc-step-b { height: 56px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--forest2); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.tc-step-b:hover { border-color: var(--gold); }
+.tc-step-b:disabled { opacity: 0.35; cursor: default; }
+.tc-step-n { text-align: center; font-family: var(--mono); font-size: 2.3rem; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tc-multi .pp-opt.active::before { content: ""; width: 9px; height: 5px; background: none; border-left: 2px solid var(--select-ink); border-bottom: 2px solid var(--select-ink); transform: rotate(-45deg) translateY(-2px); }
+
+.tc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 1rem; }
+.tc-stat { background: var(--forest2); border: 1px solid var(--rule); border-radius: 12px; padding: 0.7rem 0.4rem 0.6rem; text-align: center; box-shadow: var(--shadow); }
+.tc-stat b { display: block; font-family: var(--mono); font-size: 1.55rem; font-weight: 500; color: var(--ink); line-height: 1.1; }
+.tc-stat span { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+.tc-h { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 1.6rem 0 0.6rem; }
+
+.tc-bar { display: flex; gap: 3px; border-radius: 12px; overflow: hidden; }
+.tc-bar .seg { min-width: 58px; padding: 0.5rem 0.2rem 0.45rem; text-align: center; color: #fff; }
+.tc-bar .seg b { display: block; font-family: var(--mono); font-size: 1.1rem; font-weight: 500; line-height: 1.1; }
+.tc-bar .seg span { font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.tc-bar .seg:nth-child(3) { color: #0F1F18; }
+
+.tc-map { background: var(--forest2); border: 1px solid var(--rule); border-radius: 14px; padding: 0.6rem 0.4rem 0.7rem; box-shadow: var(--shadow); }
+.tc-map svg { display: block; width: 100%; max-width: 460px; margin: 0 auto; height: auto; }
+.tc-map .ring { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.tc-map .arrow { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tc-map .node circle { fill: var(--forest3); stroke: var(--ink-soft); stroke-width: 1.5; }
+.tc-map .node.coach circle { fill: var(--fill); stroke: var(--fill); }
+.tc-map .num { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); }
+.tc-map .node.coach .num { fill: var(--on-fill); }
+.tc-map .lab { font-family: var(--sans); font-size: 10.5px; font-weight: 600; fill: var(--ink-soft); }
+.tc-map .mid { font-family: var(--serif); font-size: 15px; font-style: italic; fill: var(--ink-soft); }
+.tc-map .mid2 { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; fill: var(--ink-faint); }
+.tc-legend { display: flex; justify-content: center; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.3rem; }
+.tc-legend .k { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--ink-soft); background: var(--forest3); margin-left: 0.7rem; }
+.tc-legend .k:first-child { margin-left: 0; }
+.tc-legend .k.coach { background: var(--fill); border-color: var(--fill); }
+.tc-setup { font-size: 0.98rem; color: var(--ink-soft); margin-top: 0.7rem; line-height: 1.5; }
+
+.tc-blocks, .tc-stations { list-style: none; }
+.tc-block { margin-bottom: 0.7rem; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--forest2); box-shadow: var(--shadow); }
+.tc-brow { display: flex; }
+.tc-bhead { min-width: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.8rem 0.4rem; background: var(--forest3); border-left: 5px solid var(--gold); flex-shrink: 0; }
+.tc-bhead b { font-family: var(--mono); font-size: 1.35rem; font-weight: 500; color: var(--ink); line-height: 1.1; }
+.tc-bhead i { font-style: normal; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+.tc-bbody { flex: 1; min-width: 0; padding: 0.8rem 1rem 0.85rem; }
+.tc-bbody h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+.tc-bnote { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.5; margin-top: 0.25rem; }
+.tc-items { list-style: none; margin-top: 0.35rem; }
+.tc-items li { padding: 0.4rem 0; border-top: 1px solid var(--rule); font-size: 0.95rem; line-height: 1.45; }
+.tc-items li:first-child { border-top: 0; }
+.tc-items b { color: var(--ink); }
+.tc-items .d { font-family: var(--mono); font-size: 0.86rem; color: var(--gold); margin-left: 0.5rem; white-space: nowrap; }
+.tc-items .c, .tc-items .h { display: block; color: var(--ink-soft); font-size: 0.9rem; }
+.tc-items .c { font-style: italic; }
+
+.tc-stations { border-top: 1px solid var(--rule); }
+.tc-station { display: flex; border-top: 1px solid var(--rule); }
+.tc-station:first-child { border-top: 0; }
+.tc-num { width: 66px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 0.9rem 0.25rem 0.6rem; }
+.tc-num b { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 1.1rem; font-weight: 500; color: var(--ink); background: var(--forest3); border: 1.5px solid var(--ink-soft); }
+.tc-station.coach .tc-num b { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+.tc-num i { font-style: normal; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); text-align: center; margin-top: 0.4rem; line-height: 1.25; }
+.tc-sbody { flex: 1; min-width: 0; padding: 0.8rem 1rem 0.9rem 0.2rem; }
+.tc-sbody h4 { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.tc-tag { display: inline-block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-fill); background: var(--fill); border-radius: 999px; padding: 0.15rem 0.6rem; margin-bottom: 0.3rem; }
+.tc-dose { display: grid; gap: 0.2rem; margin: 0.4rem 0 0.1rem; }
+.tc-dose-row { display: flex; align-items: baseline; gap: 0.6rem; }
+.tc-dose-row .who { min-width: 92px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
+.tc-dose-row b { font-family: var(--mono); font-size: 1.3rem; font-weight: 500; color: var(--ink); }
+.tc-meta { font-size: 0.84rem; color: var(--ink-faint); margin-top: 0.45rem; }
+.tc-alt { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.45; margin-top: 0.45rem; padding: 0.45rem 0.65rem; border: 1px dashed var(--border); border-radius: 8px; }
+.tc-alt b { color: var(--ink); }
+
+.tc-rules { list-style: none; }
+.tc-rules li { position: relative; padding: 0.45rem 0 0.45rem 1.1rem; border-top: 1px solid var(--rule); font-size: 0.93rem; line-height: 1.5; color: var(--ink-soft); }
+.tc-rules li:first-child { border-top: 0; }
+.tc-rules li::before { content: ""; position: absolute; left: 0; top: 0.95rem; width: 6px; height: 6px; background: var(--fill); transform: rotate(45deg); }
+.tc-rules .refs { font-family: var(--mono); font-size: 0.74rem; color: var(--gold); white-space: nowrap; }
+.tc-src { margin: 0.8rem 0 0 1.4rem; font-size: 0.84rem; line-height: 1.5; color: var(--ink-faint); }
+.tc-src li { margin-bottom: 0.3rem; padding-left: 0.2rem; }
+
+.tc-run .run-setup ul { list-style: none; }
+.tc-run .run-setup li { padding: 0.35rem 0; border-top: 1px solid var(--rule); }
+.tc-run .run-setup li:first-child { border-top: 0; }
+.tc-run[data-kind="work"] .run-name { color: var(--gold); }
+.tc-run[data-kind="move"] { background: var(--fill); color: var(--on-fill); }
+.tc-run[data-kind="move"] .run-name, .tc-run[data-kind="move"] .run-clock, .tc-run[data-kind="move"] .run-slot, .tc-run[data-kind="move"] .run-step, .tc-run[data-kind="move"] .run-up { color: var(--on-fill); }
+.tc-run[data-kind="move"] .run-cue { background: rgba(15,31,24,0.12); border-color: rgba(15,31,24,0.4); color: var(--on-fill); }
+.tc-run[data-kind="move"] .run-cue span { color: var(--on-fill); }
+.tc-run[data-kind="move"] .btn-outline { color: var(--on-fill); border-color: rgba(15,31,24,0.5); }
+.tc-run[data-kind="move"] .btn-primary { background: var(--on-fill); color: #f4efe6; }
+
+.tc-cards { display: none; }
+
+@media (max-width: 520px) {
+  #q-stages { grid-template-columns: repeat(4, 1fr); }
+  #q-minutes, #q-adults { grid-template-columns: repeat(3, 1fr); }
+  #q-stations { grid-template-columns: repeat(5, 1fr); }
+  #q-gear { grid-template-columns: 1fr 1fr; }
+  #q-gear .pp-opt { font-size: 0.88rem; line-height: 1.2; }
+  .tc-multi .pp-opt.active::before { display: none; }
+  .tc-actions #run { grid-column: 1 / -1; }
+  .tc-actions #reshuffle { grid-column: 1 / -1; }
+  .tc-stat b { font-size: 1.3rem; }
+  .tc-bhead, .tc-num { min-width: 56px; width: 56px; }
+  .tc-dose-row .who { min-width: 80px; }
+  .tc-step { display: grid; grid-template-columns: 64px 1fr 64px; }
+}
+
+/* Print: Helvetica, toner-light, outline boxes, big sets and reps, sources on the sheet. No section splits across a page. */
+@media print {
+  @page { margin: 0.45in; }
+  html, body { font-size: 9.5pt !important; }
+  body.paper { background: #fff !important; }
+  body, .tc-out, .tc-out * { font-family: Helvetica, Arial, sans-serif !important; color: #000 !important; }
+  .pp-hero, .pp-form, .pp-actions, .pp-saved, .pp-more, .nav, .footer, .mobile-menu, .fieldbar, .pp-dialog, .tc-legend, .pp-out-h .sub, .dl-toast { display: none !important; }
+  .pp-wrap { max-width: none; padding: 0; }
+  .pp-out { margin: 0; }
+  .pp-out-h .section-label::before { content: "DugoutLab  \00b7  "; }
+  .pp-out-h .section-title { font-size: 18pt !important; margin: 2pt 0 5pt; }
+  .tc-h { font-size: 7.5pt !important; margin: 8pt 0 3pt; break-after: avoid; }
+  .tc-stats { gap: 5pt; margin-top: 3pt; }
+  .tc-stat, .tc-block, .tc-map { background: #fff !important; box-shadow: none !important; border: 1pt solid #000 !important; border-radius: 0 !important; }
+  .tc-stat { padding: 3pt; } .tc-stat b { font-size: 14pt !important; }
+  .tc-bar { gap: 0; border: 1pt solid #000; border-radius: 0; }
+  .tc-bar .seg { background: #fff !important; border-left: 1pt solid #000; padding: 2pt; }
+  .tc-bar .seg:first-child { border-left: 0; }
+  .tc-map { padding: 2pt; break-inside: avoid; } .tc-map svg { max-width: 2.7in; }
+  .tc-map .ring, .tc-map .arrow { stroke: #000 !important; }
+  .tc-map .node circle { fill: #fff !important; stroke: #000 !important; }
+  .tc-map .node.coach circle { stroke-width: 3.5; }
+  .tc-map text { fill: #000 !important; }
+  .tc-setup { margin-top: 3pt; }
+  .tc-brow, .tc-station, .tc-rules li, .tc-src li, .pp-note { break-inside: avoid; }
+  .tc-block { overflow: visible; margin-bottom: 5pt; }
+  .tc-block:not(:has(.tc-stations)) { break-inside: avoid; }
+  .tc-bhead { background: #fff !important; border-left: 0 !important; border-right: 1pt solid #000; min-width: 44pt; padding: 4pt; }
+  .tc-bbody { padding: 4pt 7pt 5pt; }
+  .tc-items li { padding: 2pt 0; }
+  .tc-items .c, .tc-items .h { display: inline; margin-left: 4pt; }
+  .tc-stations { display: grid; grid-template-columns: 1fr 1fr; border-top: 1pt solid #000; }
+  .tc-station { border-top: 0; border-bottom: 0.5pt solid #777; }
+  .tc-station:nth-child(odd) { border-right: 0.5pt solid #777; }
+  .tc-num { width: 46pt; padding: 6pt 2pt 4pt; }
+  .tc-num b { background: #fff !important; border: 1.5pt solid #000 !important; }
+  .tc-station.coach .tc-num b { border-width: 3.5pt !important; }
+  .tc-sbody { padding: 5pt 7pt 6pt 0; }
+  .tc-tag { background: #fff !important; border: 1pt solid #000; }
+  .tc-dose-row b { font-size: 15pt !important; font-weight: 700; }
+  .pp-cue { background: #fff !important; border: 1pt solid #777 !important; }
+  .tc-alt { border: 1pt dashed #555; padding: 3pt 5pt; margin-top: 3pt; }
+  .tc-rules li { font-size: 8pt !important; padding: 2pt 0 2pt 9pt; }
+  .tc-rules li::before { background: #000; top: 6pt; width: 4pt; height: 4pt; }
+  .tc-src, .pp-note { font-size: 7.5pt !important; }
+  .tc-src li { margin-bottom: 1pt; }
+  .pp-note { display: block !important; }
+
+  body.tc-print-cards .pp-wrap { display: none !important; }
+  body.tc-print-cards .tc-cards { display: block; }
+  .tc-card { box-sizing: border-box; height: 4.8in; padding: 0.3in 0.35in; margin-bottom: 0.2in; border: 2pt solid #000; break-inside: avoid; display: flex; flex-direction: column; font-family: Helvetica, Arial, sans-serif; color: #000; }
+  .tc-card:nth-child(even) { break-after: page; margin-bottom: 0; }
+  .tc-card-top { display: flex; align-items: center; gap: 0.25in; }
+  .tc-card-n { width: 1.05in; height: 1.05in; flex-shrink: 0; border: 3pt solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 46pt; font-weight: 700; }
+  .tc-card-l { font-size: 9.5pt; letter-spacing: 0.12em; text-transform: uppercase; }
+  .tc-card h2 { font-family: Helvetica, Arial, sans-serif; font-size: 27pt; font-weight: 700; line-height: 1.08; margin-top: 3pt; }
+  .tc-card .tc-dose { margin: 0.2in 0 0.1in; gap: 4pt; }
+  .tc-card .tc-dose-row { border-bottom: 1pt solid #000; padding-bottom: 3pt; align-items: center; }
+  .tc-card .tc-dose-row .who { min-width: 1.7in; font-size: 13pt !important; color: #000 !important; }
+  .tc-card .tc-dose-row b { font-family: Helvetica, Arial, sans-serif; font-size: 34pt !important; font-weight: 700; color: #000 !important; }
+  .tc-card-cue { font-size: 21pt; font-style: italic; margin-top: 0.08in; }
+  .tc-card-meta, .tc-card-alt { font-size: 11pt; margin-top: 6pt; line-height: 1.35; }
+  .tc-card-foot { margin-top: auto; font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; }
+}
