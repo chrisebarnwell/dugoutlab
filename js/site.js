@@ -142,7 +142,7 @@ var DL_SECTION = (function () {
     'practice.html': ['practice.html', 'framework.html', 'games.html', 'progression.html', 'practice-example.html'],
     'game-day.html': ['game-day.html', 'lineup.html', 'pods.html', 'pitch-tracker.html', 'pocket-card.html', 'field-layout.html',
       'strike-zone.html', 'situations.html', 'situation.html', 'skipper.html', 'h2f.html', 'team.html', 'player.html'],
-    'training.html': ['training.html', 'athlete.html', 'moves.html', 'stage-finder.html', 'development.html', 'cage-targets.html',
+    'training.html': ['training.html', 'athlete.html', 'circuit.html', 'moves.html', 'stage-finder.html', 'development.html', 'cage-targets.html',
       'game.html', 'arena.html', 'launch-lab.html'],
     'articles.html': ['articles.html', 'how-kids-learn.html', 'stages.html', 'ages.html', 'about.html'],
     'parents.html': ['parents.html', 'coach-dad.html', 'coach-dad-stay-loose.html']
@@ -195,7 +195,7 @@ var DL_SECTION = (function () {
 (function () {
   var page = window.location.pathname.split('/').pop() || 'index.html';
   var FIELD = ['pitch-tracker.html', 'h2f.html', 'lineup.html', 'pods.html', 'practice.html', 'practice-example.html',
-               'game.html', 'arena.html', 'field-layout.html', 'strike-zone.html', 'cage-targets.html', 'games.html'];
+               'game.html', 'arena.html', 'field-layout.html', 'strike-zone.html', 'cage-targets.html', 'games.html', 'circuit.html'];
   if (FIELD.indexOf(page) < 0 || !('wakeLock' in navigator)) return;
   var lock = null;
   function grab() {

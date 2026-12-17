@@ -297,7 +297,7 @@
 
 <script src="js/site.js"></script>
 <script src="js/athlete-rules.js?v=20261106c"></script>
-<script src="js/athlete-howto.js?v=20261106c"></script>
+<script src="js/athlete-howto.js?v=20261213a"></script>
 <script src="js/email-gate.js" data-mode="actions"></script>
 <script>
 (function () {
@@ -384,10 +384,11 @@
 
   /* ---------- how to do it ---------- */
   function howTo(id) {
-    var m = BY[id], h = (window.DL_HOWTO || {})[id] || [], rs = rest(id), bg = document.createElement('div');
+    var m = BY[id], h = (window.DL_HOWTO || {})[id] || [], w = (window.DL_WATCH || {})[id] || [], rs = rest(id), bg = document.createElement('div');
     bg.className = 'hw-bg';
     bg.innerHTML = '<div class="hw" role="dialog" aria-label="How to do ' + esc(m.name) + '"><div class="hw-top"><span class="ml-eb">How to do it</span><button type="button" class="hw-x" aria-label="Close">&times;</button></div><h3>' + esc(m.name) + '</h3><div class="ds">' + esc(m.dose) + (rs ? ' &middot; ' + rs : '') + '</div>' +
-      '<ol>' + ['Set up', 'Do it', 'Watch for'].map(function (t, i) { return h[i] ? '<li><b>' + t + '</b><span>' + esc(h[i]) + '</span></li>' : ''; }).join('') + '</ol>' +
+      '<ol>' + ['Set up', 'Do it', 'Watch for'].map(function (t, i) { return h[i] ? '<li><b>' + t + '</b><span>' + esc(h[i]) + '</span></li>' : ''; }).join('') +
+      (w[0] ? '<li><b>Common fault</b><span>' + esc(w[0]) + '</span></li>' : '') + (w[1] ? '<li><b>Fix</b><span>' + esc(w[1]) + '</span></li>' : '') + '</ol>' +
       '<p class="hw-cue">&ldquo;' + esc(m.cue) + '&rdquo;</p><div class="tg">' + m.tags.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</div>' +
       '<button type="button" class="hw-add">' + (has(id) ? 'In your workout' : '+ Add to workout') + '</button></div>';
     function close() { bg.remove(); }

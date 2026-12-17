@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Team Circuit: Youth Strength and Speed Stations for a Group | DugoutLab</title>
+<meta name="description" content="A station circuit for a group of youth baseball or softball athletes. Six questions: how many kids, what ages, how long, how many adults, stations, gear. Bodyweight first, sourced doses, a rotation timer, and printable station cards.">
+<!-- dl:head -->
+<link rel="canonical" href="https://dugoutlab.com/circuit">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DugoutLab">
+<meta property="og:title" content="Team Circuit: Youth Strength and Speed Stations for a Group">
+<meta property="og:description" content="A station circuit for a group of youth baseball or softball athletes. Six questions: how many kids, what ages, how long, how many adults, stations, gear. Bodyweight first, sourced doses, a rotation timer, and printable station cards.">
+<meta property="og:url" content="https://dugoutlab.com/circuit">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1F18">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!-- /dl:head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/practice.css">
+<link rel="stylesheet" href="css/circuit.css">
+</head>
+<body class="paper">
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="game-day.html">Game Day</a></li>
+    <li><a href="training.html">Train</a></li>
+    <li><a href="articles.html">Learn</a></li>
+    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="practice.html">Practice</a>
+  <a href="game-day.html">Game Day</a>
+  <a href="training.html">Train</a>
+  <a href="articles.html">Learn</a>
+  <a href="parents.html">Parents</a>
+  <a href="tools.html" class="mm-small">All tools</a>
+  <a href="ages.html" class="mm-small">By age</a>
+  <a href="about.html" class="mm-small">About</a>
+</div>
+
+<header class="page-hero pp-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="training.html">Train</a> &rsaquo; Team Circuit</div>
+    <h1>Team Circuit</h1>
+    <p>One coach, a group of kids, a station circuit. Six questions. Same moves, doses and safety rules as the <a href="athlete.html">Athlete Plan</a>.</p>
+    <ol class="pp-loop" aria-label="How it works">
+      <li><b>Plan</b><span> Six questions</span></li><li><b>Set up</b><span> Tape up the cards</span></li><li><b>Run</b><span> Rotation timer</span></li><li><b>Repeat</b><span> New mix next time</span></li>
+    </ol>
+  </div>
+</header>
+
+<main class="pp-wrap" id="main">
+  <form class="pp-form" id="tc-form" onsubmit="return false">
+    <fieldset class="pp-q">
+      <legend class="pp-q-label"><span class="n">01</span><span class="t">How many athletes?</span></legend>
+      <div class="tc-step" role="group" aria-label="Number of athletes">
+        <button type="button" class="tc-step-b" id="p-minus" aria-label="One fewer">&minus;</button>
+        <output class="tc-step-n" id="p-n" aria-live="polite">8</output>
+        <button type="button" class="tc-step-b" id="p-plus" aria-label="One more">+</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend class="pp-q-label"><span class="n">02</span><span class="t">What ages? <i>Pick all that fit</i></span></legend>
+      <div class="pp-opts tc-multi" id="q-stages" role="group" aria-label="Ages in the group">
+        <button type="button" class="pp-opt" aria-pressed="false" data-v="fun">6-9</button>
+        <button type="button" class="pp-opt" aria-pressed="false" data-v="learn">10-12</button>
+        <button type="button" class="pp-opt" aria-pressed="false" data-v="train">13-15</button>
+        <button type="button" class="pp-opt" aria-pressed="false" data-v="compete">16-18</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend class="pp-q-label"><span class="n">03</span><span class="t">How long is the session?</span></legend>
+      <div class="pp-opts" id="q-minutes" role="radiogroup" aria-label="Session length">
+        <button type="button" class="pp-opt" role="radio" data-v="30">30 min</button>
+        <button type="button" class="pp-opt" role="radio" data-v="45">45 min</button>
+        <button type="button" class="pp-opt" role="radio" data-v="60">60 min</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend class="pp-q-label"><span class="n">04</span><span class="t">How many adults are helping?</span></legend>
+      <div class="pp-opts" id="q-adults" role="radiogroup" aria-label="Adults helping">
+        <button type="button" class="pp-opt" role="radio" data-v="1">Just me</button>
+        <button type="button" class="pp-opt" role="radio" data-v="2">2</button>
+        <button type="button" class="pp-opt" role="radio" data-v="3">3 or more</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend class="pp-q-label"><span class="n">05</span><span class="t">How many stations?</span></legend>
+      <div class="pp-opts" id="q-stations" role="radiogroup" aria-label="Stations">
+        <button type="button" class="pp-opt" role="radio" data-v="0">Auto</button>
+        <button type="button" class="pp-opt" role="radio" data-v="3">3</button>
+        <button type="button" class="pp-opt" role="radio" data-v="4">4</button>
+        <button type="button" class="pp-opt" role="radio" data-v="5">5</button>
+        <button type="button" class="pp-opt" role="radio" data-v="6">6</button>
+      </div>
+      <p class="tc-hint" id="auto-hint"></p>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend class="pp-q-label"><span class="n">06</span><span class="t">Gear on hand? <i>Optional</i></span></legend>
+      <div class="pp-opts tc-multi" id="q-gear" role="group" aria-label="Gear on hand"></div>
+    </fieldset>
+    <div class="pp-sticky" id="build-wrap">
+      <button type="button" class="btn btn-primary btn-lg" id="build">Build the circuit <span aria-hidden="true">&rarr;</span></button>
+    </div>
+  </form>
+
+  <section class="pp-out tc-out" id="out" hidden aria-labelledby="out-title">
+    <div class="pp-out-h">
+      <div class="section-label">Team circuit</div>
+      <h2 class="section-title" id="out-title" tabindex="-1"></h2>
+      <div class="sub" id="out-sub"></div>
+    </div>
+    <div class="tc-stats" id="stats"></div>
+    <div class="pp-actions tc-actions" role="toolbar" aria-label="Circuit actions">
+      <button type="button" class="btn btn-primary" id="run">Run it with the timer</button>
+      <button type="button" class="btn btn-secondary" id="save">Save</button>
+      <button type="button" class="btn btn-outline" id="print-sheet">Print sheet</button>
+      <button type="button" class="btn btn-outline" id="print-cards">Print station cards</button>
+      <button type="button" class="btn btn-outline" id="reshuffle">New mix</button>
+    </div>
+
+    <h3 class="tc-h">The clock</h3>
+    <div class="tc-bar" id="bar" role="img" aria-label="Session timeline"></div>
+
+    <h3 class="tc-h">The floor</h3>
+    <div class="tc-map" id="map"></div>
+    <p class="tc-setup" id="setup"></p>
+
+    <h3 class="tc-h">The session</h3>
+    <ol class="tc-blocks" id="blocks"></ol>
+
+    <section class="tc-why" aria-labelledby="why-h">
+      <h3 class="tc-h" id="why-h">Guidelines and sources</h3>
+      <ul class="tc-rules" id="rules"></ul>
+      <ol class="tc-src" id="sources"></ol>
+    </section>
+    <p class="pp-note"><b>Educational resource only. Not medical advice.</b> This is a general group session, not a personal training prescription. It does not replace a qualified strength coach, athletic trainer, or physician who can see your athletes. With any pain, or around a growth spurt, check with a professional first. No throwing work here on purpose.</p>
+  </section>
+
+  <section class="pp-saved" id="saved" aria-labelledby="saved-h">
+    <h2 class="pp-saved-h" id="saved-h">Your circuits</h2>
+    <p class="pp-saved-sub">Saved on this phone. Nothing leaves it.</p>
+    <div id="saved-list"></div>
+  </section>
+
+  <section class="pp-more" aria-labelledby="more-h">
+    <h2 class="pp-saved-h" id="more-h">More for training</h2>
+    <div class="mini-tools">
+      <a href="athlete.html"><b>Athlete Plan</b><span>A weekly plan for one player</span></a>
+      <a href="moves.html"><b>Movement Library</b><span>Every move, with cues</span></a>
+      <a href="stage-finder.html"><b>Stage Finder</b><span>What fits this age</span></a>
+      <a href="development.html"><b>The Development Guide</b><span>The thinking and the sources</span></a>
+    </div>
+  </section>
+</main>
+
+<div class="tc-cards" id="cards" aria-hidden="true"></div>
+
+<dialog class="pp-dialog pp-runmode tc-run" id="run-dlg" aria-labelledby="run-name">
+  <div class="run-top">
+    <span class="run-step" id="run-step"></span>
+    <button type="button" class="run-x" id="run-close" aria-label="Close the timer">&#x2715;</button>
+  </div>
+  <div class="run-slot" id="run-slot"></div>
+  <h2 class="run-name" id="run-name"></h2>
+  <div class="run-clock" id="run-clock" role="timer" aria-live="off">0:00</div>
+  <div class="run-ctrl">
+    <button type="button" class="btn btn-outline" id="run-prev" aria-label="Previous step">&larr; Back</button>
+    <button type="button" class="btn btn-primary run-go" id="run-go">Start</button>
+    <button type="button" class="btn btn-outline" id="run-next" aria-label="Next step">Next &rarr;</button>
+  </div>
+  <div class="run-cue" id="run-cue"></div>
+  <div class="run-setup" id="run-setup"></div>
+  <p class="run-up" id="run-up"></p>
+  <p class="sr-only" id="run-live" aria-live="assertive"></p>
+</dialog>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Dugout<span>Lab</span></div>
+      <p>For the coach trying to get it right. Better practices. Kids who want to come back. Free tools and honest, evidence-checked coaching for volunteer coaches and parents.</p>
+      <div class="theme-switch" role="group" aria-label="Page style">
+        <span>Page style</span>
+        <button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="practice.html">Practice in a Pinch</a></li>
+        <li><a href="games.html">Games Library</a></li>
+        <li><a href="framework.html">Practice Framework</a></li>
+        <li><a href="progression.html">Season Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Game Day</h4>
+      <ul>
+        <li><a href="lineup.html">Lineup Builder</a></li>
+        <li><a href="pods.html">Pod Rotation</a></li>
+        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
+        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Train and Learn</h4>
+      <ul>
+        <li><a href="training.html">Train</a></li>
+        <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="parents.html">For parents</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>DugoutLab</h4>
+      <ul>
+        <li><a href="tools.html">All tools</a></li>
+        <li><a href="ages.html">By age</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 DugoutLab. Built for volunteer coaches.</span>
+    <span>Your job is to make them want to come back tomorrow.</span>
+  </div>
+</footer>
+
+<script src="js/email-gate.js" data-mode="actions"></script>
+<script src="js/site.js"></script>
+<script src="js/athlete-rules.js"></script>
+<script src="js/athlete-howto.js?v=20261213a"></script>
+<script src="js/circuit.js"></script>
+</body>
+</html>

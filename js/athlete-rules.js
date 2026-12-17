@@ -30,6 +30,7 @@ window.DL_RULES = (function () {
     aspen2019: 'Aspen Institute Project Play and Utah State University (2019). National survey of youth-sports parents. "Not fun anymore" was the most common reason given for a child quitting a sport.',
     alphafit: 'Ruiz et al. (2011). Field-based fitness assessment in young people: the ALPHA health-related fitness test battery for children and adolescents. Br J Sports Med 45:518-524. The standing broad jump is a valid, reliable field test of lower-body muscular fitness in youth.',
     fitnessgram: 'The Cooper Institute. FITNESSGRAM Test Administration Manual. Youth push-up and trunk tests. Our 30-second push-up count is an adapted version, not the official test.',
+    ratel2006: 'Ratel, Duche and Williams (2006). Muscle Fatigue during High-Intensity Exercise in Children. Sports Med 36(12):1031-1065. Children resist fatigue better than adults across repeated short, hard efforts and recover faster between them.',
     ours: 'DugoutLab rule. Our conservative call for parent-led and volunteer-led training. Not a research finding.'
   };
 
@@ -124,6 +125,15 @@ window.DL_RULES = (function () {
     noThrow: { src: ['ours'], why: 'No throwing or pitching work lives in this plan. Throwing volume has to be managed by someone who can see the athlete and the real game schedule.' },
     tests: { src: ['alphafit', 'fitnessgram', 'ours'], why: 'Test day opens every 4-week block: six quick tests, about 10 minutes. Each kid beats only their own last number. No norms, no rankings, no comparing kids.' },
     rotate: { src: ['ours'], why: 'Moves rotate every 4-week block and differ between sessions. Each move stays put for a block, long enough to beat last week, then a new variation keeps it fresh.' },
+    watch: { src: ['mandelbaum2005', 'ours'], why: 'Each move lists one common fault and one fix. These are standard coaching points, summarized by DugoutLab, not findings from one study. Knees caving in on a landing is the fault ACL prevention warm-ups train against, so the landing station gets the adult.' },
+    teamDose: { src: ['nsca2009', 'ours'], why: 'Team mode runs every station at the starting dose for each age band: the easy end of every range, one set per visit. One coach cannot judge every kid at once, so nobody starts heavy. Form slips, the set is over.' },
+    teamWatch: { src: ['nsca2009', 'ours'], why: 'The adult stands at the landing station. Jumping and landing is where technique matters most, so it gets the eyes. Every other station is one a pair can run alone.' },
+    teamNoLoad: { src: ['nsca2009', 'ours'], why: 'No dumbbells in team mode at any age. A loaded set needs an adult watching it, and a circuit cannot promise that at every station.' },
+    teamPairs: { src: ['ratel2006', 'ours'], why: 'Athletes work in pairs: one works, one counts and rests. Children recover quickly from short efforts, so the built-in rest keeps reps clean without long breaks. The pairing is our call.' },
+    teamAlt: { src: ['bergeron2015', 'ours'], why: 'Every jump station lists a no-jump option. Use it for any kid with a sore knee or heel, or one who is growing fast. Reported by the kid or parent, never a diagnosis.' },
+    teamGear: { src: ['ours'], why: 'Each piece of gear lives at one station, so nobody waits on equipment.' },
+    teamBag: { src: ['vanhooren2016', 'ours'], why: 'Water bag station: the shifting load makes the body brace before it moves. Promising and plausible, not yet tested in youth. Ages 6 to 12: 10 lb of water or less, about 1.25 gallons. Older: start at 10 lb and add water only when every rep stays quiet. The numbers are our call, not research.' },
+    teamCompete: { src: ['aspen2019', 'ours'], why: 'The session ends with a team race against the clock. The team beats its own time. No kid is ranked against another kid.' },
     cues: { src: ['wulf2016'], why: 'Cues point outside the body (quiet feet, push the floor away) instead of at body parts.' }
   };
   function why(id, arg) { var r = RULES[id]; return { rule: id, text: typeof r.why === 'function' ? r.why(arg) : r.why, sources: r.src.slice() }; }
@@ -520,6 +530,167 @@ window.DL_RULES = (function () {
     return { planned: planned || 0, done: done, feels: feels };
   }
 
+  /* ---------- team mode: one coach, a group, a station circuit ----------
+     Same move library and the same gates as the single-athlete plan, arranged as stations.
+     Group rules (DugoutLab calls, source "ours" unless a source is named on the rule):
+     - starting dose only (tier 0, week 1), one set per visit, at most 3 sets in a session (2 when ages 6 to 9 are in the group)
+     - no external load at any age (no dumbbell moves), no throwing work
+     - a move must pass the stage gates for every age band in the group
+     - each piece of gear is used at one station
+     - every jump station carries a no-jump option; the adult stands at the landing station
+     o: { players, stages:[stage keys], minutes:30|45|60, stations:0(auto)|3..8, adults:1..3, gear:[ids], mix:int } */
+  var TEAM_SLOTS = [
+    { key: 'jump', short: 'Jump', label: 'Jump and land', slots: ['stick'], alt: 'stick-s', watch: 2 },
+    { key: 'legs', short: 'Legs', label: 'Legs', slots: ['squat'] },
+    { key: 'trunk', short: 'Trunk', label: 'Trunk', slots: ['core'] },
+    { key: 'push', short: 'Push', label: 'Push', slots: ['push'] },
+    { key: 'rotate', short: 'Rotate', label: 'Rotate and react', slots: ['react'], watch: 1, gearFirst: 1 },
+    { key: 'pull', short: 'Pull', label: 'Pull and hinge', slots: ['pull', 'hinge'] },
+    { key: 'lateral', short: 'Lateral', label: 'Side to side', slots: ['lat2'], alt: 'lat-s', watch: 1, twoAdults: 1 },
+    { key: 'carry', short: 'Carry', label: 'Carry', slots: ['carry'] }
+  ];
+  /* floor order: neighbors never train the same thing back to back */
+  var TEAM_ORDER = ['jump', 'push', 'legs', 'trunk', 'rotate', 'pull', 'lateral', 'carry'];
+  var TEAM_SKIP = { tablerow: 1, nordic: 1 };
+  var TEAM_COMPETE = [
+    { id: 'tc-relay', name: 'Sprint relay vs. the clock', dose: '3 runs, full rest', cue: 'Beat the team time.', how: 'Two even lines. 20 yards out and back, tag the next runner. Time the whole team, then run it again.', jump: 1 },
+    { id: 'tc-mirror', name: 'Partner mirror shuffle', dose: '3 x 15 sec each', cue: 'Read, react, stop.', how: 'Pairs face each other between two cones 5 yards apart. One leads, one mirrors. Switch every round.' },
+    { id: 'tc-pogo', name: 'Pogo count, 20 seconds', dose: '2 tries', cue: 'Bounce like the floor is hot.', how: 'Partner counts every landing for 20 seconds. Add up the team total, then beat it.', jump: 1 }
+  ];
+  function teamFlags(stage) { return { stage: stage, spurt: false, noJump: false, noOverhead: false, noBack: false, holdTier: false, loadOK: false }; }
+  function teamCandidates(slot, stages, g, usedIds, usedGear, youngestOnly) {
+    var st = youngestOnly ? [stages[0]] : stages;
+    return LIB.filter(function (m) {
+      if (m.slot !== slot || TEAM_SKIP[m.id] || m.load || usedIds.indexOf(m.id) >= 0) return false;
+      if (m.gear && (!has(g, m.gear) || usedGear[m.gear])) return false;
+      return st.every(function (s) { return okMove(m, g, teamFlags(s), s); });
+    });
+  }
+  function teamPick(slots, stages, g, rot, usedIds, usedGear, gearFirst) {
+    for (var i = 0; i < slots.length; i++) {
+      var c = teamCandidates(slots[i], stages, g, usedIds, usedGear, false);
+      if (!c.length) c = teamCandidates(slots[i], stages, g, usedIds, usedGear, true);
+      if (!c.length) continue;
+      var owned = c.filter(function (m) { return m.gear; });
+      if (owned.length && (gearFirst || rot % 2 === 0)) c = owned;
+      return c[((rot % c.length) + c.length) % c.length];
+    }
+    return null;
+  }
+  /* one visit to a station: one set when the circuit runs twice or more, the full starting dose on a single lap */
+  function teamVisit(dose, rounds) {
+    var m = /^(\d+)(?:-\d+)? x (.+)$/.exec(dose);
+    if (m) return (rounds >= 2 ? 1 : +m[1]) + ' x ' + m[2];
+    if (/trips?$/.test(dose)) return rounds >= 2 ? '1 trip' : '2 trips';
+    return dose;
+  }
+  function teamDoses(m, stages, rounds) {
+    /* Two laps means two sets for everyone. The 6 to 9 table starts at one set of 8; two sets of 8 would be more work than the
+       10 to 12 band gets (two of 6). So on two laps the younger band uses the 10 to 12 reps: two sets of 6, the floor of the NSCA range. */
+    var out = stages.map(function (s) {
+      var as = (m.dose === 'str' && rounds >= 2 && s === 'fun') ? 'learn' : s;
+      return { stage: s, ages: STAGES[s].ages, dose: teamVisit(doseFor(m, as, teamFlags(as), 1, 0), rounds) };
+    });
+    var same = out.every(function (d) { return d.dose === out[0].dose; });
+    return same ? [{ stage: 'all', ages: 'Everyone', dose: out[0].dose }] : out;
+  }
+  function buildCircuit(o) {
+    o = o || {};
+    var stages = STAGE_ORDER.filter(function (s) { return (o.stages || []).indexOf(s) >= 0; });
+    if (!stages.length) stages = ['learn'];
+    var players = Math.max(2, Math.min(30, +o.players || 8)), minutes = +o.minutes === 30 ? 30 : +o.minutes === 60 ? 60 : 45;
+    var adults = Math.max(1, Math.min(3, +o.adults || 1)), mix = +o.mix || 0;
+    var teen = stages.every(function (s) { return stageAtLeast(s, 'train'); });
+    var g = (o.gear || []).filter(function (id) { return id !== 'db' && GEAR.some(function (x) { return x.id === id; }); });
+    var hasFun = stages.indexOf('fun') >= 0;
+
+    /* how many stations: pairs first, never more than 6 on auto */
+    var want = +o.stations || 0, N = want ? Math.max(3, Math.min(8, want)) : Math.max(3, Math.min(6, Math.ceil(players / 2)));
+    var pool = TEAM_SLOTS.filter(function (t) { return !(t.twoAdults && adults < 2); });
+    /* own a water bag, med ball or bands? the rotate station moves up so the gear gets used; it covers the trunk work it displaces */
+    if (g.some(function (id) { return id === 'waterbag' || id === 'medball' || id === 'bands'; })) {
+      var GEAR_FIRST = ['jump', 'legs', 'push', 'rotate', 'trunk', 'pull', 'lateral', 'carry'];
+      pool.sort(function (x, y) { return GEAR_FIRST.indexOf(x.key) - GEAR_FIRST.indexOf(y.key); });
+    }
+    N = Math.min(N, pool.length);
+
+    /* pick a move for each station in priority order, then lay them out in floor order */
+    var usedIds = [], usedGear = {}, picked = [];
+    pool.forEach(function (t, k) {
+      if (picked.length >= N) return;
+      var m = teamPick(t.slots, stages, g, mix + k, usedIds, usedGear, t.gearFirst);
+      if (!m) return;
+      usedIds.push(m.id); if (m.gear) usedGear[m.gear] = 1;
+      picked.push({ t: t, m: m });
+    });
+    picked.sort(function (a, b) { return TEAM_ORDER.indexOf(a.t.key) - TEAM_ORDER.indexOf(b.t.key); });
+    N = picked.length;
+
+    /* the clock */
+    var prep = minutes <= 30 ? 5 : minutes <= 45 ? 6 : 8, compete = minutes <= 30 ? 5 : minutes <= 45 ? 8 : 10;
+    var cool = minutes <= 30 ? 2 : 3, water = minutes <= 30 ? 1 : 2, circ = minutes - prep - compete - cool - water;
+    var maxRounds = hasFun ? 2 : 3, rounds = 1, slotSec = 0, moveSec = 30;
+    for (var r = maxRounds; r >= 1; r--) {
+      var sec = Math.floor(circ * 60 / (N * r) / 15) * 15;
+      if (sec >= 120 || r === 1) { rounds = r; slotSec = Math.max(90, Math.min(240, sec)); break; }
+    }
+    var circuitMin = Math.round(N * rounds * slotSec / 60);
+    compete += Math.max(0, circ - circuitMin);
+
+    /* who watches what */
+    var watch = picked.filter(function (p) { return p.t.watch || p.m.jump; })
+      .sort(function (a, b) { return (b.t.watch || 0) - (a.t.watch || 0); }).slice(0, adults).map(function (p) { return p.m.id; });
+
+    var young = stages.some(function (s) { return !stageAtLeast(s, 'train'); }), older = stages.some(function (s) { return stageAtLeast(s, 'train'); });
+    var bagNote = young ? 'Ages 6 to 12: 10 lb of water or less, about 1.25 gallons.' + (older ? ' Older: start at 10 lb.' : '') + ' Half full, low rep.'
+      : 'Start at 10 lb of water. Add more only when every rep stays quiet.';
+    var gearLabel = {}; GEAR.forEach(function (x) { gearLabel[x.id] = x.label; });
+    var stations = picked.map(function (p, i) {
+      var m = p.m, alt = null;
+      if (m.jump) {
+        var a = teamPick([p.t.alt || 'stick-s'], stages, g, mix + i, usedIds, usedGear, false);
+        if (a) alt = { id: a.id, name: a.name, dose: teamVisit(doseFor(a, stages[0], teamFlags(stages[0]), 1, 0), rounds), cue: a.cue };
+      }
+      return { n: i + 1, key: p.t.key, label: p.t.label, short: p.t.short, id: m.id, name: m.name, cue: m.cue, each: !!m.each,
+        gear: m.gear || null, gearLabel: m.gear ? gearLabel[m.gear] : 'No gear', coach: watch.indexOf(m.id) >= 0,
+        doses: teamDoses(m, stages, rounds), alt: alt, bag: m.gear === 'waterbag' ? bagNote : null, demo: 'assets/moves/' + m.id + '.mp4' };
+    });
+
+    /* together blocks */
+    var none = [], noGear = {};
+    var prepItems = [['prep'], ['land'], ['bal'], ['lat']].map(function (sl, k) {
+      var m = teamPick(sl, stages, [], mix + k, none, noGear, false);
+      return m ? { id: m.id, name: m.name, dose: m.dose, cue: m.cue } : null;
+    }).filter(Boolean);
+    var comp = TEAM_COMPETE[((mix % TEAM_COMPETE.length) + TEAM_COMPETE.length) % TEAM_COMPETE.length];
+    var mob = teamPick(['mobil'], stages, [], mix, none, noGear, false);
+
+    /* groups: pairs are the unit; a group is the kids who share a station */
+    var groups = Math.min(N, Math.max(1, Math.floor(players / 2))), lo = Math.floor(players / groups), hi = Math.ceil(players / groups);
+
+    var W = [why('teamDose'), why('teamWatch'), why('watch'), why('teamPairs'), why('teamAlt'), why('warm'), why('move'), why('bodyweight')];
+    if (stations.some(function (s) { return s.bag; })) W.push(why('teamBag'));
+    else if (stations.some(function (s) { return s.gear === 'medball'; })) W.push(why('medball'));
+    if (teen || (o.gear || []).indexOf('db') >= 0) W.push(why('teamNoLoad'));
+    if (g.length) W.push(why('teamGear'));
+    W.push(why('dose')); W.push(why('teamCompete')); W.push(why('noThrow'));
+
+    var ages = STAGES[stages[0]].ages.split(' to ')[0] + ' to ' + STAGES[stages[stages.length - 1]].ages.split(' to ')[1];
+    return {
+      players: players, minutes: minutes, adults: adults, mix: mix, stages: stages.map(function (s) { return STAGES[s]; }), ages: ages,
+      stationCount: N, rounds: rounds, slotSec: slotSec, workSec: slotSec - moveSec, moveSec: moveSec,
+      groups: groups, groupSize: [lo, hi], setsTotal: rounds,
+      blocks: [
+        { key: 'prep', name: 'Prep', minutes: prep, together: true, items: prepItems },
+        { key: 'circuit', name: 'Stations', minutes: circuitMin, together: false },
+        { key: 'water', name: 'Water', minutes: water, together: true },
+        { key: 'compete', name: 'Compete', minutes: compete, together: true, items: [comp] },
+        { key: 'cool', name: 'Cool down', minutes: cool, together: true, items: mob ? [{ id: mob.id, name: mob.name, dose: mob.dose, cue: mob.cue }] : [] }
+      ],
+      stations: stations, gear: g, why: W, cues: why('cues')
+    };
+  }
+
   /* Rest between sets, short on purpose so a session stays short. Children recover from short hard
      efforts faster than adults (Ratel, Duche and Williams 2006). About 1 minute between strength sets
      is enough for most children (Faigenbaum et al. 2009, NSCA). Jumps and sprints get enough rest to
@@ -537,5 +708,5 @@ window.DL_RULES = (function () {
   }
 
   return { LIB: LIB, TESTS: TESTS, restFor: restFor, testsFor: testsFor, SOURCES: SOURCES, STAGES: STAGES, GEAR: GEAR, OPTIONS: OPTIONS, RULES: RULES, WEEKS: WEEKS, DEFAULTS: DEFAULTS,
-    stageOf: stageOf, gearAllowed: gearAllowed, label: label, buildPlan: buildPlan, reviewWeek: reviewWeek, summarizeEntries: summarizeEntries, why: why };
+    buildCircuit: buildCircuit, stageOf: stageOf, gearAllowed: gearAllowed, label: label, buildPlan: buildPlan, reviewWeek: reviewWeek, summarizeEntries: summarizeEntries, why: why };
 })();
