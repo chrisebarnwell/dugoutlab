@@ -170,7 +170,7 @@
 .hist li b { color: var(--ink); }
 .hist li a { flex: 0 0 auto; font-size: 0.82rem; font-weight: 600; }
 @media (max-width: 480px) {
-  .teams { grid-template-columns: 1fr; }
+  .teams { grid-template-columns: minmax(0, 1fr); }
   .tiles { grid-template-columns: repeat(2, 1fr); }
 }
 @media print { .pop, .net, .calls, .kind { display: none !important; } }
@@ -401,7 +401,7 @@
 </footer>
 
 <script src="js/hw-cam.js"></script>
-<script src="js/arena.js"></script>
+<script src="js/arena.js?v=20261227"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
