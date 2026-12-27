@@ -35,7 +35,7 @@
   var TOP = KIDS[KIDS.length - 1];
 
   function how(d) {
-    var h = HOW[d.id] || (d.category === 'hitting' ? 'F6' : 'X10');
+    var h = d.how || HOW[d.id] || (d.category === 'hitting' ? 'F6' : 'X10');
     return { k: h.charAt(0), n: parseInt(h.slice(1), 10) || 0, cap: 'FLX'.indexOf(h.charAt(0)) >= 0 ? parseInt(h.slice(1), 10) : 99 };
   }
   function split(k, n) { var out = []; for (var i = 0; i < n; i++) out.push(Math.floor(k / n) + (i < k % n ? 1 : 0)); return out; }

@@ -12,20 +12,20 @@
 <meta property="og:title" content="Lineup History">
 <meta property="og:description" content="Every lineup you save, by date. See where each kid has played, innings at each position, and where they hit in the order. Reuse any past roster or lineup.">
 <meta property="og:url" content="https://dugoutlab.com/lineups">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227p">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227t">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="/assets/brand/favicon.svg?v=20261227p" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227p">
-<link rel="icon" href="/assets/brand/icon-32.png?v=20261227p" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227t" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227t">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227t" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css?v=20261227p">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227t">
 <!-- /dl:head -->
-<link rel="stylesheet" href="css/main.css?v=20261227p">
+<link rel="stylesheet" href="css/main.css?v=20261227t">
 <style>
 .lh-wrap { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
 .lh-top { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
@@ -120,22 +120,17 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
   <ul class="nav-links">
     <li><a href="practice.html">Practice</a></li>
-    <li><a href="game-day.html">Game Day</a></li>
-    <li><a href="training.html">Train</a></li>
-    <li><a href="articles.html">Learn</a></li>
-    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+    <li><a href="lineup.html">Lineups</a></li>
+    <li><a href="drills.html">Drills</a></li>
+    <li><a href="tools.html">More</a></li>
   </ul>
   <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a href="practice.html">Practice</a>
-  <a href="game-day.html">Game Day</a>
-  <a href="training.html">Train</a>
-  <a href="articles.html">Learn</a>
-  <a href="parents.html">Parents</a>
-  <a href="tools.html" class="mm-small">All tools</a>
-  <a href="ages.html" class="mm-small">By age</a>
-  <a href="about.html" class="mm-small">About</a>
+  <a href="lineup.html">Lineups</a>
+  <a href="drills.html">Drills</a>
+  <a href="tools.html">More</a>
 </div>
 
 <header class="page-hero">
@@ -152,7 +147,7 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
     <div class="lh-sync" id="sync"></div>
     <div class="acts no-print">
       <a href="lineup.html" class="btn btn-sm btn-outline">Compete Mode</a>
-      <a href="pods.html" class="btn btn-sm btn-outline">Pod Rotation</a>
+      <a href="pods.html" class="btn btn-sm btn-outline">Rec Ball Rotation</a>
     </div>
   </div>
   <div class="chips" id="teams" role="group" aria-label="Team"></div>
@@ -174,38 +169,27 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
       </div>
     </div>
     <div class="footer-links">
-      <h4>Practice</h4>
+      <h4>Every week</h4>
       <ul>
         <li><a href="practice.html">Practice in a Pinch</a></li>
-        <li><a href="games.html">Games Library</a></li>
-        <li><a href="framework.html">Practice Framework</a></li>
-        <li><a href="progression.html">Season Plan</a></li>
-      </ul>
-    </div>
-    <div class="footer-links">
-      <h4>Game Day</h4>
-      <ul>
         <li><a href="lineup.html">Lineup Builder</a></li>
-        <li><a href="pods.html">Pod Rotation</a></li>
-        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
-        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+        <li><a href="drills.html">Drill Library</a></li>
       </ul>
     </div>
     <div class="footer-links">
-      <h4>Train and Learn</h4>
+      <h4>More</h4>
       <ul>
-        <li><a href="training.html">Train</a></li>
+        <li><a href="tools.html">More tools</a></li>
         <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="training.html">Train</a></li>
         <li><a href="parents.html">For parents</a></li>
-        <li><a href="how-kids-learn.html">How kids learn</a></li>
       </ul>
     </div>
     <div class="footer-links">
       <h4>DugoutLab</h4>
       <ul>
-        <li><a href="tools.html">All tools</a></li>
-        <li><a href="ages.html">By age</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
         <li><a href="privacy.html">Privacy</a></li>
       </ul>
     </div>
@@ -215,14 +199,14 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
     <span>Your job is to make them want to come back tomorrow.</span>
   </div>
 </footer>
-<script src="js/team.js?v=20261227p"></script>
-<script src="js/site.js?v=20261227p"></script>
-<script src="js/lineup-history.js?v=20261227p"></script>
+<script src="js/team.js?v=20261227t"></script>
+<script src="js/site.js?v=20261227t"></script>
+<script src="js/lineup-history.js?v=20261227t"></script>
 <script>
 (function () {
   var H = window.LineupHistory, esc = H.esc;
   var ALL = [], TEAM = 'all', STATS = null;
-  var TOOL = { compete: 'Compete Mode', pods: 'Pod Rotation' };
+  var TOOL = { compete: 'Compete Mode', pods: 'Rec Ball Rotation' };
   var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var SM = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function $(id) { return document.getElementById(id); }
@@ -259,7 +243,7 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
       $('app').innerHTML = '<div class="empty"><h2>No saved games yet</h2>'
         + '<p>Build a lineup, then tap <b>Save to history</b> under it. Every game you save adds to each kid\'s totals here.</p>'
         + '<div class="flow">Build lineup  >  Save to history  >  Totals here</div>'
-        + '<div class="acts" style="justify-content:center"><a href="lineup.html" class="btn btn-primary">Compete Mode</a><a href="pods.html" class="btn btn-outline">Pod Rotation</a></div></div>';
+        + '<div class="acts" style="justify-content:center"><a href="lineup.html" class="btn btn-primary">Compete Mode</a><a href="pods.html" class="btn btn-outline">Rec Ball Rotation</a></div></div>';
       return;
     }
     STATS = H.stats(recs);
@@ -326,7 +310,7 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
     el.classList.toggle('open', open);
     el.querySelector('button[data-open]').setAttribute('aria-expanded', open ? 'true' : 'false');
     if (!open) return;
-    var other = r.tool === 'pods' ? ['lineup.html', 'Compete Mode'] : ['pods.html', 'Pod Rotation'];
+    var other = r.tool === 'pods' ? ['lineup.html', 'Compete Mode'] : ['pods.html', 'Rec Ball Rotation'];
     el.querySelector('.gbody').innerHTML = miniTable(r)
       + '<div class="acts"><button type="button" class="btn btn-primary btn-sm" data-use="lineup" data-id="' + esc(r.id) + '">Use this lineup</button>'
       + '<button type="button" class="btn btn-outline btn-sm" data-use="roster" data-id="' + esc(r.id) + '">Use this roster</button>'

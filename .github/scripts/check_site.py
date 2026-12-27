@@ -21,38 +21,27 @@ FOOTER = '''<footer class="footer">
       </div>
     </div>
     <div class="footer-links">
-      <h4>Practice</h4>
+      <h4>Every week</h4>
       <ul>
         <li><a href="{p}practice.html">Practice in a Pinch</a></li>
-        <li><a href="{p}games.html">Games Library</a></li>
-        <li><a href="{p}framework.html">Practice Framework</a></li>
-        <li><a href="{p}progression.html">Season Plan</a></li>
-      </ul>
-    </div>
-    <div class="footer-links">
-      <h4>Game Day</h4>
-      <ul>
         <li><a href="{p}lineup.html">Lineup Builder</a></li>
-        <li><a href="{p}pods.html">Pod Rotation</a></li>
-        <li><a href="{p}pitch-tracker.html">Pitch Tracker</a></li>
-        <li><a href="{p}pocket-card.html">Back Pocket Card</a></li>
+        <li><a href="{p}drills.html">Drill Library</a></li>
       </ul>
     </div>
     <div class="footer-links">
-      <h4>Train and Learn</h4>
+      <h4>More</h4>
       <ul>
-        <li><a href="{p}training.html">Train</a></li>
+        <li><a href="{p}tools.html">More tools</a></li>
         <li><a href="{p}articles.html">Field Notes</a></li>
+        <li><a href="{p}training.html">Train</a></li>
         <li><a href="{p}parents.html">For parents</a></li>
-        <li><a href="{p}how-kids-learn.html">How kids learn</a></li>
       </ul>
     </div>
     <div class="footer-links">
       <h4>DugoutLab</h4>
       <ul>
-        <li><a href="{p}tools.html">All tools</a></li>
-        <li><a href="{p}ages.html">By age</a></li>
         <li><a href="{p}about.html">About</a></li>
+        <li><a href="{p}how-kids-learn.html">How kids learn</a></li>
         <li><a href="{p}privacy.html">Privacy</a></li>
       </ul>
     </div>
@@ -63,25 +52,19 @@ FOOTER = '''<footer class="footer">
   </div>
 </footer>'''
 
-# One menu, top nav and hamburger alike. (href, label). Organized by the coach's task.
+# One menu: top nav, hamburger and the bottom bar (js/site.js). (href, label).
+# The three tools a coach uses every week, then More (tools.html), which holds everything else.
+# A new tool goes on tools.html. It does not get a menu spot.
 NAV = [
     ('practice.html', 'Practice'),
-    ('game-day.html', 'Game Day'),
-    ('training.html', 'Train'),
-    ('articles.html', 'Learn'),
-    ('parents.html', 'Parents'),
-]
-# Hamburger only: the rest, one tap away on a phone
-MOBILE_EXTRA = [
-    ('tools.html', 'All tools'),
-    ('ages.html', 'By age'),
-    ('about.html', 'About'),
+    ('lineup.html', 'Lineups'),
+    ('drills.html', 'Drills'),
+    ('tools.html', 'More'),
 ]
 def nav_ul(p):
-    return '<ul class="nav-links">\n' + ''.join(f'    <li><a href="{p}{h}"' + (' class="nav-aside"' if h == 'parents.html' else '') + f'>{t}</a></li>\n' for h, t in NAV) + '  </ul>'
+    return '<ul class="nav-links">\n' + ''.join(f'    <li><a href="{p}{h}">{t}</a></li>\n' for h, t in NAV) + '  </ul>'
 def nav_mobile(p):
-    return ('<div class="mobile-menu" id="mobile-menu">\n' + ''.join(f'  <a href="{p}{h}">{t}</a>\n' for h, t in NAV)
-            + ''.join(f'  <a href="{p}{h}" class="mm-small">{t}</a>\n' for h, t in MOBILE_EXTRA) + '</div>')
+    return '<div class="mobile-menu" id="mobile-menu">\n' + ''.join(f'  <a href="{p}{h}">{t}</a>\n' for h, t in NAV) + '</div>'
 NAV_RE = re.compile(r'<ul class="nav-links">.*?</ul>', re.S)
 MOBILE_RE = re.compile(r'<div class="mobile-menu" id="mobile-menu">.*?</div>', re.S)
 
@@ -121,7 +104,7 @@ FOOTER_RE = re.compile(r'<footer class="footer">.*?</footer>', re.S)
 # Generated from each page's own <title> and description, so a new page only needs those two.
 SITE = 'https://dugoutlab.com'
 # Bump V when icons, the share image or css/tokens.css change, so phones do not keep a saved old copy
-V = '?v=20261227p'
+V = '?v=20261227t'
 HEAD_RE = re.compile(r'\n?<!-- dl:head -->.*?<!-- /dl:head -->', re.S)
 def head_block(f, s):
     import html as H, json

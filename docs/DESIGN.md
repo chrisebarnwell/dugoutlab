@@ -1,8 +1,7 @@
 # DugoutLab design system
 
 One idea: **a serious coaching tool a volunteer can use with one hand.** The look
-is Modern Heritage: warm white pages, forest green, a muted gold, thin lines, and
-a field drawn the way a scorebook draws it. See every part live on `/design`.
+is Modern Heritage: warm white pages, forest green, a muted gold and thin lines. See every part live on `/design`.
 
 ## Neon: a pinch, in three places
 
@@ -45,6 +44,21 @@ Light is the default. The footer switch stores `dl_theme`.
 `--fill` is the action color of the surface: forest on light, cream on forest and in
 Dark. There is one button treatment on dark panels: cream main button, outlined second
 button. Gold there is only a small drawn detail, never a button. `--on-fill` is the text on it. `--select-bg` is a picked choice.
+
+## What gets a menu spot
+
+Four things: Practice, Lineups, Drills, More. The first three are what a coach uses
+every week. Every other tool lives on `tools.html` (More), in one of its five groups.
+The menu, footer and bottom bar come from `NAV` in `check_site.py` and `tabs` in
+`js/site.js`. A new tool gets a line on More, not a menu spot.
+
+## Pictures
+
+A picture earns its place only if a coach, parent or player would do something
+differently because it is there: where to stand, which way to run, how high to hang a
+target, a player's own numbers. No art for looks, and no icon beside a line in a list.
+Icons stay on buttons and in the bottom bar. If a drill picture does not match its
+written setup, fix it or cut it.
 
 ## Rules
 

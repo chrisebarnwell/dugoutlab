@@ -12,20 +12,20 @@
 <meta property="og:title" content="The Hit Window: Where to Hang Cage Targets">
 <meta property="og:description" content="A cage target tool for youth baseball and softball. Works backward from your field and exit velocity to show which launch angles land in open grass, and where to hang a target in your cage.">
 <meta property="og:url" content="https://dugoutlab.com/cage-targets">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227p">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227t">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="/assets/brand/favicon.svg?v=20261227p" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227p">
-<link rel="icon" href="/assets/brand/icon-32.png?v=20261227p" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227t" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227t">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227t" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css?v=20261227p">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227t">
 <!-- /dl:head -->
-<link rel="stylesheet" href="css/main.css?v=20261227p">
+<link rel="stylesheet" href="css/main.css?v=20261227t">
 <style>
 .tool-wrap { max-width: 860px; margin: 0 auto; }
 .tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
@@ -137,10 +137,9 @@ details.setup .field-grid { margin-top: 0.9rem; }
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
   <ul class="nav-links">
     <li><a href="practice.html">Practice</a></li>
-    <li><a href="game-day.html">Game Day</a></li>
-    <li><a href="training.html">Train</a></li>
-    <li><a href="articles.html">Learn</a></li>
-    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+    <li><a href="lineup.html">Lineups</a></li>
+    <li><a href="drills.html">Drills</a></li>
+    <li><a href="tools.html">More</a></li>
   </ul>
   <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
     <span></span><span></span><span></span>
@@ -148,18 +147,14 @@ details.setup .field-grid { margin-top: 0.9rem; }
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a href="practice.html">Practice</a>
-  <a href="game-day.html">Game Day</a>
-  <a href="training.html">Train</a>
-  <a href="articles.html">Learn</a>
-  <a href="parents.html">Parents</a>
-  <a href="tools.html" class="mm-small">All tools</a>
-  <a href="ages.html" class="mm-small">By age</a>
-  <a href="about.html" class="mm-small">About</a>
+  <a href="lineup.html">Lineups</a>
+  <a href="drills.html">Drills</a>
+  <a href="tools.html">More</a>
 </div>
 
 <div class="page-hero">
   <div class="page-hero-inner">
-    <div class="breadcrumb"><a href="tools.html">&#8592; Tools</a></div>
+    <div class="breadcrumb"><a href="tools.html">&#8592; More</a></div>
     <div class="eyebrow">Tools &middot; Cage Targets</div>
     <h1>The Hit Window</h1>
     <p>In a cage, every ball hits a net. Nobody can tell a line drive to the gap from a routine fly ball. This tool works backward from your field to show which launch angles land in open grass. Then it tells you where to hang a target so the cage shows it.</p>
@@ -206,11 +201,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
       <p class="big-line" id="win-line"></p>
 
       <div class="viz-cap">Every launch angle, sorted by what happens</div>
-      <div class="viz on-dark" id="strip"></div>
       <ul class="zone-list" id="zones"></ul>
-
-      <div class="viz-cap">Side view of your field (height stretched to fit)</div>
-      <div class="viz on-dark" id="traj"></div>
     </div>
 
     <!-- STEP 3 -->
@@ -378,38 +369,27 @@ details.setup .field-grid { margin-top: 0.9rem; }
       </div>
     </div>
     <div class="footer-links">
-      <h4>Practice</h4>
+      <h4>Every week</h4>
       <ul>
         <li><a href="practice.html">Practice in a Pinch</a></li>
-        <li><a href="games.html">Games Library</a></li>
-        <li><a href="framework.html">Practice Framework</a></li>
-        <li><a href="progression.html">Season Plan</a></li>
-      </ul>
-    </div>
-    <div class="footer-links">
-      <h4>Game Day</h4>
-      <ul>
         <li><a href="lineup.html">Lineup Builder</a></li>
-        <li><a href="pods.html">Pod Rotation</a></li>
-        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
-        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+        <li><a href="drills.html">Drill Library</a></li>
       </ul>
     </div>
     <div class="footer-links">
-      <h4>Train and Learn</h4>
+      <h4>More</h4>
       <ul>
-        <li><a href="training.html">Train</a></li>
+        <li><a href="tools.html">More tools</a></li>
         <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="training.html">Train</a></li>
         <li><a href="parents.html">For parents</a></li>
-        <li><a href="how-kids-learn.html">How kids learn</a></li>
       </ul>
     </div>
     <div class="footer-links">
       <h4>DugoutLab</h4>
       <ul>
-        <li><a href="tools.html">All tools</a></li>
-        <li><a href="ages.html">By age</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
         <li><a href="privacy.html">Privacy</a></li>
       </ul>
     </div>
@@ -743,62 +723,6 @@ function callHit(f, launch, s) {
     };
   }
 
-  function stripSVG(rg, win) {
-    var W = 720, H = 132, x0 = 24, x1 = 696, a0 = -5, a1 = 55;
-    function X(a) { return x0 + (Math.max(a0, Math.min(a1, a)) - a0) / (a1 - a0) * (x1 - x0); }
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Launch angle zones from minus 5 to 55 degrees">';
-    rg.forEach(function (r) {
-      var xa = X(r.lo - 0.25), xb = X(r.hi + 0.25);
-      if (xb > xa) s += '<rect x="' + xa.toFixed(1) + '" y="46" width="' + (xb - xa).toFixed(1) + '" height="38" fill="' + COL[r.zone] + '"/>';
-    });
-    if (win) {
-      var wa = X(win.lo - 0.25), wb = X(win.hi + 0.25), mid = (wa + wb) / 2;
-      s += '<rect x="' + wa.toFixed(1) + '" y="42" width="' + (wb - wa).toFixed(1) + '" height="46" fill="none" stroke="#FAF8F4" stroke-width="3"/>';
-      s += '<text x="' + Math.max(110, Math.min(610, mid)).toFixed(1) + '" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#FAF8F4">HIT WINDOW</text>';
-    }
-    for (var a = 0; a <= 50; a += 10) {
-      s += '<line x1="' + X(a) + '" y1="84" x2="' + X(a) + '" y2="94" stroke="#FAF8F4" stroke-opacity="0.5" stroke-width="2"/>';
-      s += '<text x="' + X(a) + '" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="20" fill="#FAF8F4" fill-opacity="0.7">' + a + '&#176;</text>';
-    }
-    return s + '</svg>';
-  }
-
-  function trajSVG(f) {
-    var W = 720, H = 360, px0 = 16, px1 = 704, gy = 300, top = 26;
-    var k = dragK(f.ball), arcs = [], maxY = f.reach * 2;
-    for (var a = 0; a <= 45; a += 5) {
-      var sim = simulate(f.ev, a, f.h0, k);
-      var z = classify(sim, f);
-      sim.pts.forEach(function (p) { if (p[1] > maxY) maxY = p[1]; });
-      arcs.push({ a: a, sim: sim, z: z });
-    }
-    var xMax = f.fence * 1.08;
-    function X(x) { return px0 + x / xMax * (px1 - px0); }
-    function Y(y) { return gy - y / (maxY * 1.08) * (gy - top); }
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Side view of ball flights by launch angle">';
-    s += '<line x1="' + px0 + '" y1="' + gy + '" x2="' + px1 + '" y2="' + gy + '" stroke="#FAF8F4" stroke-opacity="0.45" stroke-width="2"/>';
-    function post(x, h, label) {
-      s += '<line x1="' + X(x).toFixed(1) + '" y1="' + gy + '" x2="' + X(x).toFixed(1) + '" y2="' + Y(h).toFixed(1) + '" stroke="#FAF8F4" stroke-width="5" stroke-linecap="round"/>';
-      s += '<text x="' + X(x).toFixed(1) + '" y="' + (gy + 26) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="700" fill="#FAF8F4">' + label + '</text>';
-      s += '<text x="' + X(x).toFixed(1) + '" y="' + (gy + 48) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" fill="#FAF8F4" fill-opacity="0.6">' + Math.round(x) + ' ft</text>';
-    }
-    arcs.forEach(function (o) {
-      var d = '', step = Math.max(1, Math.floor(o.sim.pts.length / 80));
-      for (var i = 0; i < o.sim.pts.length; i += step) {
-        var p = o.sim.pts[i];
-        d += (i === 0 ? 'M' : 'L') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1);
-      }
-      var last = o.sim.pts[o.sim.pts.length - 1];
-      d += 'L' + X(last[0]).toFixed(1) + ',' + Y(last[1]).toFixed(1);
-      s += '<path d="' + d + '" fill="none" stroke="' + COL[o.z] + '" stroke-width="' + (o.z === 'hit' ? 5 : 3) + '" stroke-linejoin="round" opacity="' + (o.z === 'hit' ? 1 : 0.8) + '"/>';
-    });
-    post(f.ifDepth, f.reach, 'Infield');
-    post(f.ofDepth, f.reach, 'Outfield');
-    post(f.fence, 6, 'Fence');
-    s += '<text x="' + px0 + '" y="' + (gy + 26) + '" font-family="Inter,sans-serif" font-size="19" font-weight="700" fill="#FAF8F4">Home</text>';
-    return s + '</svg>';
-  }
-
   function cageSVG(cw, ch, mid, liner) {
     var W = 360, H = 300, sc = Math.min(300 / cw, 230 / ch);
     var w = cw * sc, h = ch * sc, x0 = (W - w) / 2, y0 = 22, gy = y0 + h;
@@ -895,7 +819,6 @@ function callHit(f, launch, s) {
       $('win-line').textContent = 'The model finds no window with this setup. Check the field setup numbers.';
     }
 
-    $('strip').innerHTML = stripSVG(rg, win);
     var zl = '';
     ORDER.forEach(function (z) {
       var list = rg.filter(function (r) { return r.zone === z; });
@@ -903,7 +826,6 @@ function callHit(f, launch, s) {
       zl += '<li' + (z === 'hit' ? ' class="is-hit"' : '') + '><span class="sw" style="background:' + COL[z] + '"></span><span>' + NAME[z] + '</span><span class="rg">' + rangeText(list) + '</span></li>';
     });
     $('zones').innerHTML = zl;
-    $('traj').innerHTML = trajSVG(f);
 
     var dist = num('dist', 15), cw = num('cw', 12), ch = num('ch', 12);
     var rows = '', midBand = null, midLiner = null;
@@ -1408,6 +1330,6 @@ function callHit(f, launch, s) {
   window.addEventListener('resize', function () { if (cv.on && (cv.pose || cv.taps.length)) { cv.taps = []; cv.pose = null; cv.msg = 'The screen changed. Line it up again. Targets stay.'; cvText(); } });
 })();
 </script>
-<script src="js/site.js?v=20261227p"></script>
+<script src="js/site.js?v=20261227t"></script>
 </body>
 </html>
