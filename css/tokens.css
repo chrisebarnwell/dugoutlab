@@ -24,7 +24,7 @@
   --dl-gold:         #C89B46;  /* the play, the first activity, the philosophy line. A fill or a drawn line, never small text on white */
   --dl-gold-press:   #D6AD5F;
   --dl-gold-tint:    #F6F1E4;  /* a coaching cue */
-  --dl-neon:         #B9FF2E;  /* three places only: "Lab" in the logo, the menu, the arrow on a main button. Always on or inside forest (9.9:1), never alone on cream (1.1:1) */
+  --dl-neon:         #B9FF2E;  /* three places only: "Lab" in the logo, the menu, the arrow on a main button. On forest it is 9.9:1. On cream it is 1.1:1, so only the logo word goes there */
   --dl-danger:       #A3372A;
   --dl-on-forest:    #FFFFFF;
   --dl-on-forest-2:  #D3DEDA;  /* 8.7:1 on forest */
