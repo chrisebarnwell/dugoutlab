@@ -43,7 +43,7 @@
   .sk-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
   .sk-pick button { background: var(--forest-deep); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 9px; padding: 0.6rem 0.4rem; font: inherit; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer; }
   .sk-pick button small { display: block; font-weight: 400; font-size:0.8125rem; color: var(--ink-faint); margin-top: 0.1rem; }
-  .sk-pick button.on { background: var(--fill); border-color: var(--gold); color:var(--on-fill); }
+  .sk-pick button.on { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
   .sk-pick button.on small { color: inherit; }
   .sk-pick button:disabled { opacity: 0.4; cursor: not-allowed; }
   .sk-tog { display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 600; padding: 0.45rem 0; }
@@ -179,7 +179,7 @@
   .sk-pgrid td button { width: 100%; min-height: 52px; background: var(--forest-deep); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 9px; font-family: var(--mono); padding: 0.3rem 0.2rem; cursor: pointer; }
   .sk-pgrid td button b { display: block; font-size: 1.05rem; font-weight: 500; }
   .sk-pgrid td button small { display: block; font-size:0.8125rem; color: var(--ink-faint); }
-  .sk-pgrid td button.on { background: var(--fill); border-color: var(--gold); color:var(--on-fill); }
+  .sk-pgrid td button.on { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
   .sk-pgrid td button.on small { color: inherit; }
   .sk-odds { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 9px; padding: 0.6rem 0.7rem; margin-bottom: 0.2rem; }
   .sk-odds-h { font-weight: 700; margin-bottom: 0.4rem; }
@@ -257,7 +257,7 @@
     <div class="sk-hint" style="margin-top:0.6rem">Rosters are made up on the spot and graded on the 20 to 80 scouting scale. 50 is average for this level. Nobody here is a real person. Your game saves on this device after every play. No login.</div>
   </div>
 
-  <div class="sk-strip" id="sk-strip" hidden></div>
+  <div class="sk-strip on-dark" id="sk-strip" hidden></div>
   <div class="sk-game" id="sk-game" hidden>
 
     <div class="sk-card sk-board">
@@ -268,7 +268,7 @@
     <div class="sk-card sk-sit">
       <div class="sk-sit-grid">
         <div>
-          <svg id="sk-diamond" viewBox="0 0 120 120" aria-label="Bases and outs"></svg>
+          <svg id="sk-diamond" class="on-dark" style="border-radius:12px" viewBox="0 0 120 120" aria-label="Bases and outs"></svg>
           <div class="sk-count" id="sk-count"></div>
         </div>
         <div class="sk-match" id="sk-match"></div>

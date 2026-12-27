@@ -210,7 +210,7 @@
     var last = JSON.parse(localStorage.getItem('dl_practices_v1') || '[]')[0];
     if (last && last.id && last.blocks) {
       var AGE = { a46: '4\u20136', a79: '7\u20139', a1012: '10\u201312', a1315: '13\u201315', a16: '16+' };
-      document.getElementById('hb-title').textContent = 'Ages ' + (AGE[last.age] || '') + ' ' + (last.sport === 'softball' ? 'softball' : 'baseball') + ' \u00b7 ' + last.len + ' minutes';
+      document.getElementById('hb-title').textContent = last.title || 'Ages ' + (AGE[last.age] || '') + ' ' + (last.sport === 'softball' ? 'softball' : 'baseball') + ' \u00b7 ' + last.len + ' minutes';
       document.getElementById('hb-run').href = 'practice.html?open=' + encodeURIComponent(last.id) + '&run=1';
       document.getElementById('hb-edit').href = 'practice.html?open=' + encodeURIComponent(last.id);
       document.getElementById('home-back').hidden = false;
