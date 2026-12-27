@@ -30,7 +30,7 @@
 .dl-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.3rem; margin-bottom: 1rem; }
 .dl-tabs button { background: transparent; border: 0; border-radius: 7px; padding: 0.7rem 0.5rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
 .dl-tabs button.on { background: var(--fill); color: var(--on-fill); }
-.dl-swap { background: none; border: 0; padding: 0; color: var(--gold-light); font-weight: 600; text-decoration: underline; font-size: inherit; }
+.dl-swap { background: none; border: 0; min-height: 44px; padding: 0 4px; color: var(--gold-light); font-weight: 600; text-decoration: underline; font-size: inherit; }
 .g-wrap { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .g-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.4rem 1.2rem; margin-bottom: 1rem; }
 .g-eb { font-family: var(--mono); font-size:0.8125rem;  color: var(--gold); margin-bottom: 0.5rem; }
@@ -41,7 +41,7 @@
 .g-row .btn { flex: 1; justify-content: center; }
 .field { margin-bottom: 0.9rem; }
 .field label { display: block; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
-.field input, .field select { width: 100%; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.75rem 0.8rem; font-family: var(--sans); font-size: 1rem; }
+.field input, .field select { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: 8px; padding: 0.75rem 0.8rem; font-family: var(--sans); font-size: 1rem; }
 .field input:focus, .field select:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
 .err { color: var(--gold-light); font-size: 0.92rem; min-height: 1.2em; margin-top: 0.4rem; }
 .chk { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.45; margin: 0.2rem 0 0.4rem; cursor: pointer; }
@@ -65,20 +65,20 @@
 .count .big i { font-style: normal; font-size:0.8125rem;  color: var(--ink-faint); }
 .count .sb { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.35rem; }
 .tapgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-.tap { border-radius: 16px; min-height: 150px; font-family: var(--serif); font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; letter-spacing: 0.02em; border: 2px solid var(--gold); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.tap { border-radius: 16px; min-height: 150px; font-family: var(--serif); font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; border: 2px solid var(--gold); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .tap.s { background: var(--fill); color: var(--on-fill); }
-.tap.b { background: transparent; color: var(--ink); border-color: rgba(247,248,245,0.45); }
+.tap.b { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .tap:active { transform: scale(0.97); }
 .tap:disabled { opacity: 0.35; }
 .tap small { display: block; font-family: var(--sans); font-size:0.8125rem; font-weight: 600;  opacity: 0.75; margin-top: 0.2rem; }
 .trail { display: flex; flex-wrap: wrap; gap: 4px; min-height: 14px; margin: 0.8rem 0 0.2rem; }
 .trail span { width: 12px; height: 12px; border-radius: 50%; }
 .trail span.S { background: var(--fill); }
-.trail span.B { border: 2px solid rgba(247,248,245,0.55); }
+.trail span.B { border: 2px solid var(--line-strong); }
 .subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
 .subrow .btn { justify-content: center; }
 .warnbox { border-radius: 10px; padding: 0.75rem 0.9rem; font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.8rem; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink-soft); }
-.warnbox.on { border-color: var(--gold); background: rgba(232,173,56,0.12); color: var(--ink); }
+.warnbox.on { border-color: var(--gold); background: var(--tint); color: var(--ink); }
 .warnbox b { color: var(--gold-light); }
 .meter { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; margin-top: 0.45rem; }
 .meter span { display: block; height: 100%; background: var(--fill); border-radius: 4px; transition: width 0.2s; }
@@ -88,8 +88,8 @@
 .zgrid { display: grid; gap: 5px; grid-template-columns: 0.62fr 1fr 1fr 1fr 0.62fr; grid-template-rows: 50px 74px 74px 74px 50px;
   grid-template-areas: "u u u u u" "l z1 z2 z3 r" "l z4 z5 z6 r" "l z7 z8 z9 r" "d d d d d"; touch-action: manipulation; }
 .zgrid > * { position: relative; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size:0.8125rem; font-weight: 600; -webkit-user-select: none; user-select: none; }
-.zc { border: 1.5px dashed rgba(247,248,245,0.35); background: transparent; color: var(--ink-soft); }
-.zc.in { border: 2px solid var(--gold); background: rgba(232,173,56,0.12); color: var(--ink); }
+.zc { border: 1.5px dashed var(--line-strong); background: transparent; color: var(--ink-soft); }
+.zc.in { border: 2px solid var(--gold); background: var(--tint); color: var(--ink); }
 .zc:active { transform: scale(0.96); }
 .zc:disabled { opacity: 0.35; }
 .zc.flash { background: var(--fill); color: var(--on-fill); }
@@ -99,7 +99,7 @@
 .zlast { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; min-height: 2.6rem; margin-top: 0.6rem; font-size: 0.92rem; color: var(--ink-soft); }
 .zlast b { color: var(--ink); }
 .typepick .wz-opt { min-width: 64px; min-height: 40px; font-size: 0.95rem; }
-.heat .zc { border-style: solid; border-color: rgba(247,248,245,0.14); flex-direction: column; gap: 0.1rem; }
+.heat .zc { border-style: solid; border-color: var(--rule); flex-direction: column; gap: 0.1rem; }
 .heat .zc.in { border-color: var(--gold); }
 .heat .zc i { font-style: normal; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
 .heat .zc[style*='grid-area:l'] i, .heat .zc[style*='grid-area:r'] i { font-size: 0.95rem; }
@@ -120,7 +120,7 @@
 .sources { font-size: 0.85rem; color: var(--ink-faint); line-height: 1.55; }
 .sources li { margin: 0.2rem 0 0.2rem 1.1rem; }
 .btn-danger { background: transparent; color: var(--gold-light); border: 1.5px solid var(--gold-dark); }
-.btn-danger:hover { background: rgba(232,173,56,0.12); color: var(--gold-light); }
+.btn-danger:hover { background: var(--tint); color: var(--gold-light); }
 @media (max-width: 380px) { .count .big b { font-size: 2.6rem; } .tap { min-height: 132px; } }
 </style>
 </head>
@@ -331,7 +331,7 @@
         <div class="tile sm"><b id="st-sess">0</b><i>Sessions</i></div>
         <div class="tile sm"><b id="st-pitches">0</b><i>Pitches</i></div>
       </div>
-      <div class="chart" id="st-chart"></div>
+      <div class="chart on-dark" id="st-chart"></div>
       <div class="legend" id="st-legend">
         <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#E8AD38" stroke-width="2"/></svg>Home</span>
         <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#E8AD38"/></svg>Practice</span>

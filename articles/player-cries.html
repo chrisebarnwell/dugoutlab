@@ -33,8 +33,8 @@
   padding: 0.9rem 1.1rem;
   margin-bottom: 0.75rem;
 }
-.say-yes { background: rgba(33,96,68,0.07); border: 1px solid rgba(33,96,68,0.25); }
-.say-no  { background: rgba(192,57,43,0.06); border: 1px solid rgba(192,57,43,0.2); }
+.say-yes { background: var(--tint); border: 1px solid var(--rule); }
+.say-no  { background: color-mix(in srgb, var(--danger) 8%, var(--forest2)); border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent); }
 .say-label {
   font-size:0.8125rem;
   font-weight: 700;
@@ -42,8 +42,8 @@
   
   margin-bottom: 0.4rem;
 }
-.say-yes .say-label { color: #216044; }
-.say-no  .say-label { color: #c0392b; }
+.say-yes .say-label { color: var(--ok); }
+.say-no  .say-label { color: var(--danger); }
 .say-text { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6;  }
 .say-why  { font-size:0.8125rem; color: var(--text-light); margin-top: 0.35rem; }
 
@@ -85,7 +85,7 @@
 }
 .cheat-step {
   background: var(--fill);
-  color: white;
+  color: var(--on-fill);
   border-radius: 50%;
   width: 22px; height: 22px;
   display: flex; align-items: center; justify-content: center;
@@ -126,7 +126,7 @@
     <div class="breadcrumb"><a href="../articles.html">&#8592; Field Notes</a></div>
     <div class="eyebrow">Emotional Coaching</div>
     <h1>What to Say When a Player Cries</h1>
-    <p style="margin-top:0.5rem;font-size:0.85rem;color:rgba(255,255,255,0.5)">6 min read</p>
+    <p class="page-time">6 min read</p>
   </div>
 </div>
 
@@ -159,7 +159,7 @@
 
   <h2>The in-the-moment cheat card</h2>
 
-  <div class="cheat-card">
+  <div class="cheat-card on-dark">
     <h3>When a player cries: 4 steps</h3>
     <div class="cheat-row">
       <div class="cheat-step">1</div>

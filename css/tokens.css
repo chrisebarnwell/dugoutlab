@@ -18,13 +18,13 @@
   --dl-page:         #F7F8F5;  /* page background */
   --dl-card:         #FFFFFF;  /* cards and controls */
   --dl-well:         #EEF2EE;  /* a well inside a card: table heads, unfilled bars */
-  --dl-text:         #17221C;  /* 15.6:1 on the page */
+  --dl-text:         #17221C;  /* 15.4:1 on the page */
   --dl-text-2:       #526159;  /* 6.1:1 on the page */
   --dl-line:         #DDE3DE;  /* card borders and dividers */
   --dl-line-strong:  #7C8B82;  /* borders of inputs and choices: 3.4:1, so they show in sunlight */
   --dl-danger:       #A3372A;
   --dl-on-forest:    #FFFFFF;
-  --dl-on-forest-2:  #C9D8CE;  /* 9.9:1 on forest */
+  --dl-on-forest-2:  #C9D8CE;  /* 10.2:1 on forest */
 
   /* ── Type: two families ────────────────────────────────────────── */
   --dl-head: "Barlow Semi Condensed", "Arial Narrow", Inter, system-ui, sans-serif;   /* 600 and 700 */
@@ -81,7 +81,8 @@ html[data-theme="dark"] body.paper, html[data-theme="dark"] .surface-paper {
   --forest: var(--dl-forest);
   --forest2: var(--dl-forest-2);        /* card */
   --forest3: #1D4232;                   /* raised, table head */
-  --forest-deep: #0B2018;               /* well, input */
+  --forest-deep: #0B2018;               /* well */
+  --input-bg: #0B2018;                     /* input */
   --ink: #FFFFFF; --ink-soft: var(--dl-on-forest-2); --ink-mid: #B4C6BB; --ink-faint: #A9BCB1;
   --text: #FFFFFF; --text-mid: var(--dl-on-forest-2); --text-light: #A9BCB1;
   --rule: rgba(255,255,255,.16); --border: rgba(255,255,255,.22); --border2: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.5);
@@ -100,6 +101,7 @@ body.paper, .surface-paper {
   --forest2: var(--dl-card);
   --forest3: var(--dl-well);
   --forest-deep: var(--dl-well);
+  --input-bg: var(--dl-card);
   --ink: var(--dl-text); --ink-soft: var(--dl-text-2); --ink-mid: var(--dl-text-2); --ink-faint: var(--dl-text-2);
   --text: var(--dl-text); --text-mid: var(--dl-text-2); --text-light: var(--dl-text-2);
   --rule: var(--dl-line); --border: #C6D0C9; --border2: var(--dl-line); --line-strong: var(--dl-line-strong);
@@ -115,7 +117,10 @@ body.paper, .surface-paper {
 /* Older names still used inside the tools. They point at the system, so there is one of everything. */
 :root {
   --brand-forest: var(--dl-forest); --brand-cream: var(--dl-page); --sage: #6F8F74;
-  --cream: #FFFFFF; --cream2: var(--dl-well); --cream-ink: var(--dl-text); --cream-ink-soft: var(--dl-text-2);
   --sans: var(--dl-body); --serif: var(--dl-head); --mono: var(--dl-body); --display: var(--dl-head); --body: var(--dl-body);
   --radius: 12px; --radius-lg: var(--dl-r-card);
+}
+:root, body.paper, .surface-paper, .on-dark {
+  --cream: var(--forest2); --cream2: var(--forest3); --cream-ink: var(--ink); --cream-ink-soft: var(--ink-soft);
+  --cream-card: var(--forest2); --cream-rule: var(--rule); --accent: var(--gold);
 }

@@ -554,14 +554,14 @@
         '<div class="tile"><b>' + avg + '</b><i>Career avg</i></div>' +
         '<div class="tile"><b>' + bestStreak + '</b><i>Best streak</i></div>' +
         '<div class="tile"><b>' + total + '</b><i>Swings logged</i></div></div>';
-      h2 += '<div class="viz"><h3>Spray chart</h3><p class="k">Where hits landed. Most: ' + ZN[topZone] + '. Missed the targets ' + pct(z.miss, total) + '% of swings.</p>' + sprayCard(z, total) + '</div>';
-      h2 += '<div class="viz"><h3>Score trend</h3><p class="k">Last ' + Math.min(20, rs.length) + ' rounds, oldest to newest.</p>' + trendSvg(rs) + '</div>';
+      h2 += '<div class="viz on-dark"><h3>Spray chart</h3><p class="k">Where hits landed. Most: ' + ZN[topZone] + '. Missed the targets ' + pct(z.miss, total) + '% of swings.</p>' + sprayCard(z, total) + '</div>';
+      h2 += '<div class="viz on-dark"><h3>Score trend</h3><p class="k">Last ' + Math.min(20, rs.length) + ' rounds, oldest to newest.</p>' + trendSvg(rs) + '</div>';
       if (mixN) {
-        h2 += '<div class="viz"><h3>Contact mix</h3><p class="k">' + mixN + ' hits tagged. Line drives: ' + pct(mix.ld, mixN) + '%.</p><div class="mix">' + ['ld', 'gb', 'fb', 'pu'].map(function (k) { var p = pct(mix[k], mixN); return p ? '<span style="width:' + p + '%;background:' + COL[k] + '">' + (p >= 9 ? p + '%' : '') + '</span>' : ''; }).join('') + '</div><div class="legend">' + ['ld', 'gb', 'fb', 'pu'].map(function (k) { return '<span><i style="background:' + COL[k] + '"></i>' + CN[k] + ' ' + mix[k] + '</span>'; }).join('') + '</div></div>';
+        h2 += '<div class="viz on-dark"><h3>Contact mix</h3><p class="k">' + mixN + ' hits tagged. Line drives: ' + pct(mix.ld, mixN) + '%.</p><div class="mix">' + ['ld', 'gb', 'fb', 'pu'].map(function (k) { var p = pct(mix[k], mixN); return p ? '<span style="width:' + p + '%;background:' + COL[k] + '">' + (p >= 9 ? p + '%' : '') + '</span>' : ''; }).join('') + '</div><div class="legend">' + ['ld', 'gb', 'fb', 'pu'].map(function (k) { return '<span><i style="background:' + COL[k] + '"></i>' + CN[k] + ' ' + mix[k] + '</span>'; }).join('') + '</div></div>';
       }
       var sk = Object.keys(src), smax = 1;
       sk.forEach(function (k) { smax = Math.max(smax, src[k].sum / src[k].n); });
-      h2 += '<div class="viz"><h3>By pitch type</h3><p class="k">Average round score.</p><table class="srcs">' + sk.map(function (k) { var a = Math.round(src[k].sum / src[k].n); return '<tr><td>' + ({ tee: 'Tee', toss: 'Toss', machine: 'Machine', live: 'Live', unset: 'Not tagged' }[k] || k) + '</td><td class="bar"><span style="width:' + Math.round(100 * a / smax) + '%"></span></td><td class="v">' + a + ' · ' + src[k].n + 'x</td></tr>'; }).join('') + '</table></div>';
+      h2 += '<div class="viz on-dark"><h3>By pitch type</h3><p class="k">Average round score.</p><table class="srcs">' + sk.map(function (k) { var a = Math.round(src[k].sum / src[k].n); return '<tr><td>' + ({ tee: 'Tee', toss: 'Toss', machine: 'Machine', live: 'Live', unset: 'Not tagged' }[k] || k) + '</td><td class="bar"><span style="width:' + Math.round(100 * a / smax) + '%"></span></td><td class="v">' + a + ' · ' + src[k].n + 'x</td></tr>'; }).join('') + '</table></div>';
       h2 += '<p class="a-note">Most called shots hit in one round: ' + mostCalled + '. Stats count rounds from Call Your Shot. Team Battle and Tournament box scores live with each game.</p>';
       $('st-body').innerHTML = h2;
     }).catch(function (e) { $('st-body').innerHTML = '<p class="a-p">' + esc(e.message) + '</p>'; });

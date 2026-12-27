@@ -42,19 +42,19 @@
 .pb-card h2 { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.35rem; }
 .pb-card .hint { font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 1rem; }
 .pb-row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.45rem; flex-wrap: wrap; }
-.pb-row input[type=text], .pb-row input[type=number], .pb-row select, textarea, .pb-in { background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.55rem 0.7rem; font: inherit; font-size: 0.92rem; }
+.pb-row input[type=text], .pb-row input[type=number], .pb-row select, textarea, .pb-in { min-height: 48px; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: 8px; padding: 0.55rem 0.7rem; font: inherit; font-size: 0.92rem; }
 .pb-row input[type=number] { width: 70px; }
 textarea { width: 100%; min-height: 150px; }
 .pod-pill { border: 1.5px solid var(--rule); background: transparent; color: var(--ink-soft); border-radius:10px; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-weight: 600; }
 .pod-pill.right { border-color: #6E9476; color: #a9cdb2; }
 .pod-pill.left { border-color: var(--gold); color: var(--gold-light); }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius:10px; overflow: hidden; }
-.seg button { background: transparent; border: 0; color: var(--ink-soft); padding: 0.5rem 1rem; font-weight: 600; font-size: 0.85rem; }
+.seg button { min-height: 48px; background: transparent; border: 0; color: var(--ink-soft); padding: 0.5rem 1rem; font-weight: 600; font-size: 0.85rem; }
 .seg button.active { background: var(--fill); color: var(--on-fill); }
-.x-btn { background: none; border: 1px solid var(--rule); color: var(--ink-faint); border-radius: 6px; width: 30px; height: 30px; }
-.add-btn { background: none; border: 1px dashed var(--rule); color: var(--gold); border-radius: 8px; padding: 0.45rem 0.9rem; font-weight: 600; font-size: 0.85rem; margin-top: 0.3rem; }
+.x-btn { background: none; border: 1px solid var(--rule); color: var(--ink-faint); border-radius: 8px; width: 44px; height: 48px; flex: none; }
+.add-btn { min-height: 48px; background: none; border: 1px dashed var(--line-strong); color: var(--gold); border-radius: 8px; padding: 0.45rem 0.9rem; font-weight: 600; font-size: 0.85rem; margin-top: 0.3rem; }
 .grid-2c { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-.flags { background: rgba(232,173,56,0.1); border: 1px solid rgba(232,173,56,0.35); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.86rem; color: var(--gold-light); margin-top: 1rem; }
+.flags { background: var(--tint); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.86rem; color: var(--gold-light); margin-top: 1rem; }
 /* output card (prints black on white) */
 .lc { background: #fff; color: #111; border-radius: 10px; padding: 1.25rem; font-family: Helvetica, Arial, sans-serif; overflow-x: auto; }
 .lc h3 { font-size: 1.05rem;  margin-bottom: 0.2rem; }

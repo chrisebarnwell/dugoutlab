@@ -61,7 +61,7 @@
   </div>
 </div>
 
-<section class="section" style="background:var(--forest);padding-top:3rem;padding-bottom:2rem">
+<section class="section" style="padding-top:3rem;padding-bottom:2rem">
   <div class="container-sm">
 
     <div style="margin-bottom:1.75rem">
@@ -72,7 +72,7 @@
     </div>
 
     <!-- THE CHART -->
-    <div id="evo-chart-wrap" style="background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:1.5rem 1rem 1.25rem;position:relative">
+    <div id="evo-chart-wrap" class="on-dark" style="background:var(--dl-forest);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:1.5rem 1rem 1.25rem;position:relative">
 
       <!-- Hover tooltip (initially hidden) -->
       <div id="evo-tooltip" style="position:absolute;pointer-events:none;background:var(--forest2);border:1px solid var(--gold);border-radius:8px;padding:0.65rem 0.85rem;font-size:0.8125rem;color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,0.5);opacity:0;transition:opacity 0.12s;z-index:10;min-width:160px"></div>
@@ -205,7 +205,7 @@
     rows.innerHTML = '';
     BUCKETS.forEach(function(bk){
       var seg = document.createElement('div');
-      seg.style.cssText = 'background:'+bk.color+';width:'+pct[bk.key]+'%;display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;color:#102B20;transition:width 0.25s';
+      seg.style.cssText = 'background:'+bk.color+';width:'+pct[bk.key]+'%;display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:700;color:'+(bk.key==='eco'?'#fff':'#102B20')+';transition:width 0.25s';
       if (pct[bk.key] >= 10) seg.textContent = pct[bk.key] + '%';
       bar.appendChild(seg);
       var row = document.createElement('div');
@@ -237,14 +237,14 @@
       + '</div>';
     var html = '<!DOCTYPE html><html><head><title>Practice Mix | DugoutLab</title></head>'
       + '<body style="font-family:Helvetica,Arial,sans-serif;color:#111;max-width:720px;margin:24px auto;padding:0 18px">'
-      + '<div style="border:2px solid #333;padding:6px 14px;display:inline-block;font-weight:bold;letter-spacing:1px">DUGOUTLAB &middot; PRACTICE MIX</div>'
+      + '<div style="border:2px solid #333;padding:6px 14px;display:inline-block;font-weight:bold;">DUGOUTLAB &middot; PRACTICE MIX</div>'
       + '<h1 style="font-size:22px;margin:16px 0 2px">' + b.label + ' &middot; ' + sk.label + ' &middot; ' + state.len + '-minute practice</h1>'
       + '<p style="font-size:13px;color:#444;margin:4px 0 0">Practice weighting only. Choose your own drills and games to fill each block.</p>'
       + barHtml
       + '<table style="width:100%;border-collapse:collapse;font-size:14px">' + rowsHtml + '</table>'
       + '<p style="font-size:13px;color:#555;margin-top:18px;line-height:1.5"><b>A starting point, not a prescription.</b> Warm-up counts toward play time when the warm-up is a game. The percentages are our rule of thumb, not from a study. Games-first, drills where they help. The evidence behind it, including where it is thin, is at dugoutlab.com/how-kids-learn.html.</p>'
       + '<p style="font-size:13px;color:#555">dugoutlab.com &middot; For volunteer coaches</p>'
-      + '<div style="margin-top:14px"><button onclick="window.print()" style="background:#fff;color:#111;border:2px solid #333;border-radius:8px;padding:9px 22px;font-size:13px;font-weight:bold;cursor:pointer;margin-right:8px">Print / Save PDF</button>'
+      + '<div style="margin-top:14px"><button onclick="window.print()" style="background:var(--forest2);color:#111;border:2px solid #333;border-radius:8px;padding:9px 22px;font-size:13px;font-weight:bold;cursor:pointer;margin-right:8px">Print / Save PDF</button>'
       + '<button onclick="window.close()" style="background:#eee;color:#333;border:none;border-radius:8px;padding:9px 22px;font-size:13px;cursor:pointer">Close</button></div>'
       + '<style>@media print{button{display:none}}</style>'
       + '</body></html>';
@@ -261,16 +261,16 @@
 <section class="section section-cream" id="why-this-matters">
   <div class="container-sm">
 
-    <div style="background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2rem">
+    <div style="background:var(--forest2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2rem">
       <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.65;margin:0">The stage names (Sampling, Specializing, Investment) come from C&ocirc;t&eacute;'s Developmental Model of Sport Participation. The priorities also draw on Long-Term Athlete Development (LTAD, Balyi / Canadian Sport for Life) and USA Baseball's Long-Term Athlete Development Plan. These are consensus frameworks built by experts, not tested science. LTAD's age-based &quot;windows of trainability&quot; are contested (Ford et al., 2011), so we treat ages as rough guides. We use them because they give rec coaches clear priorities by age group.</p>
     </div>
 
     <!-- STAGE 1 -->
     <div style="margin-bottom:2.5rem">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div style="background:var(--forest3);color:white;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">1</div>
+        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">1</div>
         <div>
-          <div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--forest)">Ages 4-6</div>
+          <div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink)">Ages 4-6</div>
           <div style="font-size:0.82rem;color:var(--text-light)">Where most kids start</div>
         </div>
       </div>
@@ -296,9 +296,9 @@
     <!-- STAGE 2 -->
     <div style="margin-bottom:2.5rem">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div style="background:var(--fill);color:var(--on-fill);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">2</div>
+        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">2</div>
         <div>
-          <div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--forest)">Sampling Stage</div>
+          <div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink)">Sampling Stage</div>
           <div style="font-size:0.82rem;color:var(--text-light)">Ages 7-12 &middot; Most rec teams</div>
         </div>
       </div>
@@ -317,7 +317,7 @@
         <p style="font-size:0.85rem;color:var(--text-light)">What can wait: specializing in one sport and year-round baseball or softball.</p>
         <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap">
           <a href="framework.html" class="btn btn-sm btn-forest">Build an Ages 7-9 practice</a>
-          <a href="framework.html" class="btn btn-sm" style="background:white;border:1px solid var(--border);color:var(--text-mid)">Build an Ages 10-12 practice</a>
+          <a href="framework.html" class="btn btn-sm" style="background:var(--forest2);border:1px solid var(--border);color:var(--text-mid)">Build an Ages 10-12 practice</a>
         </div>
       </div>
     </div>
@@ -325,16 +325,16 @@
     <!-- STAGE 3 -->
     <div style="margin-bottom:2.5rem">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div style="background:var(--forest);color:white;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">3</div>
+        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">3</div>
         <div>
-          <div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--forest)">Specializing Stage</div>
+          <div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink)">Specializing Stage</div>
           <div style="font-size:0.82rem;color:var(--text-light)">Ages 13-15 &middot; High school freshman, travel ball</div>
         </div>
       </div>
       <div style="padding-left:3.5rem">
         <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">Many players are now ready to focus more on one sport. Readiness depends on maturity, not the birthday. C&ocirc;t&eacute;'s model describes these years as a gradual shift toward more structured practice, with play still in the mix. Players can start to explore positions in more depth. Competition matters more to them now. What we recognize stays the same: effort, decisions, and improvement.</p>
         <div style="background:rgba(16,43,32,0.06);border:1px solid rgba(16,43,32,0.2);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem">
-          <div style="font-size:0.8125rem;font-weight:700;color:var(--forest);margin-bottom:0.6rem">Your priorities at this stage</div>
+          <div style="font-size:0.8125rem;font-weight:700;color:var(--ink);margin-bottom:0.6rem">Your priorities at this stage</div>
           <ul style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;padding-left:1.25rem;margin:0">
             <li>More structured skill practice, still wrapped in game-like work (C&ocirc;t&eacute; et al., 2007).</li>
             <li>More time at a few positions. Keep it fun and keep options open.</li>
@@ -353,16 +353,16 @@
     <!-- STAGE 4 -->
     <div style="margin-bottom:2.5rem">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div style="background:#1A5276;color:white;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">4</div>
+        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">4</div>
         <div>
-          <div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--forest)">Investment Stage</div>
+          <div style="font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--ink)">Investment Stage</div>
           <div style="font-size:0.82rem;color:var(--text-light)">Ages 16+ &middot; High school varsity, college</div>
         </div>
       </div>
       <div style="padding-left:3.5rem">
         <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">C&ocirc;t&eacute;'s model describes this stage as a full commitment to one sport, with more practice time and specific goals. That is a description of what committed athletes tend to do, not a prescription. The athlete is driving their own development and the coach's role shifts toward strategy and mental performance.</p>
         <div style="background:rgba(26,82,118,0.06);border:1px solid rgba(26,82,118,0.2);border-radius:var(--radius);padding:1rem 1.25rem">
-          <div style="font-size:0.8125rem;font-weight:700;color:#1A5276;margin-bottom:0.6rem">Your priorities at this stage</div>
+          <div style="font-size:0.8125rem;font-weight:700;color:var(--ink);margin-bottom:0.6rem">Your priorities at this stage</div>
           <ul style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;padding-left:1.25rem;margin:0">
             <li>Preparation the athlete owns: their goals, their plan.</li>
             <li>Mental resilience and consistency.</li>
@@ -374,13 +374,13 @@
     </div>
 
     <!-- SOURCES -->
-    <div style="background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.5rem;margin-bottom:2rem">
-      <div style="font-size:0.8125rem;font-weight:700;color:var(--forest);margin-bottom:0.5rem">Guidelines &amp; Sources</div>
+    <div style="background:var(--forest2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.5rem;margin-bottom:2rem">
+      <div style="font-size:0.8125rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem">Guidelines &amp; Sources</div>
       <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.6;margin:0">C&ocirc;t&eacute;, Baker &amp; Abernethy (2007), Developmental Model of Sport Participation. Balyi / Canadian Sport for Life, LTAD (consensus framework). Ford et al. (2011), J Sports Sci, critique of LTAD trainability windows. USA Baseball Long-Term Athlete Development Plan. Brenner / AAP (2016), sports specialization. Lloyd et al. (2014), Br J Sports Med, international consensus on youth resistance training. Bodyweight-first, no explosive lifts under load, and the growth-spurt caution are our conservative rules, not tested findings. Practice-mix percentages are our rule of thumb. Evidence on games vs drills and practice design: <a href="how-kids-learn.html">How Kids Learn</a>.</p>
     </div>
 
     <!-- CTA -->
-    <div style="background:var(--forest);border-radius:var(--radius);padding:1.75rem;text-align:center">
+    <div class="on-dark" style="border-radius:var(--dl-r-card);padding:1.75rem;text-align:center">
       <div style="font-family:var(--serif);font-size:1.15rem;font-weight:700;color:white;margin-bottom:0.5rem">Most rec coaches work in Stage 2</div>
       <p style="font-size:0.88rem;color:rgba(255,255,255,0.7);margin-bottom:1.25rem">Ages 7-12. The Sampling Stage. The Practice Framework is built around what these players need.</p>
       <a href="framework.html" class="btn btn-primary">Build a Practice for Ages 7-12</a>
@@ -655,10 +655,10 @@
   function showTooltip(s, event) {
     tooltip.innerHTML = ''
       + '<div style="font-family:Barlow Semi Condensed,Inter,sans-serif;font-size:0.95rem;font-weight:600;color:#F7F8F5;margin-bottom:0.35rem;letter-spacing:-0.01em">' + s.name + '</div>'
-      + '<div style="font-family:Inter,system-ui,sans-serif;font-size:0.8125rem;color:rgba(247,248,245,0.5);margin-bottom:0.6rem">' + s.age + '</div>'
-      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:rgba(247,248,245,0.85);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_ECO + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Ecological</span><span style="font-weight:600;color:#F7F8F5">' + s.eco + '%</span></div>'
-      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:rgba(247,248,245,0.85);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_VARY + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Variable</span><span style="font-weight:600;color:#F7F8F5">' + s.vary + '%</span></div>'
-      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:rgba(247,248,245,0.85);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_ISO + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Isolated</span><span style="font-weight:600;color:#F7F8F5">' + s.iso + '%</span></div>';
+      + '<div style="font-family:Inter,system-ui,sans-serif;font-size:0.8125rem;color:var(--ink-soft);margin-bottom:0.6rem">' + s.age + '</div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_ECO + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Ecological</span><span style="font-weight:600;color:#F7F8F5">' + s.eco + '%</span></div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_VARY + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Variable</span><span style="font-weight:600;color:#F7F8F5">' + s.vary + '%</span></div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_ISO + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Isolated</span><span style="font-weight:600;color:#F7F8F5">' + s.iso + '%</span></div>';
 
     // Position relative to wrap
     var wrapRect = wrap.getBoundingClientRect();

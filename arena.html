@@ -39,7 +39,7 @@
 .row .btn { flex: 1; justify-content: center; }
 .field { margin-bottom: 0.9rem; }
 .field label { display: block; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
-.field input, .field select { width: 100%; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.7rem 0.8rem; font-family: var(--sans); font-size: 1rem; }
+.field input, .field select { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: 8px; padding: 0.7rem 0.8rem; font-family: var(--sans); font-size: 1rem; }
 .field input:focus, .field select:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.85rem; color: var(--ink-faint); gap: 0.6rem; }
 .topbar b { color: var(--ink); }
@@ -59,7 +59,7 @@
 .team-box input.tname { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--rule); color: var(--gold-light); font-family: var(--serif); font-size: 1.15rem; font-weight: 600; padding: 0.2rem 0 0.4rem; margin-bottom: 0.6rem; }
 .team-box input.tname:focus { outline: none; border-bottom-color: var(--gold); }
 .add-row { display: flex; gap: 0.35rem; }
-.add-row input { flex: 1; min-width: 0; background: var(--forest2); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.55rem 0.6rem; font-size: 0.95rem; font-family: var(--sans); }
+.add-row input { flex: 1; min-width: 0; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: 8px; padding: 0.55rem 0.6rem; font-size: 0.95rem; font-family: var(--sans); }
 .add-row button { background: var(--fill); color: var(--on-fill); border: 0; border-radius: 8px; padding: 0 0.85rem; font-weight: 700; font-size: 1.1rem; min-width: 44px; }
 .roster { list-style: none; margin-top: 0.55rem; display: grid; gap: 0.3rem; }
 .roster li { display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; color: var(--ink); border-bottom: 1px solid var(--rule); padding: 0.3rem 0; }
@@ -100,9 +100,9 @@
 .kind { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; margin-bottom: 0.6rem; }
 .kind button { background: transparent; border: 1.5px solid var(--rule); color: var(--ink-soft); border-radius: 8px; padding: 0.55rem 0.1rem; font-size:0.8125rem; font-weight: 600; font-family: var(--sans); min-height: 44px; }
 .kind button.on { background: var(--ink); color: var(--forest-deep); border-color: var(--ink); }
-.net { background: var(--forest-deep); border: 2px dashed rgba(247,248,245,0.35); border-radius: 12px; padding: 0.55rem; }
+.net { background: var(--forest-deep); border: 2px dashed var(--line-strong); border-radius: 12px; padding: 0.55rem; }
 .net-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.45rem; }
-.zone { border: 2px solid var(--gold); background: rgba(232,173,56,0.14); color: var(--ink); border-radius: 12px; padding: 0.8rem 0.2rem; font-family: var(--sans); font-weight: 700; font-size:0.8125rem; line-height: 1.2; min-height: 78px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; }
+.zone { border: 2px solid var(--gold); background: var(--tint); color: var(--ink); border-radius: 12px; padding: 0.8rem 0.2rem; font-family: var(--sans); font-weight: 700; font-size:0.8125rem; line-height: 1.2; min-height: 78px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; }
 .zone b { font-family: var(--serif); font-size: 1.45rem; color: var(--gold); line-height: 1; }
 .zone.called { background: var(--fill); color: var(--on-fill); } .zone.called b { color: var(--forest-deep); }
 .zone:active { transform: scale(0.97); }
@@ -143,7 +143,7 @@
 .box th:first-child, .box td:first-child { text-align: left; }
 .box td { padding: 0.45rem 0.3rem; border-top: 1px solid var(--rule); color: var(--ink-soft); text-align: right; font-family: var(--mono); font-size: 0.82rem; }
 .box td:first-child { font-family: var(--sans); color: var(--ink); font-size: 0.9rem; }
-.box tr.mvp td { background: rgba(232,173,56,0.1); }
+.box tr.mvp td { background: var(--tint); }
 .box tr.mvp td:first-child::after { content: ' MVP'; font-family: var(--mono); font-size:0.8125rem; color: var(--gold);  }
 
 /* stats */
@@ -151,7 +151,7 @@
 .tile { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.7rem 0.3rem; text-align: center; }
 .tile b { display: block; font-family: var(--serif); font-size: 1.55rem; color: var(--gold); line-height: 1; }
 .tile i { font-style: normal; font-size:0.8125rem;  color: var(--ink-faint); display: block; margin-top: 0.3rem; }
-.tile em { font-style: normal; font-size:0.8125rem; color: #7ad6a8; display: block; margin-top: 0.15rem; font-weight: 600; }
+.tile em { font-style: normal; font-size:0.8125rem; color: var(--ok); display: block; margin-top: 0.15rem; font-weight: 600; }
 .tile em.dn { color: var(--ink-faint); }
 .viz { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 12px; padding: 0.8rem; margin-top: 0.7rem; }
 .viz h3 { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 0.15rem; }
@@ -301,7 +301,7 @@
       <div class="calls-lab">Call it for double</div>
       <div class="calls" id="p-calls"><button type="button" data-c="ll">Left line</button><button type="button" data-c="lg">Left gap</button><button type="button" data-c="mid">Middle</button><button type="button" data-c="rg">Right gap</button><button type="button" data-c="rl">Right line</button></div>
       <div class="kind" id="p-kind"><button type="button" data-k="ld" class="on">Liner</button><button type="button" data-k="gb">Grounder</button><button type="button" data-k="fb">Fly ball</button><button type="button" data-k="pu">Pop up</button></div>
-      <div class="net">
+      <div class="net on-dark">
         <div class="net-grid">
           <button type="button" class="zone tall" data-z="ll"><b>10</b>Left line</button>
           <div style="display:grid;gap:0.45rem"><button type="button" class="zone" data-z="lg"><b>20</b>Left gap</button><button type="button" class="zone" data-z="mid"><b>30</b>Middle</button></div>

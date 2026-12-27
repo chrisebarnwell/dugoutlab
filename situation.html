@@ -32,7 +32,6 @@
   .sit-tldr {
     background: var(--cream-card);
     border: 1px solid var(--cream-rule);
-    border-left: 4px solid var(--accent);
     border-radius: var(--radius-lg);
     padding: 22px 24px;
     margin-bottom: 34px;
@@ -62,7 +61,6 @@
   .sit-scenario {
     font-family: var(--display); font-size: 19px; 
     line-height: 1.6; color: var(--cream-ink);
-    border-left: 3px solid var(--cream-rule); padding-left: 18px;
   }
   .sit-block {
     background: var(--cream-card); border: 1px solid var(--cream-rule);
@@ -70,7 +68,7 @@
   }
   .sit-block h3 {
     font-family: var(--display); font-size: 18px; font-weight: 600;
-    color: var(--cream-ink); margin-bottom: 6px; letter-spacing: var(--tracking);
+    color: var(--cream-ink); margin-bottom: 6px; 
   }
   .sit-block p {
     font-family: var(--sans); font-size: 15px; line-height: 1.6;
@@ -79,34 +77,33 @@
   .say-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 640px) { .say-grid { grid-template-columns: 1fr; } }
   .say-col { border-radius: 12px; padding: 16px 18px; }
-  .say-col.good { background: #e8efe8; border: 1px solid #cddccd; }
-  .say-col.bad { background: #f6e9e4; border: 1px solid #e6d2c8; }
+  .say-col.good { background: var(--tint); border: 1px solid var(--rule); }
+  .say-col.bad { background: color-mix(in srgb, var(--danger) 8%, var(--forest2)); border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent); }
   .say-col h3 {
     font-family: var(--sans); font-size:13px; font-weight: 700;
      margin-bottom: 12px;
   }
-  .say-col.good h3 { color: #1f4332; }
-  .say-col.bad h3 { color: #8a3a1a; }
+  .say-col.good h3 { color: var(--ok); }
+  .say-col.bad h3 { color: var(--danger); }
   .say-col ul { margin: 0; padding-left: 16px; }
   .say-col li {
     font-family: var(--sans); font-size: 14px; line-height: 1.5;
     margin-bottom: 9px;
   }
-  .say-col.good li { color: #244a36; }
-  .say-col.bad li { color: #7a3318; }
+  .say-col.good li, .say-col.bad li { color: var(--ink); }
   .how-much {
-    background: #FBF1DA; border-left: 3px solid var(--accent);
+    background: var(--cue-bg); border: 1px solid var(--cue-line);
     border-radius: 10px; padding: 16px 18px; margin-top: 14px;
   }
   .how-much h3 {
     font-family: var(--sans); font-size:13px; font-weight: 700;
-     color: #8a5a14; margin-bottom: 8px;
+     color: var(--cue-ink); margin-bottom: 8px;
   }
   .how-much p {
-    font-family: var(--sans); font-size: 15px; line-height: 1.6; color: #5b4014; margin: 0;
+    font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--cue-ink); margin: 0;
   }
   .sit-bottom {
-    background: var(--bg); color: var(--ink);
+    background: var(--forest2); border: 1px solid var(--rule); color: var(--ink);
     border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 30px;
   }
   .sit-bottom h2 {
@@ -127,7 +124,7 @@
   .sit-meta-pills .pill {
     font-family: var(--sans); font-size:13px; font-weight: 600;
  
-    background: rgba(247,248,245,0.08); color: var(--ink-soft);
+    background: var(--rule); color: var(--ink-soft);
     border: 1px solid var(--rule); border-radius:10px; padding: 5px 12px;
   }
 </style>

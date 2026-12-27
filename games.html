@@ -90,13 +90,11 @@
     color: var(--ink-soft);
     white-space: nowrap;
   }
-  .game-pill.warmup    { color: #7ad6a8; border-color: rgba(82,183,136,0.4); }
-  .game-pill.fielding  { color: var(--gold-light); border-color: rgba(232,173,56,0.45); }
-  .game-pill.throwing  { color: #9dc5e0; border-color: rgba(125,179,212,0.4); }
+  .game-pill.warmup    { color: var(--ok); border-color: rgba(82,183,136,0.4); }
+  .game-pill.fielding  { color: var(--gold-light); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+  .game-pill.throwing  { color: var(--ink-soft); }
   body.paper .game-pill.warmup { color: var(--ok); border-color: rgba(33,96,68,0.4); }
-  body.paper .game-pill.throwing { color: #2b5f80; border-color: rgba(43,95,128,0.35); }
-  body.paper .game-pill.party { color: #216044; }
-  .game-pill.party     { color: #E8AD38; border-color: rgba(232,173,56,0.45); background: rgba(232,173,56,0.08); }
+  .game-pill.party     { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); background: var(--tint); }
   .game-section {
     border-top: 1px solid var(--rule);
     padding-top: 0.85rem;
@@ -120,7 +118,7 @@
   .game-section ul { margin: 0; padding-left: 1.2rem; }
   .game-section li { margin-bottom: 0.35rem; }
   .game-why {
-    background: rgba(232,173,56,0.08);
+    background: var(--tint);
     
     padding: 0.85rem 1rem;
     border-radius:12px;

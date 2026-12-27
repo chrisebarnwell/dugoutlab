@@ -36,10 +36,10 @@
   .ll-ctl label { font-size: 0.95rem; font-weight: 600; }
   .ll-val { font-family: var(--mono); font-size: 1.15rem; color: var(--gold-light); font-weight: 500; white-space: nowrap; }
   .ll-hint { font-size:0.8125rem; color: var(--ink-faint); margin-top: 0.2rem; line-height: 1.4; }
-  .ll-ctl input[type=range] { width: 100%; height: 30px; accent-color: var(--gold); margin-top: 0.25rem; }
+  .ll-ctl input[type=range] { width: 100%; height: 44px; accent-color: var(--gold); margin-top: 0.25rem; }
   .ll-ends { display: flex; justify-content: space-between; font-size:0.8125rem; color: var(--ink-faint); margin-top: -0.2rem; }
   .ll-sel { width: 100%; background: var(--forest-deep); color: var(--ink); border: 1px solid var(--rule); border-radius: 9px; padding: 0.65rem 0.75rem; font: inherit; font-size: 16px; margin-top: 0.35rem; }
-  .ll-swing { width: 100%; background: var(--fill); color: var(--on-fill); border: none; border-radius: 12px; padding: 1rem; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em; margin-top: 0.25rem; }
+  .ll-swing { width: 100%; background: var(--fill); color: var(--on-fill); border: none; border-radius: 12px; padding: 1rem; font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem; }
   .ll-swing:hover { background: var(--fill-hover); }
   .ll-result { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
   .ll-res-label { font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
@@ -64,11 +64,11 @@
   .ll-stat-n { font-family: var(--mono); font-size: 1.5rem; color: var(--gold-light); line-height: 1.1; }
   .ll-stat-l { font-size:0.8125rem; color: var(--ink-faint);  margin-top: 0.15rem; }
   .ll-sci { font-size: 0.88rem; color: var(--ink-soft); min-height: 1.3em; margin-bottom: 0.75rem; }
-  .ll-sci.good { color: #7ad6a8; font-weight: 600; }
+  .ll-sci.good { color: var(--ok); font-weight: 600; }
   .ll-exp { list-style: none; margin: 0; padding: 0; }
   .ll-exp li { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
   .ll-exp li:last-child { border-bottom: none; }
-  .ll-box { flex: 0 0 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--rule); display: grid; place-items: center; font-size:0.8125rem; font-weight: 700; color: var(--forest); margin-top: 0.1rem; }
+  .ll-box { flex: 0 0 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--rule); display: grid; place-items: center; font-size:0.8125rem; font-weight: 700; color:var(--ink); margin-top: 0.1rem; }
   .ll-exp li.done .ll-box { background: var(--fill); border-color: var(--gold); }
   .ll-exp-t { font-weight: 600; font-size: 0.95rem; }
   .ll-exp li.done .ll-exp-t { color: var(--gold-light); }
@@ -76,25 +76,25 @@
   .ll-flash { animation: llflash 0.9s ease; }
   #ll-result-card { scroll-margin-top: 72px; }
   #ll-result-card.ll-pop { animation: llpop 0.9s ease; }
-  @keyframes llpop { 0% { box-shadow: 0 0 0 0 rgba(232,173,56,0.9); border-color: var(--gold); } 100% { box-shadow: 0 0 0 14px rgba(232,173,56,0); } }
+  @keyframes llpop { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 45%, transparent); border-color: var(--gold); } 100% { box-shadow: 0 0 0 14px rgba(232,173,56,0); } }
   .ll-short, .ll-moretog { display: none; }
   .ll-hud-row { display: flex; gap: 0.5rem; align-items: stretch; margin-top: 0.25rem; }
   .ll-hud-row .ll-swing { flex: 1; margin-top: 0; }
   .ll-moretog { flex: 0 0 auto; background: var(--forest-deep); color: var(--ink-soft); border: 1.5px solid var(--rule); border-radius: 10px; padding: 0.3rem 0.55rem; font: inherit; font-size:0.8125rem; line-height: 1.2; font-weight: 600; }
   .ll-moretog.on { border-color: var(--gold); color: var(--gold-light); }
   #ll-swing-card { scroll-margin-top: 72px; }
-  @keyframes llflash { 0% { background: rgba(232,173,56,0.35); } 100% { background: transparent; } }
+  @keyframes llflash { 0% { background: var(--tint); } 100% { background: transparent; } }
   .ll-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-top: 0.4rem; }
   .ll-pick button { background: var(--forest-deep); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 9px; padding: 0.6rem 0.3rem; font: inherit; font-size: 0.92rem; font-weight: 600; }
   .ll-pick button.on { background: var(--fill); border-color: var(--gold); color:var(--on-fill); }
   .ll-swing:disabled { background: var(--forest-deep); color: var(--ink-faint); border: 1.5px dashed var(--rule); cursor: not-allowed; }
   .ll-pred { background: var(--forest-deep); border: 1px solid var(--rule);  border-radius: 8px; padding: 0.65rem 0.8rem; margin-bottom: 0.75rem; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.5; }
   .ll-pred b { color: var(--ink); }
-  .ll-pred.right { border-left-color: #7ad6a8; }
+  .ll-pred.right { border-left-color: var(--ok); }
   .ll-pred-pts { font-family: var(--mono); color: var(--gold-light); font-weight: 500; }
   .ll-learn { max-width: 760px; margin: 0 auto; padding: 0 1rem 3rem; }
   .ll-learn details { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
-  .ll-learn summary { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; cursor: pointer; }
+  .ll-learn summary { padding: 10px 0; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; cursor: pointer; }
   .ll-learn p, .ll-learn li { font-size: 1rem; color: var(--ink-soft); line-height: 1.65; }
   .ll-learn p { margin-top: 0.7rem; }
   .ll-learn ul { margin: 0.7rem 0 0 1.2rem; }
@@ -121,7 +121,7 @@
     #ll-swing-card .ll-ctl { margin: 0; display: grid; grid-template-columns: 46px 1fr 78px; align-items: center; column-gap: 0.5rem; }
     #ll-swing-card .ll-ctl-top { display: contents; }
     #ll-swing-card .ll-ctl label { grid-column: 1; grid-row: 1; font-size:0.8125rem; }
-    #ll-swing-card .ll-ctl input[type=range] { grid-column: 2; grid-row: 1; height: 30px; margin: 0; }
+    #ll-swing-card .ll-ctl input[type=range] { grid-column: 2; grid-row: 1; height: 44px; margin: 0; }
     #ll-swing-card .ll-val { grid-column: 3; grid-row: 1; font-size: 0.84rem; text-align: right; }
     #ll-swing-card .ll-more { display: none; }
     #ll-swing-card.open-more .ll-more { display: grid; }
@@ -129,7 +129,7 @@
     #ll-c-field .ll-sel { grid-column: 2; grid-row: 1; margin: 0; padding: 0.35rem 0.5rem; font-size: 14px; }
     #ll-c-pick { grid-template-columns: 46px 1fr; border-top: 1px solid var(--rule) !important; padding-top: 0.4rem !important; margin-top: 0.15rem !important; }
     #ll-c-pick label { grid-column: 1; grid-row: 1; } #ll-c-pick .ll-pick { grid-column: 2; grid-row: 1; margin-top: 0; gap: 0.3rem; }
-    .ll-pick button { padding: 0.42rem 0.2rem; font-size: 0.84rem; }
+    .ll-pick button { min-height: 44px; padding: 0.42rem 0.2rem; font-size: 0.84rem; }
     .ll-swing { padding: 0.65rem; font-size: 1rem; }
   }
 </style>
@@ -236,7 +236,7 @@
         <div class="ll-sci" id="ll-dist-score">Distance guesses: none yet.</div>
         <div class="ll-h" style="font-size:1.05rem;margin-top:0.5rem">Experiments</div>
         <ul class="ll-exp" id="ll-exp"></ul>
-        <div class="ll-hint" style="margin-top:0.6rem">Your progress saves on this device. No login. <button type="button" id="ll-reset" style="background:none;border:none;color:var(--gold-light);text-decoration:underline;font:inherit;padding:0;cursor:pointer">Start fresh</button></div>
+        <div class="ll-hint" style="margin-top:0.6rem">Your progress saves on this device. No login. <button type="button" id="ll-reset" style="background:none;border:none;color:var(--gold-light);text-decoration:underline;font:inherit;min-height:44px;padding:0;cursor:pointer">Start fresh</button></div>
       </div>
     </div>
 
@@ -252,11 +252,11 @@
       <div class="ll-pred" id="ll-pred" hidden></div>
 
       <div class="ll-views">
-        <div class="ll-view">
+        <div class="ll-view on-dark">
           <div class="ll-view-label">From the side</div>
           <svg id="ll-side" viewBox="0 0 600 260" aria-label="Side view of the ball flight"></svg>
         </div>
-        <div class="ll-view">
+        <div class="ll-view on-dark">
           <div class="ll-view-label">From above</div>
           <svg id="ll-top" viewBox="0 0 400 330" aria-label="Top view of the field and fielders"></svg>
         </div>
