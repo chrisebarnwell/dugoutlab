@@ -360,7 +360,6 @@ details.setup .field-grid { margin-top: 0.9rem; }
   <div class="sight-gauge" id="sight-gauge"></div>
   <div class="sight-bot">
     <div class="sight-warn" id="sight-warn"></div>
-    <div id="sight-dbg" style="font-family:var(--mono);font-size:0.62rem;color:rgba(244,239,230,0.6);margin-bottom:0.4rem;white-space:pre"></div>
     <div class="sight-chips" id="sight-chips"></div>
     <div class="sight-btns">
       <button type="button" class="btn btn-primary btn-lg" id="sight-set">Set middle</button>
@@ -855,7 +854,9 @@ function callHit(f, launch, s) {
     return list.map(function (r) {
       if (r.lo <= -10) return 'below ' + Math.round(r.hi + 0.25) + '\u00B0';
       if (r.hi >= 60) return 'above ' + Math.round(r.lo - 0.25) + '\u00B0';
-      return Math.round(r.lo) + '\u00B0 to ' + Math.round(r.hi) + '\u00B0';
+      var lo = Math.ceil(r.lo), hi = Math.floor(r.hi); /* same rounding as the big number, so the two always match */
+      if (hi <= lo) { lo = Math.round(r.lo); hi = Math.round(r.hi); }
+      return lo === hi ? lo + '\u00B0' : lo + '\u00B0 to ' + hi + '\u00B0';
     }).join(', ');
   }
 
@@ -882,13 +883,13 @@ function callHit(f, launch, s) {
     band = capped;
 
     if (win) {
-      $('win-num').innerHTML = Math.ceil(win.lo) + '&#176; to ' + Math.floor(win.hi) + '&#176;<small>launch angle</small>';
+      $('win-num').innerHTML = rangeText([win]) + '<small>launch angle</small>';
       var line = 'At ' + Math.round(f.ev) + ' mph on this field, balls launched in this range clear the infield and land in front of the outfielders.';
-      if (wins[1]) line += ' A second window opens from ' + Math.ceil(wins[1].lo) + '&#176; to ' + Math.floor(wins[1].hi) + '&#176;, over the outfielders and short of the fence.';
+      if (wins[1]) line += ' A second window opens from ' + rangeText([wins[1]]) + ', over the outfielders and short of the fence.';
       if (wasCut) line += ' Targets are capped to line drives, ' + Math.ceil(band.lo) + '&#176; to ' + Math.floor(band.hi) + '&#176;, so the game never asks a kid to lift the ball.';
       $('win-line').innerHTML = line;
     } else if (linerRg) {
-      $('win-num').innerHTML = Math.ceil(linerRg.lo) + '&#176; to ' + Math.floor(linerRg.hi) + '&#176;<small>low liners</small>';
+      $('win-num').innerHTML = rangeText([linerRg]) + '<small>low liners</small>';
       $('win-line').textContent = 'With this setup the model finds no clean window over the infield. The low liner band is the target. Check the field setup.';
     } else {
       $('win-num').textContent = 'No window';
@@ -1084,7 +1085,6 @@ function callHit(f, launch, s) {
     var field = state.mode === 'field';
     sight.onT = false;
     if (sight.az0 === null) {
-      $('sight-dbg').textContent = 'v17 sensor ' + (sight.got ? 'ok' : 'none') + ' az ' + sight.az.toFixed(1) + ' el ' + sight.el.toFixed(1);
       eb.textContent = 'FIRST'; zt.textContent = field ? 'AIM AT SECOND BASE' : 'AIM DOWN THE CAGE'; zt.className = 'sight-zone';
       sub.textContent = 'Then tap Set middle'; sub2.textContent = ''; $('sight-h').hidden = true;
       ring.className = 'sight-ring'; arrows(0, 0, 0, 0); btn.textContent = 'Set middle'; btn.disabled = false;
@@ -1092,7 +1092,6 @@ function callHit(f, launch, s) {
     }
     movePins();
     btn.textContent = 'Hung';
-    $('sight-dbg').textContent = 'v17 az ' + sight.az.toFixed(1) + ' el ' + sight.el.toFixed(1) + ' sp ' + wrapDeg(sight.az - sight.az0).toFixed(1) + ' cur ' + sight.cur + ' locks ' + Object.keys(sight.locks).join(',') + ' pins ' + $('sight-pins').children.length;
     if (sight.flash && Date.now() < sight.flash) {
       eb.textContent = 'HUNG'; zt.textContent = laneOf(sight.lastLocked).name + ' \u2713'; zt.className = 'sight-zone is-hit';
       sub.textContent = 'Target up. Next: ' + (sight.cur === 'done' ? 'all done' : laneOf(sight.cur) ? laneOf(sight.cur).chip : ''); sub2.textContent = '';
