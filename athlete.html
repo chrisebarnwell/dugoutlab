@@ -579,8 +579,9 @@
   }
 
   /* ---------- result ---------- */
+  function srcName(t) { var m = t.match(/^.{1,140}?\((?:19|20)\d\d\)/); return m ? m[0] : t.split(/\. | \(/)[0]; }
   function whyList(items, lim) {
-    return '<ul class="why">' + items.slice(0, lim || 99).map(function (w) { var i = w.text.indexOf('. '); return '<li><b>' + esc(i > 0 ? w.text.slice(0, i + 1) : w.text) + '</b> ' + esc(i > 0 ? w.text.slice(i + 2) : '') + '<small>Source: ' + w.sources.map(function (s) { return esc(R.SOURCES[s].split('.')[0]); }).join('; ') + '</small></li>'; }).join('') + '</ul>';
+    return '<ul class="why">' + items.slice(0, lim || 99).map(function (w) { var i = w.text.indexOf('. '); return '<li><b>' + esc(i > 0 ? w.text.slice(0, i + 1) : w.text) + '</b> ' + esc(i > 0 ? w.text.slice(i + 2) : '') + '<small>Source: ' + w.sources.map(function (s) { return esc(srcName(R.SOURCES[s])); }).join('; ') + '</small></li>'; }).join('') + '</ul>';
   }
   function sources(plan) {
     var u = { wulf2016: 1 }; plan.why.forEach(function (w) { w.sources.forEach(function (s) { u[s] = 1; }); });

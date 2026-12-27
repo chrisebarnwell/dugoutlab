@@ -318,7 +318,7 @@
     var lo = m.min ? ORDER.indexOf(m.min) : 0, hi = m.max ? ORDER.indexOf(m.max) : 3;
     var level = m.ageOnly ? 0 : lo === 1 ? 2 : lo > 1 ? 3 : 1; /* same steps as levelOf in js/athlete-rules.js */
     if (!m.ageOnly) lo = 0;
-    return { lo: lo, hi: hi, txt: m.ageOnly ? AGES[ORDER[lo]].split('-')[0] + '+' : level > 1 ? LEVELS[level] : hi === 3 ? 'All ages' : 'Up to ' + AGES[ORDER[hi]].split('-').pop() };
+    return { lo: lo, hi: hi, txt: m.ageOnly ? AGES[ORDER[lo]].split('-')[0] + '+' : level > 1 ? LEVELS[level] : hi === 3 ? 'All ages' : 'Easier step' };
   }
   var MOVES = LIB.map(function (m) {
     var a = ages(m), tags = [TYPE[m.slot] || ''];

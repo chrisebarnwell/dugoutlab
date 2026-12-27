@@ -48,7 +48,7 @@ window.DL_RULES = (function () {
   /* ---------- stages (names from LTAD, content ours) ---------- */
   var STAGES = {
     fun: { key: 'fun', name: 'FUNdamentals', ages: '6 to 9', focus: 'Fall in love with movement', color: '#7A9480',
-      goal: 'Build body control through play. Movement variety, not training load. The win is a kid who loves to move and can handle their own bodyweight.' },
+      goal: 'Build body control through play. Movement variety and fun first, with a little strength work. The win is a kid who loves to move and can handle their own bodyweight.' },
     learn: { key: 'learn', name: 'Learn to Train', ages: '10 to 12', focus: 'Explore and build skills', color: '#5C7A62',
       goal: 'A great stretch for learning how to move. Build strength, soft landings and clean movement. Many girls hit their growth spurt at 10 to 12, many boys at 12 to 14.' },
     train: { key: 'train', name: 'Train to Train', ages: '13 to 15', focus: 'Through the growth spurt', color: '#C89B46',
