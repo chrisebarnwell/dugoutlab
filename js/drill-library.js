@@ -67,7 +67,7 @@
         '<p><b>Keep score.</b> ' + esc(d.win) + '</p><p class="dr-say"><span>Say this, and only this</span>"' + esc(d.cue) + '"</p>' +
         '<h3>Same drill, three levels</h3><div id="d-lv"></div>' +
         '<h3>If it goes wrong</h3><dl class="dr-fix"><dt>You see</dt><dd>' + esc(d.miss) + '</dd><dt>Do this</dt><dd>' + esc(d.fix) + '</dd></dl>' +
-        '<p class="dr-safe"><b>Safety.</b> ' + esc(d.safe) + '</p><h3>Bring</h3><p>' + esc(d.equipment) + '.</p><p class="dk-fine"><b>Why this one.</b> ' + esc(d.why) + '</p>';
+        '<p class="dr-safe"><b>Safety.</b> ' + esc(d.safe) + '</p><h3>Bring</h3><p>' + esc(d.equipment) + '.</p><p class="dk-fine"><b>Why this one.</b> ' + esc(d.why) + '</p>' + (d.ran ? '<p class="dk-fine">A youth team has played this one at practice, mostly around ages 8 to 10. The three levels and the other ages are our own.</p>' : '');
     } else {
       h += '<div class="dr-facts"><span class="tag">' + d.duration + ' min</span><span class="tag">' + esc(who(d)) + '</span></div><h3>Set up</h3><p>' + esc(d.setup) + '</p><h3>Run it</h3><p>' + esc(d.execution) + '</p>' +
         '<p class="dr-say"><span>Say this</span>' + esc(d.cue) + '</p><h3>Easier</h3><p>' + esc(d.regression) + '</p><h3>Harder</h3><p>' + esc(d.progressions) + '</p><h3>Watch for</h3><p>' + esc(d.watchFor) + '</p><h3>Bring</h3><p>' + esc(d.equipment) + '.</p>';

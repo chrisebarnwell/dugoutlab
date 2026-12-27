@@ -95,7 +95,7 @@
   /* What to put in the bag, in plain words, from a drill's own gear line */
   var GEAR = [[/tennis ball/i, 'tennis balls'], [/plastic ball/i, 'plastic balls'], [/soft balls?\b/i, 'soft balls'], [/soft practice ball/i, 'soft practice balls'], [/baseball/i, 'baseballs'], [/softball/i, 'softballs'], [/fungo/i, 'a fungo bat'],
     [/\bbats?\b(?! *for)/i, 'bats'], [/helmet/i, 'helmets'], [/\btee\b/i, 'a tee'], [/screen/i, 'a screen'], [/\bbases?\b|home plate|\bplate\b/i, 'bases'], [/cone/i, 'cones'], [/bucket|basket/i, 'buckets'], [/catcher's gear|catcher's mitt/i, "catcher's gear"], [/mask/i, 'a mask'],
-    [/hoop/i, 'a hoop'], [/\bnet\b/i, 'a net'], [/watch|timer/i, 'a timer'], [/cardboard|tarp/i, 'cardboard or a tarp'], [/balloon/i, 'balloons'], [/noodle/i, 'pool noodles'], [/beanbag/i, 'beanbags'], [/bottle/i, 'plastic bottles'], [/string|tape/i, 'string or tape']];
+    [/hoop/i, 'a hoop'], [/\bnet\b/i, 'a net'], [/watch|timer/i, 'a timer'], [/cardboard|tarp/i, 'cardboard or a tarp'], [/balloon/i, 'balloons'], [/noodle/i, 'pool noodles'], [/beanbag/i, 'beanbags'], [/bottle/i, 'plastic bottles'], [/string|tape/i, 'string or tape'], [/\bcups\b/i, 'plastic cups'], [/pillowcase/i, 'pillowcases'], [/spoon/i, 'spoons'], [/medicine ball/i, 'a basketball or medicine ball']];
   function gear(d) {
     var t = String(d.equipment || '').replace(/fungo bat/ig, 'fungo'), out = GEAR.filter(function (g) { return g[0].test(t); }).map(function (g) { return g[1]; });
     return out.filter(function (x) { return !(x === 'a mask' && out.indexOf("catcher's gear") >= 0); });
