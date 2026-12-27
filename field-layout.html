@@ -546,7 +546,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
   }
 
   function openSight() {
-    function go() {
+    function go(perm) {
       $('sight').classList.add('open');
       S.on = true; S.got = false; S.step = 'plate'; S.P0 = null; S.dir = null; S.placed = {}; S.cur = 'b1'; S.pts = points(league());
       $('s-warn').textContent = ''; drawChips();
@@ -558,7 +558,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
           var pl = v.play(); if (pl && pl.catch) pl.catch(function () {});
         }).catch(function () { if (S.on) $('s-warn').textContent = 'Camera is blocked. Allow the camera for this site and reopen.'; });
       } else { $('s-warn').textContent = 'No camera here. Open this page on a phone.'; }
-      setTimeout(function () { if (S.on && !S.got) $('s-warn').textContent = 'No tilt sensor found. Open this page on a phone.'; }, 2000);
+      setTimeout(function () { if (S.on && !S.got) $('s-warn').textContent = perm && perm !== 'granted' ? 'Motion access is off, so the phone cannot aim. Close this tab, open the page again, and tap Allow.' : 'No tilt sensor found. Open this page on a phone.'; }, 2000);
       frame();
     }
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(go, go);
