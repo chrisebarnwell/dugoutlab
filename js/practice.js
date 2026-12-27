@@ -5,16 +5,18 @@
      dl_age             shared age group (site.js DL.getAge)
      dl_practices_v1    [ saved practice ]            newest first, max 30
      dl_pp_again        { drillId: count }            "do again" votes from reflections
+   Every activity shown is a team activity: drills tagged solo in drills-data.js are backyard homework and never land in a plan.
    A saved practice: { id, title, created, len, sport, age, blocks: [{ key, min, ids: [] }], reflection }
    Share links carry the plan in ?p= so an assistant coach sees the same practice. */
 (function () {
   /* Minutes per block by age, same shares as the Practice Framework at "Developing". Our judgment, not research numbers. */
+  /* core = ages an activity has to cover before we call it a fit for the group. */
   var BASE = {
-    a46:   { label: 'ages 4-6',   lo: 4,  hi: 6,  arr: 15, sta: 26, fix: 4,  ssg: 45, clo: 10 },
-    a79:   { label: 'ages 7-9',   lo: 7,  hi: 9,  arr: 12, sta: 32, fix: 8,  ssg: 40, clo: 8  },
-    a1012: { label: 'ages 10-12', lo: 10, hi: 12, arr: 10, sta: 35, fix: 10, ssg: 38, clo: 7  },
-    a1315: { label: 'ages 13-15', lo: 13, hi: 15, arr: 8,  sta: 45, fix: 15, ssg: 25, clo: 7  },
-    a16:   { label: 'ages 16+',   lo: 16, hi: 18, arr: 7,  sta: 45, fix: 25, ssg: 18, clo: 5  }
+    a46:   { label: 'ages 4-6',   lo: 4,  hi: 6, core: [6, 6],  arr: 15, sta: 26, fix: 4,  ssg: 45, clo: 10 },
+    a79:   { label: 'ages 7-9',   lo: 7,  hi: 9, core: [8, 9],  arr: 12, sta: 32, fix: 8,  ssg: 40, clo: 8  },
+    a1012: { label: 'ages 10-12', lo: 10, hi: 12, core: [11, 12], arr: 10, sta: 35, fix: 10, ssg: 38, clo: 7  },
+    a1315: { label: 'ages 13-15', lo: 13, hi: 15, core: [14, 14], arr: 8,  sta: 45, fix: 15, ssg: 25, clo: 7  },
+    a16:   { label: 'ages 16+',   lo: 16, hi: 18, core: [16, 17], arr: 7,  sta: 45, fix: 25, ssg: 18, clo: 5  }
   };
   var SLOTS = [
     { key: 'arr', slot: 'warmup',      label: 'Arrival',              color: '#3a8a5e', n: 1 },
@@ -25,6 +27,11 @@
   ];
   var SLOT_BY_KEY = {}; SLOTS.forEach(function (s) { SLOT_BY_KEY[s.key] = s; });
   var PLAY_FIRST = { 'game-based-play': 1, 'modified-play-adm': 1, 'classic-staple': 1, 'perception-decision': 1, 'variable-practice': 1 };
+  /* The closer is a short team contest ("End on a compete", Practice Framework), picked from the library by id. */
+  var CLOSERS = { 'wu-race-to-first': 1, 'wu-rock-paper-scissors-sprint': 1, 'br-sprint-first': 1, 'br-first-step': 1, 'br-rounding-bases': 1,
+    'fd-two-team-pickup': 1, 'ss-water-balloon': 1, 'hit-home-run-derby': 1, 'ss-home-run-derby-field': 1 };
+  var CLOSERS_TEEN = { 'wu-race-to-first': 1, 'wu-soccer-loose': 1, 'wu-flag-football': 1 };
+  var FAVS_PER_BUILD = 3; /* favorites come back first, and the rest of the plan stays fresh */
   var LENS = [45, 60, 75, 90];
   var KEY_SAVED = 'dl_practices_v1', KEY_PREFS = 'dl_pp_prefs', KEY_AGAIN = 'dl_pp_again';
 
@@ -67,7 +74,7 @@
       var b = e.target.closest('.pp-opt'); if (!b) return;
       state[k] = k === 'len' ? parseInt(b.getAttribute('data-v'), 10) : b.getAttribute('data-v');
       syncButtons(); savePrefs();
-      if (!$('out').hidden) { current = null; build(); }
+      if (!$('out').hidden) { current = null; build(true); }
     });
     /* Arrow keys move between options, like a native radio group */
     row.addEventListener('keydown', function (e) {
@@ -88,35 +95,64 @@
     if (ssg < 10) { sta -= (10 - ssg); ssg = 10; }
     return { arr: arr, sta: sta, fix: fix, ssg: ssg, clo: clo };
   }
-  function fits(d, slot, looseAge) {
+  /* tier 0: written for this age. 1: overlaps this age group. 2: a year or two off. */
+  function fits(d, slot, tier) {
     var b = BASE[state.age];
-    if (d.practiceSlot !== slot) return false;
+    if (d.solo) return false; /* one kid and a wall: homework, not a team block */
+    if (slot === 'closing') { if (!(state.age === 'a16' ? CLOSERS_TEEN : CLOSERS)[d.id]) return false; }
+    else if (d.practiceSlot !== slot || (slot === 'small-sided' && d.id === 'ss-water-balloon')) return false;
     if (d.sport !== 'both' && d.sport !== state.sport) return false;
     if (d.category === 'throwing' || d.category === 'pitching') return false; /* no arm programs in a pinch plan */
-    if (looseAge) return d.ageMax >= b.lo - 3; /* older groups: allow drills written for a few years younger */
-    return !(d.ageMax < b.lo || d.ageMin > b.hi);
+    if (tier === 0) return d.ageMin <= b.core[0] && d.ageMax >= b.core[1];
+    if (tier === 1) return !(d.ageMax < b.lo || d.ageMin > b.hi);
+    return d.ageMax >= b.lo - 3 && d.ageMin <= b.hi + 1;
   }
-  function choose(slot, n, avoid) {
-    function pool(loose, allowUsed) { return DRILLS.filter(function (d) { return fits(d, slot, loose) && (allowUsed || !used[d.id]) && (!avoid || d.id !== avoid); }); }
-    var p = pool(false, false);
-    if (slot !== 'acquisition') { var play = p.filter(function (d) { return PLAY_FIRST[d.principle]; }); if (play.length >= n) p = play; }
-    if (p.length < n) p = pool(false, true);
-    if (p.length < n) p = pool(true, false);
-    if (p.length < n) p = pool(true, true);
-    /* Reuse: activities a coach marked "do again" are twice as likely to come back. */
-    var again = load(KEY_AGAIN, {}), weighted = [];
-    p.forEach(function (d) { weighted.push(d); if (again[d.id]) weighted.push(d); });
-    var out = [];
-    while (out.length < n && weighted.length) {
-      var d = weighted[Math.floor(rnd() * weighted.length)];
-      out.push(d); weighted = weighted.filter(function (x) { return x.id !== d.id; });
+  function bats(d) { return d.category === 'hitting' || /\b(bats?|batters?|hitters?|tee|coach pitch(es)?)\b/i.test([d.equipment, d.setup, d.execution].join(' ')); }
+  function takeOut(list, f) { var q = list.filter(f); return q.length ? q : list; }
+  /* opt: { mins: minutes each activity gets, avoid: id to skip, bat: first pick must be hitting, favs: { left: n } } */
+  function choose(slot, n, opt) {
+    opt = opt || {};
+    function pool(tier, allowUsed, from) { return DRILLS.filter(function (d) { return fits(d, from || slot, tier) && (allowUsed || !used[d.id]) && d.id !== opt.avoid; }); }
+    function playFirst(p) { var play = slot === 'acquisition' ? [] : p.filter(function (d) { return PLAY_FIRST[d.principle]; }); return play.length >= n ? play : p; }
+    var p = playFirst(pool(0));
+    if (p.length < n) p = playFirst(pool(1));
+    /* Too few stations written for this age (tee ball)? Borrow a skill game that is, before stretching the age. */
+    if (p.length < n && slot === 'variable') p = p.concat(pool(0, false, 'acquisition'));
+    if (p.length < n) p = pool(2);
+    if (p.length < n) p = pool(1, true);
+    if (p.length < n) p = pool(2, true);
+    /* An 8 minute contest cannot fill 25 minutes, and a 30 minute game does not fit in 10. */
+    if (opt.mins && (slot === 'small-sided' || slot === 'closing')) {
+      var len = p.filter(function (d) { return d.duration <= opt.mins * 1.7 && (slot === 'closing' || d.duration * 1.7 >= opt.mins); });
+      if (len.length >= n) p = len;
     }
-    out.forEach(function (d) { used[d.id] = 1; });
+    var again = load(KEY_AGAIN, {}), out = [];
+    while (out.length < n && p.length) {
+      var c = p;
+      if (opt.bat && !out.length) c = takeOut(c, function (d) { return d.category === 'hitting'; });
+      if (slot === 'variable' && out.length) c = takeOut(c, function (d) { return !out.some(function (o) { return o.category === d.category; }); });
+      var loved = c.filter(function (d) { return again[d.id]; });
+      if (loved.length && opt.favs && opt.favs.left > 0) { c = loved; opt.favs.left--; }
+      else c = c.concat(loved); /* otherwise twice as likely */
+      var d = c[Math.floor(rnd() * c.length)];
+      out.push(d); used[d.id] = 1; p = p.filter(function (x) { return x.id !== d.id; });
+    }
     return out;
   }
-  function build() {
-    used = {}; var m = minutes(); plan = [];
-    SLOTS.forEach(function (s) { if (m[s.key] <= 0) return; plan.push({ s: s, min: m[s.key], drills: choose(s.slot, s.n) }); });
+  /* Long blocks get another activity instead of one drill stretched past its useful life. */
+  var MOST = { arr: 12, sta: 15, fix: 15, ssg: 29, clo: 15 };
+  function howMany(s, min) { var n = s.n; while (min / n > MOST[s.key]) n++; return n; }
+  /* favsFirst: the "Build" button brings back what the team loved. "New mix" shuffles freely. */
+  function build(favsFirst) {
+    used = {}; var m = minutes(), picks = {}, favs = favsFirst ? { left: FAVS_PER_BUILD } : null;
+    ['ssg', 'clo', 'fix', 'sta', 'arr'].forEach(function (k) {
+      var s = SLOT_BY_KEY[k]; if (m[k] <= 0) return;
+      var n = howMany(s, m[k]);
+      /* Every plan gets the bats out at least once. */
+      var bat = k === 'sta' && !(picks.ssg || []).concat(picks.fix || []).some(bats);
+      picks[k] = choose(s.slot, n, { mins: m[k] / n, favs: favs, bat: bat });
+    });
+    plan = SLOTS.filter(function (s) { return picks[s.key]; }).map(function (s) { return { s: s, min: m[s.key], drills: picks[s.key] }; });
     /* A slot with nothing that fits hands its minutes to the live block, so the clock still adds up. */
     var live = null; plan.forEach(function (p) { if (p.s.key === 'ssg') live = p; });
     plan = plan.filter(function (p) { if (p.drills.length) return true; if (live) live.min += p.min; return false; });
@@ -164,7 +200,7 @@
   }
 
   $('build').addEventListener('click', function () {
-    current = null; build();
+    current = null; build(true);
     setTimeout(function () { $('out').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('out-title').focus({ preventScroll: true }); }, 50);
   });
   $('reshuffle').addEventListener('click', function () { seed = Date.now() % 100000; current = null; build(); });
@@ -173,7 +209,7 @@
     var b = e.target.closest('[data-swap]'); if (!b) return;
     var ix = b.getAttribute('data-swap').split(':'), p = plan[+ix[0]], old = p.drills[+ix[1]];
     delete used[old.id];
-    var nd = choose(p.s.slot, 1, old.id)[0];
+    var nd = choose(p.s.slot, 1, { avoid: old.id, mins: p.min / p.drills.length })[0];
     if (nd) { p.drills[+ix[1]] = nd; current = null; render(); toast('Swapped in ' + nd.name); }
     else { used[old.id] = 1; toast('Nothing else fits this block for this age.'); }
   });
@@ -193,12 +229,15 @@
     return plan.length > 0;
   }
   function saved() { return load(KEY_SAVED, []); }
-  $('save').addEventListener('click', function () {
+  function savePlan() {
     var list = saved(), sp = snapshot();
     list.unshift(sp); if (list.length > 30) list.length = 30;
-    if (!store(KEY_SAVED, list)) { toast('This browser will not let us save. Try Print or Share instead.'); return; }
-    current = sp; render(); renderSaved();
-    toast('Saved. Find it under Your practices.'); track('practice_saved');
+    if (!store(KEY_SAVED, list)) return false;
+    current = sp; render(); renderSaved(); track('practice_saved');
+    return true;
+  }
+  $('save').addEventListener('click', function () {
+    toast(savePlan() ? 'Saved. Find it under Your practices.' : 'This browser will not let us save. Try Print or Share instead.');
   });
   function renderSaved() {
     var list = saved(), box = $('saved-list');
@@ -268,8 +307,10 @@
     $('ref-chips').innerHTML = ids.map(function (x) {
       return '<label class="ref-chip"><input type="checkbox" value="' + esc(x) + '"' + (picked.indexOf(x) >= 0 ? ' checked' : '') + '><span>' + esc(DRILL_INDEX[x].name) + '</span></label>';
     }).join('');
+    $('ref-dlg').returnValue = ''; /* a swipe back or Escape must not repeat the last answer */
     openDialog($('ref-dlg'));
   }
+  $('ref-skip').addEventListener('click', function () { $('ref-dlg').close('cancel'); });
   $('ref-dlg').addEventListener('close', function () {
     if ($('ref-dlg').returnValue !== 'save' || !refId) return;
     var list = saved(), sp = null; list.forEach(function (x) { if (x.id === refId) sp = x; });
@@ -282,7 +323,7 @@
     sp.reflection = { worked: $('ref-worked').value.trim().slice(0, 160), change: $('ref-change').value.trim().slice(0, 160), again: picks, at: Date.now() };
     store(KEY_SAVED, list); renderSaved();
     if (current && current.id === sp.id) { current = sp; render(); }
-    toast(picks.length ? 'Notes saved. Those activities will come back more often.' : 'Notes saved.');
+    toast(picks.length ? 'Notes saved. Those activities come back first next time.' : 'Notes saved.');
     track('practice_reflected');
   });
 
@@ -296,7 +337,7 @@
     $('run-name').textContent = st.d.name;
     $('run-cue').innerHTML = st.d.cue ? '<span>Say this</span> ' + esc(st.d.cue) : '';
     $('run-cue').hidden = !st.d.cue;
-    $('run-setup').textContent = short(st.d.execution || st.d.setup, 260);
+    $('run-setup').textContent = st.d.execution || st.d.setup;
     $('run-up').textContent = nx ? 'Up next: ' + nx.d.name + ' (' + nx.mins + ' min)' : 'Last block. Finish with something they will remember.';
     $('run-clock').textContent = fmt(run.left);
     $('run-clock').classList.toggle('over', run.left <= 0);
@@ -320,6 +361,7 @@
   document.addEventListener('visibilitychange', function () { if (run.running && document.visibilityState === 'visible') tick(); });
   $('run').addEventListener('click', function () {
     run.list = steps(); if (!run.list.length) return;
+    if (!current) savePlan(); /* keep the plan if the phone reloads the page mid-practice */
     setBlock(0); openDialog($('run-dlg')); track('practice_run');
   });
   $('run-go').addEventListener('click', function () {
@@ -332,7 +374,7 @@
     if (run.i < run.list.length - 1) { setBlock(run.i + 1); return; }
     stopTimer(); $('run-dlg').close();
     /* Finished: save it if needed, then ask how it went */
-    if (!current) { $('save').click(); }
+    if (!current) savePlan();
     if (current) openReflect(current.id);
   });
   $('run-close').addEventListener('click', function () { stopTimer(); $('run-dlg').close(); });
