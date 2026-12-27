@@ -71,7 +71,7 @@
 .hm-more { margin-bottom: 40px; }
 .hm-more h2 { margin-bottom: 10px; font-size: 1.375rem; }
 .hm-more .go { margin-top: 8px; }
-@media (min-width: 769px) { .hm-more .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+@media (min-width: 769px) { .hm-more .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } .hm-more .rows > a:nth-child(2) { border-top: 0; } }
 
 @media (max-width: 960px) {
   .hm-words { display: block; padding-block: 40px 32px; }
