@@ -7,7 +7,7 @@
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var qs = new URLSearchParams(location.search), was = load('dl_dr_prefs', {}), prefs = load('dl_pp_prefs', {}), site = window.DL && DL.getAge ? DL.getAge() : '';
   var ages = {}; K.BANDS.forEach(function (b) { ages[b.k] = 1; });
-  var skills = K.SKILLS.concat([['games', 'Games']]);
+  var skills = K.SKILLS.map(function (s) { return s[0] === 'team' ? ['team', 'Team play'] : s; }).concat([['games', 'Games']]);
   var ONE = [['speed', 'Speed'], ['fielding', 'Fielding'], ['hitting', 'Hitting'], ['throwing', 'Throwing'], ['pitching', 'Pitching'], ['catching', 'Catching']];
   function ok(v, list) { return list.some(function (x) { return x[0] === v; }) ? v : ''; }
   var who0 = qs.get('who') ? (qs.get('who') === 'one' ? 'one' : 'team') : (qs.get('skill') ? 'team' : (was.who === 'one' ? 'one' : 'team'));

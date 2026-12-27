@@ -35,6 +35,15 @@
     cue: 'Run through the line.', miss: 'Racing the clock with 20 seconds of rest.', fix: 'Set a 90-second timer between runs. Play catch while you wait.',
     safe: 'A warm-up first, and nothing to run into past the finish.', why: 'Short sprints with full rest are the plainest way to practice being fast.' },
 
+  { id: 'one-home-to-first', name: 'Home to First', cat: 'speed', band: [1, 6], min: 8, who: 2,
+    goal: 'Full speed all the way past the base.',
+    eq: 'Home plate, a base, a cone and a phone timer', setup: 'Base {base} from home. A cone 10 feet past it.',
+    run: ['Take a pretend swing and go.', 'Run past the base. Slow down at the cone, not before.', 'Rest until your breathing is easy, then go again.'],
+    win: 'Beat your own best time.',
+    lv: { b: 'No swing, no clock. Run to the high five at the cone. 3 runs.', i: 'Swing, run, and time it from the swing. 4 runs.', a: 'The helper yells "Overthrow!" on some of them. Look right and go to second. 6 runs.' },
+    cue: 'Run past the base.', miss: 'Slowing down, or jumping at the base.', fix: 'Move the cone back another 5 feet.',
+    safe: 'A base that will not slide, and nothing past the cone to run into.', why: 'It is the sprint a hitter runs the most.' },
+
   { id: 'one-pogos', name: 'Pogos', cat: 'speed', band: [2, 6], min: 4, who: 1, jump: 1,
     goal: 'Bounce off the ground fast.',
     eq: 'Nothing', setup: 'Stand tall on grass or a mat, feet under your hips.',
@@ -60,8 +69,7 @@
     win: 'Five clean landings on each side. Then move the cone out a few inches.',
     lv: { b: '3 on each side. Touch the other foot down if you need it.', i: '5 on each side, frozen landings.', a: '5 on each side with no freeze. Land and go.' },
     cue: 'Push sideways, land still.', miss: 'Wobbling, or the knee falling in.', fix: 'Bring the cones closer together.',
-    safe: LAND, why: 'Fielders and base stealers start sideways.',
-    dg: { f: 'open', p: [['L', 78, 120], ['R', 242, 120]], k: [[78, 164], [242, 164]], m: [[94, 112, 226, 112, -34], [226, 128, 94, 128, -34]], n: [[78, 190, 'left foot'], [242, 190, 'right foot']] } },
+    safe: LAND, why: 'Fielders and base stealers start sideways.' },
 
   { id: 'one-bounds', name: 'Bent-Knee Bounds', cat: 'speed', band: [3, 6], min: 8, who: 1, jump: 1,
     goal: 'Long, strong running steps with air under you.',
@@ -107,15 +115,6 @@
     lv: { b: 'Step off and freeze the landing. No second jump. 2 sets of 3.', i: 'Step off, land, small quick jump. 2 sets of 3.', a: 'Step off, land, jump as high as you can. 2 sets of 4.' },
     cue: 'Touch and go.', miss: 'A long, deep landing before the jump.', fix: 'Use a lower box, or no box.',
     safe: 'This is the hardest landing here, so we start it at 13 and leave it out during a growth spurt. ' + LAND, why: 'It trains a fast bounce, which is what a sprint step is.' },
-
-  { id: 'one-home-to-first', name: 'Home to First', cat: 'speed', band: [1, 6], min: 8, who: 2,
-    goal: 'Full speed all the way past the base.',
-    eq: 'Home plate, a base, a cone and a phone timer', setup: 'Base {base} from home. A cone 10 feet past it.',
-    run: ['Take a pretend swing and go.', 'Run past the base. Slow down at the cone, not before.', 'Rest until your breathing is easy, then go again.'],
-    win: 'Beat your own best time.',
-    lv: { b: 'No swing, no clock. Run to the high five at the cone. 3 runs.', i: 'Swing, run, and time it from the swing. 4 runs.', a: 'The helper yells "Overthrow!" on some of them. Look right and go to second. 6 runs.' },
-    cue: 'Run past the base.', miss: 'Slowing down, or jumping at the base.', fix: 'Move the cone back another 5 feet.',
-    safe: 'A base that will not slide, and nothing past the cone to run into.', why: 'It is the sprint a hitter runs the most.' },
 
   { id: 'one-color-cones', name: 'Color Call', cat: 'speed', band: [0, 1], min: 5, who: 2,
     goal: 'Hear it, turn and run.',
