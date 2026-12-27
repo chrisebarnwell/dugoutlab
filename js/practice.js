@@ -484,6 +484,12 @@
   var run = { i: 0, list: [], left: 0, timer: null, running: false, end: 0 };
   function fmt(s) { var a = Math.abs(s), m = Math.floor(a / 60), r = a % 60; return (s < 0 ? '+' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
   function stepName(st) { return st.groups > 1 ? 'Round ' + (st.di + 1) + ' of ' + st.of : st.d.name; }
+  /* A station the coach has split: name only the players on the beginner or advanced version */
+  function splitNames(d) {
+    var f = K.fit(d, state.age, state.sport), sp = K.leveled(f) ? K.split.get(f) : null;
+    if (!sp || !sp.on || !(sp.b.length + sp.a.length)) return '';
+    return '<span class="run-names">' + [['b', 'Beginner'], ['a', 'Advanced']].filter(function (x) { return sp[x[0]].length; }).map(function (x) { return x[1] + ': ' + esc(sp[x[0]].join(', ')) + '. '; }).join('') + (sp.i.length ? 'Everyone else: intermediate.' : '') + '</span>';
+  }
   function drawRun() {
     var st = run.list[run.i], nx = run.list[run.i + 1], sec = st.mins * 60;
     $('run-step').textContent = 'Activity ' + (run.i + 1) + ' of ' + run.list.length;
@@ -496,7 +502,7 @@
       var ds = plan[st.pi].drills;
       $('run-cue').hidden = true; $('run-who').hidden = false;
       $('run-who').innerHTML = st.at.map(function (di, i) {
-        return '<p class="run-grp"><b>Group ' + (i + 1) + ': ' + esc(ds[di].name) + '</b>' + (ds[di].cue ? 'Say: ' + esc(K.fit(ds[di], state.age, state.sport).cue) : '') + '</p>';
+        return '<p class="run-grp"><b>Group ' + (i + 1) + ': ' + esc(ds[di].name) + '</b>' + (ds[di].cue ? 'Say: ' + esc(K.fit(ds[di], state.age, state.sport).cue) : '') + splitNames(ds[di]) + '</p>';
       }).join('');
     } else {
       var who = crew ? whoLine(K.fit(st.d, state.age, state.sport), 1) : '';
