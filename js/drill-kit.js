@@ -2,7 +2,7 @@
 
    DrillKit.BANDS                 the age groups. Change a label or an age here and it changes everywhere.
    DrillKit.fit(d, band, sport)   the drill with the right distances, ball and rules filled in for this team
-   DrillKit.picture(d)            the field drawing (inline SVG)
+   DrillKit.picture(d)            the field drawing (inline SVG), or nothing when the drill has none
    DrillKit.levels(d, split)      the three levels, with player names when the team is split
    DrillKit.split                 who is in which group, per drill. Names stay in this browser.
 
@@ -125,7 +125,7 @@
     function pt(o) { return (x2 - h * Math.cos(ang + o)).toFixed(1) + ' ' + (y2 - h * Math.sin(ang + o)).toFixed(1); }
     return '<path class="' + cls + '" d="M' + x1 + ' ' + y1 + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x2 + ' ' + y2 + '"/><path class="' + cls + ' tip" d="M' + pt(.45) + 'L' + x2 + ' ' + y2 + 'L' + pt(-.45) + '"/>';
   }
-  function picture(d, thumb) {
+  function picture(d) {
     var g = d.dg; if (!g) return '';
     var s = ground(g.f), each = function (list, fn) { (list || []).forEach(function (x) { s += fn(x); }); };
     each(g.m, function (a) { return arrow(a, 'mv'); });
@@ -139,12 +139,12 @@
     each(g.c, function (p) { return '<path class="co" d="M' + p[0] + ' ' + (p[1] - 12) + 'l12 12-12 12-12-12z"/>'; });
     each(g.p, function (p) { return '<circle class="pl" cx="' + p[1] + '" cy="' + p[2] + '" r="11.500"/><text class="pt" x="' + p[1] + '" y="' + (p[2] + 4) + '">' + esc(p[0]) + '</text>'; });
     each(g.r, function (p) { return '<circle class="ru" cx="' + p[0] + '" cy="' + p[1] + '" r="11.500"/><text class="rt" x="' + p[0] + '" y="' + (p[1] + 4) + '">R</text>'; });
-    if (!thumb) each(g.n, function (p) { return '<text class="nt" x="' + p[0] + '" y="' + p[1] + '">' + esc(p[2]) + '</text>'; });
+    each(g.n, function (p) { return '<text class="nt" x="' + p[0] + '" y="' + p[1] + '">' + esc(p[2]) + '</text>'; });
     var key = [];
     if (g.p) key.push('<span><i class="k-pl"></i>Player</span>'); if (g.r) key.push('<span><i class="k-ru"></i>Runner</span>'); if (g.c) key.push('<span><i class="k-co"></i>Coach or feeder</span>');
     if (g.b) key.push('<span><i class="k-bl"></i>Ball</span>'); if (g.m) key.push('<span><i class="k-mv"></i>Running</span>');
-    var svg = '<svg viewBox="0 0 320 210" ' + (thumb ? 'aria-hidden="true"' : 'role="img" aria-label="Field picture for ' + esc(d.name) + '"') + '>' + s + '</svg>';
-    return thumb ? '<span class="dk-thumb">' + svg + '</span>' : '<figure class="dk-pic">' + svg + '<figcaption>' + key.join('') + '</figcaption></figure>';
+    var svg = '<svg viewBox="0 0 320 210" role="img" aria-label="Field picture for ' + esc(d.name) + '">' + s + '</svg>';
+    return '<figure class="dk-pic">' + svg + '<figcaption>' + key.join('') + '</figcaption></figure>';
   }
 
   /* ── Splitting the team ────────────────────────────────────────────

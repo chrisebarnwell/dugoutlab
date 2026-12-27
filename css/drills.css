@@ -2,7 +2,7 @@
 
 /* The field drawing. Forest on screen, black on white on paper. */
 .dk-pic { margin: 0; }
-.dk-pic svg, .dk-thumb svg { display: block; width: 100%; height: auto; background: var(--dl-forest); border-radius: var(--dl-r-input); }
+.dk-pic svg { display: block; width: 100%; height: auto; background: var(--dl-forest); border-radius: var(--dl-r-input); }
 .dk-pic figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .dk-pic figcaption span { display: inline-flex; align-items: center; gap: 6px; }
 .dk-pic figcaption i { flex: none; width: 12px; height: 12px; border: 1.5px solid var(--dl-forest); }
@@ -10,28 +10,26 @@
 .dk-pic .k-co { width: 10px; height: 10px; margin: 0 1px; background: var(--dl-gold); transform: rotate(45deg); }
 .dk-pic .k-bl, .dk-pic .k-mv { width: 20px; height: 0; border: 0; border-top: 2.5px solid var(--dl-gold); }
 .dk-pic .k-mv { border-top: 2.5px dashed var(--ink-soft); }
-:is(.dk-pic, .dk-thumb) svg :is(path, rect, circle) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-:is(.dk-pic, .dk-thumb) .ln { stroke: rgba(255,255,255,.42); stroke-width: 1.5; }
-:is(.dk-pic, .dk-thumb) .net { stroke: rgba(255,255,255,.2); stroke-width: 1; }
-:is(.dk-pic, .dk-thumb) svg .dirt { fill: rgba(255,255,255,.06); }
-:is(.dk-pic, .dk-thumb) svg .bs { fill: #fff; }
-:is(.dk-pic, .dk-thumb) .bl { stroke: #E3B75F; stroke-width: 2.6; }
-:is(.dk-pic, .dk-thumb) .mv { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 5; }
-:is(.dk-pic, .dk-thumb) .mv.tip { stroke-dasharray: none; }
-:is(.dk-pic, .dk-thumb) svg .pl { fill: #F3F0E8; }
-:is(.dk-pic, .dk-thumb) svg .ru { fill: var(--dl-forest); stroke: #fff; stroke-width: 2; }
-:is(.dk-pic, .dk-thumb) svg .co { fill: var(--dl-gold); }
-:is(.dk-pic, .dk-thumb) svg .cn { fill: #E08B4A; }
-:is(.dk-pic, .dk-thumb) .tg { stroke: #fff; stroke-width: 2.2; }
-:is(.dk-pic, .dk-thumb) .te { stroke: #fff; stroke-width: 2.2; }
-:is(.dk-pic, .dk-thumb) svg .ba { fill: #fff; }
-:is(.dk-pic, .dk-thumb) .sc { stroke: #fff; stroke-width: 5; }
-:is(.dk-pic, .dk-thumb) text { font: 700 11px var(--dl-body); text-anchor: middle; }
-:is(.dk-pic, .dk-thumb) :is(.pt, .ct) { fill: var(--dl-forest); }
-:is(.dk-pic, .dk-thumb) .rt { fill: #fff; }
-:is(.dk-pic, .dk-thumb) .nt { fill: #fff; font-weight: 500; font-size: 12px; }
-.dk-thumb { display: block; flex: none; width: 104px; }
-.dk-thumb text { display: none; }
+.dk-pic svg :is(path, rect, circle) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dk-pic .ln { stroke: rgba(255,255,255,.42); stroke-width: 1.5; }
+.dk-pic .net { stroke: rgba(255,255,255,.2); stroke-width: 1; }
+.dk-pic svg .dirt { fill: rgba(255,255,255,.06); }
+.dk-pic svg .bs { fill: #fff; }
+.dk-pic .bl { stroke: #E3B75F; stroke-width: 2.6; }
+.dk-pic .mv { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 5; }
+.dk-pic .mv.tip { stroke-dasharray: none; }
+.dk-pic svg .pl { fill: #F3F0E8; }
+.dk-pic svg .ru { fill: var(--dl-forest); stroke: #fff; stroke-width: 2; }
+.dk-pic svg .co { fill: var(--dl-gold); }
+.dk-pic svg .cn { fill: #E08B4A; }
+.dk-pic .tg { stroke: #fff; stroke-width: 2.2; }
+.dk-pic .te { stroke: #fff; stroke-width: 2.2; }
+.dk-pic svg .ba { fill: #fff; }
+.dk-pic .sc { stroke: #fff; stroke-width: 5; }
+.dk-pic text { font: 700 11px var(--dl-body); text-anchor: middle; }
+.dk-pic :is(.pt, .ct) { fill: var(--dl-forest); }
+.dk-pic .rt { fill: #fff; }
+.dk-pic .nt { fill: #fff; font-weight: 500; font-size: 12px; }
 
 /* Three levels, always in the same order */
 .dk-lv { display: grid; gap: 0; border: 1px solid var(--rule); border-radius: var(--dl-r-card); overflow: hidden; background: var(--forest2); }

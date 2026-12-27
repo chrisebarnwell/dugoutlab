@@ -45,7 +45,7 @@
     var L = K.LEVELS.filter(function (l) { return l[0] === st.lv; })[0];
     $('list').innerHTML = ds.map(function (d0) {
       var d = K.fit(d0, st.age, st.sport), line = K.leveled(d) ? (st.lv ? '<i>' + L[1] + ':</i> ' + esc(d.lv[st.lv]) : esc(d.goal)) : esc(short(d.setup));
-      return '<li><button type="button" class="dr-card" data-id="' + d.id + '">' + K.picture(d, true) + '<span><b>' + esc(d.name) + '</b><span class="meta">' + d.duration + ' min, ' + esc(who(d)) + '</span><span class="goal">' + line + '</span></span></button></li>';
+      return '<li><button type="button" class="dr-card" data-id="' + d.id + '"><span><b>' + esc(d.name) + '</b><span class="meta">' + d.duration + ' min, ' + esc(who(d)) + '</span><span class="goal">' + line + '</span></span></button></li>';
     }).join('');
     $('empty').hidden = !!ds.length;
     $('empty').innerHTML = '<b>' + (st.skill === 'catching' || st.skill === 'pitching' ? 'We start ' + name.toLowerCase() + ' at 7.' : 'Try another age or skill.') + '</b> Before that, everybody plays everywhere. Fielding and throwing games are the best place to start.';

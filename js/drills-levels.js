@@ -6,7 +6,8 @@
    band   first and last age group: 0 T-ball, 1 5-6, 2 7-8, 3 9-10, 4 11-12, 5 13-14, 6 high school
    how    who goes where (js/crew.js): P pairs, T3 threes, F5 an adult feeds up to 5, G2 two teams, X10 fill the spots, A all, L8 a couple at a time
    up     what changes from 13 up      tiny  what changes in T-ball and 5-6
-   dg     the field picture (js/drill-kit.js, picture)
+   dg     the field picture (js/drill-kit.js, picture). Only when it shows something the words leave open: who stands
+          where, a path, or how cones are laid out. It must match the setup. Pairs, single lines and plain positions get none
 
    HOUSE RULES. Throwing and pitching drills are games and targets. No words here about how to move the arm, on purpose.
    Coach-designed, not lab-tested. "Why" is a plain coaching reason. Nothing is called field tested or research backed. */
@@ -14,10 +15,6 @@
   var BAT = 'One bat out at a time, and a helmet on the hitter. Nobody else holds a bat until it is their turn.';
   var MASK = 'Anyone catching pitches wears a catcher\'s helmet, mask and throat guard.';
   var SOFT = 'Soft balls only.';
-  /* Pictures used more than once */
-  var PAIRS = { f: 'open', p: [['A', 60, 60], ['B', 250, 60], ['A', 60, 110], ['B', 250, 110], ['A', 60, 160], ['B', 250, 160]] };
-  function pairs(o) { var g = { f: 'open', p: PAIRS.p.slice() }; for (var k in o) g[k] = o[k]; return g; }
-  var ROWS = [60, 110, 160];
 
   var L = [
 
@@ -29,8 +26,7 @@
     win: 'Count stops in a row as a pair. Try to beat your number.',
     lv: { b: 'Sit down facing each other, feet wide, 6 feet apart. Roll it slowly.', i: 'Stand up. Roll it right at your partner.', a: 'Glove on. Roll it one big step to the side.' },
     cue: 'Get your belly button behind the ball.', miss: 'Reaching out with one hand from the side.', fix: 'Ask for the next stop with both feet behind the ball.',
-    safe: 'Soft balls. Rolls only, no throws.', why: 'Every kid touches a ball every few seconds, and nobody stands in a line.',
-    dg: pairs({ b: ROWS.map(function (y) { return [76, y, 234, y]; }) }) },
+    safe: 'Soft balls. Rolls only, no throws.', why: 'Every kid touches a ball every few seconds, and nobody stands in a line.' },
 
   { id: 'lv-guard-the-goal', name: 'Guard the Goal', cat: 'fielding', band: [0, 3], min: 8, n: 2, how: 'P', slot: 'variable',
     goal: 'Move your feet to the ball instead of reaching for it.',
@@ -59,8 +55,7 @@
     win: 'How many catches in a row? Beat your own number.',
     lv: { b: 'Let it bounce once, then catch it. A beanbag is easiest.', i: 'Catch it before it hits the ground.', a: 'Clap twice before the catch, or catch it in your glove.' },
     cue: 'Watch it land in your hands.', miss: 'Eyes shut or head turned away.', fix: 'Trade the ball for a beanbag or a rolled sock until they stop flinching.',
-    safe: SOFT, why: 'A kid who trusts the ball will go after it. This is how the trust starts.',
-    dg: { f: 'open', p: [['', 70, 130], ['', 160, 130], ['', 250, 130], ['', 115, 180], ['', 205, 180]], b: [[60, 116, 80, 116, -120], [150, 116, 170, 116, -120], [240, 116, 260, 116, -120]] } },
+    safe: SOFT, why: 'A kid who trusts the ball will go after it. This is how the trust starts.' },
 
   { id: 'lv-ground-ball-triangle', name: 'Ground Ball Triangle', cat: 'fielding', band: [2, 6], min: 10, n: 3, how: 'T3', slot: 'variable',
     goal: 'Field it and make the throw, every single time.',
@@ -87,7 +82,7 @@
     lv: { b: 'Point to the cone first, then roll it.', i: 'No pointing. The fielder has to read it.', a: 'Roll the second ball to a different cone as soon as the first one is picked up.' },
     cue: 'Go now. Slow down when you get there.', miss: 'Flat feet, then a dive or a stab.', fix: 'Have them take one small hop as the ball leaves the roller\'s hand. It wakes up the feet.',
     safe: 'Check the ground for holes and loose bats before you start.', why: 'Most ground balls in a game are not hit right at anybody.',
-    dg: { f: 'open', p: [['F', 160, 72]], c: [[160, 180]], k: [[70, 72], [250, 72], [160, 116]], b: [[150, 168, 82, 88], [170, 168, 238, 88]], m: [[146, 70, 88, 70], [174, 70, 232, 70], [160, 86, 160, 102]] },
+    dg: { f: 'open', p: [['F', 160, 72], ['A', 52, 128]], u: [[24, 132]], n: [[48, 158, 'catches the flip']], c: [[160, 180]], k: [[70, 72], [250, 72], [160, 116]], b: [[150, 168, 82, 88], [170, 168, 238, 88]], m: [[146, 70, 88, 70], [174, 70, 232, 70], [160, 86, 160, 102]] },
     up: { how: 'F5', eq: '6 {balls}, 3 cones, a fungo bat and a base', setup: 'One middle infielder at a time at game depth. Hitter {roll} away with a fungo. A target at first base.',
       run: ['Hit it to the glove side, the backhand side, or slow in front.', 'Field it and finish with a throw to first.', 'Four balls, then the next infielder is on.'],
       lv: { b: 'Hit five in a row to the same side, so they can feel the angle.', i: 'Mixed sides. Read it off the bat.', a: 'Start two steps deeper. After the catch, call a base out loud. That is where the throw goes.' },
@@ -102,7 +97,6 @@
     lv: { b: 'Tennis ball, on both knees, straight on.', i: 'Game ball, standing up. Your partner tells you the side.', a: 'No telling. Any side, harder and shorter hops.' },
     cue: 'Meet it out front.', miss: 'Pulling the glove back or looking away.', fix: 'Go back to the tennis ball until the eyes stay open. No shame in it.',
     safe: 'Bounce it at the glove, never at the body.', why: 'Bad hops cause fear. A few safe ones every week take the fear out.',
-    dg: pairs({ b: ROWS.map(function (y) { return [76, y - 6, 212, y + 12]; }).concat(ROWS.map(function (y) { return [212, y + 12, 236, y + 2]; })) }),
     up: { lv: { b: 'Tennis ball, on both knees, straight on.', i: 'Game ball, standing. Your partner tells you the side.', a: 'One foot on a base. Pick the hop, hold the base, then get rid of it like there is a second out to get.' } } },
 
   { id: 'lv-charge-it', name: 'Charge It', cat: 'fielding', band: [3, 6], min: 8, n: 3, how: 'T3', slot: 'variable',
@@ -207,8 +201,7 @@
     win: 'Count bottles down in five rounds. Then beat it as one big team.',
     lv: { b: 'Move up to {throw-}. Any bottle counts.', i: 'Throw from {throw}. Any bottle counts.', a: 'Back up to {throw+}. Point to your bottle before you throw.' },
     cue: 'Look at the one you want.', miss: 'Throwing hard at nothing.', fix: 'Move them closer until they hit one every few throws.',
-    safe: 'Nobody crosses the line until you say "Get \'em!" ' + SOFT, why: 'A falling bottle is better feedback than anything a coach can say.',
-    dg: { f: 'open', p: [['', 50, 40], ['', 50, 76], ['', 50, 112], ['', 50, 148], ['', 50, 184]], u: [[260, 50], [260, 86], [260, 122], [260, 158]], b: [[66, 42, 244, 52], [66, 112, 244, 118], [66, 182, 244, 160]] } },
+    safe: 'Nobody crosses the line until you say "Get \'em!" ' + SOFT, why: 'A falling bottle is better feedback than anything a coach can say.' },
 
   { id: 'lv-fill-the-bucket', name: 'Fill the Bucket', cat: 'throwing', band: [0, 2], min: 8, n: 3, how: 'T3', slot: 'acquisition',
     goal: 'Lots of throws at a big target.',
@@ -217,8 +210,7 @@
     win: 'First group with 10 in the bucket.',
     lv: { b: 'Stand close. Rolling it in counts.', i: 'It can bounce, but it has to go in.', a: 'Take two giant steps back. No bounces.' },
     cue: 'Throw it in the door.', miss: 'All three throw at the same time and nobody sees whose went in.', fix: 'Let them throw in order and cheer each one.',
-    safe: SOFT + ' Everyone throws, then everyone runs.', why: 'It is hard to throw at a tiny glove that might drop it. A bucket never does.',
-    dg: { f: 'open', p: [['', 60, 60], ['', 60, 105], ['', 60, 150]], u: [[256, 105]], b: [[76, 62, 238, 98], [76, 105, 238, 105], [76, 148, 238, 112]] } },
+    safe: SOFT + ' Everyone throws, then everyone runs.', why: 'It is hard to throw at a tiny glove that might drop it. A bucket never does.' },
 
   { id: 'lv-fetch-and-throw', name: 'Fetch and Throw', cat: 'throwing', band: [0, 1], min: 6, n: 3, how: 'F6', slot: 'variable',
     goal: 'Run to a ball, pick it up, throw it to somebody.',
@@ -227,8 +219,7 @@
     win: 'Count balls that touch the hoop. Beat it next round.',
     lv: { b: 'Carry it closer, then throw or roll it.', i: 'Throw it from where you found it.', a: 'The coach rolls the ball, so they have to catch up to it first.' },
     cue: 'Pick it up and look for me.', miss: 'They forget where to throw.', fix: 'Wave both arms and call their name the whole time.',
-    safe: SOFT + ' Two throw at a time, and nobody stands near the hoop but you.', why: 'It is a whole baseball play in five seconds: run, grab, look, throw.',
-    dg: { f: 'open', c: [[272, 84]], u: [[272, 130]], p: [['A', 50, 70], ['B', 50, 150]], k: [], b: [[136, 78, 252, 122], [130, 148, 252, 134]], m: [[64, 70, 122, 76], [64, 150, 116, 148]] } },
+    safe: SOFT + ' Two throw at a time, and nobody stands near the hoop but you.', why: 'It is a whole baseball play in five seconds: run, grab, look, throw.' },
 
   { id: 'lv-catch-to-21', name: 'Catch to 21', cat: 'throwing', band: [2, 6], min: 8, n: 2, how: 'P', slot: 'warmup',
     goal: 'Make every warm-up throw mean something.',
@@ -237,8 +228,7 @@
     win: 'Both partners add to one score, so you want each other to be good.',
     lv: { b: 'Move in to {throw-} and use a soft ball. Any catch is worth 1.', i: 'Score it 2, 1 or 0.', a: 'The catcher shows a glove to one side. Only that spot is worth 2, and a drop takes 2 away.' },
     cue: 'Hit the glove.', miss: 'The catcher stands still and reaches.', fix: 'You only get the points if your feet moved to the ball.',
-    safe: 'Everyone throws the same direction, 10 feet between pairs. Nobody walks between the lines.', why: 'Plain catch gets sleepy after two minutes. A score keeps them awake.',
-    dg: pairs({ b: ROWS.map(function (y) { return [76, y - 4, 234, y - 4]; }) }) },
+    safe: 'Everyone throws the same direction, 10 feet between pairs. Nobody walks between the lines.', why: 'Plain catch gets sleepy after two minutes. A score keeps them awake.' },
 
   { id: 'lv-around-the-square', name: 'Around the Square', cat: 'throwing', band: [2, 6], min: 8, n: 4, how: 'X8', slot: 'variable',
     goal: 'Catch, find the next glove, throw.',
@@ -259,7 +249,6 @@
     lv: { b: 'A shorter line, {throw-} between players.', i: 'Down and back once.', a: 'Down and back twice, and the end player starts with the ball on the ground.' },
     cue: 'Hands up, big target.', miss: 'The middle player catches it facing the wrong way.', fix: 'Have the middle stand sideways, so the next player is already in view.',
     safe: 'Lines at least 15 feet apart.', why: 'It is a cutoff throw with a race wrapped around it.',
-    dg: { f: 'open', p: [['', 40, 70], ['', 120, 70], ['', 200, 70], ['', 280, 70], ['', 40, 150], ['', 120, 150], ['', 200, 150], ['', 280, 150]], b: [[54, 64, 106, 64], [134, 64, 186, 64], [214, 64, 266, 64], [54, 144, 106, 144], [134, 144, 186, 144], [214, 144, 266, 144]] },
     up: { setup: 'Two lines from the fence to home: an outfielder, a cutoff and a catcher. About {relay} end to end.', run: ['The ball starts at the fence. On "Go!" run and get it.', 'Hit the cutoff. The cutoff turns and throws home.', 'Everyone moves up one spot.'],
       lv: { b: 'The ball starts still, and the cutoff stands on a cone.', i: 'No cone. The cutoff finds the line alone.', a: 'Roll the ball to the fence and send a runner from second.' }, win: 'Both lines race the same runner or the same clock.',
       dg: { f: 'dia', p: [['LF', 82, 40], ['CO', 118, 112], ['RF', 238, 40], ['CO', 202, 112], ['C', 160, 180]], b: [[86, 54, 112, 98], [124, 124, 150, 168], [234, 54, 208, 98], [196, 124, 170, 168]] } } },
@@ -271,8 +260,7 @@
     win: 'Beat your own pair\'s number. A drop takes one away.',
     lv: { b: 'No clock. Count catches in a row.', i: 'Thirty seconds, count them all.', a: 'A drop sends you back to zero.' },
     cue: 'Quick, not wild.', miss: 'Rushing until the throws go everywhere.', fix: 'Slow the first five down. The count usually ends up higher.',
-    safe: 'This is about quick, not hard. Keep the short distance.', why: 'They work out for themselves that a good throw is the fast way.',
-    dg: pairs({ b: ROWS.map(function (y) { return [76, y - 7, 234, y - 7]; }).concat(ROWS.map(function (y) { return [234, y + 7, 76, y + 7]; })) }) },
+    safe: 'This is about quick, not hard. Keep the short distance.', why: 'They work out for themselves that a good throw is the fast way.' },
 
   { id: 'lv-pick-a-color', name: 'Pick a Target', cat: 'throwing', band: [1, 6], min: 8, n: 3, how: 'F6', slot: 'variable',
     goal: 'Pick it up, look, then decide where it goes.',
@@ -282,7 +270,6 @@
     lv: { b: 'Say the color before they pick it up.', i: 'Say the color as they pick it up.', a: 'Roll the ball to them, then change the color once: "Red! No, blue!"' },
     cue: 'See it, then throw it.', miss: 'Throwing at the first thing they see.', fix: 'Make them say the color back to you before they throw.',
     safe: 'Nobody stands behind the targets.', why: 'Games are full of good throws to the wrong base. This works on the choice.',
-    dg: { f: 'open', p: [['', 56, 105], ['', 26, 140]], u: [[262, 44], [262, 105], [262, 166]], b: [[72, 100, 246, 48], [72, 105, 246, 105], [72, 110, 246, 162]], n: [[290, 48, 'red'], [292, 109, 'blue'], [292, 170, 'gold']] },
     up: { how: 'X10', n: 5, eq: '6 {balls} and bases', setup: 'Fielder at short or third. Teammates at first, second and home as the targets.', run: ['Roll or hit a ground ball.', 'Call the base while the fielder is picking it up.', 'Throw there. Next fielder.'],
       lv: { b: 'Call the base before the ball is hit.', i: 'Call it at the pickup.', a: 'Do not call it. Send a runner, and let the fielder see where the out is.' }, win: 'Right base is 1 point. A throw your teammate can tag from is 2.', fix: 'Hold the ball for one count, find the target, then throw.',
       dg: { f: 'inf', c: [[124, 176]], p: [['SS', 112, 60], ['2B', 170, 46], ['1B', 246, 94], ['C', 176, 178]], b: [[122, 162, 114, 78], [126, 56, 156, 48], [126, 64, 232, 92], [120, 72, 168, 166]] } } },
@@ -294,8 +281,7 @@
     win: 'Lowest total after five holes.',
     lv: { b: 'Rolling up and touching the target counts.', i: 'It has to hit the target.', a: 'It has to hit the target without rolling, and you call your spot before every throw.' },
     cue: 'Pick your landing spot.', miss: 'One giant heave every time.', fix: 'Make the holes shorter. A good hole takes two or three throws.',
-    safe: 'Throw only when the group ahead has walked away.', why: 'It is target practice that kids ask to play again.',
-    dg: { f: 'open', u: [[50, 50], [160, 34], [272, 60], [244, 168], [80, 164]], p: [['', 100, 104]], b: [[88, 98, 60, 62], [62, 44, 146, 32, -8], [176, 34, 258, 54, -8], [270, 78, 250, 150], [228, 172, 98, 168, 8]] } }
+    safe: 'Throw only when the group ahead has walked away.', why: 'It is target practice that kids ask to play again.' }
 ,
   /* ══ HITTING ════════════════════════════════════════════════════ */
   { id: 'lv-hit-it-and-go', name: 'Hit It and Go', cat: 'hitting', band: [0, 1], min: 10, n: 3, how: 'F5', slot: 'acquisition',
@@ -315,8 +301,7 @@
     win: 'How many hits before it touches the ground?',
     lv: { b: 'Hit it with an open hand.', i: 'Hit it with the noodle.', a: 'Hit it with the noodle toward a spot your partner picks.' },
     cue: 'Watch it all the way.', miss: 'Swinging before the balloon comes down.', fix: 'Count "one, two, hit" with them.',
-    safe: 'Noodles, not bats. Pick up popped balloons right away. Pieces are a choking hazard.', why: 'Slow and floaty gives small kids time to see it. And they laugh the whole time.',
-    dg: { f: 'open', p: [['A', 70, 70], ['B', 130, 70], ['A', 200, 150], ['B', 260, 150]], b: [[78, 56, 122, 56, -52], [208, 136, 252, 136, -52]] } },
+    safe: 'Noodles, not bats. Pick up popped balloons right away. Pieces are a choking hazard.', why: 'Slow and floaty gives small kids time to see it. And they laugh the whole time.' },
 
   { id: 'lv-three-swings-and-run', name: 'Three Swings and Run', cat: 'hitting', band: [0, 3], min: 12, n: 6, how: 'G2', slot: 'small-sided',
     goal: 'Everybody bats, everybody fields, nobody waits long.',
@@ -336,7 +321,6 @@
     lv: { b: 'Any ball that hits the net in the air is a win.', i: 'Through the hoop, five swings each.', a: 'Move the hoop left, right, up or down. Call it before you swing.' },
     cue: 'Hit it through the hoop.', miss: 'Every ball goes into the ground.', fix: 'Raise the hoop a foot. They will chase the target without a lesson.',
     safe: BAT + ' Setter puts the ball on the tee and steps back before the hitter loads up.', why: 'A net tells you nothing. A hoop tells you right away.',
-    dg: { f: 'cage', t: [[86, 110]], p: [['H', 66, 82], ['S', 60, 140]], u: [[256, 96]], b: [[96, 102, 238, 96]], n: [[256, 126, 'hoop']] },
     up: { lv: { b: 'Middle of the net, line drives only. Ground balls and pop-ups are zero.', i: 'Hoop in the middle, then one to each gap.', a: 'Your partner calls the target as you start your swing. Adjust.' }, win: 'Ten swings, out of 30. Write it on the cage and beat it.' } },
 
   { id: 'lv-move-the-tee', name: 'Move the Tee', cat: 'hitting', band: [3, 6], min: 8, n: 2, how: 'F4', slot: 'variable',
@@ -358,7 +342,6 @@
     lv: { b: 'Mostly strikes. When you throw a ball, throw it way outside.', i: 'One in three is a ball.', a: 'Close misses, and change the speed.' },
     cue: 'Yes until it is a no.', miss: 'Deciding to swing before the ball is thrown.', fix: 'For five pitches, no swinging. Just say "yes" or "no" out loud as it comes in.',
     safe: BAT + ' Stay behind the screen after every toss.', why: 'A good swing at a bad pitch is still an out. This works on the choice.',
-    dg: { f: 'inf', c: [[160, 122]], s: [[182, 140, 1]], p: [['H', 184, 188], ['', 92, 88], ['', 128, 60], ['', 196, 60]], b: [[160, 136, 160, 176], [152, 134, 124, 172]], n: [[176, 162, 'yes'], [110, 170, 'no']] },
     up: { run: ['Give the hitter a count before every pitch.', 'Ahead in the count, hunt one spot. With two strikes, protect the whole plate.', 'Eight pitches, then rotate.'],
       lv: { b: 'Fastball counts only, 2-0 and 3-1. Swing at your one spot or take it.', i: 'Any count. The hitter says the plan out loud first.', a: 'Mixed speeds and locations off a machine or a live arm. A teammate umpires.' }, cue: 'Have a plan, then stick to it.', miss: 'The same swing in every count.', fix: 'Ask for the plan before the pitch, not after.' } },
 
@@ -381,7 +364,6 @@
     lv: { b: 'Start with one strike and keep the pitches in the middle.', i: 'Two strikes, pitches all over the zone.', a: 'Two strikes, mixed speeds, and anything close has to be hit.' },
     cue: 'Fight it off. Stay alive.', miss: 'Taking a close third strike.', fix: 'Tell them the umpire calls everything close a strike tonight.',
     safe: BAT, why: 'A ball in play can turn into anything. A strikeout cannot.',
-    dg: { f: 'inf', c: [[160, 122]], s: [[182, 140, 1]], p: [['H', 142, 186], ['3B', 84, 92], ['SS', 116, 58], ['2B', 206, 58], ['1B', 246, 94]], b: [[160, 136, 158, 176]] },
     up: { setup: 'Live arm, machine or short toss from {toss} behind a screen. Infield behind it.', win: 'Pitches seen plus balls in play. Longest at-bat of the day leads off the next round.',
       lv: { b: 'Short toss, all fastballs, start 0-2.', i: 'Two speeds, start 0-2.', a: 'Live pitcher who is trying to finish you, runner on third.' } } },
 
@@ -392,8 +374,7 @@
     win: 'Line drives out of eight.',
     lv: { b: 'Tell them "fast" or "slow" before the pitch.', i: 'Two speeds, no warning.', a: 'Three speeds, no warning, and move it around the plate.' },
     cue: 'Let it get to you, then hit it hard.', miss: 'Out in front of the slow one.', fix: 'Throw three slow ones in a row and ask for a ball to the opposite field.',
-    safe: BAT + ' Stay behind the screen.', why: 'Batting practice at one speed gets kids ready for a pitcher they will never face.',
-    dg: { f: 'cage', c: [[232, 105]], s: [[212, 105]], p: [['H', 66, 82]], b: [[204, 96, 86, 96], [204, 112, 86, 112, 18]], n: [[146, 88, 'fast'], [146, 148, 'slow']] } },
+    safe: BAT + ' Stay behind the screen.', why: 'Batting practice at one speed gets kids ready for a pitcher they will never face.' },
 
   { id: 'lv-wiffle-lane', name: 'Wiffle Lane', cat: 'hitting', band: [1, 5], min: 10, n: 3, how: 'T4', slot: 'small-sided',
     goal: 'Twenty swings in ten minutes.',
@@ -444,8 +425,7 @@
     win: 'Hitters get a point for reaching base. Defense gets a point for an out.',
     lv: { b: 'The coach pitches. Start at 2-1.', i: 'A player pitches. Start at 1-1.', a: 'Start at 0-1 with a runner on first.' },
     cue: 'Next pitch.', miss: 'Pitchers get tired and at-bats get long.', fix: 'Three hitters each, then switch, even if it is going well.',
-    safe: BAT + ' ' + MASK + ' Count every pitch and add it to that pitcher\'s day.', why: 'You get more at-bats in the same time, and every pitch matters.',
-    dg: { f: 'dia', p: [['P', 160, 152], ['C', 160, 197], ['H', 136, 186], ['3B', 112, 136], ['SS', 134, 112], ['2B', 186, 112], ['1B', 212, 136], ['LF', 88, 56], ['RF', 232, 56]], b: [[160, 166, 160, 186]] } },
+    safe: BAT + ' ' + MASK + ' Count every pitch and add it to that pitcher\'s day.', why: 'You get more at-bats in the same time, and every pitch matters.' },
 
   /* ══ BASERUNNING ════════════════════════════════════════════════ */
   { id: 'lv-run-through-first', name: 'Run Through First', cat: 'baserunning', band: [0, 6], min: 8, n: 2, how: 'L8', slot: 'acquisition',
@@ -487,8 +467,7 @@
     win: 'Get all the way to the base. Then go again to second.',
     lv: { b: 'Say it out loud and hold up a hand.', i: 'Hand signals only. They have to look at you.', a: 'Add "Back!" which means get back to the last base.' },
     cue: 'Eyes on the coach.', miss: 'Running with the head down.', fix: 'Go quiet and use only your hands.',
-    safe: 'Spread them out wider than you think.', why: 'It is a base coach lesson. They will not notice.',
-    dg: { f: 'open', r: [[60, 40], [60, 84], [60, 128], [60, 172]], c: [[272, 106]], m: [[76, 40, 160, 40], [76, 84, 190, 84], [76, 128, 170, 128], [76, 172, 200, 172]] } },
+    safe: 'Spread them out wider than you think.', why: 'It is a base coach lesson. They will not notice.' },
 
   { id: 'lv-single-or-double', name: 'Single or Double?', cat: 'baserunning', band: [1, 6], min: 8, n: 3, how: 'L8', slot: 'variable',
     goal: 'Round first base ready to keep going.',
@@ -508,8 +487,7 @@
     win: 'Count right reads out of 10, as a team.',
     lv: { b: 'Yell the type of ball as you throw it.', i: 'No words. Read it.', a: 'Call the outs first. With two outs, you run on everything.' },
     cue: 'See it down, then go.', miss: 'Running on every ball.', fix: 'Throw five line drives in a row at a glove.',
-    safe: 'Throw away from the runners, not over them.', why: 'The whole team gets every read, instead of one runner at a time.',
-    dg: { f: 'open', r: [[60, 50], [60, 90], [60, 130], [60, 170]], c: [[176, 180]], p: [['F', 272, 60]], b: [[186, 168, 262, 74, 10]], m: [[76, 50, 128, 50], [76, 90, 128, 90], [76, 130, 128, 130], [76, 170, 128, 170]] } },
+    safe: 'Throw away from the runners, not over them.', why: 'The whole team gets every read, instead of one runner at a time.' },
 
   { id: 'lv-first-step-steal', name: 'First Step Steal', cat: 'baserunning', band: [2, 6], min: 8, n: 3, how: 'L8', slot: 'variable',
     goal: 'Leave at the right moment, at full speed.',
@@ -529,8 +507,7 @@
     win: 'Whoever stops closest to the base without going past it.',
     lv: { b: 'Walk three steps and sit down into it.', i: 'Jog, then slide into the loose base.', a: 'Full speed, and slide to the side away from the tag. The coach points as you leave.' },
     cue: 'Sit down and slide. Do not jump.', miss: 'Slowing down and dropping on one knee.', fix: 'Start closer. Fear of the ground goes away at walking speed.',
-    safe: 'Feet first only. Little League Majors and younger may not go in head first when moving up a base. Long pants, loose base, no jewelry.', why: 'Nobody\'s first slide should be in a game.',
-    dg: { f: 'open', r: [[56, 105]], d: [[274, 105]], m: [[72, 105, 150, 105], [160, 105, 258, 105]], n: [[204, 132, 'sit and slide'], [272, 132, 'base']] } },
+    safe: 'Feet first only. Little League Majors and younger may not go in head first when moving up a base. Long pants, loose base, no jewelry.', why: 'Nobody\'s first slide should be in a game.' },
 
   { id: 'lv-tag-up', name: 'Tag Up', cat: 'baserunning', band: [3, 6], min: 8, n: 4, how: 'X10', slot: 'variable',
     goal: 'Leave the base when the ball is caught, not before.',
@@ -570,8 +547,7 @@
     win: 'First team where everyone has been a catcher.',
     lv: { b: 'A teammate can help with the clips.', i: 'All alone.', a: 'All alone, then block one soft ball before it counts.' },
     cue: 'Legs, chest, head.', miss: 'Leg guards on the wrong legs.', fix: 'Buckles go on the outside. Put a piece of tape there.',
-    safe: 'Check that the throat guard is on and the helmet is snug before any ball is thrown.', why: 'Half of being scared to catch is the gear. Make the gear fun first.',
-    dg: { f: 'open', p: [['A', 60, 60], ['A', 30, 60], ['B', 60, 150], ['B', 30, 150]], u: [[240, 60], [240, 150]], m: [[76, 60, 222, 60], [76, 150, 222, 150]], n: [[284, 64, 'gear'], [284, 154, 'gear']] } },
+    safe: 'Check that the throat guard is on and the helmet is snug before any ball is thrown.', why: 'Half of being scared to catch is the gear. Make the gear fun first.' },
 
   { id: 'lv-keep-it-in-front', name: 'Keep It in Front', cat: 'catching', band: [2, 6], min: 8, n: 2, how: 'F3', slot: 'acquisition',
     goal: 'Stop the ball in the dirt and keep it close.',
@@ -581,7 +557,6 @@
     lv: { b: 'Start on both knees. Tennis ball, right at them.', i: 'Start in a squat. Straight on, then a little left and right.', a: 'No telling which side. Then pop up and throw to a base.' },
     cue: 'Be a wall.', miss: 'Trying to catch it, or turning the head.', fix: 'Take the glove away and use a tennis ball. Now the chest is the only choice.',
     safe: 'Full gear with a throat guard, chin down. Soft balls until they stop flinching. Six at a time is plenty.', why: 'A blocked ball saves a base every time, at every age.',
-    dg: { f: 'inf', p: [['C', 160, 178]], c: [[160, 76]], k: [[132, 150], [188, 150], [126, 178], [194, 178]], b: [[160, 90, 160, 146], [160, 146, 160, 164]] },
     up: { setup: 'Catcher in full gear. The feeder is {near} away and can hit any side.', lv: { b: 'From the squat, straight on, half speed.', i: 'Mixed sides, and some strikes in between so they cannot cheat.', a: 'Runner on first reading the ball. Block it, find it, throw behind or ahead of the runner.' } } },
 
   { id: 'lv-catch-it-quiet', name: 'Catch It Quiet', cat: 'catching', band: [3, 6], min: 6, n: 2, how: 'P', slot: 'acquisition',
@@ -591,8 +566,7 @@
     win: 'A point for every catch that does not move after you catch it.',
     lv: { b: 'Tennis balls, bare hand, right down the middle.', i: 'Mitt on, all four corners.', a: 'Full pitching speed. The catcher calls it before the partner does.' },
     cue: 'Catch it and freeze.', miss: 'Stabbing at the ball and pulling it back.', fix: 'Back to tennis balls and a bare hand. A stab will bounce out.',
-    safe: MASK, why: 'A still glove gives the umpire a good look and gives the pitcher a good target.',
-    dg: { f: 'open', p: [['C', 250, 105], ['P', 80, 105]], b: [[96, 98, 234, 84], [96, 105, 234, 105], [96, 112, 234, 126]] } },
+    safe: MASK, why: 'A still glove gives the umpire a good look and gives the pitcher a good target.' },
 
   { id: 'lv-find-the-pop-up', name: 'Find the Pop-Up', cat: 'catching', band: [3, 6], min: 6, n: 2, how: 'F3', slot: 'variable',
     goal: 'Find a ball straight overhead and catch it.',
@@ -601,8 +575,7 @@
     win: 'Three out of five is great. This one is hard for everybody.',
     lv: { b: 'Standing, no mask, tennis ball, not very high.', i: 'From the squat, mask on.', a: 'Near the backstop or the dugout. Touch the fence with one hand first.' },
     cue: 'Find it first, then the mask.', miss: 'Throwing the mask right away and stepping on it.', fix: 'Hold the mask until you see the ball. Then throw it the other way.',
-    safe: 'Clear the bats and the bucket out of the way.', why: 'It only comes up a few times a year, and it is a free out when it does.',
-    dg: { f: 'inf', p: [['C', 160, 168]], c: [[120, 192]], b: [[128, 178, 178, 116, -26]], m: [[168, 156, 176, 134]] } },
+    safe: 'Clear the bats and the bucket out of the way.', why: 'It only comes up a few times a year, and it is a free out when it does.' },
 
   { id: 'lv-ball-to-the-bag', name: 'Ball to the Bag', cat: 'catching', band: [3, 6], min: 8, n: 4, how: 'X8', slot: 'variable',
     goal: 'Throw it where the tag will be.',
@@ -643,8 +616,7 @@
     win: 'Strikes out of ten. Beat your own number.',
     lv: { b: 'Move up to {pitch-}. Anything the catcher can reach without moving is a strike.', i: 'Normal distance, over the plate.', a: 'Two strikes in a row is worth three. Pick a side of the plate before you throw.' },
     cue: 'Hit the mitt.', miss: 'Throwing as hard as possible.', fix: 'Move up five feet until strikes come back, then step back one step at a time.',
-    safe: MASK + ' All pairs throw the same direction. Ten pitches, then switch, and count them.', why: 'Strikes keep everybody in the game. The fielders will thank them.',
-    dg: { f: 'open', p: [['P', 60, 60], ['C', 256, 60], ['P', 60, 150], ['C', 256, 150]], b: [[76, 60, 238, 60], [76, 150, 238, 150]] } },
+    safe: MASK + ' All pairs throw the same direction. Ten pitches, then switch, and count them.', why: 'Strikes keep everybody in the game. The fielders will thank them.' },
 
   { id: 'lv-four-boxes', name: 'Four Boxes', cat: 'pitching', band: [3, 6], min: 10, n: 2, how: 'P', slot: 'variable',
     goal: 'Put the ball in one part of the zone.',
@@ -653,8 +625,7 @@
     win: 'Two for the box you called. One for any strike.',
     lv: { b: 'Two big boxes, left and right. Move up if you need to.', i: 'Four boxes. Call it first.', a: 'Your catcher calls three in a row, like a real batter. Hit all three.' },
     cue: 'See the box, hit the box.', miss: 'Aiming at the corner and missing by a foot.', fix: 'Aim at the middle of the box, not the edge.',
-    safe: MASK + ' Twelve pitches is one turn. Count them.', why: 'A target you can miss is a target you can learn from.',
-    dg: { f: 'open', p: [['P', 50, 105]], z: [[250, 105]], b: [[66, 101, 232, 84], [66, 109, 262, 128]], n: [[250, 54, 'strike zone']] } },
+    safe: MASK + ' Twelve pitches is one turn. Count them.', why: 'A target you can miss is a target you can learn from.' },
 
   { id: 'lv-pitch-to-a-ghost', name: 'Pitch to a Ghost', cat: 'pitching', band: [3, 6], min: 10, n: 2, how: 'P', slot: 'variable',
     goal: 'Practice counts and batters, not just throws.',
@@ -664,7 +635,6 @@
     lv: { b: 'Every batter starts with one strike.', i: 'Normal count.', a: 'The catcher sets the scene first: "Bases loaded, one out, up by one."' },
     cue: 'Win this pitch.', miss: 'Rushing after a ball.', fix: 'Step off, breathe once, look at the mitt. Every time.',
     safe: MASK + ' Stop at 15 pitches and count them.', why: 'The first time they feel a 3-2 count should not be in a game.',
-    dg: { f: 'open', p: [['P', 60, 105], ['C', 266, 105]], r: [], b: [[76, 105, 248, 105]], n: [[226, 74, 'ghost batter']], k: [] },
     up: { lv: { b: 'Normal count, fastballs to the big part of the zone.', i: 'The catcher calls the pitch and the spot.', a: 'The lineup is your next opponent. A hitter in a helmet stands in and tracks, no swing.' } } },
 
   { id: 'lv-pitch-then-field', name: 'Pitch, Then Field', cat: 'pitching', band: [3, 6], min: 8, n: 4, how: 'X8', slot: 'variable',
@@ -704,8 +674,7 @@
     win: 'A point for the pitcher if the runner\'s first step is late or wrong.',
     lv: { b: 'No runner. The catcher holds up one, two or three fingers for the count.', i: 'Runner leads but does not go. The pitcher varies the hold, and steps off when it feels right.', a: 'Runner can steal. Pitch, step off or pick.' },
     cue: 'Make them wonder.', miss: 'The same rhythm every pitch.', fix: 'Have the runner count out loud. If the runner can guess it, change it.',
-    safe: MASK + ' Runners wear helmets and dive back hands to the outside of the base.', why: 'A runner who cannot time you gets a bad jump, however fast they are.',
-    dg: { f: 'inf', p: [['P', 160, 116], ['C', 160, 186], ['1B', 248, 94]], r: [[222, 86]], b: [[160, 132, 160, 170]], m: [[212, 78, 194, 62]] } },
+    safe: MASK + ' Runners wear helmets and dive back hands to the outside of the base.', why: 'A runner who cannot time you gets a bad jump, however fast they are.' },
 
   /* ══ TEAM PLAY ══════════════════════════════════════════════════ */
   { id: 'lv-wheres-the-play', name: 'Where\'s the Play?', cat: 'team', band: [0, 6], min: 8, n: 5, how: 'X12', slot: 'variable',
@@ -728,8 +697,7 @@
     win: 'Runs. If one side is way ahead, move their base back three steps.',
     lv: { b: 'Hit off the tee. Run to the base and stop there for a point.', i: 'Hit off the tee. Run there and back.', a: 'Hit a toss from the coach. Run there and back.' },
     cue: 'There and back!', miss: 'One big kid gets every ball.', fix: 'New rule: two different kids have to touch it before it goes in the bucket.',
-    safe: BAT + ' Fielders start behind a cone line until the ball is hit.', why: 'Half the team hitting and half fielding means nobody sits on a bench.',
-    dg: { f: 'inf', t: [[160, 176]], u: [[160, 116]], r: [[138, 194]], p: [['', 92, 92], ['', 128, 60], ['', 194, 60], ['', 230, 92]], b: [[164, 164, 200, 78, 8], [188, 68, 168, 104, 4]], m: [[150, 202, 250, 122, 20]] } },
+    safe: BAT + ' Fielders start behind a cone line until the ball is hit.', why: 'Half the team hitting and half fielding means nobody sits on a bench.' },
 
   { id: 'lv-half-diamond', name: 'Half-Diamond Game', cat: 'team', band: [2, 6], min: 20, n: 8, how: 'G2', slot: 'small-sided',
     goal: 'Lots of plays, lots of decisions, everybody in it.',
@@ -739,7 +707,6 @@
     lv: { b: 'Hit off a tee or a slow toss.', i: 'Two pitches from the coach.', a: 'One pitch, and start with a runner on first.' },
     cue: 'Play it out!', miss: 'Stopping the game to teach.', fix: 'Save it. Say one thing between innings.',
     safe: BAT + ' Helmets on runners.', why: 'With four or five on a side, the next play is always near you.',
-    dg: { f: 'inf', c: [[160, 122]], s: [[182, 140, 1]], p: [['H', 142, 188], ['', 118, 72], ['', 206, 60], ['1B', 246, 94], ['', 160, 14]], b: [[160, 136, 160, 176], [160, 176, 196, 72, 6]], m: [[176, 188, 236, 128]] },
     up: { eq: 'Three bases, bats, helmets, a screen and {balls}', lv: { b: 'Coach pitch, two pitches each.', i: 'Players pitch and catch. One foul is out.', a: 'Every inning starts with a runner on first and one out.' } } },
 
   { id: 'lv-hit-the-cutoff', name: 'Hit the Cutoff', cat: 'team', band: [3, 6], min: 10, n: 5, how: 'X10', slot: 'variable',
@@ -750,7 +717,7 @@
     lv: { b: 'The ball starts on the grass and the cutoff stands on a cone. No runner.', i: 'A live ball. The cutoff finds the line alone.', a: 'A runner tries to score. The catcher yells "Cut!" or says nothing and lets it go.' },
     cue: 'Arms up, make a line.', miss: 'The outfielder throws it over the cutoff.', fix: 'Score it: a throw the cutoff can catch is a point. A throw over the head is zero.',
     safe: 'Helmet on the runner. Slide or stop at home, no contact.', why: 'One long throw feels great. Two short ones get outs.',
-    dg: { f: 'dia', p: [['LF', 78, 60], ['CO', 118, 122], ['C', 160, 184]], c: [[190, 198]], r: [[166, 92]], k: [], b: [[182, 188, 66, 30, 16], [84, 72, 112, 108], [124, 134, 152, 172]], m: [[156, 100, 120, 142, 8]] },
+    dg: { f: 'dia', p: [['LF', 78, 60], ['RF', 242, 60], ['CO', 118, 122], ['2B', 192, 118], ['C', 160, 184]], c: [[190, 198]], r: [[166, 92]], k: [], b: [[182, 188, 66, 30, 16], [84, 72, 112, 108], [124, 134, 152, 172]], m: [[156, 100, 120, 142, 8]] },
     up: { lv: { b: 'Single to left or right. One cutoff, one throw to the right base.', i: 'Ball to the gap. Two cutoffs in a line, the second one backs up the first.', a: 'Live runners from first. The trail man calls the base, and someone covers every bag.' } } },
 
   { id: 'lv-everybody-moves', name: 'Everybody Moves', cat: 'team', band: [2, 6], min: 8, n: 7, how: 'X12', slot: 'variable',
@@ -781,7 +748,7 @@
     lv: { b: 'Walk it with no ball. Everyone says the base they cover.', i: 'Rolled bunts, out at first every time.', a: 'Live bunts. The catcher decides: lead runner or first.' },
     cue: 'Get one for sure.', miss: 'Three people on the ball and nobody at first.', fix: 'Before every bunt the second baseman yells "I have first!"',
     safe: 'Call for the ball. Runners in helmets.', why: 'A bunt works when the defense is surprised. This one will not be.',
-    dg: { f: 'inf', p: [['3B', 92, 100], ['SS', 116, 58], ['2B', 206, 58], ['1B', 232, 100], ['P', 160, 116], ['C', 160, 196]], b: [[164, 180, 178, 152, 4]], m: [[104, 112, 132, 146], [222, 112, 196, 142], [216, 66, 242, 98, -8], [124, 50, 148, 38]] },
+    dg: { f: 'inf', p: [['3B', 92, 100], ['SS', 116, 58], ['2B', 206, 58], ['1B', 232, 100], ['P', 160, 112], ['C', 160, 196]], r: [[268, 118]], c: [[192, 192]], b: [[186, 180, 176, 158, 2]], m: [[160, 126, 160, 150], [104, 112, 132, 146], [222, 112, 196, 142], [216, 66, 242, 98, -8], [124, 50, 148, 38]] },
     up: { lv: { b: 'Runner on first. Get the sure out.', i: 'Runners on first and second. Third baseman reads it: field it or get back to the base.', a: 'Live hitters who can bunt, slash or take. Run your calls and hide them.' } } },
 
   { id: 'lv-first-and-third', name: 'First and Third', cat: 'team', band: [5, 6], min: 10, n: 8, how: 'X12', slot: 'variable',
@@ -801,8 +768,7 @@
     win: 'Whichever side handled the scene better. Best of five scenes.',
     lv: { b: 'Coach pitches. Hitters start with a 2-1 count.', i: 'Players pitch. Start 1-1.', a: 'Players call their own plays. Coaches only umpire.' },
     cue: 'What wins this inning?', miss: 'Long talks between scenes.', fix: 'Thirty seconds, one point, play.',
-    safe: BAT + ' ' + MASK, why: 'You can play ten close games in one practice.',
-    dg: { f: 'dia', p: [['P', 160, 152], ['C', 160, 197], ['3B', 110, 136], ['SS', 134, 112], ['2B', 186, 112], ['1B', 212, 136], ['LF', 84, 56], ['CF', 160, 34], ['RF', 236, 56]], r: [[166, 92]], b: [[160, 164, 160, 188]] } },
+    safe: BAT + ' ' + MASK, why: 'You can play ten close games in one practice.' },
 
   /* ══ MORE GAMES ══════════════════════════════════
      ran: 1 adds the line that the three levels and the other ages are our own. */
@@ -814,9 +780,8 @@
     lv: { b: 'The coach throws every pitch to this hitter.', i: 'Three player pitches, then the coach finishes.', a: 'Start at 1-1 against a player. A ball past the catcher moves the runners up.' },
     cue: 'New inning, new game.', miss: 'Long waits while the catcher gears up.', fix: 'The next catcher bats first, then gears up while the inning finishes.',
     safe: BAT + ' ' + MASK + ' The coach pitches from behind the screen.', why: 'One bad inning costs one point, so nobody is out of it.',
-    dg: { f: 'inf', c: [[196, 92]], s: [[176, 100, 0]], p: [['P', 160, 118], ['C', 160, 200], ['3B', 88, 96], ['SS', 118, 58], ['2B', 204, 52], ['1B', 238, 92], ['H', 134, 184]], b: [[160, 132, 160, 184]] },
     up: { run: ['A player pitches the whole at-bat, starting at 1-1.', 'The inning ends at three outs or six hitters.', 'New pitcher and new spots on defense every inning.'], win: 'Most innings won, not most runs. A first-pitch strike is a bonus run for the defense.', eq: 'Bases, bats, helmets, catcher\'s gear and {balls}', setup: 'Two teams, a full infield, a pitcher and a catcher. Extra players go to the outfield.', safe: BAT + ' ' + MASK + ' Count every pitch and add it to that pitcher\'s day.',
-      lv: { b: 'Start this hitter at 2-1.', i: 'Start at 1-1.', a: 'Start at 0-1 with a runner on second.' }, dg: { f: 'inf', p: [['P', 160, 118], ['C', 160, 200], ['3B', 88, 96], ['SS', 118, 58], ['2B', 204, 52], ['1B', 238, 92], ['H', 134, 184]], b: [[160, 132, 160, 184]] } } },
+      lv: { b: 'Start this hitter at 2-1.', i: 'Start at 1-1.', a: 'Start at 0-1 with a runner on second.' } } },
 
   { id: 'lv-beat-the-average', ran: 1, name: 'Beat the Average', cat: 'baserunning', band: [2, 6], min: 10, n: 8, how: 'X14', slot: 'variable',
     goal: 'Run hard to first, and learn how long the defense really has.',
@@ -825,8 +790,7 @@
     win: 'The runners try to lower the team average. The fielders try to beat it.',
     lv: { b: 'Hit off a tee, then run.', i: 'Hit a soft toss, then run.', a: 'Fielders start two steps deeper and still have to beat the average.' },
     cue: 'Run through the base.', miss: 'The defense never gets there in time.', fix: 'Add half a second to the target and try again.',
-    safe: BAT + ' Helmets on runners.', why: 'One number for the whole team. Only the average is said out loud, never who was fastest or slowest.',
-    dg: { f: 'inf', c: [[160, 122]], s: [[182, 140, 1]], p: [['3B', 92, 92], ['SS', 122, 56], ['2B', 200, 56], ['1B', 246, 94]], r: [[178, 178]], b: [[150, 184, 124, 72, -8], [134, 52, 234, 88, -8]], m: [[190, 168, 246, 116, 8]] } },
+    safe: BAT + ' Helmets on runners.', why: 'One number for the whole team. Only the average is said out loud, never who was fastest or slowest.' },
 
   { id: 'lv-no-outfield', ran: 1, name: 'No-Outfield Scrimmage', cat: 'team', band: [2, 5], min: 20, n: 8, how: 'G2', slot: 'small-sided',
     goal: 'A real scrimmage when you only have eight or ten kids.',
@@ -835,8 +799,7 @@
     win: 'Most runs after three turns each.',
     lv: { b: 'Hit off a tee.', i: 'Three pitches from the coach.', a: 'One strike and you are out. Take a good look first.' },
     cue: 'Next play!', miss: 'Everyone chasing balls that went past the infield.', fix: 'Leave them. Pitch the next one from the bucket and pick up at the switch.',
-    safe: BAT + ' Helmets on runners.', why: 'No far-away spots, so nobody picks grass.',
-    dg: { f: 'inf', c: [[160, 122]], s: [[182, 140, 1]], p: [['H', 142, 188], ['3B', 88, 96], ['SS', 118, 58], ['2B', 204, 52], ['1B', 238, 92]], b: [[160, 176, 176, 22, 8]], n: [[226, 26, 'past here: a hit']] } },
+    safe: BAT + ' Helmets on runners.', why: 'No far-away spots, so nobody picks grass.' },
 
   { id: 'lv-live-blocks', ran: 1, name: 'Live At-Bat Blocks', cat: 'pitching', band: [3, 6], min: 45, n: 10, how: 'X16', slot: 'small-sided',
     goal: 'Real pitches, real hitters, and a new pitcher every few minutes.',
@@ -845,8 +808,7 @@
     win: 'Strikes for the pitcher, hard contact for the hitters. Best block wins.',
     lv: { b: 'Move this pitcher closer, or let the coach finish the count.', i: 'Every at-bat starts 0-0.', a: 'Every at-bat starts 1-1 with a runner on first.' },
     cue: 'Win your block.', miss: 'Dead time between blocks.', fix: 'The next pitcher is warm and the next catcher is dressed before the last pair starts.',
-    safe: BAT + ' ' + MASK + ' A block is 20 pitches. Count them and add them to that pitcher\'s day.', why: 'Twelve kids and six blocks comes out even. Everybody hits twice and half the team gets to pitch.',
-    dg: { f: 'dia', p: [['P', 160, 152], ['C', 160, 197], ['3B', 106, 132], ['SS', 134, 108], ['CO', 178, 92], ['1B', 214, 132], ['LF', 90, 48], ['CF', 214, 40]], r: [[196, 190]], b: [[160, 164, 160, 184], [204, 50, 186, 80]] } },
+    safe: BAT + ' ' + MASK + ' A block is 20 pitches. Count them and add them to that pitcher\'s day.', why: 'Twelve kids and six blocks comes out even. Everybody hits twice and half the team gets to pitch.' },
 
   { id: 'lv-three-on-three', ran: 1, name: 'Three on Three', cat: 'team', band: [2, 6], min: 15, n: 6, how: 'S', slot: 'small-sided',
     goal: 'Tiny teams, so every ball is yours.',
@@ -855,8 +817,7 @@
     win: 'First team to win three innings.',
     lv: { b: 'Hit off a tee.', i: 'Hit a soft toss from the coach.', a: 'One swing. Make it count.' },
     cue: 'Everybody moves.', miss: 'Arguing about the pretend runner.', fix: 'It moves up the same number of bases as the hitter. Say it once before you start.',
-    safe: BAT + ' Two games stay back to back, hitting away from each other.', why: 'With three fielders there is nobody else to get it.',
-    dg: { f: 'inf', c: [[160, 122]], s: [[182, 140, 1]], p: [['H', 142, 188], ['', 116, 82], ['', 180, 60], ['1B', 240, 96]], r: [[52, 160], [52, 188]], b: [[158, 176, 124, 96, -4]] } },
+    safe: BAT + ' Two games stay back to back, hitting away from each other.', why: 'With three fielders there is nobody else to get it.' },
 
   { id: 'lv-quick-races', ran: 1, name: 'Three Quick Races', cat: 'throwing', band: [0, 3], min: 10, n: 4, how: 'G2', slot: 'warmup',
     goal: 'Get them moving and laughing before the first drill.',
@@ -865,8 +826,7 @@
     win: 'Two points for winning a race, one for finishing it.',
     lv: { b: 'Run it without the pillowcase, and use the near bucket.', i: 'All three races as written.', a: 'Only the middle and far buckets count.' },
     cue: 'Go, go, go!', miss: 'One long line of kids waiting.', fix: 'Make another team. Three in a line is the most you want.',
-    safe: 'Grass only. Nobody walks to the buckets until throwing time is over.', why: 'Kids who arrive to a game arrive early next time.',
-    dg: { f: 'open', p: [['', 30, 60], ['', 56, 60], ['', 30, 150], ['', 56, 150]], u: [[150, 105], [210, 105], [270, 105]], m: [[72, 60, 150, 44, -8], [72, 150, 150, 168, 8]], n: [[150, 132, '1'], [210, 132, '2'], [270, 132, '3']] } },
+    safe: 'Grass only. Nobody walks to the buckets until throwing time is over.', why: 'Kids who arrive to a game arrive early next time.' },
 
   { id: 'lv-cup-ball', ran: 1, name: 'Cup Ball', cat: 'hitting', band: [1, 4], min: 8, n: 3, how: 'T3', slot: 'variable',
     goal: 'Hit the ball at something, on purpose.',
@@ -885,8 +845,7 @@
     win: 'Whatever the kids decide before the first pitch.',
     lv: { b: 'Give them two rules to start: three outs, and tag the runner.', i: 'They make every rule. You only keep it safe.', a: 'Change one rule every inning, and the losing team picks it.' },
     cue: 'You two work it out.', miss: 'A coach stepping in after ten seconds.', fix: 'Count to thirty first. They nearly always settle it.',
-    safe: 'Plastic bat and tennis balls. Waiting hitters stand behind a cone.', why: 'Pickup games taught kids to run their own game. This gives them a little of that back.',
-    dg: { f: 'open', d: [[60, 150], [256, 74]], p: [['H', 88, 136], ['P', 150, 112], ['', 210, 46], ['', 206, 144], ['', 278, 112]], b: [[138, 118, 102, 132]], m: [[78, 160, 246, 96, 26]] } },
+    safe: 'Plastic bat and tennis balls. Waiting hitters stand behind a cone.', why: 'Pickup games taught kids to run their own game. This gives them a little of that back.' },
 
   { id: 'lv-horn-race', ran: 1, name: 'Around the Horn Race', cat: 'throwing', band: [2, 6], min: 8, n: 8, how: 'G2', slot: 'variable',
     goal: 'Move the ball around the bases and beat your own time.',
@@ -905,8 +864,7 @@
     win: 'Three catches in a row makes you king. The king moves back five steps and keeps going.',
     lv: { b: 'Tennis balls, tossed high and easy.', i: 'Real fly balls, right at them.', a: 'Make them run for it, a few steps to either side or back.' },
     cue: 'Get there, then catch.', miss: 'The same few kids stay up front.', fix: 'After three catches everyone rotates, king or not.',
-    safe: 'One ball in the air at a time, and call a name before every one.', why: 'A catch buys another catch, so they want the next one.',
-    dg: { f: 'open', c: [[40, 105]], p: [['1', 210, 50], ['1', 210, 105], ['1', 210, 160], ['2', 276, 50], ['2', 276, 105], ['2', 276, 160]], b: [[56, 98, 196, 52, -34]] } },
+    safe: 'One ball in the air at a time, and call a name before every one.', why: 'A catch buys another catch, so they want the next one.' },
 
   { id: 'lv-down-and-back', ran: 1, name: 'Down and Back', cat: 'fielding', band: [2, 6], min: 8, n: 6, how: 'G2', slot: 'variable',
     goal: 'Field it, throw it, then sprint.',
@@ -945,8 +903,7 @@
     win: 'An out is a point for the field. A ball through the infield is a point for the hitters.',
     lv: { b: 'Hit off a tee or a slow toss.', i: 'Hit a toss at normal speed.', a: 'The coach gives a job first, like "Move the runner over."' },
     cue: 'Outs? Where\'s the play?', miss: 'Fielders standing around during batting practice.', fix: 'No pitch until you hear them talk.',
-    safe: BAT + ' Stay behind the screen after every toss.', why: 'It turns the slowest part of practice into defense for everyone else.',
-    dg: { f: 'dia', c: [[160, 146]], s: [[176, 160, 1]], p: [['H', 144, 194], ['3B', 108, 132], ['SS', 134, 106], ['2B', 186, 106], ['1B', 212, 132], ['LF', 84, 50], ['CF', 160, 30], ['RF', 236, 50]], b: [[160, 160, 160, 184], [158, 186, 124, 116, -6], [146, 104, 200, 128, -6]] } },
+    safe: BAT + ' Stay behind the screen after every toss.', why: 'It turns the slowest part of practice into defense for everyone else.' },
 
   { id: 'lv-dirt-ball-duel', ran: 1, name: 'Dirt Ball Duel', cat: 'catching', band: [3, 6], min: 8, n: 3, how: 'X8', slot: 'variable',
     goal: 'Catcher against the runner on third.',
@@ -977,8 +934,7 @@
     win: 'Five answers the whole team agrees on.',
     lv: { b: 'Everyone points to the spot.', i: 'One player answers. The rest say thumbs up or down.', a: 'A player asks the questions, and adds a sixth.' },
     cue: 'What would you do?', miss: 'The coach answers after two seconds.', fix: 'Count to five in your head, then ask somebody else.',
-    safe: 'Sit in the shade, off the field.', why: 'You find out what they really know while they catch their breath.',
-    dg: { f: 'dia', r: [[190, 126], [112, 150]], p: [['LF', 84, 50], ['CF', 160, 30], ['RF', 236, 50], ['SS', 134, 106], ['2B', 178, 88], ['C', 160, 197]], n: [[116, 84, '?'], [204, 78, '?']] } }
+    safe: 'Sit in the shade, off the field.', why: 'You find out what they really know while they catch their breath.' }
   ];
   /* ── Join the one library ──────────────────────────────────────── */
   var B = DrillKit.BANDS;
