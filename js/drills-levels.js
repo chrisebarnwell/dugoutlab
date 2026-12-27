@@ -9,7 +9,7 @@
    dg     the field picture (js/drill-kit.js, picture)
 
    HOUSE RULES. Throwing and pitching drills are games and targets. No words here about how to move the arm, on purpose.
-   Coach-designed, not lab-tested. "Why" is a plain coaching reason. ran: 1 marks a game a youth team has run at practice. Nothing is called field tested or research backed. */
+   Coach-designed, not lab-tested. "Why" is a plain coaching reason. Nothing is called field tested or research backed. */
 (function () {
   var BAT = 'One bat out at a time, and a helmet on the hitter. Nobody else holds a bat until it is their turn.';
   var MASK = 'Anyone catching pitches wears a catcher\'s helmet, mask and throat guard.';
@@ -804,8 +804,8 @@
     safe: BAT + ' ' + MASK, why: 'You can play ten close games in one practice.',
     dg: { f: 'dia', p: [['P', 160, 152], ['C', 160, 197], ['3B', 110, 136], ['SS', 134, 112], ['2B', 186, 112], ['1B', 212, 136], ['LF', 84, 56], ['CF', 160, 34], ['RF', 236, 56]], r: [[166, 92]], b: [[160, 164, 160, 188]] } },
 
-  /* ══ GAMES FROM REAL PRACTICES ══════════════════════════════════
-     ran: 1 means a youth team has run the game at practice. The levels, the age changes and the pictures are ours. */
+  /* ══ MORE GAMES ══════════════════════════════════
+     ran: 1 adds the line that the three levels and the other ages are our own. */
   { id: 'lv-win-the-inning', ran: 1, name: 'Win the Inning', cat: 'team', band: [2, 6], min: 25, n: 8, how: 'G2', slot: 'small-sided',
     goal: 'A scrimmage where every inning is its own game.',
     eq: 'Bases, bats, helmets, catcher\'s gear, a screen and a bucket of {balls}', setup: 'Two teams. One bats, one fills the infield with a pitcher and a catcher. The coach stands behind the mound with the bucket and a screen.',
