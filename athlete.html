@@ -425,10 +425,11 @@
 <script src="js/athlete-parse.js?v=20261227p"></script>
 <script src="js/athlete-demos.js?v=20261227p"></script>
 <script src="js/athlete-howto.js?v=20261227p"></script>
+<script src="js/tank.js?v=20261227p"></script>
 <script>
 (function () {
   'use strict';
-  var R = window.DL_RULES, P = window.DL_PARSE;
+  var R = window.DL_RULES, P = window.DL_PARSE, T = window.DL_TANK;
   var KEY = 'dl_athlete_v1', ACCT_KEYS = ['dl_pitch', 'dl_game2'];
   var M = document.getElementById('main');
   function $(id) { return document.getElementById(id); }
@@ -555,7 +556,7 @@
       ok: function (p) { var w = p.workload; if (w.practices == null || w.games == null || w.otherSport == null || w.throws == null) return 'Answer all four'; } },
     { t: 'Time', r: function (p) { return q('Days a week', opts('days', R.OPTIONS.days, p.days), 'Pick the number you will actually do. Two real days beat four imaginary ones.') + q('Minutes a session', opts('minutes', R.OPTIONS.minutes, p.minutes)); },
       ok: function (p) { if (!p.days) return 'Pick days'; if (!p.minutes) return 'Pick minutes'; } },
-    { t: 'Gear', r: function (p) { return q('What do you actually have?', opts('gear', R.GEAR.map(function (x) { var lk = !R.gearAllowed(p, x.id); return [x.id, x.label + (lk ? ' (locked)' : ''), lk]; }), p.gear, true), 'Tap all that apply, or none. Bodyweight, a step and a wall work. Light dumbbells unlock at 13+ with no growth spurt. No barbell in this plan on purpose.'); } },
+    { t: 'Gear', r: function (p) { p.gear = p.gear.filter(function (g) { return g !== 'waterbag'; }).concat(T.planHas(p) ? ['waterbag'] : []); return q('What do you actually have?', opts('gear', R.GEAR.map(function (x) { var lk = !R.gearAllowed(p, x.id); return [x.id, x.label + (lk ? ' (locked)' : ''), lk]; }), p.gear, true), 'Tap all that apply, or none. Bodyweight, a step and a wall work. Light dumbbells unlock at 13+ with no growth spurt. No barbell in this plan on purpose. Own Tidal Tanks? Check them and every session gets a tank block. Leave them off and none of it shows.'); }, read: function (p) { T.setOn(p.gear.indexOf('waterbag') >= 0); } },
     { t: 'Right now', r: function (p) { return q('Anything sore or bothering them?', opts('discomfort', R.OPTIONS.discomfort, p.discomfort), 'Reported, not diagnosed. The plan holds that part until it clears.') + q('Who runs the sessions?', opts('who', R.OPTIONS.who, p.who)); },
       ok: function (p) { if (!p.discomfort) return 'Pick one'; if (!p.who) return 'Pick one'; } }
   ];
@@ -673,7 +674,7 @@
         '<p class="sub" style="margin-top:14px">Six quick tests, about 10 minutes. ' + esc(a.profile.nickname) + ' only competes with ' + esc(a.profile.nickname) + '. Then Session ' + s.tag + ' is next.</p>' +
         '<button type="button" class="btn btn-primary btn-full" id="t-test">Start test day' + ICON.arrow + '</button><button type="button" class="link" id="t-tskip" style="color:var(--ink-faint)">Skip tests this block</button></div>' : '') +
       '<div class="hero' + (testDue(a) ? ' hidden' : '') + '"><div class="row"><div class="tag tag-gold">' + (a.live ? 'In progress' : 'Today\'s session') + '</div><div class="count">' + pad2(blockDone(a)) + '<small> / ' + pad2(plan.days * 4) + '</small></div></div>' +
-      '<div class="eb">' + esc(s.blocks.map(function (b) { return b.key === 'warm' ? 'Prep' : b.key === 'move' ? 'Power' : b.key === 'strength' ? 'Strength' : 'Compete'; }).join(' · ')) + '</div>' +
+      '<div class="eb">' + esc(s.blocks.map(function (b) { return b.key === 'warm' ? 'Prep' : b.key === 'move' ? 'Power' : b.key === 'strength' ? 'Strength' : b.key === 'tank' ? 'Tidal Tank' : 'Compete'; }).join(' · ')) + '</div>' +
       '<div class="big">Session ' + s.tag + '</div><div class="ses">' + esc(plan.week.name) + '.</div>' +
       '<p class="sub" style="margin-top:14px">' + esc(plan.week.note) + '</p>' +
       '<div class="meta"><span>' + ICON.clock + s.minutes + ' min</span><span>' + ICON.moves + moves + ' moves</span><span>' + ICON.mark + esc(plan.stage.name) + '</span></div>' +
@@ -722,6 +723,9 @@
     var t = String(d).match(/^(\d+)(?:-(\d+))? trips/); if (t) return { sets: +t[1], target: null, unit: 'trip', each: false, label: '1 trip' };
     return { sets: 1, target: null, unit: 'done', each: false, label: d };
   }
+  /* Tidal Tanks: the fill comes from js/tank.js and stays on this phone, never in the athlete record */
+  function fillLine(a, it) { return it.tank ? '<div class="ex-d">' + esc(T.fillText(a.localId, it.id)) + '</div>' : ''; }
+  function tankLink(a, b) { return b.key === 'tank' ? '<a class="btn btn-secondary btn-sm btn-full noprint" style="margin:4px 0 10px" href="tank.html#p=' + encodeURIComponent(a.localId) + '">' + (T.player(a.localId) && T.player(a.localId).lb ? 'Tank fills and moving up' : 'Set the tank fills') + '</a>' : ''; }
   function keyOf(b, it) { return b.key + ':' + it.id; }
   function lastFor(a, k) { for (var i = a.entries.length - 1; i >= 0; i--) { var e = a.entries[i]; if (e.kind === 'session' && e.data.sets && e.data.sets[k] && e.data.sets[k].some(function (r) { return r.done; })) return { date: e.date, sets: e.data.sets[k] }; } return null; }
   function startLive(a, plan) {
@@ -733,18 +737,20 @@
     }); });
     a.live = { idx: idx, started: Date.now(), version: a.state.version, sets: sets }; save();
   }
+  /* tanks switched on or off in the middle of a session: new moves get empty sets */
+  function freshRows(d) { var o = []; for (var i = 0; i < d.sets; i++) o.push({ v: d.unit === 'reps' || d.unit === 'sec' ? d.target : null, done: false }); return o; }
   function viewTrain(a) {
     var plan = planOf(a);
     if (!a.live || a.live.version !== a.state.version || !plan.sessions[a.live.idx]) { a.live = null; return trainPreview(a, plan); }
     var s = plan.sessions[a.live.idx], n = 0, html = '<div class="row"><span class="eb acc">Session ' + s.tag + ' &middot; ' + s.minutes + ' min</span><button type="button" class="btn btn-secondary btn-sm" id="tr-quit">Pause</button></div><div class="h1">' + esc(s.name) + '</div>';
     s.blocks.forEach(function (b, bi) {
-      html += '<div class="blk-h"><b>' + esc(b.name) + '</b><span></span><em>' + b.minutes + ' min</em></div><div class="stack">';
+      html += '<div class="blk-h"><b>' + esc(b.name) + '</b><span></span><em>' + b.minutes + ' min</em></div>' + tankLink(a, b) + '<div class="stack">';
       b.items.forEach(function (it, ii) {
         var rs = restFor(it, b, plan.stage.key);
-        n++; var code = b.name.charAt(0) + (ii + 1), k = keyOf(b, it), d = parseDose(it.dose), rows = a.live.sets[k] || [], l = lastFor(a, k), all = rows.length && rows.every(function (r) { return r.done; });
+        n++; var code = b.name.charAt(0) + (ii + 1), k = keyOf(b, it), d = parseDose(it.dose), rows = a.live.sets[k] || (a.live.sets[k] = freshRows(d)), l = lastFor(a, k), all = rows.length && rows.every(function (r) { return r.done; });
         var lastTxt = l ? 'Last time (' + nice(l.date) + '): ' + l.sets.filter(function (r) { return r.done; }).map(function (r) { return r.v != null ? r.v : 'done'; }).join(', ') + (d.unit === 'sec' ? ' sec' : d.unit === 'reps' ? ' reps' : '') + '.' : 'First time on this one.';
         html += '<div class="ex' + (all ? ' complete' : '') + '" data-k="' + esc(k) + '" data-unit="' + d.unit + '" data-label="' + esc(d.label || '') + '" data-rest="' + rs + '" data-dose="' + esc(it.dose) + '" data-n="' + esc(it.name) + '" data-block="' + b.key + '">' +
-          '<div class="ex-h"><div class="num">' + code + '</div><div><div class="eb">' + esc(b.key === 'warm' ? 'Prep' : b.key === 'move' ? 'Power' : b.key === 'strength' ? 'Strength' : 'Compete') + ' &middot; ' + esc(gearOf(it)) + '</div><div class="ex-n">' + esc(it.name) + '</div><div class="ex-d">' + esc(it.dose) + (rs ? ' &middot; ' + rs + 's rest' : '') + '</div>' + (l && (d.unit === 'reps' || d.unit === 'sec') ? '<div class="lastln">' + esc(lastTxt.replace('Last time ', 'Last ')) + '</div>' : '') + '</div><button type="button" class="howq" data-how="' + esc(it.id) + '" data-hn="' + esc(it.name) + '" data-hc="' + esc(it.cue || '') + '" data-hd="' + esc(it.dose) + '" aria-label="How to do ' + esc(it.name) + '">' + HOWBTN + '</button><span class="ex-p">' + prog(rows) + '</span></div><div class="ex-b">' +
+          '<div class="ex-h"><div class="num">' + code + '</div><div><div class="eb">' + esc(b.key === 'warm' ? 'Prep' : b.key === 'move' ? 'Power' : b.key === 'strength' ? 'Strength' : b.key === 'tank' ? 'Tidal Tank' : 'Compete') + ' &middot; ' + esc(gearOf(it)) + '</div><div class="ex-n">' + esc(it.name) + '</div><div class="ex-d">' + esc(it.dose) + (rs ? ' &middot; ' + rs + 's rest' : '') + '</div>' + fillLine(a, it) + (l && (d.unit === 'reps' || d.unit === 'sec') ? '<div class="lastln">' + esc(lastTxt.replace('Last time ', 'Last ')) + '</div>' : '') + '</div><button type="button" class="howq" data-how="' + esc(it.id) + '" data-hn="' + esc(it.name) + '" data-hc="' + esc(it.cue || '') + '" data-hd="' + esc(it.dose) + '" aria-label="How to do ' + esc(it.name) + '">' + HOWBTN + '</button><span class="ex-p">' + prog(rows) + '</span></div><div class="ex-b">' +
           (it.cue ? '<p class="ex-cue">' + esc(it.cue) + '</p>' : '') +
           '<button type="button" class="btn btn-secondary btn-sm" data-how="' + esc(it.id) + '" data-hn="' + esc(it.name) + '" data-hc="' + esc(it.cue || '') + '" data-hd="' + esc(it.dose) + '">' + HOWBTN + 'How to do it</button>' +
           
@@ -785,7 +791,7 @@
     for (j = 0; j < all.length; j++) if (!all[j].classList.contains('complete')) return all[j];
     return null;
   }
-  function gearOf(it) { var n = it.name.toLowerCase(); return /water bag/.test(n) ? 'Water bag' : /medicine/.test(n) ? 'Med ball' : /band/.test(n) ? 'Band' : /dumbbell/.test(n) ? 'Light dumbbell' : /box|step/.test(n) ? 'Step' : /bar\b/.test(n) ? 'Bar' : /rope/.test(n) ? 'Rope' : 'Bodyweight'; }
+  function gearOf(it) { if (it.tank) return it.tankName; var n = it.name.toLowerCase(); return /water bag/.test(n) ? 'Water bag' : /medicine/.test(n) ? 'Med ball' : /band/.test(n) ? 'Band' : /dumbbell/.test(n) ? 'Light dumbbell' : /box|step/.test(n) ? 'Step' : /bar\b/.test(n) ? 'Bar' : /rope/.test(n) ? 'Rope' : 'Bodyweight'; }
   function setRow(d, r, i) {
     var go = (d.unit === 'sec' || /^\d+ min/.test(d.label || '')) && !r.done ? '<button type="button" class="go" data-go="' + i + '" aria-label="Start the clock">' + TIMER_I + '</button>' : '';
     var field = d.unit === 'reps' || d.unit === 'sec' ? go + '<input type="number" inputmode="numeric" min="0" max="300" value="' + (r.v == null ? '' : r.v) + '" data-i="' + i + '">' : go + '<div class="txt">' + esc(d.unit === 'trip' ? 'Trip ' + (i + 1) : d.label) + '</div>';
@@ -813,7 +819,7 @@
           save(); redraw();
           var fin = rows.every(function (x) { return x.done; });
           if (r.done && !fin && rest) startRest(rest, 'REST &middot; SET ' + (rows.filter(function (x) { return x.done; }).length + 1) + ' NEXT');
-          if (r.done && fin) { var nc = nextOpen(card), bk = card.getAttribute('data-block'); if (nc && (bk === 'move' || bk === 'strength')) startRest(NEXT_MOVE, 'NEXT &middot; ' + esc(nc.getAttribute('data-n') || '')); }
+          if (r.done && fin) { var nc = nextOpen(card), bk = card.getAttribute('data-block'); if (nc && (bk === 'move' || bk === 'strength' || bk === 'tank')) startRest(NEXT_MOVE, 'NEXT &middot; ' + esc(nc.getAttribute('data-n') || '')); }
           if (r.done && rows.every(function (x) { return x.done; })) setTimeout(function () { card.classList.remove('open'); var nx = nextOpen(card); if (nx) openCard(nx, true); save(); }, 450);
         }); });
       }
@@ -827,7 +833,7 @@
   function trainPreview(a, plan) {
     var s = plan.sessions[a.queue.next % plan.sessions.length], n = 0;
     M.innerHTML = '<div class="eb acc">Up next &middot; ' + s.minutes + ' min</div><div class="h1">Session ' + s.tag + '</div><p class="sub">' + esc(s.name) + '. ' + esc(plan.week.note) + '</p>' +
-      s.blocks.map(function (b) { return '<div class="blk-h"><b>' + esc(b.name) + '</b><span></span><em>' + b.minutes + ' min</em></div>' + b.items.map(function (it, ii) { n++; return '<div class="ex"><div class="ex-h"><div class="num">' + b.name.charAt(0) + (ii + 1) + '</div><div><div class="ex-n">' + esc(it.name) + '</div><div class="ex-d">' + esc(it.dose) + '</div></div><button type="button" class="howq" data-how="' + esc(it.id) + '" data-hn="' + esc(it.name) + '" data-hc="' + esc(it.cue || '') + '" data-hd="' + esc(it.dose) + '" aria-label="How to do ' + esc(it.name) + '">' + HOWBTN + '</button></div></div>'; }).join(''); }).join('') +
+      s.blocks.map(function (b) { return '<div class="blk-h"><b>' + esc(b.name) + '</b><span></span><em>' + b.minutes + ' min</em></div>' + tankLink(a, b) + b.items.map(function (it, ii) { n++; return '<div class="ex"><div class="ex-h"><div class="num">' + b.name.charAt(0) + (ii + 1) + '</div><div><div class="ex-n">' + esc(it.name) + '</div><div class="ex-d">' + esc(it.dose) + '</div>' + fillLine(a, it) + '</div><button type="button" class="howq" data-how="' + esc(it.id) + '" data-hn="' + esc(it.name) + '" data-hc="' + esc(it.cue || '') + '" data-hd="' + esc(it.dose) + '" aria-label="How to do ' + esc(it.name) + '">' + HOWBTN + '</button></div></div>'; }).join(''); }).join('') +
       '<button type="button" class="btn btn-primary btn-full" id="tr-start">Start session ' + s.tag + ICON.arrow + '</button>' +
       '<button type="button" class="btn btn-secondary btn-full" id="tr-skip" style="margin-top:10px">Skip this one</button>' + foot();
     mountFigs(); wireHow();
@@ -970,7 +976,7 @@
     while ((c[m] || 0) >= need) { n++; m = P.addDays(m, -7); }
     return n;
   }
-  function moveName(k) { var id = k.split(':').slice(1).join(':'); var m = (R.LIB || []).filter(function (x) { return x.id === id; })[0]; return m ? m.name : id; }
+  function moveName(k) { var id = k.split(':').slice(1).join(':'); var m = (R.LIB || []).concat(T.LIB).filter(function (x) { return x.id === id; })[0]; return m ? m.name : id; }
   function moveHist(a, k) {
     var o = []; doneSess(a).forEach(function (e) {
       var rows = e.data.sets && e.data.sets[k]; if (!rows) return;
@@ -1021,7 +1027,7 @@
   function moveDrill(a, k) {
     var plan = planOf(a), h = moveHist(a, k), u = unitOf(plan, k), vals = h.filter(function (x) { return x.best != null; }).map(function (x) { return x.best; });
     var best = vals.length ? Math.max.apply(null, vals) : null, first = vals[0], last = vals[vals.length - 1];
-    var m = (R.LIB || []).filter(function (x) { return x.id === k.split(':').slice(1).join(':'); })[0];
+    var m = (R.LIB || []).concat(T.LIB).filter(function (x) { return x.id === k.split(':').slice(1).join(':'); })[0];
     openSheet(sheetHead('Move', esc(moveName(k))) +
       (m && m.cue ? '<p class="cue">' + esc(m.cue) + '</p>' : '') +
       '<div class="kpis k3"><div><b>' + (best != null ? best : h.length) + '</b><i>' + (best != null ? 'best ' + u : 'times done') + '</i></div><div><b>' + h.length + '</b><i>sessions</i></div><div><b>' + (vals.length > 1 ? (last - first > 0 ? '+' : '') + (last - first) : '-') + '</b><i>since first</i></div></div>' +

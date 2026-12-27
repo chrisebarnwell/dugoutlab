@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tidal Tank Training | DugoutLab</title>
+<meta name="description" content="Own Tidal Tanks? Get a starting fill for the big ball, small ball and cylinder, hitting and strength moves by age, and a simple way to move up.">
+<!-- dl:head -->
+<link rel="canonical" href="https://dugoutlab.com/tank">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DugoutLab">
+<meta property="og:title" content="Tidal Tank Training">
+<meta property="og:description" content="Own Tidal Tanks? Get a starting fill for the big ball, small ball and cylinder, hitting and strength moves by age, and a simple way to move up.">
+<meta property="og:url" content="https://dugoutlab.com/tank">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227p">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227p" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227p">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227p" sizes="32x32" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227p">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227p">
+<style>
+  .tt { max-width: var(--dl-width-tool); margin: 0 auto; padding: 1.5rem var(--dl-gutter) 4rem; }
+  .tt h1 { font-size: var(--dl-size-title); margin: .25rem 0 .5rem; }
+  .tt h2 { font-size: var(--dl-size-section); margin: 2.25rem 0 .4rem; }
+  .tt-sub { color: var(--ink-soft); max-width: 56ch; }
+  .tt .card { margin-top: 12px; }
+  .tt-f { margin-top: 16px; }
+  .tt-f:first-child { margin-top: 0; }
+  .tt-l { display: block; font-weight: 600; margin-bottom: 8px; }
+  .tt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tt-two .in, .tt-row .in { width: 100%; padding: 10px 14px; }
+  .tt-hint { font-size: var(--dl-size-small); color: var(--ink-soft); margin-top: 6px; }
+  .tt-err { color: var(--danger); font-size: var(--dl-size-small); font-weight: 600; margin-top: 6px; }
+  .tt-own { display: grid; gap: 4px; }
+  .tt-own select { width: 100%; padding: 8px 12px; margin: 0 0 8px; }
+  .fill { display: grid; grid-template-columns: 112px 1fr; gap: 4px 16px; align-items: center; }
+  .fill svg.tk { width: 112px; height: 96px; display: block; }
+  .fill .nm { font: var(--dl-w-card) var(--dl-size-tool)/1.2 var(--dl-head); }
+  .fill .jb { font-size: var(--dl-size-small); color: var(--ink-soft); }
+  .fill .lb { font: var(--dl-w-head) 2.25rem/1.1 var(--dl-head); letter-spacing: -.02em; }
+  .fill .wt { font-size: var(--dl-size-small); color: var(--ink-soft); }
+  .fill > .full { grid-column: 1 / -1; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 4px; }
+  .steps i { display: block; padding-top: 8px; border-top: 5px solid var(--rule); font-size: 13px; line-height: 1.35; color: var(--ink-soft); }
+  .steps i.got { border-top-color: var(--fill); color: var(--ink); }
+  .steps b { display: block; font-size: 1rem; }
+  .tt-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .tt-btns .btn { padding-inline: 10px; }
+  .mv { border-top: 1px solid var(--rule); }
+  .mv summary { padding: 12px 0; align-items: center; }
+  .mv summary > span { flex: 1; min-width: 0; }
+  .mv summary small { display: block; font: 400 var(--dl-size-small)/1.4 var(--dl-body); color: var(--ink-soft); margin-top: 2px; }
+  .mv .in2 { padding: 0 0 16px; }
+  .mv dl { display: grid; gap: 10px; }
+  .mv dt { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+  .mv .cue { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--dl-r-input); background: var(--cue-bg); color: var(--cue-ink); font-weight: 600; }
+  .lib-h { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0 4px; font-weight: 600; }
+  .lib-h em { color: var(--ink-soft); font-weight: 400; }
+  #f-cat { margin-top: 10px; }
+  .tt-tbl { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: var(--dl-size-small); }
+  .tt-tbl th, .tt-tbl td { text-align: left; padding: 10px 6px 10px 0; border-bottom: 1px solid var(--rule); }
+  @media (max-width: 359px) { .tt-tbl { font-size: 14px; } }
+  .tt-list { padding-left: 20px; display: grid; gap: 8px; margin-top: 10px; }
+</style>
+</head>
+<body class="paper">
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="game-day.html">Game Day</a></li>
+    <li><a href="training.html">Train</a></li>
+    <li><a href="articles.html">Learn</a></li>
+    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="practice.html">Practice</a>
+  <a href="game-day.html">Game Day</a>
+  <a href="training.html">Train</a>
+  <a href="articles.html">Learn</a>
+  <a href="parents.html">Parents</a>
+  <a href="tools.html" class="mm-small">All tools</a>
+  <a href="ages.html" class="mm-small">By age</a>
+  <a href="about.html" class="mm-small">About</a>
+</div>
+
+<main class="tt">
+  <p class="breadcrumb"><a href="training.html">&larr; Train</a></p>
+  <h1>Tidal Tank training</h1>
+  <p class="tt-sub">Water moves late, so the player has to stop it. Use the tanks to train strong turns, balance and a hard stop.</p>
+  <div class="card"><label class="tank-sw"><input type="checkbox" data-tank-switch><span><b>I have Tidal Tanks</b><small id="sw-t">Check it to see the fills and the moves. Leave it off and none of it shows in Train.</small></span></label></div>
+
+  <div data-tank-only hidden>
+    <h2>Set up the player</h2>
+    <div class="card" id="setup"></div>
+
+    <h2 id="fills-h">Fill each tank</h2>
+    <p class="tt-sub" id="fills-s"></p>
+    <div id="fills"></div>
+
+    <h2>Today's tank work</h2>
+    <p class="tt-sub">Two or three days a week, with a day off in between. An adult watches.</p>
+    <div class="card"><div class="ml-f tt-row" id="focus" style="margin-top:0"></div><div id="today" style="margin-top:14px"></div>
+      <a class="btn btn-primary btn-full" id="go" style="margin-top:16px" href="moves.html">Start with the timer <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
+      <button type="button" class="btn btn-secondary btn-full" id="mix" style="margin-top:8px">Swap the moves</button></div>
+
+    <h2>Every tank move</h2>
+    <p class="tt-sub" id="lib-s"></p>
+    <div class="ml-f tt-row" id="f-cat"></div>
+    <label class="tank-sw" style="margin-top:8px"><input type="checkbox" id="f-all"><span><b>Show every age</b><small>Ages are where we would start a move. They are our call, not a rule.</small></span></label>
+    <div id="lib"></div>
+
+    <h2>How to move up</h2>
+    <div class="card">
+      <ol class="tt-list">
+        <li><b>Test the fill.</b> Do the test move for each tank: front squat for the cylinder, standing turn for the big ball, press-out for the small ball.</li>
+        <li><b>10 to 15 good reps is right.</b> Good means the water stays quiet and the last rep looks like the first.</li>
+        <li><b>15 felt easy? Add 5 to 10 percent.</b> Tap the button on that tank and it does the math.</li>
+        <li><b>Could not reach 10? Pour a little out.</b></li>
+        <li><b>There is no top number.</b> Keep adding this way until the tank is as full as its maker allows.</li>
+      </ol>
+      <p style="margin-top:18px;font-weight:600">Percent of current weight at each level</p>
+      <table class="tt-tbl" style="margin-top:4px"><caption class="sr-only">Percent of current weight at each level</caption><thead><tr><th>Tank</th><th>Start</th><th>Build</th><th>Strong</th><th>Advanced</th></tr></thead><tbody id="pct"></tbody></table>
+    </div>
+
+    <h2>What is research and what is ours</h2>
+    <div class="card">
+      <p class="card-eyebrow">Research</p>
+      <ul class="tt-list">
+        <li>Start light: 1 or 2 sets of 10 to 15 reps, then add 5 to 10 percent as strength improves, with a qualified adult watching. <a href="https://dxpprod.nsca.com/globalassets/about/position-statements/position_stand_youth_resistance_training---2009.pdf" target="_blank" rel="noopener">NSCA position statement, 2009</a></li>
+        <li>In 43 children ages 5 to 12, one set of 13 to 15 reps built strength at least as well as 6 to 8 heavier reps. <a href="https://read.qxmd.com/read/10390291/the-effects-of-different-resistance-training-protocols-on-muscular-strength-and-endurance-development-in-children" target="_blank" rel="noopener">Faigenbaum, 1999</a></li>
+        <li>A review that pooled studies of unstable training found none in children, and little extra benefit for teens over the same work on stable ground. So the tanks add to regular strength work. They do not replace it. <a href="https://link.springer.com/article/10.1007/s40279-015-0384-x" target="_blank" rel="noopener">Behm, 2015</a></li>
+        <li>Softball players around age 10 used 4 and 6 lb medicine balls for 8 weeks. Bat speed rose, but not clearly more than in the group without the balls. <a href="https://digitalcommons.wku.edu/ijes/vol11/iss4/2" target="_blank" rel="noopener">Kobak, 2018</a></li>
+      </ul>
+      <p class="card-eyebrow" style="margin-top:18px">Ours</p>
+      <ul class="tt-list">
+        <li>Every percent on this page. We found no study that sets one for water tanks, so treat it as a first guess and let the reps correct it.</li>
+        <li>The big ball starts near what that softball study used, about 5 to 7 percent of the group's average weight.</li>
+        <li>The ages on the moves, the seconds and the number of trips.</li>
+      </ul>
+    </div>
+
+    <h2>Look after the tanks</h2>
+    <div class="card"><ul class="tt-list">
+      <li>Hold on to them. No throws, no slams, and nobody sits, kneels or leans on one. They can burst.</li>
+      <li>Weigh the filled tank on a scale the first time. The tank itself adds a little to the water.</li>
+      <li>Use grass, turf or a mat, close the valve tight, and wipe up any leak before the next set.</li>
+      <li>Stop any move that hurts.</li>
+    </ul></div>
+    <p class="tt-hint" style="margin-top:16px">Tidal Tank is a brand name that belongs to its maker. Any water-filled trainer of the same shape works; go by its own fill limit. Educational, not medical advice.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Dugout<span>Lab</span></div>
+      <p>For the coach trying to get it right. No bad practices. Only experiments. Free tools and honest, evidence-checked coaching for volunteer coaches and parents.</p>
+      <div class="theme-switch" role="group" aria-label="Page style">
+        <span>Page style</span>
+        <button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="practice.html">Practice in a Pinch</a></li>
+        <li><a href="games.html">Games Library</a></li>
+        <li><a href="framework.html">Practice Framework</a></li>
+        <li><a href="progression.html">Season Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Game Day</h4>
+      <ul>
+        <li><a href="lineup.html">Lineup Builder</a></li>
+        <li><a href="pods.html">Pod Rotation</a></li>
+        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
+        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Train and Learn</h4>
+      <ul>
+        <li><a href="training.html">Train</a></li>
+        <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="parents.html">For parents</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>DugoutLab</h4>
+      <ul>
+        <li><a href="tools.html">All tools</a></li>
+        <li><a href="ages.html">By age</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 DugoutLab. Built for volunteer coaches.</span>
+    <span>Your job is to make them want to come back tomorrow.</span>
+  </div>
+</footer>
+
+<script src="js/site.js?v=20261227p"></script>
+<script src="js/athlete-rules.js?v=20261227p"></script>
+<script src="js/athlete-howto.js?v=20261227p"></script>
+<script src="js/tank.js?v=20261227p"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.DL_TANK, F = { cat: 'hit', all: false }, focus = 'hit', rot = 0, msg = {}, ownOpen = null;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function each(l, f) { Array.prototype.forEach.call(l, f); }
+
+  /* ---------- players: from the Athlete Plan on this phone, or added here ---------- */
+  function planKids() { try { var a = (JSON.parse(localStorage.getItem('dl_athlete_v1') || 'null') || {}).athletes || {}; return Object.keys(a).map(function (k) { return { id: k, name: a[k].profile.nickname, age: a[k].profile.age, exp: a[k].profile.exp }; }); } catch (e) { return []; } }
+  function sync() {
+    var s = T.load(), n;
+    planKids().forEach(function (k) { var p = s.players[k.id] || (s.players[k.id] = { level: k.exp === 'exp' ? 1 : 0 }); p.name = k.name; p.age = k.age; });
+    n = Object.keys(s.players);
+    if (!n.length) { s.players.p1 = { name: 'Player 1', age: 10, level: 0 }; n = ['p1']; }
+    if (!s.players[s.cur]) s.cur = n[0];
+    T.store(s); return s;
+  }
+  function edit(fn) { var s = T.load(); fn(s.players[s.cur], s); T.store(s); }
+  function me() { var s = T.load(); return s.players[s.cur]; }
+
+  function draw() { drawSetup(); drawFills(); drawToday(); drawFilters(); drawLib(); }
+
+  function drawSetup() {
+    var s = sync(), p = s.players[s.cur], o = T.own(), ids = Object.keys(s.players), mine = !planKids().some(function (k) { return k.id === s.cur; });
+    var ages = ''; for (var a = 6; a <= 18; a++) ages += '<option' + (+p.age === a ? ' selected' : '') + '>' + a + '</option>';
+    $('setup').innerHTML =
+      '<div class="tt-f"><span class="tt-l">Player</span><div class="ml-f tt-row" style="margin-top:0">' + ids.map(function (id) { return '<button type="button" data-pl="' + esc(id) + '"' + (id === s.cur ? ' class="on"' : '') + '>' + esc(s.players[id].name) + '</button>'; }).join('') + '<button type="button" id="add">+ Add</button></div></div>' +
+      (mine ? '<div class="tt-f"><label class="tt-l" for="nm">First name or nickname</label><div class="tt-row"><input class="in" id="nm" maxlength="24" autocomplete="off" value="' + esc(p.name) + '"></div></div>' : '') +
+      '<div class="tt-f tt-two"><div><label class="tt-l" for="age">Age</label><select class="in" id="age"' + (mine ? '' : ' disabled') + '>' + ages + '</select></div>' +
+      '<div><label class="tt-l" for="lb">Current weight, lb</label><input class="in" id="lb" inputmode="decimal" maxlength="8" autocomplete="off" placeholder="70" value="' + (p.lb || '') + '" aria-describedby="lb-e"></div></div>' +
+      '<div class="tt-err" id="lb-e" role="alert"></div><p class="tt-hint">Only used to work out the fill. It stays on this phone and is never sent to your account.</p>' +
+      '<div class="tt-f"><span class="tt-l">Used tanks or weights before?</span><div class="ml-f tt-row" style="margin-top:0">' + ['New to it', 'Some', 'A lot'].map(function (t, i) { return '<button type="button" data-lv="' + i + '"' + (i === (p.level || 0) ? ' class="on"' : '') + '>' + t + '</button>'; }).join('') + '</div></div>' +
+      '<details class="tt-f" id="own-d"' + ((ownOpen == null ? !p.lb : ownOpen) ? ' open' : '') + '><summary>Which tanks do you have?</summary><div class="tt-own">' + T.ORDER.map(function (t) {
+        var k = T.TANKS[t], z = Object.keys(k.sizes);
+        return '<label class="tank-sw"><input type="checkbox" data-own="' + t + '"' + (o[t] ? ' checked' : '') + '><span><b>' + k.name + '</b><small>' + (z.length > 1 ? k.use : k.sizes[z[0]].label + ', up to ' + k.sizes[z[0]].cap + ' lb') + '</small></span></label>' +
+          (o[t] && z.length > 1 ? '<select class="in" data-size="' + t + '" aria-label="' + k.name + ' size">' + z.map(function (x) { return '<option value="' + x + '"' + (o[t] === x ? ' selected' : '') + '>' + k.sizes[x].label + ', up to ' + k.sizes[x].cap + ' lb</option>'; }).join('') + '</select>' : '');
+      }).join('') + '</div></details>';
+    $('own-d').addEventListener('toggle', function () { ownOpen = this.open; });
+    each($('setup').querySelectorAll('[data-pl]'), function (b) { b.addEventListener('click', function () { var s = T.load(); s.cur = b.getAttribute('data-pl'); T.store(s); msg = {}; draw(); }); });
+    $('add').addEventListener('click', function () { var s = T.load(), n = Object.keys(s.players).length + 1, id = 'p' + Date.now().toString(36); s.players[id] = { name: 'Player ' + n, age: 10, level: 0 }; s.cur = id; T.store(s); msg = {}; draw(); $('nm').focus(); $('nm').select(); });
+    if ($('nm')) $('nm').addEventListener('change', function () { var v = this.value.trim(); if (!v) { this.value = me().name; return; } edit(function (p) { p.name = v; }); $('setup').querySelector('[data-pl].on').textContent = v; drawFills(); });
+    $('age').addEventListener('change', function () { var v = +this.value; edit(function (p) { p.age = v; }); drawFills(); drawToday(); drawLib(); });
+    $('lb').addEventListener('input', function () {
+      var v = this.value.trim(), n = T.readWeight(v), e = $('lb-e');
+      if (!v || n) e.textContent = '';
+      edit(function (p) { if (n) p.lb = n; else delete p.lb; }); drawFills(); drawToday();
+    });
+    $('lb').addEventListener('blur', function () { var v = this.value.trim(); $('lb-e').textContent = v && !T.readWeight(v) ? 'Use pounds, from 30 to 350. Numbers only.' : ''; });
+    each($('setup').querySelectorAll('[data-lv]'), function (b) { b.addEventListener('click', function () { edit(function (p) { p.level = +b.getAttribute('data-lv'); delete p.fill; }); msg = {}; drawSetup(); drawFills(); drawToday(); }); });
+    function saveOwn(fn) { var s = T.load(); s.own = T.own(); fn(s.own); T.store(s); drawSetup(); drawFills(); drawToday(); drawLib(); }
+    each($('setup').querySelectorAll('[data-own]'), function (c) { c.addEventListener('change', function () { var t = c.getAttribute('data-own'); saveOwn(function (o) { o[t] = c.checked ? Object.keys(T.TANKS[t].sizes)[0] : 0; }); }); });
+    each($('setup').querySelectorAll('[data-size]'), function (c) { c.addEventListener('change', function () { saveOwn(function (o) { o[c.getAttribute('data-size')] = c.value; }); }); });
+  }
+
+  /* ---------- the tank with its water line at the right height for the fill ---------- */
+  function depth(t, f) { /* share of the volume -> share of the height */
+    var lo = 0, hi = 1, x, v; f = Math.max(0, Math.min(1, f));
+    for (var i = 0; i < 30; i++) { x = (lo + hi) / 2; v = t === 'cyl' ? (Math.acos(1 - 2 * x) - (1 - 2 * x) * 2 * Math.sqrt(x - x * x)) / Math.PI : 3 * x * x - 2 * x * x * x; if (v < f) lo = x; else hi = x; }
+    return x;
+  }
+  function pic(t, size, fill) {
+    var w = t === 'cyl' ? 104 : t === 'big' ? 84 : 54, h = t === 'cyl' ? 44 : w, x = (112 - w) / 2, y = (96 - h) / 2, full = T.TANKS[t].sizes[size].full, d = fill ? depth(t, fill / full) * h : 0, top = y + h - d, id = 'c' + t;
+    var shape = t === 'cyl' ? '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16"/>' : '<circle cx="56" cy="48" r="' + w / 2 + '"/>';
+    return '<svg class="tk" viewBox="0 0 112 96" role="img" aria-label="' + T.TANKS[t].name + (fill ? ' filled to ' + fill + ' pounds' : '') + '"><clipPath id="' + id + '">' + shape + '</clipPath>' +
+      (d ? '<path clip-path="url(#' + id + ')" fill="var(--fill)" opacity=".85" d="M0 ' + top.toFixed(1) + 'q14 -4 28 0t28 0t28 0t28 0V96H0z"/>' : '') +
+      '<g fill="none" stroke="var(--ink)" stroke-width="2">' + shape + '</g>' + (t === 'cyl' ? '<path d="M28 26q0 -8 12 -8t12 8M60 26q0 -8 12 -8t12 8" fill="none" stroke="var(--ink)" stroke-width="2"/>' : '') + '</svg>';
+  }
+  function drawFills() {
+    var p = me(), o = T.own(), any = T.ORDER.filter(function (t) { return o[t]; });
+    $('fills-s').textContent = !any.length ? 'Check at least one tank above.' : p.lb ? 'A starting point for ' + p.name + '. One fill per tank, so nobody stops to pour in the middle.' : 'Type a current weight above to see a starting fill.';
+    $('fills').innerHTML = any.map(function (t) {
+      var k = T.TANKS[t], size = o[t], f = T.fillOf(p, t, o), c = k.sizes[size].cap, lv = p.lb ? T.levelOf(f, p.lb, t, size) : -1, chk = T.BY[k.check];
+      return '<div class="card fill" data-t="' + t + '">' + pic(t, size, f) + '<div><div class="nm">' + k.name + '</div><div class="jb">' + k.job + '</div><div class="lb">' + (f ? T.lbs(f) : '&ndash;') + '</div><div class="wt">' + (f ? T.water(f) : k.use) + '</div></div>' +
+        (f ? '<div class="full">' + (p.lb ? '<div class="steps">' + T.LEVELS.map(function (n, i) { return '<i' + (lv >= i ? ' class="got"' : '') + '>' + n + '<b>' + T.lbs(T.suggest(p.lb, t, i, size)) + '</b></i>'; }).join('') + '</div>' : '') +
+          '<div class="tt-btns"><button type="button" class="btn btn-secondary" data-up' + (f >= c ? ' disabled' : '') + '>15 was easy</button><button type="button" class="btn btn-secondary" data-dn' + (f <= 1 ? ' disabled' : '') + '>Under 10 reps</button></div>' +
+          '<p class="tt-hint" aria-live="polite">' + (msg[t] || (f >= c ? 'That is the most this tank holds. Move to a harder version of each move.' : 'Test it: ' + chk.name.toLowerCase() + ', 10 to 15 good reps' + (chk.each ? ' each side' : '') + '.')) + '</p></div>' : '') + '</div>';
+    }).join('');
+    each($('fills').querySelectorAll('.fill'), function (el) {
+      var t = el.getAttribute('data-t'); function ch(kind) { return function () {
+        var o = T.own(), p = me(), f = T.fillOf(p, t, o), n = kind ? T.up(f, t, o[t]) : T.down(f);
+        edit(function (p) { p.fill = p.fill || {}; p.fill[t] = n; });
+        msg[t] = n >= T.cap(t, o[t]) ? 'That is the most this tank holds. Move to a harder version of each move.' : n > f ? 'Add ' + T.lbs(n - f) + ', ' + T.water(n - f) + '. New fill: ' + T.lbs(n) + '.' : 'Pour out ' + T.lbs(f - n) + '. New fill: ' + T.lbs(n) + '.';
+        drawFills(); drawToday();
+        var b = $('fills').querySelector('[data-t="' + t + '"] ' + (kind ? '[data-up]' : '[data-dn]')); if (b && !b.disabled) b.focus({ preventScroll: true });
+      }; }
+      var u = el.querySelector('[data-up]'), d = el.querySelector('[data-dn]'); if (u) { u.addEventListener('click', ch(1)); d.addEventListener('click', ch(0)); }
+    });
+  }
+
+  /* ---------- a move, closed and open ---------- */
+  function row(m, stage) {
+    var o = T.own(), t = T.pickTank(m, o) || m.tanks[0], f = T.fillOf(me(), t, o);
+    return '<details class="mv"><summary><span>' + esc(m.name) + '<small>' + esc(T.dose(m, stage)) + ' &middot; ' + T.TANKS[t].name + (f ? ', ' + T.lbs(f) : '') + (m.needs ? ' and small ball' : '') + (F.all && m.min !== 'fun' ? ' &middot; ' + T.AGES[m.min].split(' ')[0] + ' and up' : '') + '</small></span></summary><div class="in2"><p class="cue">' + esc(m.cue) + '</p><dl>' +
+      [['Set up', m.how[0]], ['Do it', m.how[1]], ['Watch for', m.how[2]], ['Easier', m.easier], ['Harder', m.harder]].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></div></details>';
+  }
+  function stage() { return T.stageOf(me().age); }
+
+  /* the tank and its fill ride along to the timer screen. The player's own weight never does */
+  function tankOf(m) { var o = T.own(), t = T.pickTank(m, o), f = T.fillOf(me(), t, o); return ' \u00b7 ' + T.TANKS[t].name + (f ? ' ' + T.lbs(f) : ''); }
+  function drawToday() {
+    $('focus').innerHTML = Object.keys(T.FOCUS).map(function (k) { return '<button type="button" data-k="' + k + '"' + (k === focus ? ' class="on"' : '') + '>' + T.FOCUS[k][0] + '</button>'; }).join('');
+    each($('focus').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { focus = b.getAttribute('data-k'); drawToday(); }); });
+    var st = stage(), l = T.build(T.FOCUS[focus][1], st, T.own(), rot, {});
+    $('today').innerHTML = l.length ? l.map(function (m) { return row(m, st); }).join('') : '<p class="tt-hint">Check at least one tank above.</p>';
+    $('go').hidden = $('mix').hidden = !l.length;
+    var P = [], S = []; l.forEach(function (m) { (/^(hit|turn|move)$/.test(m.cat) ? P : S).push(m.id + '~' + encodeURIComponent(T.dose(m, st) + tankOf(m))); });
+    $('go').href = 'moves.html#w=|' + P.join(',') + '|' + S.join(',') + '|&n=' + encodeURIComponent('Tidal Tank: ' + T.FOCUS[focus][0]);
+  }
+  $('mix').addEventListener('click', function () { rot++; drawToday(); });
+
+  function drawFilters() {
+    $('f-cat').innerHTML = [['all', 'All']].concat(T.CATS).map(function (c) { return '<button type="button" data-c="' + c[0] + '"' + (c[0] === F.cat ? ' class="on"' : '') + '>' + c[1] + '</button>'; }).join('');
+    each($('f-cat').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { F.cat = b.getAttribute('data-c'); drawFilters(); drawLib(); }); });
+  }
+  $('f-all').addEventListener('change', function () { F.all = this.checked; drawLib(); });
+  function drawLib() {
+    var st = stage(), o = T.own(), n = 0, html = '';
+    T.CATS.forEach(function (c) {
+      if (F.cat !== 'all' && F.cat !== c[0]) return;
+      var l = T.LIB.filter(function (m) { return m.cat === c[0] && T.pickTank(m, o) && (F.all || T.fits(m, st)); }); if (!l.length) return; n += l.length;
+      if (c[0] === 'hit') T.STAGES.forEach(function (s) { var g = l.filter(function (m) { return m.min === s; }); if (g.length) html += '<div class="lib-h">Hitting, from age ' + T.AGES[s].split(' ')[0] + '<em>' + g.length + '</em></div>' + g.map(function (m) { return row(m, F.all && !T.fits(m, st) ? m.min : st); }).join(''); });
+      else html += '<div class="lib-h">' + c[1] + '<em>' + l.length + '</em></div>' + l.map(function (m) { return row(m, F.all && !T.fits(m, st) ? m.min : st); }).join('');
+    });
+    $('lib').innerHTML = html || '<p class="tt-hint" style="margin-top:16px">No moves here for the tanks you checked.</p>';
+    $('lib-s').textContent = n + (n === 1 ? ' move' : ' moves') + ' for the tanks you own' + (F.all ? ', every age.' : ', ages ' + T.AGES[st] + '.') + ' Tap one to see how to do it.';
+  }
+  $('pct').innerHTML = T.ORDER.map(function (t) { return '<tr><td>' + T.TANKS[t].name + '</td>' + T.TANKS[t].pct.map(function (x) { return '<td>' + x + '%</td>'; }).join('') + '</tr>'; }).join('');
+
+  var h = location.hash.match(/p=([^&]+)/);
+  T.wire(function (on) { if (on) draw(); });
+  if (h) { sync(); var s0 = T.load(), id = decodeURIComponent(h[1]); if (s0.players[id]) { s0.cur = id; T.store(s0); } history.replaceState(null, '', location.pathname); }
+  if (T.isOn()) draw();
+})();
+</script>
+</body>
+</html>

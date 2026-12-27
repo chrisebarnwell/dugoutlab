@@ -199,6 +199,8 @@
 
   <div class="ml-grid">
     <section>
+      <label class="tank-sw"><input type="checkbox" data-tank-switch><span><b>I have Tidal Tanks</b><small>Leave it off and no water moves show.</small></span></label>
+      <a href="tank.html" class="btn btn-secondary btn-full" style="margin-top:8px" data-tank-only hidden>Tank fills and moving up</a>
       <div class="ml-lbl">Block</div>
       <div class="ml-f" id="f-block"></div>
       <div class="ml-lbl">Age</div>
@@ -289,6 +291,7 @@
 <script src="js/site.js?v=20261227p"></script>
 <script src="js/athlete-rules.js?v=20261227p"></script>
 <script src="js/athlete-howto.js?v=20261227p"></script>
+<script src="js/tank.js?v=20261227p"></script>
 <script src="js/email-gate.js?v=20261227p" data-mode="actions"></script>
 <script>
 (function () {
@@ -324,6 +327,14 @@
     tags.push(a.txt);
     return { id: m.id, name: m.name, cue: m.cue, dose: DOSE[m.dose] || m.dose, block: SLOT[m.slot] || 'strength', tags: tags.filter(Boolean), lo: a.lo, hi: a.hi };
   });
+  /* Tidal Tanks (js/tank.js): known here so a saved or shared workout opens, listed only when the switch is on */
+  var TK = window.DL_TANK, TB = { hit: 'power', turn: 'power', move: 'power', legs: 'strength', hinge: 'strength', upper: 'strength', carry: 'strength', brace: 'strength' }, TN = {};
+  TK.CATS.forEach(function (c) { TN[c[0]] = c[1]; });
+  LIB.forEach(function (m, i) { if (m.gear === 'waterbag') MOVES[i].wet = 'old'; });
+  TK.LIB.forEach(function (m) {
+    var lo = TK.STAGES.indexOf(m.min);
+    MOVES.push({ id: m.id, name: m.name, cue: m.cue, dose: TK.dose(m, m.min), block: TB[m.cat], tags: [TN[m.cat], m.tanks.map(function (t) { return TK.TANKS[t].name; }).join(' or '), lo ? AGES[TK.STAGES[lo]].split('-')[0].replace('+', '') + '+' : 'All ages'], lo: lo, hi: 3, wet: 'tank' });
+  });
   var BY = {}; MOVES.forEach(function (m) { BY[m.id] = m; });
 
   /* ---------- state ---------- */
@@ -342,7 +353,7 @@
     each(el.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { fn(b.getAttribute('data-v')); }); });
   }
   function drawFilters() {
-    chips($('f-block'), [['all', 'All']].concat(BLOCKS.map(function (b) { return [b.k, b.n]; })), F.block, function (v) { F.block = v; drawFilters(); drawLib(); });
+    chips($('f-block'), [['all', 'All']].concat(BLOCKS.map(function (b) { return [b.k, b.n]; }), TK.isOn() ? [['tank', 'Tidal Tank']] : []), F.block, function (v) { F.block = v; drawFilters(); drawLib(); });
     chips($('f-age'), [[-1, 'Any']].concat(ORDER.map(function (o, i) { return [i, AGES[o]]; })), F.age, function (v) { F.age = +v; drawFilters(); drawLib(); });
   }
   $('q').addEventListener('input', function () { F.q = this.value.trim().toLowerCase(); drawLib(); });
@@ -360,8 +371,8 @@
   function drawLib() {
     var html = '';
     BLOCKS.forEach(function (b) {
-      if (F.block !== 'all' && F.block !== b.k) return;
-      var l = MOVES.filter(function (m) { return m.block === b.k && (F.age < 0 || (m.lo <= F.age && m.hi >= F.age)) && (!F.q || (m.name + ' ' + m.tags.join(' ') + ' ' + m.cue).toLowerCase().indexOf(F.q) >= 0); });
+      if (F.block !== 'all' && F.block !== 'tank' && F.block !== b.k) return;
+      var l = MOVES.filter(function (m) { return m.block === b.k && (!m.wet || (TK.isOn() && m.wet === 'tank')) && (F.block !== 'tank' || m.wet === 'tank') && (F.age < 0 || (m.lo <= F.age && m.hi >= F.age)) && (!F.q || (m.name + ' ' + m.tags.join(' ') + ' ' + m.cue).toLowerCase().indexOf(F.q) >= 0); });
       if (!l.length) return;
       html += '<div class="ml-sec"><div class="ml-sec-h"><b>' + b.n + '</b><span></span><em>' + l.length + ' cards</em></div><div class="ml-cards">' + l.map(card).join('') + '</div></div>';
     });
@@ -561,6 +572,7 @@
   var hm = location.hash.match(/w=([^&]*)/);
   if (hm) { W = decode(hm[1]); var nm = location.hash.match(/n=([^&]*)/); if (nm) W.name = decodeURIComponent(nm[1]).slice(0, 40); history.replaceState(null, '', location.pathname); }
   else { try { var d = JSON.parse(localStorage.getItem(KEY + '_draft') || 'null'); if (d && d.items) { W = d; BLOCKS.forEach(function (b) { W.items[b.k] = (W.items[b.k] || []).filter(function (x) { return BY[x.id]; }); }); } } catch (e) {} }
+  TK.wire(function (on) { if (!on && F.block === 'tank') F.block = 'all'; drawFilters(); drawLib(); });
   drawFilters(); drawLib(); drawBuilder();
   if (hm && window.innerWidth <= 900) document.body.classList.add('tray-open');
 })();

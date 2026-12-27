@@ -485,6 +485,13 @@ html[data-theme="dark"] body.paper .footer { background: var(--bar); --rule: rgb
 .g-eb, .a-eb, .ml-eb, .tm-eb, .tool-eb, .sk-label, .podx-k, .game-eyebrow, .practice-eyebrow { display: block; margin-bottom: 4px; font: 600 14px/1.4 var(--dl-body); color: var(--gold); }
 .g-h, .a-h, .tm-h, .tool-h, .sk-h, .ll-h, .pb-card h2, .hw h3, .game-title, .practice-name { margin-bottom: 8px; font: var(--dl-w-head) 1.3125rem/1.2 var(--dl-head); letter-spacing: -.015em; color: var(--ink); }
 
+/* A checkbox that turns a part of the site on: Tidal Tanks */
+.tank-sw { display: flex; align-items: center; gap: 14px; min-height: var(--dl-tap); cursor: pointer; }
+.tank-sw input { flex: none; width: 28px; height: 28px; accent-color: var(--fill); cursor: pointer; }
+.tank-sw b { display: block; font: var(--dl-w-card) var(--dl-size-tool)/1.25 var(--dl-head); color: var(--ink); }
+.tank-sw small { display: block; font-size: var(--dl-size-small); line-height: 1.4; color: var(--ink-soft); }
+.ml .tank-sw { margin-top: 0; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); }
+
 /* A line that opens to show more */
 summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font: 600 1rem/1.3 var(--dl-body); color: var(--ink); cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
