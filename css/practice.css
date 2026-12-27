@@ -21,6 +21,13 @@
 .pp-opt:hover { border-color: var(--gold); }
 .pp-opt.active { background: var(--select-bg); color: var(--select-ink); border-color: var(--select-bg); }
 .pp-opt.active::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--select-ink); transform: rotate(45deg); margin-right: 0.5rem; vertical-align: 0.12em; }
+.pp-sub-l { display: block; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 0.4rem; }
+.pp-opts + .pp-sub-l { margin-top: 0.8rem; }
+.pp-who { font-size: 0.95rem; font-weight: 700; color: var(--ink); line-height: 1.45; margin-top: 0.3rem; }
+.pp-split { background: var(--forest3); }
+.pp-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.run-grp { display: block; padding: 0.7rem 0.85rem; margin-bottom: 0.5rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--forest2); }
+.run-grp b { display: block; font-size: 1.08rem; color: var(--ink); }
 .pp-sticky { position: sticky; bottom: 0; background: linear-gradient(to top, var(--bg) 70%, transparent); padding: 0.9rem 0 0.5rem; margin-top: 0.4rem; z-index: 5; }
 .pp-sticky[hidden] { display: none; }
 .pp-sticky .btn { width: 100%; justify-content: center; }
@@ -119,7 +126,8 @@
   .pp-out { margin: 0; }
   .pp-out-h .section-label::before { content: "DugoutLab  \00b7  Practice in a Pinch  \00b7  "; }
   .pp-out-h .section-title, .pp-name, .pp-name button, .pp-run, .pp-time b { color: #000 !important; text-decoration: none; }
-  .pp-out-h .sub { display: none; }
+  .pp-out-h .sub .pp-link { display: none; }
+  .pp-who { color: #000 !important; }
   .pp-block { background: #fff !important; border-color: #bbb !important; box-shadow: none !important; break-inside: avoid; }
   .pp-time { background: #f1f1f1 !important; }
   .pp-slot { color: #555 !important; }
@@ -144,6 +152,8 @@
   #q-len { grid-template-columns: repeat(4, 1fr); }
   #q-age { grid-template-columns: repeat(5, 1fr); }
   #q-sport { grid-template-columns: repeat(2, 1fr); }
+  #q-kids { grid-template-columns: repeat(6, 1fr); }
+  #q-helpers { grid-template-columns: repeat(3, 1fr); }
   .pp-opt { padding: 0.5rem 0.2rem; font-size: 0.95rem; }
   .pp-opt.active::before { display: none; }
 }

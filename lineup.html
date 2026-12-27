@@ -1305,6 +1305,8 @@ function goToStep(n) {
   document.getElementById('step-' + state.step).style.display = 'none';
   state.step = n;
   document.getElementById('step-' + n).style.display = 'block';
+  // Coming back to a step after a lineup is built: bring Back and Generate back too.
+  document.getElementById('wizard-footer').style.display = 'flex';
 
   // Update progress bar
   document.querySelectorAll('.step-pip').forEach(function(pip, i) {

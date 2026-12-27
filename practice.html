@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
-<link rel="stylesheet" href="css/practice.css?v=20261227">
+<link rel="stylesheet" href="css/practice.css?v=20261227b">
 </head>
 <body class="paper">
 
@@ -55,7 +55,7 @@
   <div class="page-hero-inner">
     <div class="breadcrumb"><a href="tools.html">Tools</a> &rsaquo; Practice</div>
     <h1>Practice in a Pinch</h1>
-    <p>Tonight's practice in three taps. Games first, one focused fix, and a closer they will talk about in the car.</p>
+    <p>Tonight's practice in three taps, sized for who shows up. Games first, one focused fix, and a closer they will talk about in the car.</p>
     <ol class="pp-loop" aria-label="How it works">
       <li><b>Plan</b><span> Pick time and age</span></li><li><b>Run</b><span> Block timer at the field</span></li><li><b>Reflect</b><span> Thirty seconds after</span></li><li><b>Reuse</b><span> What worked comes back</span></li>
     </ol>
@@ -90,6 +90,26 @@
       <div class="pp-opts" id="q-sport" role="radiogroup" aria-label="Sport">
         <button type="button" class="pp-opt" role="radio" data-v="baseball">Baseball</button>
         <button type="button" class="pp-opt" role="radio" data-v="softball">Softball</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q" id="q-who">
+      <legend class="pp-q-label"><span class="n">04</span><span class="t">Who's there tonight?</span></legend>
+      <div class="pp-sub-q">
+        <span class="pp-sub-l" id="l-kids">About how many kids</span>
+        <div class="pp-opts" id="q-kids" role="radiogroup" aria-labelledby="l-kids">
+          <button type="button" class="pp-opt" role="radio" data-v="6">6</button>
+          <button type="button" class="pp-opt" role="radio" data-v="8">8</button>
+          <button type="button" class="pp-opt" role="radio" data-v="10">10</button>
+          <button type="button" class="pp-opt" role="radio" data-v="12">12</button>
+          <button type="button" class="pp-opt" role="radio" data-v="14">14</button>
+          <button type="button" class="pp-opt" role="radio" data-v="16">16+</button>
+        </div>
+        <span class="pp-sub-l" id="l-helpers">Adults helping you</span>
+        <div class="pp-opts" id="q-helpers" role="radiogroup" aria-labelledby="l-helpers">
+          <button type="button" class="pp-opt" role="radio" data-v="0">Just me</button>
+          <button type="button" class="pp-opt" role="radio" data-v="1">1 helper</button>
+          <button type="button" class="pp-opt" role="radio" data-v="2">2 or more</button>
+        </div>
       </div>
     </fieldset>
     <div class="pp-sticky" id="build-wrap">
@@ -279,6 +299,7 @@
 <script src="js/email-gate.js" data-mode="actions"></script>
 <script src="js/drills-data.js"></script>
 <script src="js/site.js"></script>
-<script src="js/practice.js?v=20261227"></script>
+<script src="js/crew.js?v=20261227"></script>
+<script src="js/practice.js?v=20261227b"></script>
 </body>
 </html>
