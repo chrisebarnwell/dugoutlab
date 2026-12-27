@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -60,7 +62,7 @@
 .team-box input.tname:focus { outline: none; border-bottom-color: var(--gold); }
 .add-row { display: flex; gap: 0.35rem; }
 .add-row input { flex: 1; min-width: 0; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: 8px; padding: 0.55rem 0.6rem; font-size: 0.95rem; font-family: var(--sans); }
-.add-row button { background: var(--fill); color: var(--on-fill); border: 0; border-radius: 8px; padding: 0 0.85rem; font-weight: 700; font-size: 1.1rem; min-width: 44px; }
+.add-row button { background: var(--fill); color: var(--on-fill); border: 0; border-radius: 8px; padding: 0 0.85rem; font-weight: var(--dl-w-bold); font-size: 1.1rem; min-width: 44px; }
 .roster { list-style: none; margin-top: 0.55rem; display: grid; gap: 0.3rem; }
 .roster li { display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; color: var(--ink); border-bottom: 1px solid var(--rule); padding: 0.3rem 0; }
 .roster li span.n { font-family: var(--mono); color: var(--ink-faint); font-size:0.8125rem; margin-right: 0.45rem; }
@@ -78,7 +80,7 @@
 .line th { color: var(--ink-faint); font-weight: 500; font-size:0.8125rem; padding: 0.35rem 0.2rem; border-bottom: 1px solid var(--rule); text-align: center; }
 .line td { text-align: center; padding: 0.45rem 0.2rem; color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
 .line td.tn { text-align: left; padding-left: 0.6rem; font-family: var(--sans); font-weight: 600; color: var(--ink); max-width: 8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.line td.r { color: var(--gold); font-family: var(--serif); font-size: 1.25rem; font-weight: 700; }
+.line td.r { color: var(--gold); font-family: var(--serif); font-size: 1.25rem; font-weight: var(--dl-w-bold); }
 .line td.now { outline: 1.5px solid var(--gold); outline-offset: -3px; border-radius: 4px; color: var(--gold-light); }
 .line th.r { color: var(--gold); }
 .line tr.bat td.tn::before { content: ''; display: inline-block; width: 7px; height: 7px; background: var(--fill); border-radius: 50%; margin-right: 0.4rem; vertical-align: 1px; }
@@ -102,14 +104,14 @@
 .kind button.on { background: var(--ink); color: var(--forest-deep); border-color: var(--ink); }
 .net { background: var(--forest-deep); border: 2px dashed var(--line-strong); border-radius: 12px; padding: 0.55rem; }
 .net-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.45rem; }
-.zone { border: 2px solid var(--gold); background: var(--tint); color: var(--ink); border-radius: 12px; padding: 0.8rem 0.2rem; font-family: var(--sans); font-weight: 700; font-size:0.8125rem; line-height: 1.2; min-height: 78px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; }
+.zone { border: 2px solid var(--gold); background: var(--tint); color: var(--ink); border-radius: 12px; padding: 0.8rem 0.2rem; font-family: var(--sans); font-weight: var(--dl-w-bold); font-size:0.8125rem; line-height: 1.2; min-height: 78px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; }
 .zone b { font-family: var(--serif); font-size: 1.45rem; color: var(--gold); line-height: 1; }
 .zone.called { background: var(--fill); color: var(--on-fill); } .zone.called b { color: var(--forest-deep); }
 .zone:active { transform: scale(0.97); }
 .zone.tall { min-height: 110px; }
 .misc { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.45rem; margin-top: 0.45rem; }
 .misc button { background: transparent; border: 1.5px solid var(--rule); color: var(--ink-soft); border-radius: 10px; padding: 0.7rem 0.2rem; font-family: var(--sans); font-size:0.8125rem; font-weight: 600; min-height: 48px; }
-.pop { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(0.8); font-family: var(--serif); font-size: clamp(2.2rem, 11vw, 4rem); font-weight: 700; color: var(--gold); text-shadow: 0 2px 20px rgba(0,0,0,0.6); pointer-events: none; opacity: 0; transition: opacity 0.15s, transform 0.15s; z-index: 50; text-align: center; line-height: 1; }
+.pop { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(0.8); font-family: var(--serif); font-size: clamp(2.2rem, 11vw, 4rem); font-weight: var(--dl-w-bold); color: var(--gold); text-shadow: 0 2px 20px rgba(0,0,0,0.6); pointer-events: none; opacity: 0; transition: opacity 0.15s, transform 0.15s; z-index: 50; text-align: center; line-height: 1; }
 .pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .pop small { display: block; font-family: var(--sans); font-size: 1rem; color: var(--ink); font-weight: 600;  margin-top: 0.4rem; }
 .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; text-align: center; margin-bottom: 0.8rem; }
@@ -128,7 +130,7 @@
 .mt.next { border-color: var(--gold); }
 .mt div { display: flex; justify-content: space-between; padding: 0.4rem 0.55rem; font-size: 0.85rem; color: var(--ink-soft); gap: 0.4rem; }
 .mt div + div { border-top: 1px solid var(--rule); }
-.mt div.w { color: var(--gold-light); font-weight: 700; }
+.mt div.w { color: var(--gold-light); font-weight: var(--dl-w-bold); }
 .mt div.tbd { color: var(--ink-faint);  }
 .mt div span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mt div span.s { font-family: var(--mono); }
@@ -136,7 +138,7 @@
 /* results */
 .champ { text-align: center; padding: 0.6rem 0 0.4rem; }
 .champ .crown { font-family: var(--mono); font-size:0.8125rem;  color: var(--gold); }
-.champ .nm { font-family: var(--serif); font-size: clamp(2.2rem, 10vw, 3.6rem); font-weight: 700; color: var(--gold); line-height: 1.05; margin: 0.3rem 0; }
+.champ .nm { font-family: var(--serif); font-size: clamp(2.2rem, 10vw, 3.6rem); font-weight: var(--dl-w-bold); color: var(--gold); line-height: 1.05; margin: 0.3rem 0; }
 .champ .sub { color: var(--ink-soft); font-size: 1rem; }
 .box { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .box th { text-align: right; font-size:0.8125rem;  color: var(--ink-faint); font-weight: 600; padding: 0.35rem 0.3rem; }
@@ -158,7 +160,7 @@
 .viz p.k { font-size:0.8125rem; color: var(--ink-faint); margin-bottom: 0.5rem; }
 .viz svg { width: 100%; height: auto; display: block; }
 .mix { display: flex; height: 30px; border-radius: 7px; overflow: hidden; margin: 0.3rem 0 0.5rem; }
-.mix span { display: flex; align-items: center; justify-content: center; font-size:0.8125rem; font-weight: 700; color: var(--forest-deep); min-width: 0; overflow: hidden; }
+.mix span { display: flex; align-items: center; justify-content: center; font-size:0.8125rem; font-weight: var(--dl-w-bold); color: var(--forest-deep); min-width: 0; overflow: hidden; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size:0.8125rem; color: var(--ink-soft); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 .srcs { width: 100%; border-collapse: collapse; font-size: 0.86rem; }

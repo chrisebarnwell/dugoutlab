@@ -89,7 +89,7 @@ MOBILE_RE = re.compile(r'<div class="mobile-menu" id="mobile-menu">.*?</div>', r
 TLDR_PAGES = ['how-kids-learn.html', 'coach-dad.html']
 
 # Pages that are redirect stubs or special: no inbound link needed
-NO_INBOUND_NEEDED = {'index.html', '404.html', 'design.html',
+NO_INBOUND_NEEDED = {'index.html', '404.html', 'design.html', 'directions.html',
                      'strike-zone.html'}  # shelved by Chris 2026-11-07: live by URL, unlisted
 
 # (label, regex) checked against every .html / .js / .css file
@@ -146,7 +146,10 @@ def head_block(f, s):
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         '<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">',
-        '<link rel="stylesheet" href="/css/tokens.css">']
+        '<link rel="stylesheet" href="/css/tokens.css">',
+        # Prototype only (design-directions branch): the three looks and the switch between them
+        '<script src="/js/directions.js"></script>',
+        '<link rel="stylesheet" href="/css/directions.css">']
     ld = None
     if art:
         ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': short, 'description': desc,

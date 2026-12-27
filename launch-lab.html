@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -39,7 +41,7 @@
   .ll-ctl input[type=range] { width: 100%; height: 44px; accent-color: var(--gold); margin-top: 0.25rem; }
   .ll-ends { display: flex; justify-content: space-between; font-size:0.8125rem; color: var(--ink-faint); margin-top: -0.2rem; }
   .ll-sel { width: 100%; background: var(--forest-deep); color: var(--ink); border: 1px solid var(--rule); border-radius: 9px; padding: 0.65rem 0.75rem; font: inherit; font-size: 16px; margin-top: 0.35rem; }
-  .ll-swing { width: 100%; background: var(--fill); color: var(--on-fill); border: none; border-radius: 12px; padding: 1rem; font-size: 1.15rem; font-weight: 700; margin-top: 0.25rem; }
+  .ll-swing { width: 100%; background: var(--fill); color: var(--on-fill); border: none; border-radius: 12px; padding: 1rem; font-size: 1.15rem; font-weight: var(--dl-w-bold); margin-top: 0.25rem; }
   .ll-swing:hover { background: var(--fill-hover); }
   .ll-result { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
   .ll-res-label { font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
@@ -68,7 +70,7 @@
   .ll-exp { list-style: none; margin: 0; padding: 0; }
   .ll-exp li { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
   .ll-exp li:last-child { border-bottom: none; }
-  .ll-box { flex: 0 0 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--rule); display: grid; place-items: center; font-size:0.8125rem; font-weight: 700; color:var(--ink); margin-top: 0.1rem; }
+  .ll-box { flex: 0 0 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--rule); display: grid; place-items: center; font-size:0.8125rem; font-weight: var(--dl-w-bold); color:var(--ink); margin-top: 0.1rem; }
   .ll-exp li.done .ll-box { background: var(--fill); border-color: var(--gold); }
   .ll-exp-t { font-weight: 600; font-size: 0.95rem; }
   .ll-exp li.done .ll-exp-t { color: var(--gold-light); }

@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -65,7 +67,7 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
 .sight canvas { pointer-events: none; }
 .sight-top { position: absolute; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 36px; background: linear-gradient(rgba(8,22,16,0.92), rgba(8,22,16,0)); text-align: center; pointer-events: none; }
 .sight-eb { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: #F2C566; margin-bottom: 0.3rem; }
-.sight-zone { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; line-height: 1.05; }
+.sight-zone { font-family: var(--serif); font-size: 1.9rem; font-weight: var(--dl-w-bold); line-height: 1.05; }
 .sight-zone.is-hit { color: #F2C566; }
 .sight-sub { font-size: 1.05rem; font-weight: 600; margin-top: 0.4rem; }
 .sight-sub2 { font-size: 0.95rem; color: rgba(247,248,245,0.88); margin-top: 0.25rem; }

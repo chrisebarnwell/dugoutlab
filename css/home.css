@@ -18,7 +18,7 @@
 .hm-last { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; margin-bottom: 28px; padding: 14px 14px 14px 18px; border: 1px solid rgba(255,255,255,.22); border-radius: var(--dl-r-card); background: var(--dl-forest-2); }
 .hm-last[hidden] { display: none; }
 .hm-last span { display: block; font-size: var(--dl-size-small); }
-.hm-last b { display: block; font: 700 1.3125rem/1.2 var(--dl-head); color: #fff; }
+.hm-last b { display: block; font: var(--dl-w-head) 1.3125rem/1.2 var(--dl-head); color: #fff; }
 
 /* Toolbox: every preview is a small piece of the real tool */
 .hm-tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
@@ -26,7 +26,7 @@
 @media (hover: hover) {
   .hm-tool:hover { border-color: var(--fill); color: var(--ink); text-decoration: none; }
 }
-.hm-tool .tx > b { display: block; font: 700 var(--dl-size-tool)/1.15 var(--dl-head); }
+.hm-tool .tx > b { display: block; font: var(--dl-w-head) var(--dl-size-tool)/1.15 var(--dl-head); }
 .hm-tool .tx > span { display: block; margin-top: 3px; font-size: var(--dl-size-small); line-height: 1.3; color: var(--ink-soft); }
 .hm-big { grid-column: span 3; gap: 22px; padding: 18px; }
 .hm-big .tx > b { font-size: 1.5rem; }
@@ -38,12 +38,12 @@
 .hm-tl > i:nth-child(even) { background: #7FA792; }
 .hm-tl > i:nth-child(3) { background: var(--dl-gold); }
 .hm-pv-plan .l { display: flex; gap: 8px; margin-top: 9px; font-weight: 500; white-space: nowrap; }
-.hm-pv-plan .l b { width: 18px; font-weight: 700; color: var(--icon); }
+.hm-pv-plan .l b { width: 18px; font-weight: var(--dl-w-bold); color: var(--icon); }
 .hm-pv-mx { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 4px 4px; align-items: center; }
 .hm-pv-mx i { font-weight: 500; }
 .hm-pv-mx b { padding: 3px 0; border-radius: 4px; background: var(--forest2); font-size:13px; font-weight: 600; text-align: center; }
 .hm-pv-mx b[class] { background: var(--dl-green); color: #fff; }
-.hm-pv-ct i { display: flex; align-items: center; gap: 5px; height: 20px; font-weight: 700; }
+.hm-pv-ct i { display: flex; align-items: center; gap: 5px; height: 20px; font-weight: var(--dl-w-bold); }
 .hm-pv-ct u { width: 12px; height: 12px; border: 1.8px solid var(--icon); border-radius: 50%; }
 .hm-pv-ct u.on { background: var(--icon); }
 .hm-pv-ct u.g { background: var(--dl-gold); border-color: var(--dl-gold); }
@@ -56,8 +56,8 @@
 .hm-ton ol { list-style: none; margin-bottom: 18px; }
 .hm-ton li { display: grid; grid-template-columns: 52px minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .hm-ton li > i, .hm-ton li > span { font-size: var(--dl-size-small); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.hm-ton li > b { font: 600 var(--dl-size-tool)/1.2 var(--dl-head); }
-.hm-ton li > em { font-size: var(--dl-size-small); font-weight: 700; }
+.hm-ton li > b { font: var(--dl-w-card) var(--dl-size-tool)/1.2 var(--dl-head); }
+.hm-ton li > em { font-size: var(--dl-size-small); font-weight: var(--dl-w-bold); }
 
 .hm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: end; }
 .hm-pair .go { margin-top: 4px; }

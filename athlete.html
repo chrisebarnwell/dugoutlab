@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -48,7 +50,7 @@
   .status { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size:0.8125rem;  color: var(--ink3); }
   .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink3); display: inline-block; }
   .status.ok i { background: var(--ok); } .status.warn i { background: var(--acc); }
-  .who { border: 1px solid var(--line2); border-radius:10px; padding: 6px 12px; font-size:0.8125rem; font-weight: 700; }
+  .who { border: 1px solid var(--line2); border-radius:10px; padding: 6px 12px; font-size:0.8125rem; font-weight: var(--dl-w-bold); }
   main.main { max-width: 560px; margin: 0 auto; padding: 18px 16px calc(var(--tab) + 120px); }
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--card); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
   .tabs button { position: relative; height: var(--tab); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: var(--ink3); font-size:0.8125rem; font-weight: 600; }
@@ -73,10 +75,10 @@
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
   .grid2 .card { margin-top: 0; display: flex; flex-direction: column; }
   .grid2 .card .grow { flex: 1; }
-  .link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); font-size: 0.95rem; margin-top: 14px; }
+  .link { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--dl-w-bold); color: var(--ink); font-size: 0.95rem; margin-top: 14px; }
   .link.acc { color: var(--acc); }
   .link svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-  .btn-sm { border: 1px solid var(--line2); border-radius: 10px; padding: 9px 14px; font-size: 0.85rem; font-weight: 700; color: var(--ink); background: var(--bg2); }
+  .btn-sm { border: 1px solid var(--line2); border-radius: 10px; padding: 9px 14px; font-size: 0.85rem; font-weight: var(--dl-w-bold); color: var(--ink); background: var(--bg2); }
   .btn-sm:active { transform: translateY(1px); }
   .cta { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--fill); color: var(--on-fill); border-radius: 10px; padding: 1rem 1.3rem; font-family: var(--sans); font-weight: 600; font-size: 1.02rem; margin-top: 20px; min-height: 54px; }
   .cta svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
@@ -118,7 +120,7 @@
   .num { flex: 0 0 38px; height: 38px; border-radius: 8px; background: var(--grn); color: var(--gold-light); font-family: var(--mono); font-weight: 500; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
   .ex.complete .num { background: var(--acc); color: var(--on-fill); }
   .ex-h .eb { display: none; }
-  .ex-n { font-family: var(--sans); font-size: 1rem; font-weight: 700; line-height: 1.25; }
+  .ex-n { font-family: var(--sans); font-size: 1rem; font-weight: var(--dl-w-bold); line-height: 1.25; }
   .ex-d { color: var(--ink2); font-size:0.8125rem; margin-top: 2px; font-weight: 500; font-family: var(--mono); }
   .ex-cue { color: var(--ink3); font-size: 0.85rem; margin-top: 8px; line-height: 1.4; }
   .lastln { font-size:0.8125rem; color: var(--acc2); margin-top: 3px; font-family: var(--mono); }
@@ -132,7 +134,7 @@
   .set input::-webkit-outer-spin-button, .set input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .set input:focus { outline: 2px solid var(--acc); outline-offset: -1px; }
   .set.on input { background: var(--grn); border-color: var(--grn2); color: var(--acc2); }
-  .set .txt { height: 42px; border-radius: 8px; border: 1.5px dashed var(--line2); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--ink2); font-size: 0.9rem; padding: 0 8px; text-align: center; }
+  .set .txt { height: 42px; border-radius: 8px; border: 1.5px dashed var(--line2); display: flex; align-items: center; justify-content: center; font-weight: var(--dl-w-bold); color: var(--ink2); font-size: 0.9rem; padding: 0 8px; text-align: center; }
   .set.on .txt { background: var(--grn); border-style: solid; border-color: var(--grn2); color: var(--acc2); }
   .chk { width: 56px; height: 42px; border-radius: 8px; border: 1.5px solid var(--line2); display: flex; align-items: center; justify-content: center; color: var(--ink3); }
   .chk svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.6; }
@@ -156,14 +158,14 @@
   .stack .ex.complete:not(.open) .ex-n { color: var(--ink2); }
   .restln { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--tint); border: 1px solid var(--accline); font-size:0.8125rem; color: var(--ink2); }
   .restln span { display: inline-flex; align-items: center; gap: 6px; } .restln svg { color: var(--acc); flex-shrink: 0; } .restln b { color: var(--acc2); }
-  .restln button { flex-shrink: 0; font-weight: 700; color: var(--acc); border: 1px solid var(--accline); border-radius:10px; padding: 6px 10px; font-size:0.8125rem; }
+  .restln button { flex-shrink: 0; font-weight: var(--dl-w-bold); color: var(--acc); border: 1px solid var(--accline); border-radius:10px; padding: 6px 10px; font-size:0.8125rem; }
   .set:has(.go) { grid-template-columns: 28px 42px 1fr 56px; }
   .set:has(.go) .txt { min-width: 0; }
   .set .go { height: 42px; border-radius: 8px; border: 1.5px solid var(--accline); color: var(--acc); display: flex; align-items: center; justify-content: center; }
   .set .go svg { width: 20px; height: 20px; }
   .howq { flex: 0 0 34px; height: 34px; margin-left: auto; border-radius: 50%; border: 1px solid var(--line2); color: var(--acc); display: inline-flex; align-items: center; justify-content: center; }
   .howq + .ex-p { margin-left: 0; }
-  .howbtn { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 14px; border-radius:10px; border: 1px solid var(--accline); color: var(--acc); font-weight: 700; font-size: 0.85rem; }
+  .howbtn { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 14px; border-radius:10px; border: 1px solid var(--accline); color: var(--acc); font-weight: var(--dl-w-bold); font-size: 0.85rem; }
   .howl { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: h; }
   .howl li { counter-increment: h; display: grid; grid-template-columns: 30px 1fr; gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); }
   .howl li::before { content: counter(h); grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; background: var(--grn); color: var(--gold-light); font-family: var(--mono); font-size:0.8125rem; display: flex; align-items: center; justify-content: center; }
@@ -176,7 +178,7 @@
   .blk-h { margin-top: 22px; display: flex; align-items: center; gap: 10px; }
   .blk-h b { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: var(--gold); }
   .blk-h span { flex: 1; height: 1px; background: var(--line2); }
-  .blk-h em { font-style: normal; font-size:0.8125rem; color: var(--ink3); font-weight: 700; }
+  .blk-h em { font-style: normal; font-size:0.8125rem; color: var(--ink3); font-weight: var(--dl-w-bold); }
 
   .finish { position: fixed; left: 0; right: 0; bottom: calc(var(--tab) + env(safe-area-inset-bottom)); z-index: 45; padding: 12px 16px; background: linear-gradient(to top, var(--bg) 60%, transparent); }
   .finish .cta { max-width: 528px; margin: 0 auto; justify-content: center; gap: 12px; transition: all 0.25s; }
@@ -187,7 +189,7 @@
   .rest { position: fixed; right: 12px; bottom: calc(var(--tab) + env(safe-area-inset-bottom) + 92px); z-index: 60; background: var(--forest3); border: 1px solid var(--border); border-radius: 18px; padding: 12px 18px; display: flex; align-items: center; gap: 18px; box-shadow: var(--shadow-lg); }
   .rest .rl { font-family: var(--mono); font-size:0.8125rem;  color: var(--ink-soft); text-align: center; }
   .rest b { display: block; font-family: var(--mono); font-size: 1.9rem; font-weight: 500; color: var(--gold-light); line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .rest button { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+  .rest button { font-weight: var(--dl-w-bold); font-size: 1.05rem; color: var(--ink); }
   .rest svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.9; }
   .rest.dn { background: var(--acc); border-color: var(--acc); }
   .rest.dn b, .rest.dn .rl, .rest.dn button { color: var(--on-fill); }
@@ -223,7 +225,7 @@
   .why li small { display: block; color: var(--ink3); font-size:0.8125rem; margin-top: 4px; }
   .flag { background: var(--accbg); border: 1px solid var(--accline); border-radius: 14px; padding: 14px 16px; font-size: 0.95rem; line-height: 1.5; margin-top: 12px; }
   details.src { margin-top: 16px; }
-  details.src summary { cursor: pointer; font-weight: 700; color: var(--acc); font-size: 0.92rem; }
+  details.src summary { cursor: pointer; font-weight: var(--dl-w-bold); color: var(--acc); font-size: 0.92rem; }
   details.src ol { padding-left: 1.2rem; color: var(--ink3); font-size: 0.82rem; line-height: 1.55; margin-top: 10px; }
   details.src li { margin-bottom: 6px; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
@@ -234,10 +236,10 @@
   .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
   .bar span { width: 100%; background: var(--grn2); border-radius: 8px 8px 3px 3px; min-height: 4px; }
   .bar span.cur { background: var(--acc); }
-  .bar i { font-style: normal; font-size:0.8125rem; color: var(--ink3); font-weight: 700; }
+  .bar i { font-style: normal; font-size:0.8125rem; color: var(--ink3); font-weight: var(--dl-w-bold); }
   .pb { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
   .pb:first-of-type { border-top: 0; }
-  .pb b { font-weight: 700; color: var(--acc2); font-variant-numeric: tabular-nums; }
+  .pb b { font-weight: var(--dl-w-bold); color: var(--acc2); font-variant-numeric: tabular-nums; }
   /* dashboard */
   .sheet { max-height: 88vh; overflow-y: auto; }
   .sx { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); font-size: 1.3rem; line-height: 1; color: var(--ink2); }
@@ -280,7 +282,7 @@
   .mrow:first-of-type { border-top: 0; }
   .mn { font-size: 0.95rem; font-weight: 600; line-height: 1.25; }
   .mn small { display: block; font-size:0.8125rem; color: var(--ink3); font-weight: 500; margin-top: 2px; }
-  .mb { text-align: right; font-weight: 700; color: var(--acc2); font-variant-numeric: tabular-nums; display: flex; flex-direction: column; }
+  .mb { text-align: right; font-weight: var(--dl-w-bold); color: var(--acc2); font-variant-numeric: tabular-nums; display: flex; flex-direction: column; }
   .drow { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; padding: 13px 0; border-top: 1px solid var(--line); text-align: left; font-size: 0.93rem; }
   .dcard { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 14px; background: var(--bg2); }
   .dcard .muted { margin-top: 4px; }
@@ -304,13 +306,13 @@
   .banner b { display: block; font-family: var(--serif); font-size: 1.7rem; font-weight: 600; line-height: 1.1; margin-top: 6px; }
   .banner span { display: block; font-size: 0.92rem; margin-top: 6px; font-weight: 600; opacity: 0.8; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .chip { border: 1px solid var(--line2); border-radius:10px; padding: 9px 16px; font-weight: 700; font-size: 0.92rem; }
+  .chip { border: 1px solid var(--line2); border-radius:10px; padding: 9px 16px; font-weight: var(--dl-w-bold); font-size: 0.92rem; }
   .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .rev { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
   .rev li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
   .rev li.assumed { border-color: var(--accline); }
   .rev li.unknown { border-style: dashed; }
-  .rev li small { display: block; font-size:0.8125rem; color: var(--acc2);  font-weight: 700; margin-top: 2px; }
+  .rev li small { display: block; font-size:0.8125rem; color: var(--acc2);  font-weight: var(--dl-w-bold); margin-top: 2px; }
   .rev li input, .rev li select { background: var(--input-bg); border: 1px solid var(--line-strong); border-radius: 8px; padding: 9px 10px; font-size: 0.95rem; max-width: 140px; }
   .tick { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; font-size: 0.92rem; color: var(--ink2); cursor: pointer; }
   .tick input { width: 22px; height: 22px; accent-color: var(--acc); flex: 0 0 22px; margin-top: 1px; }
@@ -694,7 +696,7 @@
       '<div class="h1">' + (done ? 'Banked it.' : 'Make today fun.') + '</div>' +
       '<p class="sub">' + (done ? 'Session ' + esc(last.data.tag) + ' is in the books. That is the whole job: come back tomorrow.' : 'A little better. A lot of play. Come back tomorrow. That is the work.') + '</p>' +
       flags.map(function (f) { return '<div class="flag">' + esc(f) + '</div>'; }).join('') +
-      (S.account ? '' : '<div class="flag"><b>Only saved on this phone.</b> Clearing the browser erases it. <button type="button" id="t-si" style="color:var(--gold-light);font-weight:700;text-decoration:underline">Back it up with your email</button></div>') +
+      (S.account ? '' : '<div class="flag"><b>Only saved on this phone.</b> Clearing the browser erases it. <button type="button" id="t-si" style="color:var(--gold-light);font-weight:var(--dl-w-bold);text-decoration:underline">Back it up with your email</button></div>') +
       (testDue(a) ? '<div class="hero"><div class="row"><div class="pill"><i></i>Test day</div><div class="count">B' + pad2(plan.blockNo) + '</div></div>' +
         '<div class="eb">Jump &middot; Speed &middot; Strength &middot; Balance</div><div class="big">Test Day</div><div class="tag">' + (testHist(a).length ? 'Retest. Raise the bar.' : 'Set your baseline.') + '</div>' +
         '<p class="sub" style="margin-top:14px">Six quick tests, about 10 minutes. ' + esc(a.profile.nickname) + ' only competes with ' + esc(a.profile.nickname) + '. Then Session ' + s.tag + ' is next.</p>' +
@@ -1262,7 +1264,7 @@
         (mode === 'up' ? '<input type="text" class="in" id="si-n" placeholder="Your first name" maxlength="40" style="margin-top:10px"><label class="tick"><input type="checkbox" id="si-a"> <span>I am the parent or legal guardian, or an adult coach, and I am 18 or older.</span></label>' : '') +
         '<input type="text" class="hp" id="si-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" id="si-err"></div>' +
         '<button type="button" class="cta" id="si-go">' + (mode === 'in' ? 'Sign in' : 'Sign up') + ICON.arrow + '</button>' +
-        '<p class="muted" style="margin-top:14px;text-align:center">' + (mode === 'in' ? 'New here? ' : 'Have an account? ') + '<button type="button" id="si-sw" style="color:var(--acc);font-weight:700">' + (mode === 'in' ? 'Sign up' : 'Sign in') + '</button></p>' +
+        '<p class="muted" style="margin-top:14px;text-align:center">' + (mode === 'in' ? 'New here? ' : 'Have an account? ') + '<button type="button" id="si-sw" style="color:var(--acc);font-weight:var(--dl-w-bold)">' + (mode === 'in' ? 'Sign up' : 'Sign in') + '</button></p>' +
         '');
       if ($('si-skip')) $('si-skip').addEventListener('click', function () { closeSheet(); if (after) after(); });
       try { var le = localStorage.getItem('dl_last_email'); if (le) $('si-e').value = le; } catch (e) {}

@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -65,7 +67,7 @@
 .count .big i { font-style: normal; font-size:0.8125rem;  color: var(--ink-faint); }
 .count .sb { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.35rem; }
 .tapgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-.tap { border-radius: 16px; min-height: 150px; font-family: var(--serif); font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; border: 2px solid var(--gold); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.tap { border-radius: 16px; min-height: 150px; font-family: var(--serif); font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: var(--dl-w-bold); border: 2px solid var(--gold); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .tap.s { background: var(--fill); color: var(--on-fill); }
 .tap.b { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .tap:active { transform: scale(0.97); }

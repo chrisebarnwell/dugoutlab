@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -33,7 +35,7 @@
   .sk-label { font-size:0.8125rem; font-weight: 600;  color: var(--gold); margin-bottom: 0.4rem; }
   .sk-hint { font-size: 0.82rem; color: var(--ink-faint); line-height: 1.45; }
   .sk-sel { width: 100%; min-height: 48px; background: var(--input-bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0.65rem 0.75rem; font: inherit; font-size: 16px; margin-top: 0.3rem; }
-  .sk-btn { background: var(--fill); color: var(--on-fill); border: none; border-radius: 12px; padding: 0.9rem 1rem; font-size: 1.05rem; font-weight: 700; width: 100%; cursor: pointer; }
+  .sk-btn { background: var(--fill); color: var(--on-fill); border: none; border-radius: 12px; padding: 0.9rem 1rem; font-size: 1.05rem; font-weight: var(--dl-w-bold); width: 100%; cursor: pointer; }
   .sk-btn:hover { background: var(--fill-hover); }
   .sk-btn:disabled { background: var(--forest-deep); color: var(--ink-faint); border: 1.5px dashed var(--rule); cursor: not-allowed; }
   .sk-btn2 { background: var(--forest-deep); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 10px; padding: 0.65rem 0.8rem; font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; width: 100%; }
@@ -73,7 +75,7 @@
   .sk-count { font-family: var(--mono); font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.3rem; }
   .sk-match { display: grid; gap: 0.5rem; }
   .sk-pcard { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 9px; padding: 0.55rem 0.7rem; }
-  .sk-pcard .nm { font-weight: 700; font-size: 0.95rem; }
+  .sk-pcard .nm { font-weight: var(--dl-w-bold); font-size: 0.95rem; }
   .sk-pcard .nm span { font-weight: 400; color: var(--ink-faint); font-size:0.8125rem; }
   .sk-bars { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.35rem; }
   .sk-bar { font-size:0.8125rem; color: var(--ink-faint); min-width: 44px; }
@@ -182,7 +184,7 @@
   .sk-pgrid td button.on { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
   .sk-pgrid td button.on small { color: inherit; }
   .sk-odds { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 9px; padding: 0.6rem 0.7rem; margin-bottom: 0.2rem; }
-  .sk-odds-h { font-weight: 700; margin-bottom: 0.4rem; }
+  .sk-odds-h { font-weight: var(--dl-w-bold); margin-bottom: 0.4rem; }
   .sk-obar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin-bottom: 0.45rem; }
   .sk-obar i, .sk-okey i { display: block; }
   .sk-obar .s, .sk-okey .s { background: var(--ok); } .sk-obar .w, .sk-okey .w { background: #3fa877; }

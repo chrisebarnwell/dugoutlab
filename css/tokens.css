@@ -29,6 +29,7 @@
   /* ── Type: two families ────────────────────────────────────────── */
   --dl-head: "Barlow Semi Condensed", "Arial Narrow", Inter, system-ui, sans-serif;   /* 600 and 700 */
   --dl-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;                 /* 400 to 700 */
+  --dl-w-head: 700; --dl-w-card: 600; --dl-w-bold: 700;   /* heading, card title, emphasis */
   --dl-size-hero:    clamp(2.375rem, 1.5rem + 3.6vw, 3.75rem);  /* 38 on a phone, 60 on a desktop */
   --dl-size-title:   clamp(1.9375rem, 1.7rem + 1vw, 2.5rem);    /* 31 to 40, page title */
   --dl-size-section: clamp(1.5625rem, 1.45rem + .5vw, 1.875rem);/* 25 to 30, section heading */

@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -38,7 +40,7 @@
   }
   .sit-tldr h2 {
     font-family: var(--sans);
-    font-size:13px; font-weight: 700; 
+    font-size:13px; font-weight: var(--dl-w-bold); 
  color: var(--accent); margin-bottom: 12px;
   }
   .sit-tldr ul { margin: 0; padding-left: 18px; }
@@ -49,7 +51,7 @@
   .sit-section { margin-bottom: 34px; }
   .sit-section > h2 {
     font-family: var(--sans);
-    font-size:13px; font-weight: 700; 
+    font-size:13px; font-weight: var(--dl-w-bold); 
  color: var(--accent);
     margin-bottom: 14px;
     padding-bottom: 8px; border-bottom: 1px solid var(--cream-rule);
@@ -80,7 +82,7 @@
   .say-col.good { background: var(--tint); border: 1px solid var(--rule); }
   .say-col.bad { background: color-mix(in srgb, var(--danger) 8%, var(--forest2)); border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent); }
   .say-col h3 {
-    font-family: var(--sans); font-size:13px; font-weight: 700;
+    font-family: var(--sans); font-size:13px; font-weight: var(--dl-w-bold);
      margin-bottom: 12px;
   }
   .say-col.good h3 { color: var(--ok); }
@@ -96,7 +98,7 @@
     border-radius: 10px; padding: 16px 18px; margin-top: 14px;
   }
   .how-much h3 {
-    font-family: var(--sans); font-size:13px; font-weight: 700;
+    font-family: var(--sans); font-size:13px; font-weight: var(--dl-w-bold);
      color: var(--cue-ink); margin-bottom: 8px;
   }
   .how-much p {
@@ -107,7 +109,7 @@
     border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 30px;
   }
   .sit-bottom h2 {
-    font-family: var(--sans); font-size:13px; font-weight: 700;
+    font-family: var(--sans); font-size:13px; font-weight: var(--dl-w-bold);
      color: var(--accent); margin-bottom: 12px;
   }
   .sit-bottom p {

@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/team.css">
@@ -39,7 +41,7 @@
 .hf-team a { font-weight: 600; }
 .hf-roster { flex: 1 1 auto; min-height: 120px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0.45rem; align-content: start; padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; }
 .hf-kid { position: relative; min-height: 64px; border-radius: 14px; border: 2px solid var(--rule); background: var(--forest2); color: var(--ink); font: inherit; text-align: left; padding: 0.45rem 0.6rem; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.hf-kid b { display: block; font-size: 1.08rem; font-weight: 700; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 1.3rem; }
+.hf-kid b { display: block; font-size: 1.08rem; font-weight: var(--dl-w-bold); line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 1.3rem; }
 .hf-kid span { display: block; font-family: var(--mono); font-size:0.8125rem; color: var(--ink-faint); margin-top: 3px; font-variant-numeric: tabular-nums; }
 .hf-kid.timed { background: var(--forest3); }
 .hf-kid.timed span { color: var(--ink); font-weight: 500; }
@@ -56,7 +58,7 @@
 .hf-nav:disabled { opacity: 0.4; }
 .hf-pad { flex: 0 0 46%; min-height: 230px; display: flex; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 .hf-big { flex: 1; border-radius: 22px; border: 0; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
-.hf-big .lbl { font-family: var(--serif); font-weight: 700; font-size: clamp(2.6rem, 14vw, 4.2rem);  line-height: 1; }
+.hf-big .lbl { font-family: var(--serif); font-weight: var(--dl-w-bold); font-size: clamp(2.6rem, 14vw, 4.2rem);  line-height: 1; }
 .hf-big .sub { font-size: 1rem; font-weight: 600; opacity: 0.85; }
 .hf-big .clock { font-family: var(--mono); font-weight: 500; font-size: clamp(3.4rem, 19vw, 5.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .hf-big.start { background: var(--fill); color: var(--on-fill); }
@@ -65,11 +67,11 @@
 .hf-big:active:not(.off) { transform: scale(0.99); }
 .hf-done { flex: 1; display: grid; grid-template-rows: auto 1fr auto; gap: 0.55rem; }
 .hf-done .time { text-align: center; font-family: var(--mono); font-size: clamp(3.4rem, 19vw, 5.4rem); color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
-.hf-done .time small { display: block; font-family: var(--sans); font-size: 0.95rem; color: var(--gold-light); font-weight: 700; margin-top: 0.35rem; min-height: 1.2em; }
-.hf-save { position: relative; overflow: hidden; border-radius: 20px; border: 0; background: var(--fill); color: var(--on-fill); font: inherit; font-family: var(--serif); font-size: clamp(2rem, 10vw, 2.8rem); font-weight: 700;  cursor: pointer; touch-action: manipulation; }
+.hf-done .time small { display: block; font-family: var(--sans); font-size: 0.95rem; color: var(--gold-light); font-weight: var(--dl-w-bold); margin-top: 0.35rem; min-height: 1.2em; }
+.hf-save { position: relative; overflow: hidden; border-radius: 20px; border: 0; background: var(--fill); color: var(--on-fill); font: inherit; font-family: var(--serif); font-size: clamp(2rem, 10vw, 2.8rem); font-weight: var(--dl-w-bold);  cursor: pointer; touch-action: manipulation; }
 .hf-save i { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--on-fill); opacity: 0.35; width: 100%; transform-origin: left; }
 .hf-save span { position: relative; }
-.hf-redo { min-height: 56px; border-radius: 16px; border: 2px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.hf-redo { min-height: 56px; border-radius: 16px; border: 2px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: 1.1rem; font-weight: var(--dl-w-bold); cursor: pointer; touch-action: manipulation; }
 .hf-toast { pointer-events: none; position: fixed; left: 50%; top: 34%; transform: translateX(-50%); z-index: 950; background: var(--forest-deep); border: 1.5px solid var(--gold); color: var(--ink); border-radius:10px; padding: 0.55rem 1.1rem; font-weight: 600; font-size: 0.95rem; box-shadow: var(--shadow-lg); white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; transition: opacity 0.2s; }
 .hf-toast b { color: var(--gold-light); }
 .hf-msg { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.8rem; padding: 1rem; }

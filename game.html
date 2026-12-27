@@ -24,6 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/directions.js"></script>
+<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -72,17 +74,17 @@
 .call-bar b { color: var(--gold-light); }
 .net { position: relative; background: var(--forest-deep); border: 2px dashed var(--line-strong); border-radius: 12px; padding: 0.6rem; }
 .net-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
-.zone { border: 2px solid var(--gold); background: var(--tint); color: var(--ink); border-radius: 12px; padding: 1rem 0.3rem 0.9rem; font-family: var(--sans); font-weight: 700; font-size: 0.82rem; line-height: 1.2; min-height: 84px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.25rem; }
+.zone { border: 2px solid var(--gold); background: var(--tint); color: var(--ink); border-radius: 12px; padding: 1rem 0.3rem 0.9rem; font-family: var(--sans); font-weight: var(--dl-w-bold); font-size: 0.82rem; line-height: 1.2; min-height: 84px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.25rem; }
 .zone b { font-family: var(--serif); font-size: 1.5rem; color: var(--gold); line-height: 1; }
 .zone.called { background: var(--fill); color: var(--on-fill); } .zone.called b { color: var(--forest-deep); }
 .zone:active { transform: scale(0.97); }
 .zone.line { min-height: 118px; }
 .miss-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
 .miss { background: transparent; border: 1.5px solid var(--rule); color: var(--ink-soft); border-radius: 10px; padding: 0.7rem 0.3rem; font-family: var(--sans); font-size:0.8125rem; font-weight: 600; }
-.pop { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%) scale(0.8); font-family: var(--serif); font-size: clamp(2.2rem, 11vw, 4rem); font-weight: 700; color: var(--gold); text-shadow: 0 2px 20px rgba(0,0,0,0.6); pointer-events: none; opacity: 0; transition: opacity 0.15s, transform 0.15s; z-index: 50; text-align: center; line-height: 1; }
+.pop { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%) scale(0.8); font-family: var(--serif); font-size: clamp(2.2rem, 11vw, 4rem); font-weight: var(--dl-w-bold); color: var(--gold); text-shadow: 0 2px 20px rgba(0,0,0,0.6); pointer-events: none; opacity: 0; transition: opacity 0.15s, transform 0.15s; z-index: 50; text-align: center; line-height: 1; }
 .pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .pop small { display: block; font-family: var(--sans); font-size: 1rem; color: var(--ink); font-weight: 600;  margin-top: 0.4rem; }
-.result-big { font-family: var(--serif); font-size: 4.2rem; color: var(--gold); line-height: 1; font-weight: 700; text-align: center; }
+.result-big { font-family: var(--serif); font-size: 4.2rem; color: var(--gold); line-height: 1; font-weight: var(--dl-w-bold); text-align: center; }
 .result-sub { text-align: center; color: var(--ink-soft); margin: 0.5rem 0 1rem; font-size: 1rem; }
 .lb { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .lb td { padding: 0.55rem 0.4rem; border-top: 1px solid var(--rule); color: var(--ink-soft); }
