@@ -50,9 +50,6 @@
 .src-list { margin: 0.6rem 0 0 1.2rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.65; }
 .src-list li { margin-bottom: 0.5rem; }
 .src-list strong { color: var(--ink); }
-.lock-list { list-style: none; display: grid; gap: 0.45rem; margin-top: 1rem; }
-.lock-list li { background: var(--forest-deep); border: 1px solid var(--gold); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.45; }
-.lock-list li b { color: var(--ink); display: block; }
 details.setup { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
 details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 
@@ -62,19 +59,15 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
 .sight video, .sight canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sight video { object-fit: cover; }
 .sight canvas { pointer-events: none; }
+.sight-pad { position: absolute; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.sight-bot { pointer-events: none; }
+.sight-bot button { pointer-events: auto; }
 .sight-top { position: absolute; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 36px; background: linear-gradient(rgba(5,11,8,0.92), rgba(5,11,8,0)); text-align: center; pointer-events: none; }
 .sight-eb { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; color: #e2a85a; margin-bottom: 0.3rem; }
 .sight-zone { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; line-height: 1.05; }
 .sight-zone.is-hit { color: #e2a85a; }
 .sight-sub { font-size: 1.05rem; font-weight: 600; margin-top: 0.4rem; }
 .sight-sub2 { font-size: 0.95rem; color: rgba(244,239,230,0.88); margin-top: 0.25rem; }
-.sight-x { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
-.sight-x::before, .sight-x::after { content: ""; position: absolute; background: #f4efe6; box-shadow: 0 0 0 1px rgba(0,0,0,0.6); }
-.sight-x::before { left: -1px; top: -26px; width: 2px; height: 52px; }
-.sight-x::after { top: -1px; left: -26px; height: 2px; width: 52px; }
-.sight-x i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid #f4efe6; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,0.6); }
-.sight-x.is-hit::before, .sight-x.is-hit::after { background: #C8862E; }
-.sight-x.is-hit i { border-color: #C8862E; border-width: 4px; left: -12px; top: -12px; width: 24px; height: 24px; }
 .sight-ar { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 20px solid transparent; filter: drop-shadow(0 0 3px #000); pointer-events: none; }
 .sight-ar.l { margin: -20px 0 0 -110px; border-right-color: #e2a85a; border-left-width: 0; }
 .sight-ar.r { margin: -20px 0 0 90px; border-left-color: #e2a85a; border-right-width: 0; }
@@ -83,13 +76,10 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
 .sight-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 2px 2px 12px; }
 .sight-chip { border: 2px solid rgba(244,239,230,0.55); background: rgba(5,11,8,0.65); color: #f4efe6; border-radius: 999px; padding: 0.45rem 0.85rem; font-family: var(--sans); font-size: 0.88rem; font-weight: 600; }
 .sight-chip.cur { border-color: #e2a85a; color: #e2a85a; }
-.sight-chip.locked { background: #C8862E; border-color: #C8862E; color: #0a1610; }
 .sight-btns { display: flex; gap: 10px; justify-content: center; }
 .sight .btn[disabled] { opacity: 0.4; }
-.lock-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1rem 0 0.4rem; }
-.lock-steps div { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.7rem 0.6rem; text-align: center; }
-.lock-steps b { display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--gold); letter-spacing: 0.14em; margin-bottom: 0.3rem; }
-.lock-steps span { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.35; display: block; }
+.tap-pic { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 8px 4px; margin-bottom: 1rem; }
+.tap-pic svg { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
 @media (max-width: 768px) { .tool-card { padding: 1.3rem 1.1rem; } }
 </style>
 </head>
@@ -124,7 +114,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
     <div class="breadcrumb"><a href="tools.html">&#8592; Tools</a></div>
     <div class="eyebrow">Tools &middot; Field Setup</div>
     <h1>Insta Measure</h1>
-    <p>Pick your league. Lock your phone on the back point of home plate. Aim at every base and the mound.</p>
+    <p>Pick your level. Tap the back corner of home plate. See where every base goes.</p>
   </div>
 </div>
 
@@ -133,7 +123,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
 
     <!-- STEP 1 -->
     <div class="tool-card">
-      <div class="tool-step">Step 01 &middot; Pick your league</div>
+      <div class="tool-step">Step 01 &middot; Pick your level</div>
       <div class="tool-h">Which field are we building?</div>
       <div class="field">
         <label for="league">League and age</label>
@@ -154,28 +144,31 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
 
     <!-- STEP 2 -->
     <div class="tool-card">
-      <div class="tool-step">Step 02 &middot; Lock it and aim</div>
-      <div class="tool-h">Lock the plate. Lock the line. Aim at every spot.</div>
-      <div class="lock-steps">
-        <div><b>LOCK 1</b><span>+ on the back point of home plate</span></div>
-        <div><b>LOCK 2</b><span>+ on 2nd base, or straight out over the plate</span></div>
-        <div><b>AIM</b><span>Turn until the + goes gold. Tape it.</span></div>
+      <div class="tool-step">Step 02 &middot; Tap home plate</div>
+      <div class="tool-h">One tap. The field shows up.</div>
+      <div class="tap-pic" aria-hidden="true">
+        <svg viewBox="0 0 320 150">
+          <path d="M160,118 L28,20 M160,118 L292,20" stroke="#f4efe6" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+          <rect x="68" y="46" width="14" height="8" fill="#f4efe6" stroke="#C8862E" stroke-width="2"/><rect x="238" y="46" width="14" height="8" fill="#f4efe6" stroke="#C8862E" stroke-width="2"/><rect x="154" y="18" width="12" height="7" fill="#f4efe6" stroke="#C8862E" stroke-width="2"/>
+          <path d="M160,118 l24,-18 v-16 h-48 v16 Z" fill="#f4efe6"/>
+          <circle cx="160" cy="118" r="8" fill="#d9332a" stroke="#f4efe6" stroke-width="3"/><circle cx="160" cy="118" r="17" fill="none" stroke="#d9332a" stroke-width="2.5"/>
+          <text x="160" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#e2a85a">Tap here</text>
+        </svg>
       </div>
       <ol class="built-list">
-        <li>Stand 3 to 6 ft behind home plate, phone at your chest, held upright.</li>
-        <li>Put the + on the back point of the plate. Tap <b style="color:var(--ink)">Lock plate</b>.</li>
-        <li>Put the + on 2nd base. No 2nd base yet? Aim straight out over the point of the plate. Tap <b style="color:var(--ink)">Lock line</b>.</li>
-        <li>Pick a spot. Turn until the + goes gold. That is the exact line from the back point of the plate.</li>
-        <li>Stay where you are. A helper walks that line with the tape. You keep them on the +.</li>
+        <li>Stand 3 to 6 ft behind home plate, facing 2nd. Hold the phone upright.</li>
+        <li>Tap the <b style="color:var(--ink)">back corner</b> of the plate, the point closest to you.</li>
+        <li>Raise the phone. The bases are on the field.</li>
+        <li>Stay in that spot. A helper walks the tape out to each base.</li>
       </ol>
       <button type="button" class="btn btn-primary btn-lg" id="sight-open" style="margin-top:1.1rem">Open the camera</button>
-      <div class="tool-note">The phone measures turn and tilt well. It cannot tell when you walk. So you stay put and the tape goes out. Moved? Tap Re-lock. Nothing is recorded and nothing leaves your phone.</div>
+      <div class="tool-note"><b style="color:var(--ink)">The phone shows the direction. The tape sets the distance.</b> A base on the screen can look right and be many feet too close or too far. Measure every one before kids play. Nothing is recorded and nothing leaves your phone.</div>
       <details class="setup">
         <summary>Phone height</summary>
-        <div class="field" style="margin-top:0.8rem;max-width:220px"><label for="ph">Phone off the ground (ft)</label><input id="ph" type="number" inputmode="decimal" min="2" max="7" step="0.5" value="4.5"></div>
-        <div class="tool-note">Chest height for most adults is 4 to 5 ft. It only sets how far the plate is from you, so close is good enough.</div>
+        <div class="field" style="margin-top:0.8rem;max-width:220px"><label for="ph">Phone off the ground (ft)</label><input id="ph" type="number" inputmode="decimal" min="3" max="7" step="0.5" value="4.5"></div>
+        <div class="tool-note">Only used when the phone cannot make out the plate. Chest height for most adults is 4 to 5 ft.</div>
       </details>
-      <ul class="lock-list" id="lock-list"></ul>
+
     </div>
 
     <!-- PLAY -->
@@ -194,7 +187,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
         <li><strong>Travel baseball (9U to 13U).</strong> 65/46, 70/50, and 80/54 are common travel distances. They change by organization, host, and year. Not checked against one rulebook. Flagged uncertain. Use the host's rules.</li>
         <li><strong>8U softball.</strong> Little League Minors softball uses 35 ft. Many rec and travel leagues use 30 ft at 8U. Flagged uncertain. Pick Custom if your league differs.</li>
         <li><strong>Base placement.</strong> In the official rules diagram, first and third bags sit inside the lines in fair territory, and second base is centered on its point. Check your league book.</li>
-        <li><strong>Phone sight.</strong> Plain geometry from your phone's tilt and turn sensors. Lock 1 finds the back point of the plate from your phone height and the down angle (close up, a steep angle, so small errors stay small). Lock 2 sets the line to 2nd. Every spot is then turned and tilted from that point by the league distances. Turn is good to about a degree over a few minutes and can drift, so tap Re-lock if the plate marker slides off. The phone cannot track you walking, so the tape decides distance. Pins away from the center of the screen use an assumed camera lens and are approximate. The gold + at the center is the exact line. Not field tested against a survey. DugoutLab build.</li>
+        <li><strong>Phone sight.</strong> Geometry from the camera and the phone's tilt and turn sensors. Home plate is a known size and shape, so its outline in the picture gives the facing of the field and the height of the phone. Our own estimate, not a field test: direction lands within about 1 to 3 ft at 1st and 3rd. Distance is weak, because a base 60 ft away sits only about 4 degrees below level. One degree of tilt error there moves the spot 12 to 20 ft, and more on bigger fields. That is why the tape decides. The phone also cannot track you walking.</li>
 
       </ul>
     </details>
@@ -205,20 +198,20 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
 <div class="sight" id="sight">
   <video id="sight-video" playsinline muted autoplay></video>
   <canvas id="sight-canvas"></canvas>
+  <div class="sight-pad" id="s-pad"></div>
   <div class="sight-top">
-    <div class="sight-eb" id="s-eb">LOCK 1 OF 2</div>
-    <div class="sight-zone" id="s-title">BACK POINT OF THE PLATE</div>
-    <div class="sight-sub" id="s-sub">Put the + on it</div>
+    <div class="sight-eb" id="s-eb">STAND BEHIND THE PLATE</div>
+    <div class="sight-zone" id="s-title">Tap the back corner</div>
+    <div class="sight-sub" id="s-sub">The point of home plate closest to you</div>
     <div class="sight-sub2" id="s-sub2"></div>
   </div>
-  <div class="sight-x" id="s-x"><i></i></div>
   <div class="sight-ar l" id="ar-l" hidden></div>
   <div class="sight-ar r" id="ar-r" hidden></div>
   <div class="sight-bot">
     <div class="sight-warn" id="s-warn"></div>
     <div class="sight-chips" id="s-chips"></div>
     <div class="sight-btns">
-      <button type="button" class="btn btn-primary btn-lg" id="s-set">Lock plate</button>
+      <button type="button" class="btn btn-primary btn-lg" id="s-again" hidden>Tap plate again</button>
       <button type="button" class="btn btn-secondary btn-lg" id="s-close">Done</button>
     </div>
   </div>
@@ -277,6 +270,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
   </div>
 </footer>
 
+<script src="js/plate-fit.js?v=20261227"></script>
 <script>
 (function () {
   var LEAGUES = [
@@ -362,25 +356,28 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
     if (L.m > 0) rows.push([L.sp === 'sb' ? 'Home to pitching plate (front edge)' : 'Home to front of the rubber', ftin(L.m), '']);
     rows.push(['Big steps to 1st or 3rd', 'about ' + steps(L.b), '']);
     $('tape').innerHTML = rows.map(function (r) { return '<li' + (r[2] ? ' class="key"' : '') + '><span>' + r[0] + '</span><b>' + r[1] + '</b></li>'; }).join('');
-    if (S.on && S.step === 'aim') { S.pts = points(L); S.placed = {}; S.cur = 'b1'; drawChips(); lockList(); }
+    if (S.on) S.pts = points(L);
   }
   sel.addEventListener('change', render);
   $('c-bases').addEventListener('input', render);
   $('c-mound').addEventListener('input', render);
 
-  /* ---------- phone sight: lock the back point of the plate, lock the line, aim at each spot ----------
+  /* ---------- phone sight: tap the back corner of the plate, see the bases ----------
      Earth frame in feet: x east, y north, z up. Phone sits at (0, 0, h).
-     Field frame in feet: origin at the back point of home plate, y toward 2nd, x toward 1st. */
-  var S = { on: false, step: 'plate', R: null, got: false, P0: null, dir: null, cur: 'b1', placed: {}, pts: [], stream: null, raf: 0, flash: 0 };
+     Field frame in feet: origin at the back corner of home plate, y toward 2nd, x toward 1st.
+     The tap gives the corner. js/plate-fit.js reads the plate's outline for the facing and the phone height.
+     No outline (dirt on it, bad light): the field faces the way the phone points and a finger slide turns it. */
+  var S = { on: false, step: 'tap', R: null, raw: null, got: false, P0: null, dir: null, h: 4.5, read: false, turned: false, cur: null, pts: [], stream: null, raf: 0, note: '' };
   var HALF_LONG_FOV = 33.5; /* assumed half view angle along the long side of the camera picture, main lens */
+  var IN = 1 / 12;
 
   function points(L) {
     var s = L.b / SQ2, P = [
-      { id: 'b1', name: '1ST BASE', chip: '1st', x: s, y: s, d: L.b },
-      { id: 'b2', name: '2ND BASE', chip: '2nd', x: 0, y: L.b * SQ2, d: L.b * SQ2 },
-      { id: 'b3', name: '3RD BASE', chip: '3rd', x: -s, y: s, d: L.b }
+      { id: 'b3', name: '3rd base', chip: '3rd', x: -s, y: s, d: L.b },
+      { id: 'b2', name: '2nd base', chip: '2nd', x: 0, y: L.b * SQ2, d: L.b * SQ2 },
+      { id: 'b1', name: '1st base', chip: '1st', x: s, y: s, d: L.b }
     ];
-    if (L.m > 0) P.push({ id: 'mnd', name: L.sp === 'sb' ? 'PITCHING PLATE' : 'RUBBER', chip: L.sp === 'sb' ? 'Circle' : 'Mound', x: 0, y: L.m, d: L.m });
+    if (L.m > 0) P.push({ id: 'mnd', name: L.sp === 'sb' ? 'Pitching plate' : 'Rubber', chip: L.sp === 'sb' ? 'Circle' : 'Mound', x: 0, y: L.m, d: L.m });
     return P;
   }
   function ptOf(id) { for (var i = 0; i < S.pts.length; i++) if (S.pts[i].id === id) return S.pts[i]; return null; }
@@ -395,161 +392,175 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
   function onOrient(e) {
     if (e.alpha === null || e.beta === null) return;
     var R = camFromEarth(e.alpha, e.beta, e.gamma || 0);
-    if (!S.got) { S.R = R; S.got = true; return; }
+    S.raw = R;
+    if (!S.got) { S.R = R.slice(); S.got = true; return; }
     for (var i = 0; i < 9; i++) S.R[i] += (R[i] - S.R[i]) * 0.35;
   }
-  function fwd() { var f = [S.R[6], S.R[7], S.R[8]], n = Math.hypot(f[0], f[1], f[2]) || 1; return [f[0] / n, f[1] / n, f[2] / n]; }
   function wrapDeg(d) { return ((d + 180) % 360 + 360) % 360 - 180; }
   function headOf(v) { return Math.atan2(v[0], v[1]) / D2R; }
-  function pitchOf(v) { return Math.atan2(v[2], Math.hypot(v[0], v[1])) / D2R; }
-  function phoneH() { var h = parseFloat($('ph').value); return isFinite(h) && h > 1 && h < 8 ? h : 4.5; }
-  /* where the center of the screen meets the ground */
-  function groundHit() { var f = fwd(); if (f[2] > -0.05) return null; var t = phoneH() / -f[2]; return [f[0] * t, f[1] * t]; }
-  /* field point to earth point, from the two locks */
+  /* The way the phone points along the ground. The top of the phone helps when it looks steeply down. */
+  function facing(R) { var x = R[6] + (R[8] < 0 ? R[3] : 0), y = R[7] + (R[8] < 0 ? R[4] : 0), n = Math.hypot(x, y) || 1; return [x / n, y / n]; }
+  function phoneH() { var h = parseFloat($('ph').value); return isFinite(h) && h >= 2.5 && h <= 7.5 ? h : 4.5; }
+  /* field point to earth point */
   function toEarth(x, y) { var d = S.dir, r = [d[1], -d[0]]; return [S.P0[0] + x * r[0] + y * d[0], S.P0[1] + x * r[1] + y * d[1]]; }
-  /* the line from the plate toward where the + points now */
-  function lineAim() {
-    var f = fwd(), Q, hit = groundHit();
-    if (hit && pitchOf(f) < -3 && Math.hypot(hit[0], hit[1]) < 250) Q = hit;
-    else { var n = Math.hypot(f[0], f[1]) || 1; Q = [f[0] / n * 400, f[1] / n * 400]; }
-    var dx = Q[0] - S.P0[0], dy = Q[1] - S.P0[1], L = Math.hypot(dx, dy);
-    return L > 8 ? [dx / L, dy / L] : null;
+
+  function view() {
+    var cv = $('sight-canvas'), v = $('sight-video'), W = cv.clientWidth, H = cv.clientHeight, vw = v.videoWidth || 3, vh = v.videoHeight || 4, sc = Math.max(W / vw, H / vh);
+    return { W: W, H: H, vw: vw, vh: vh, sc: sc, f: sc * (Math.max(vw, vh) / 2) / Math.tan(HALF_LONG_FOV * D2R) };
   }
+  /* ground point (earth, feet) to screen, and back */
+  function toScreen(E, R, h, V) {
+    var x = E[0], y = E[1], z = -h, q = R[6] * x + R[7] * y + R[8] * z;
+    if (q < 0.3) return null;
+    return [V.W / 2 + V.f * (R[0] * x + R[1] * y + R[2] * z) / q, V.H / 2 - V.f * (R[3] * x + R[4] * y + R[5] * z) / q];
+  }
+  function toGround(px, py, R, h, V) {
+    var a = (px - V.W / 2) / V.f, b = (V.H / 2 - py) / V.f, d = [];
+    for (var i = 0; i < 3; i++) d[i] = a * R[i] + b * R[3 + i] + R[6 + i];
+    if (d[2] > -0.02 * Math.hypot(d[0], d[1], d[2])) return null;
+    var t = h / -d[2]; return [d[0] * t, d[1] * t];
+  }
+
+  /* Pull a top-down picture of the ground around the tap out of the camera frame, then find the plate in it. */
+  function readPlate(E, R, h, V, dir) {
+    var v = $('sight-video');
+    if (!window.PlateFit || !v.videoWidth || v.readyState < 2) return null;
+    var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+    var px; try { var g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(v, 0, 0); px = g.getImageData(0, 0, c.width, c.height).data; } catch (e) { return null; }
+    var n = 161, st = 0.4, u0 = -32, v0 = -14, out = new Float32Array(n * n), r = [dir[1], -dir[0]];
+    function white(x, y) { var k = (y * c.width + x) * 4; return Math.min(px[k], px[k + 1], px[k + 2]); }
+    for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
+      var a = (u0 + i * st) * IN, b = (v0 + j * st) * IN, s = toScreen([E[0] + a * r[0] + b * dir[0], E[1] + a * r[1] + b * dir[1]], R, h, V), w = -1;
+      if (s) {
+        var x = (s[0] - V.W / 2) / V.sc + c.width / 2 - 0.5, y = (s[1] - V.H / 2) / V.sc + c.height / 2 - 0.5, X = Math.floor(x), Y = Math.floor(y);
+        if (X >= 0 && Y >= 0 && X < c.width - 1 && Y < c.height - 1) {
+          var fx = x - X, fy = y - Y;
+          w = (white(X, Y) * (1 - fx) + white(X + 1, Y) * fx) * (1 - fy) + (white(X, Y + 1) * (1 - fx) + white(X + 1, Y + 1) * fx) * fy;
+        }
+      }
+      out[j * n + i] = w < 0 ? -1e6 : w;
+    }
+    var q = PlateFit.fit({ w: n, h: n, step: st, u0: u0, v0: v0, data: out });
+    if (!q || !q.ok) return null;
+    var H = h / q.s; if (H < 2.5 || H > 7.5) return null;
+    var cy = Math.cos(q.yaw), sy = Math.sin(q.yaw);
+    return { h: H, P0: [(E[0] + (q.u * r[0] + q.v * dir[0]) * IN) / q.s, (E[1] + (q.u * r[1] + q.v * dir[1]) * IN) / q.s], dir: [dir[0] * cy + r[0] * sy, dir[1] * cy + r[1] * sy] };
+  }
+
+  function tapPlate(px, py) {
+    if (!S.got) return;
+    var R = S.raw, V = view(), h = phoneH(), E = toGround(px, py, R, h, V);
+    if (!E || Math.hypot(E[0], E[1]) > 20) { S.note = 'Point the phone down at home plate, then tap its back corner.'; return; }
+    var d = facing(R), p = readPlate(E, R, h, V, d);
+    S.read = !!p; S.turned = false; S.h = p ? p.h : h; S.P0 = p ? p.P0 : E; S.dir = p ? p.dir : d;
+    S.pts = points(league()); S.cur = null; S.note = ''; S.step = 'field'; drawChips();
+    try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+  }
+  function restart() { S.step = 'tap'; S.P0 = null; S.dir = null; S.cur = null; S.note = ''; drawChips(); }
+
+  /* Fingers: tap sets the corner. After that, drag the red dot to move it, or slide anywhere else to turn the field. */
+  var F = null, pad = $('s-pad');
+  function at(e) { var b = pad.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+  pad.addEventListener('pointerdown', function (e) {
+    if (F) return; var p = at(e); F = { id: e.pointerId, p: p, q: p, far: false, dot: false };
+    if (S.step === 'field' && S.got) { var c = toScreen(S.P0, S.R, S.h, view()); if (c && Math.hypot(c[0] - p[0], c[1] - p[1]) < 40) { F.dot = true; F.off = [c[0] - p[0], c[1] - p[1]]; } }
+    try { pad.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  pad.addEventListener('pointermove', function (e) {
+    if (!F || e.pointerId !== F.id) return;
+    var p = at(e); if (Math.hypot(p[0] - F.p[0], p[1] - F.p[1]) > 8) F.far = true;
+    if (S.step === 'field' && S.got && F.far) {
+      var V = view();
+      if (F.dot) { var g = toGround(p[0] + F.off[0], p[1] + F.off[1], S.R, S.h, V); if (g && Math.hypot(g[0], g[1]) < 25) S.P0 = g; }
+      else {
+        var a = toGround(F.q[0], F.q[1], S.R, S.h, V), b = toGround(p[0], p[1], S.R, S.h, V), t = Math.atan((p[0] - F.q[0]) / V.f) / D2R;
+        if (a && b) { a = [a[0] - S.P0[0], a[1] - S.P0[1]]; b = [b[0] - S.P0[0], b[1] - S.P0[1]]; if (Math.hypot(a[0], a[1]) > 0.7 && Math.hypot(b[0], b[1]) > 0.7) t = wrapDeg(headOf(b) - headOf(a)); }
+        t = Math.max(-6, Math.min(6, t)) * D2R;
+        var c = Math.cos(t), s = Math.sin(t), d = S.dir; S.dir = [d[0] * c + d[1] * s, d[1] * c - d[0] * s]; S.turned = true;
+      }
+    }
+    F.q = p;
+  });
+  pad.addEventListener('pointerup', function (e) { if (!F || e.pointerId !== F.id) return; var f = F; F = null; if (S.step === 'tap' && !f.far) tapPlate(f.p[0], f.p[1]); });
+  pad.addEventListener('pointercancel', function () { F = null; });
 
   function drawChips() {
     var box = $('s-chips'); box.innerHTML = '';
-    if (S.step !== 'aim') return;
-    S.pts.concat([{ id: 'relock', chip: 'Re-lock' }]).forEach(function (p) {
+    $('s-again').hidden = S.step !== 'field';
+    if (S.step !== 'field') return;
+    S.pts.forEach(function (p) {
       var b = document.createElement('button'); b.type = 'button';
-      var done = S.placed[p.id];
-      b.className = 'sight-chip' + (done ? ' locked' : '') + (S.cur === p.id ? ' cur' : '');
-      b.textContent = p.chip + (done ? ' ✓' : '');
-      b.addEventListener('click', function () {
-        if (p.id === 'relock') { S.step = 'plate'; S.P0 = null; S.dir = null; drawChips(); return; }
-        S.cur = p.id; drawChips();
-      });
+      b.className = 'sight-chip' + (S.cur === p.id ? ' cur' : '');
+      b.innerHTML = p.chip + ' <b>' + ftin(p.d) + '</b>';
+      b.addEventListener('click', function () { S.cur = S.cur === p.id ? null : p.id; drawChips(); });
       box.appendChild(b);
     });
   }
-  function lockList() {
-    var L = league(), h = '';
-    S.pts.forEach(function (p) {
-      if (!S.placed[p.id]) return;
-      h += '<li><b>✓ ' + p.name.charAt(0) + p.name.slice(1).toLowerCase() + '</b>' + ftin(p.d) + ' from the back point of home plate.</li>';
-    });
-    $('lock-list').innerHTML = h ? '<li><b>' + L.name + '</b>Bases ' + ftin(L.b) + (L.m > 0 ? ', pitching ' + ftin(L.m) : '') + '</li>' + h : '';
-  }
 
-  function focalPx(W, H) {
-    var v = $('sight-video'), vw = v.videoWidth || 3, vh = v.videoHeight || 4;
-    var sc = Math.max(W / vw, H / vh);
-    return sc * (Math.max(vw, vh) / 2) / Math.tan(HALF_LONG_FOV * D2R);
-  }
-  function draw(g, W, H) {
-    var R = S.R, f = focalPx(W, H), h = phoneH(), L = league();
-    function S2(E) {
-      var v = [E[0], E[1], -h], q0 = R[0] * v[0] + R[1] * v[1] + R[2] * v[2], q1 = R[3] * v[0] + R[4] * v[1] + R[5] * v[2], q2 = R[6] * v[0] + R[7] * v[1] + R[8] * v[2];
-      if (q2 < 0.3) return null;
-      return [W / 2 + f * q0 / q2, H / 2 - f * q1 / q2];
+  function draw(g, V) {
+    var R = S.R, L = league(), W = V.W, H = V.H;
+    function S2(E) { return toScreen(E, R, S.h, V); }
+    function trace(E, close) {
+      g.beginPath(); var on = false;
+      E.forEach(function (p) { var s = S2(p); if (!s || Math.abs(s[0]) > 9000 || Math.abs(s[1]) > 9000) { on = false; return; } if (!on) { g.moveTo(s[0], s[1]); on = true; } else g.lineTo(s[0], s[1]); });
+      if (close) g.closePath();
     }
-    function path(E, dash) {
-      g.setLineDash(dash || []); g.beginPath(); var on = false;
-      E.forEach(function (p) { var s = S2(p); if (!s) { on = false; return; } if (!on) { g.moveTo(s[0], s[1]); on = true; } else g.lineTo(s[0], s[1]); });
-      g.stroke(); g.setLineDash([]);
-    }
-    function seg(a, b, n) { var o = []; for (var i = 0; i <= n; i++) o.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); return o; }
-    function fseg(a, b, n) { return seg(a, b, n).map(function (p) { return toEarth(p[0], p[1]); }); }
-    function stroke2(E, w, col, dash) { g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = w + 3; path(E, dash); g.strokeStyle = col; g.lineWidth = w; path(E, dash); }
-    g.lineCap = 'round';
-
-    if (S.P0) {
-      var c = S2(S.P0);
-      if (c) { g.beginPath(); g.arc(c[0], c[1], 9, 0, Math.PI * 2); g.fillStyle = '#d9332a'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#f4efe6'; g.stroke(); }
-    }
-    if (S.step === 'line' && S.P0) {
-      var d = lineAim();
-      if (d) stroke2(seg(S.P0, [S.P0[0] + d[0] * 130, S.P0[1] + d[1] * 130], 60), 3, '#C8862E', [10, 8]);
-      return;
-    }
-    if (S.step !== 'aim') return;
-
-    var s = L.b / SQ2, b2 = [0, L.b * SQ2];
-    [[[0, 0], [s, s]], [[s, s], b2], [b2, [-s, s]], [[-s, s], [0, 0]]].forEach(function (l) { stroke2(fseg(l[0], l[1], 40), 3, '#f4efe6'); });
-    stroke2(fseg([s, s], [s * 1.6, s * 1.6], 30), 2, 'rgba(244,239,230,0.7)', [8, 8]);
-    stroke2(fseg([-s, s], [-s * 1.6, s * 1.6], 30), 2, 'rgba(244,239,230,0.7)', [8, 8]);
-    var cur = ptOf(S.cur);
-    if (cur) stroke2(fseg([0, 0], [cur.x, cur.y], 40), 2, '#C8862E', [4, 6]);
-    if (L.m > 0) {
-      var r = L.sp === 'sb' ? 8 : 5, ring = [];
-      for (var a = 0; a <= 48; a++) ring.push(toEarth(r * Math.cos(a / 48 * 2 * Math.PI), L.m + r * Math.sin(a / 48 * 2 * Math.PI)));
-      stroke2(ring, 2, '#f2731a');
-    }
+    function fseg(a, b, n) { var o = []; for (var i = 0; i <= n; i++) o.push(toEarth(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n)); return o; }
+    function line(E, w, col, dash) { g.setLineDash(dash || []); g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = w + 3; trace(E); g.stroke(); g.strokeStyle = col; g.lineWidth = w; trace(E); g.stroke(); g.setLineDash([]); }
+    function shape(P, fill, edge, w) { trace(P.map(function (p) { return toEarth(p[0], p[1]); }), true); if (fill) { g.fillStyle = fill; g.fill(); } g.lineWidth = w; g.strokeStyle = edge; g.stroke(); }
+    if (S.step !== 'field') return;
+    g.lineCap = g.lineJoin = 'round';
+    var s = L.b / SQ2, b2 = [0, L.b * SQ2], k = 1.6;
+    line(fseg([0, 0], [s * k, s * k], 90), 3, '#f4efe6'); line(fseg([0, 0], [-s * k, s * k], 90), 3, '#f4efe6');
+    line(fseg([s, s], b2, 40), 2, 'rgba(244,239,230,0.75)', [6, 7]); line(fseg([-s, s], b2, 40), 2, 'rgba(244,239,230,0.75)', [6, 7]);
+    var cur = ptOf(S.cur); if (cur) line(fseg([0, 0], [cur.x, cur.y], 60), 3, '#e2a85a', [4, 7]);
+    if (L.m > 0) { var r = L.sp === 'sb' ? 8 : 5, ring = []; for (var a = 0; a <= 48; a++) ring.push(toEarth(r * Math.cos(a / 24 * Math.PI), L.m + r * Math.sin(a / 24 * Math.PI))); line(ring, 2, '#f2731a'); }
+    /* the plate, so the coach can see if it sits on the real one */
+    shape(PlateFit.PLATE.map(function (p) { return [p[0] * IN, p[1] * IN]; }), 'rgba(200,134,46,0.18)', '#e2a85a', 3);
+    /* true-size 15 in. bags: 1st and 3rd inside the lines, 2nd centered on its point */
+    var q = 1.25 / SQ2, bags = { b1: [[s, s], [s - q, s + q], [s - 2 * q, s], [s - q, s - q]], b3: [[-s, s], [-s + q, s + q], [-s + 2 * q, s], [-s + q, s - q]], b2: [[0, b2[1] - q], [q, b2[1]], [0, b2[1] + q], [-q, b2[1]]], mnd: [[-1, L.m], [1, L.m], [1, L.m + 0.5], [-1, L.m + 0.5]] };
     S.pts.forEach(function (p) {
       var c = S2(toEarth(p.x, p.y)); if (!c) return;
-      var isCur = S.cur === p.id, done = S.placed[p.id], rad = isCur ? 14 : 10;
-      g.beginPath(); g.arc(c[0], c[1], rad, 0, Math.PI * 2);
-      g.fillStyle = done ? 'rgba(200,134,46,0.9)' : (isCur ? 'rgba(200,134,46,0.35)' : 'rgba(244,239,230,0.25)');
-      g.fill(); g.lineWidth = isCur ? 4 : 3; g.strokeStyle = isCur || done ? '#C8862E' : '#f4efe6'; g.stroke();
-      g.font = '700 13px Inter, sans-serif'; g.textAlign = 'center';
-      var lab = p.chip + ' ' + ftin(p.d), tw = g.measureText(lab).width + 14, below = p.id === 'mnd', ty = below ? c[1] + rad + 6 : c[1] - rad - 26;
-      g.fillStyle = 'rgba(5,11,8,0.82)'; g.fillRect(c[0] - tw / 2, ty, tw, 20);
-      g.fillStyle = '#f4efe6'; g.fillText(lab, c[0], ty + 15);
+      shape(bags[p.id], '#f4efe6', '#C8862E', 2);
+      g.beginPath(); g.arc(c[0], c[1], p.id === S.cur ? 17 : 13, 0, Math.PI * 2); g.lineWidth = p.id === S.cur ? 4 : 3; g.strokeStyle = 'rgba(0,0,0,0.5)'; g.stroke(); g.lineWidth -= 1; g.strokeStyle = '#e2a85a'; g.stroke();
+      g.font = '700 14px Inter, sans-serif'; g.textAlign = 'center';
+      var lab = p.chip, tw = g.measureText(lab).width + 16, below = p.id === 'mnd', ty = below ? c[1] + 20 : c[1] - 44;
+      g.fillStyle = 'rgba(5,11,8,0.82)'; g.fillRect(c[0] - tw / 2, ty, tw, 23); g.fillStyle = '#f4efe6'; g.fillText(lab, c[0], ty + 16);
     });
+    var o = S2(S.P0); if (o) { g.beginPath(); g.arc(o[0], o[1], 9, 0, Math.PI * 2); g.fillStyle = '#d9332a'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#f4efe6'; g.stroke(); }
   }
 
   function arrows(l, r) { $('ar-l').hidden = !l; $('ar-r').hidden = !r; }
-  function deg(x) { x = Math.abs(x); return (x < 10 ? x.toFixed(1) : Math.round(x)) + '°'; }
-  function ui(eb, title, hit, sub, sub2, btnText, btnOK) {
-    $('s-eb').textContent = eb; $('s-title').textContent = title; $('s-title').className = 'sight-zone' + (hit ? ' is-hit' : '');
-    $('s-sub').textContent = sub; $('s-sub2').textContent = sub2;
-    $('s-x').className = 'sight-x' + (hit ? ' is-hit' : '');
-    $('s-set').textContent = btnText; $('s-set').disabled = !btnOK;
-  }
+  function put(id, t) { if ($(id).textContent !== t) $(id).textContent = t; }
+  function ui(eb, title, hit, sub, sub2) { put('s-eb', eb); put('s-title', title); $('s-title').className = 'sight-zone' + (hit ? ' is-hit' : ''); put('s-sub', sub); put('s-sub2', sub2); }
   function frame() {
     if (!S.on) return;
     S.raf = requestAnimationFrame(frame);
-    var cv = $('sight-canvas'), W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    if (!S.got) return;
-    draw(g, W, H);
-    var f = fwd();
-
-    if (S.step === 'plate') {
-      arrows(0, 0);
-      var hit = groundHit(), dist = hit ? Math.hypot(hit[0], hit[1]) : 0, ok = hit && pitchOf(f) < -10 && dist < 25;
-      ui('LOCK 1 OF 2', 'BACK POINT OF THE PLATE', false, 'Put the + on the back point of home plate',
-        ok ? 'Plate is ' + ftin(dist) + ' from your feet' : 'Point down at the plate. Stand 3 to 6 ft behind it.', 'Lock plate', ok);
+    var cv = $('sight-canvas'), V = view(), dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(V.W * dpr) || cv.height !== Math.round(V.H * dpr)) { cv.width = Math.round(V.W * dpr); cv.height = Math.round(V.H * dpr); }
+    var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, V.W, V.H);
+    if (V.W > V.H) { arrows(0, 0); ui('ONE THING', 'Hold the phone upright', false, 'Turn it back to tall', ''); return; }
+    if (S.step === 'tap' || !S.got) { arrows(0, 0); ui('STAND BEHIND THE PLATE', 'Tap the back corner', false, 'The point of home plate closest to you', S.note); return; }
+    draw(g, V);
+    var L = league(), tape = 'Phone shows direction. Tape sets distance.';
+    var cur = ptOf(S.cur);
+    if (cur) {
+      var T = toEarth(cur.x, cur.y), dh = wrapDeg(headOf(T) - headOf(facing(S.R))), on = Math.abs(dh) <= 1.5;
+      arrows(!on && dh < 0, !on && dh > 0);
+      ui(on ? 'STAY PUT' : 'TURN ' + (dh > 0 ? 'RIGHT' : 'LEFT'), cur.name, on, 'Tape ' + ftin(cur.d) + ' from the back corner', tape);
       return;
     }
-    if (S.step === 'line') {
-      arrows(0, 0);
-      var d = lineAim();
-      ui('LOCK 2 OF 2', 'LINE TO SECOND', false, 'Put the + on 2nd base', 'No 2nd base yet? Aim straight out over the point of the plate.', 'Lock line', !!d);
-      return;
-    }
-    if (S.flash > Date.now()) {
-      arrows(0, 0); var nx = ptOf(S.cur);
-      ui('PLACED', $('s-title').textContent, true, nx ? 'Next: ' + nx.chip : 'Field is set', '', 'Placed', false);
-      return;
-    }
-    if (S.cur === 'done') {
-      arrows(0, 0);
-      ui('DONE', 'FIELD IS SET', true, 'Tap Done. Your spots are listed on the page.', 'Tap any chip to check one again.', 'Placed', false);
-      return;
-    }
-    var p = ptOf(S.cur), T = toEarth(p.x, p.y), h = phoneH();
-    var dh = wrapDeg(headOf(T) - headOf(f)), dp = Math.atan2(-h, Math.hypot(T[0], T[1])) / D2R - pitchOf(f), on = Math.abs(dh) <= 1;
-    var tilt = Math.abs(dp) > 4 ? (dp < 0 ? 'Tilt down ' : 'Tilt up ') + deg(dp) + '. ' : '';
-    if (on) { arrows(0, 0); ui('ON LINE', p.name, true, 'Stay put. Keep the tape on the +.', tilt + 'Tape ' + ftin(p.d) + ' from the back point of the plate.', 'Placed', true); }
-    else { arrows(dh < 0, dh > 0); ui('AIM', p.name, false, 'Turn ' + (dh > 0 ? 'right ' : 'left ') + deg(dh), tilt + ftin(p.d) + ' from the back point of the plate.', 'Placed', false); }
+    arrows(0, 0);
+    var low = Math.asin(Math.max(-1, Math.min(1, S.R[8]))) / D2R < -22;
+    ui(L.name.toUpperCase(), !S.read && !S.turned ? 'Line it up' : low ? 'Now raise the phone' : 'There is your field', !low && (S.read || S.turned),
+      S.read ? 'Stay in this spot' : low ? 'Slide a finger to turn it onto the plate' : 'Slide a finger to line it up', low && S.read ? 'Crooked? Slide a finger to turn it.' : tape);
   }
 
   function openSight() {
-    function go() {
-      $('sight').classList.add('open');
-      S.on = true; S.got = false; S.step = 'plate'; S.P0 = null; S.dir = null; S.placed = {}; S.cur = 'b1'; S.pts = points(league());
-      $('s-warn').textContent = ''; drawChips();
+    function go(perm) {
+      $('sight').classList.add('open'); document.documentElement.style.overflow = 'hidden';
+      S.on = true; S.got = false; S.raw = null; S.pts = points(league());
+      $('s-warn').textContent = ''; restart();
       window.addEventListener('deviceorientation', onOrient);
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }).then(function (st) {
@@ -558,33 +569,22 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
           var pl = v.play(); if (pl && pl.catch) pl.catch(function () {});
         }).catch(function () { if (S.on) $('s-warn').textContent = 'Camera is blocked. Allow the camera for this site and reopen.'; });
       } else { $('s-warn').textContent = 'No camera here. Open this page on a phone.'; }
-      setTimeout(function () { if (S.on && !S.got) $('s-warn').textContent = 'No tilt sensor found. Open this page on a phone.'; }, 2000);
+      setTimeout(function () { if (S.on && !S.got) $('s-warn').textContent = perm && perm !== 'granted' ? 'Motion access is off, so the phone cannot aim. Close this tab, open the page again, and tap Allow.' : 'No tilt sensor found. Open this page on a phone.'; }, 2000);
       frame();
     }
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().then(go, go);
     else go();
   }
   function closeSight() {
-    S.on = false; cancelAnimationFrame(S.raf);
+    S.on = false; cancelAnimationFrame(S.raf); F = null;
     window.removeEventListener('deviceorientation', onOrient);
     if (S.stream) { S.stream.getTracks().forEach(function (t) { t.stop(); }); S.stream = null; }
     $('sight-video').srcObject = null;
-    $('sight').classList.remove('open');
+    $('sight').classList.remove('open'); document.documentElement.style.overflow = '';
   }
   $('sight-open').addEventListener('click', openSight);
   $('s-close').addEventListener('click', closeSight);
-  $('s-set').addEventListener('click', function () {
-    if (!S.got || $('s-set').disabled) return;
-    if (S.step === 'plate') { var hit = groundHit(); if (!hit) return; S.P0 = hit; S.step = 'line'; return; }
-    if (S.step === 'line') { var d = lineAim(); if (!d) return; S.dir = d; S.step = 'aim'; S.pts = points(league()); if (S.cur === 'done') S.cur = 'b1'; drawChips(); return; }
-    if (S.flash > Date.now() || S.cur === 'done') return;
-    S.placed[S.cur] = true;
-    $('s-title').textContent = ptOf(S.cur).name + ' ✓';
-    var next = 'done';
-    for (var i = 0; i < S.pts.length; i++) if (!S.placed[S.pts[i].id]) { next = S.pts[i].id; break; }
-    S.cur = next; S.flash = Date.now() + 1100;
-    drawChips(); lockList();
-  });
+  $('s-again').addEventListener('click', restart);
 
   render();
 })();
