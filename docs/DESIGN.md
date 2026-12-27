@@ -67,8 +67,9 @@ in Dark. `--on-fill` is the text on it. `--select-bg` is a picked choice.
 
 ## Bringing an older branch over
 
-1. On the branch: `python3 .github/scripts/restyle.py`, commit.
-2. Merge the current main.
+1. Merge the current main into the branch first.
+2. Then run `python3 .github/scripts/restyle.py`. It moves the branch's own new
+   pages onto the system and leaves pages that are already on it alone.
 3. `python3 .github/scripts/check_site.py --fix`, then run it once more. It must say CLEAN.
 
 ## Metrics
