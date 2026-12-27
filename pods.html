@@ -64,6 +64,7 @@ textarea { width: 100%; min-height: 150px; }
 .lc td.sit { color: #888; }
 .lc td.warm { color: #555; font-style: italic; }
 .lc td.cap { min-width: 60px; }
+@media (max-width: 520px) { .lc { padding: 0.85rem 0.6rem; } .lc table { min-width: 0; } .lc th, .lc td { padding: 5px 2px; font-size: 0.78rem; } .lc td.nm { white-space: normal; overflow-wrap: anywhere; } .lc td.cap { min-width: 0; } }
 /* Pod explainer: right pod = sage, left pod = gold, P/C = plain ink ring */
 .podx { --pr: var(--sage); --pr-ink: var(--sage-ink); --pl: var(--fill); --pl-ink: var(--gold); }
 .podx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
@@ -392,7 +393,7 @@ textarea { width: 100%; min-height: 150px; }
   } });
 </script>
 <script src="js/site.js"></script>
-<script src="js/pods.js"></script>
+<script src="js/pods.js?v=20261227"></script>
 <script src="js/lineup-email.js"></script>
 <script src="js/lineup-history.js?v=20261107"></script>
 <style>.lh-link{display:inline-block;font-size:0.86rem;font-weight:600;margin-top:0.6rem}</style>
@@ -465,6 +466,9 @@ function generate() {
   S.opp = document.getElementById('opp').value;
   S.innings = Math.max(1, Math.min(9, parseInt(document.getElementById('innings').value, 10) || 6));
   save();
+  /* Names typed but "Load names" not tapped yet: load them now. */
+  var typed = document.getElementById('names').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  if (typed.length && typed.join('|') !== S.names.join('|')) loadNames();
   var out = document.getElementById('out');
   if (S.names.length < 9) { out.innerHTML = '<div class="flags">FLAG: Pods need at least 9 players. You have ' + S.names.length + '.</div>'; return; }
   var inn = S.innings;
@@ -474,6 +478,7 @@ function generate() {
   var flags = auditPods(res, S.names, inn);
   if (P.indexOf(null) !== -1) flags.push('Pitching plan covers fewer innings than the game.');
   if (C.indexOf(null) !== -1) flags.push('Catching plan covers fewer innings than the game.');
+  P.forEach(function (n, i) { if (i && n && n !== P[i - 1] && S.names.indexOf(n) !== -1 && res.grid[n][i - 1] !== 'warm') flags.push(n + ' has no inning off to warm up before pitching inning ' + (i + 1) + '.'); });
   if (res.moved && res.moved.length) flags.push('Moved to balance pods after the switch: ' + res.moved.join(', ') + '.');
 
   var caps = {}; S.p.forEach(function (r) { if (r.name && r.cap) caps[r.name] = r.cap; });

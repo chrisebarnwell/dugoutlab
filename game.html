@@ -283,6 +283,7 @@
       <div class="g-eb" id="res-eb">Round over</div>
       <div class="result-big" id="res-score">0</div>
       <div class="result-sub" id="res-sub"></div>
+      <button type="button" class="btn btn-primary btn-full hidden" id="res-retry" style="margin-bottom:1rem">Save it again</button>
       <div class="stat-row" style="margin-top:0">
         <div class="stat"><b id="res-ld">0</b><i>Line drives</i></div>
         <div class="stat"><b id="res-called">0</b><i>Called shots</i></div>
@@ -667,7 +668,7 @@
   $('r-undo').addEventListener('click', function () {
     var c = cur();
     if (c.call) { c.call = null; drawRound(); return; }
-    if (R.h2h) { R.turn = R.turn === 'a' ? 'b' : 'a'; c = cur(); }
+    if (R.h2h) { if (!R.A.balls.length && !R.B.balls.length) return; R.turn = R.turn === 'a' ? 'b' : 'a'; c = cur(); }
     if (!c.balls.length) { drawRound(); return; }
     c.balls.pop();
     rescore(c); drawRound();
@@ -695,18 +696,26 @@
     show('s-result');
     $('res-eb').textContent = R.label;
     $('res-vs').classList.toggle('hidden', !R.h2h);
-    var posts = [];
-    if (R.h2h) {
-      posts.push(api('round', { mode: 'h2h', balls: R.A.balls, match_id: R.match_id, hitter_id: R.a.id, source: SRC }));
-      posts.push(api('round', { mode: 'h2h', balls: R.B.balls, match_id: R.match_id, hitter_id: R.b.id, source: SRC }));
-    } else posts.push(api('round', { mode: R.mode, balls: R.A.balls, match_id: R.match_id, hitter_id: S.player.id, source: SRC }));
+    /* Each round is sent once. If the signal drops, the ones that did not make it wait for "Save it again". */
+    var G = R, sends = R.h2h ? [
+      { body: { mode: 'h2h', balls: R.A.balls, match_id: R.match_id, hitter_id: R.a.id, source: SRC } },
+      { body: { mode: 'h2h', balls: R.B.balls, match_id: R.match_id, hitter_id: R.b.id, source: SRC } }
+    ] : [{ body: { mode: R.mode, balls: R.A.balls, match_id: R.match_id, hitter_id: S.player.id, source: SRC } }];
     $('res-score').textContent = R.h2h ? (R.A.score > R.B.score ? R.a.name : R.B.score > R.A.score ? R.b.name : 'Tie') : R.A.score;
-    $('res-sub').textContent = 'Saving\u2026';
     var c = R.h2h ? (R.A.score >= R.B.score ? R.A : R.B) : R.A, ld = 0, cl = 0, st = 0, best = 0;
     c.balls.forEach(function (b) { if (b.zone !== 'miss') { ld++; st++; if (st > best) best = st; } else st = 0; if (b.call && b.call === b.zone) cl++; });
     $('res-ld').textContent = ld + '/10'; $('res-called').textContent = cl; $('res-streak').textContent = best; $('res-rank').textContent = '--';
     if (R.h2h) { $('res-va').innerHTML = '<b>' + esc(R.a.name) + '</b><i>' + R.A.score + '</i>'; $('res-vb').innerHTML = '<b>' + esc(R.b.name) + '</b><i>' + R.B.score + '</i>'; }
-    Promise.all(posts).then(function (rs) {
+    function send() {
+      $('res-sub').textContent = 'Saving\u2026'; $('res-retry').classList.add('hidden');
+      Promise.all(sends.map(function (x) { return x.got || api('round', x.body).then(function (j) { x.got = j; return j; }); })).then(saved).catch(function (e) {
+        if (R !== G) return;
+        $('res-sub').textContent = /fetch|load|network/i.test(e.message) ? 'No signal, so this round is not saved yet.' : 'Could not save: ' + e.message;
+        $('res-retry').classList.remove('hidden'); $('res-retry').onclick = send;
+      });
+    }
+    function saved(rs) {
+      if (R !== G) return;
       var j = rs[0];
       if (R.h2h) { $('res-sub').textContent = 'Saved to both hitters.'; $('res-rank').textContent = '#' + j.rank; return; }
       $('res-rank').textContent = '#' + j.rank;
@@ -717,9 +726,16 @@
         else msg = 'Your ' + j.round.score + ' is in. Waiting on ' + other + '.';
       }
       $('res-sub').textContent = msg;
-    }).catch(function (e) { $('res-sub').textContent = 'Could not save: ' + e.message; });
+    }
+    send();
   }
-  $('res-again').addEventListener('click', function () { if (R && R.h2h) startRound({ mode: 'h2h', match_id: null, label: 'Head-to-head', a: R.a, b: R.b }); else startRound({ mode: 'solo', label: 'Solo round' }); });
+  $('res-again').addEventListener('click', function () {
+    if (!(R && R.h2h)) return startRound({ mode: 'solo', label: 'Solo round' });
+    var g = R, b = $('res-again'); b.disabled = true; $('res-msg').textContent = '';
+    api('h2h', { a: g.a.id, b: g.b.id }).then(function (j) {
+      startRound({ mode: 'h2h', match_id: j.match.id, label: 'Head-to-head', a: g.a, b: g.b });
+    }).catch(function (e) { $('res-msg').textContent = 'Could not start a rematch: ' + e.message; }).then(function () { b.disabled = false; });
+  });
   $('res-home').addEventListener('click', home);
   $('res-share').addEventListener('click', function () {
     var sc = R && R.h2h ? R.a.name + ' ' + R.A.score + ', ' + R.b.name + ' ' + R.B.score : (R ? R.A.score : 0);

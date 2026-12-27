@@ -738,7 +738,7 @@ var LL = (function () {
     Array.prototype.forEach.call($('ll-pick').children, function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
     var go = $('ll-go'); go.disabled = !k; go.textContent = k ? 'Swing' : 'Make your call first';
   }
-  $('ll-pick').addEventListener('click', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-k'); if (k) setPick(k); });
+  $('ll-pick').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) setPick(b.getAttribute('data-k')); });
   function guessLabel() { $('ll-guess-v').textContent = $('ll-guess').value + ' ft'; }
   $('ll-guess').addEventListener('input', guessLabel);
   function fitGuess() {

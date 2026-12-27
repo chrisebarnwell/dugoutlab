@@ -236,7 +236,7 @@
     if (!BS.a.length || !BS.b.length) { $('b-err').textContent = 'Each team needs at least one hitter.'; return; }
     var cfg = { name: ($('ta-name').value.trim() || 'Home') + ' vs ' + ($('tb-name').value.trim() || 'Away'), innings: BS.innings, per: BS.per,
       teams: [{ name: $('ta-name').value.trim().slice(0, 24) || 'Home', players: BS.a.slice() }, { name: $('tb-name').value.trim().slice(0, 24) || 'Away', players: BS.b.slice() }] };
-    LIVE = { kind: 'battle', cfg: cfg, log: [], started: Date.now() }; keep(); sync(true); P.reset(); play();
+    LIVE = { kind: 'battle', cfg: cfg, log: [], started: Date.now() }; started(); keep(); sync(true); P.reset(); play();
   });
 
   /* ---------- Tournament setup ---------- */
@@ -256,7 +256,7 @@
     var ps = KS.players.slice();
     if (KS.seed === 'shuffle') for (var i = ps.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = ps[i]; ps[i] = ps[j]; ps[j] = t; }
     LIVE = { kind: 'bracket', cfg: { name: $('k-name').value.trim().slice(0, 40) || 'Tournament', per: KS.per, players: ps }, logs: {}, started: Date.now() };
-    keep(); sync(true); bracketView();
+    started(); keep(); sync(true); bracketView();
   });
 
   /* ---------- bracket drawing (live and shared) ---------- */
@@ -325,8 +325,11 @@
     }
     return h + '</table>';
   }
+  /* Once a game is on, a reload has to land on Resume, not on a blank setup screen. */
+  function started() { $('b-err').textContent = ''; $('k-err').textContent = ''; if (location.hash) history.replaceState(null, '', location.pathname); }
   function play() {
     if (!LIVE) return home();
+    HOLD = false;
     show('s-play');
     if (CAM && CAM.wantAuto && !CAM.on()) { CAM.wantAuto = false; CAM.start(); }
     drawPlay();
@@ -358,8 +361,10 @@
     all('.zone').forEach(function (z) { z.classList.toggle('called', z.getAttribute('data-z') === P.call); });
     all('#p-kind button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === P.kind); });
   }
+  /* HOLD: the last ball ended the game or match. Ignore taps until the next screen is up. */
+  var HOLD = false;
   function record(zone) {
-    if (!LIVE) return;
+    if (!LIVE || HOLD) return;
     var mt0 = LIVE.kind === 'bracket' ? bracketReplay(LIVE.cfg, LIVE.logs).next : null;
     var log = curLog(), ball = { zone: zone };
     if (P.call) ball.call = P.call;
@@ -377,11 +382,12 @@
     if (LIVE.kind === 'battle') {
       var st = battleReplay(LIVE.cfg, LIVE.log);
       if (st.ab.length === 0 || st.over) sync(st.over);
-      if (st.over) return setTimeout(done, 700);
+      if (st.over) { HOLD = true; return setTimeout(function () { HOLD = false; done(); }, 700); }
     } else if (res.done) {
+      HOLD = true;
       sync(true);
       var wn = LIVE.cfg.players[res.winner === 'a' ? mt0.a : mt0.b];
-      return setTimeout(function () { var bt = bracketReplay(LIVE.cfg, LIVE.logs); if (bt.over) done(); else { bracketView(); $('kv-msg').textContent = wn + ' wins ' + Math.max(res.a.pts, res.b.pts) + ' to ' + Math.min(res.a.pts, res.b.pts) + ' and moves on.'; } }, 750);
+      return setTimeout(function () { HOLD = false; var bt = bracketReplay(LIVE.cfg, LIVE.logs); if (bt.over) done(); else { bracketView(); $('kv-msg').textContent = wn + ' wins ' + Math.max(res.a.pts, res.b.pts) + ' to ' + Math.min(res.a.pts, res.b.pts) + ' and moves on.'; } }, 750);
     }
     drawPlay();
   }
@@ -406,6 +412,7 @@
   all('#p-calls button').forEach(function (b) { b.addEventListener('click', function () { var c = b.getAttribute('data-c'); P.call = P.call === c ? null : c; drawPlay(); if (P.call) pop(ZN[c].toUpperCase(), 'called'); }); });
   all('#p-kind button').forEach(function (b) { b.addEventListener('click', function () { P.kind = b.getAttribute('data-k'); drawPlay(); }); });
   $('p-undo').addEventListener('click', function () {
+    if (HOLD) return;
     if (P.call) { P.call = null; return drawPlay(); }
     var log = curLog();
     if (log.length) { log.pop(); keep(); sync(); }
@@ -519,7 +526,7 @@
   }
   function statsFor(h) {
     $('st-h').textContent = h.nickname || h.name;
-    $('st-msg').textContent = 'Loading…';
+    $('st-body').innerHTML = '<p class="a-p">Loading…</p>';
     api('stats?hitter=' + encodeURIComponent(h.id)).then(function (j) {
       var rs = j.rounds || [];
       if (!rs.length) { $('st-body').innerHTML = '<p class="a-p">No rounds yet. Play one on Call Your Shot and this fills in.</p>'; return; }
