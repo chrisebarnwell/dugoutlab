@@ -303,7 +303,7 @@ var DL_SECTION = (function () {
   var bi = document.getElementById('acct-in'); if (bi) bi.addEventListener('click', openSignIn);
   // My Team roster and the run save queue, on every page for anyone signed in (js/team.js).
   if (s && !window.DLTeam && !document.querySelector('script[src*="js/team.js"]')) {
-    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261227x'; ts.defer = true; document.head.appendChild(ts);
+    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261227sd'; ts.defer = true; document.head.appendChild(ts);
   }
 })();
 
