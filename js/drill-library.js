@@ -33,7 +33,7 @@
   }
   function who(d) {
     var h = (d.how || (window.Crew && Crew.HOW[d.id]) || '').charAt(0), n = d.how ? d.how.slice(1) : '';
-    return h === 'P' ? 'pairs' : h === 'T' ? 'groups of ' + n : h === 'G' || h === 'S' ? 'two teams' : h === 'A' ? 'everyone at once' : h === 'F' ? 'up to ' + n + ' per feeder' : d.minPlayers + ' or more players';
+    return h === 'P' ? 'pairs' : h === 'T' ? 'groups of ' + n : h === 'S' ? 'teams of 3 or 4' : h === 'G' ? 'two teams' : h === 'A' ? 'everyone at once' : h === 'F' ? 'up to ' + n + ' per feeder' : d.minPlayers + ' or more players';
   }
   function draw() {
     opts('q-age', K.BANDS.map(function (b) { return [b.k, b.label]; }), 'age');
