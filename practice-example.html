@@ -12,19 +12,20 @@
 <meta property="og:title" content="A Real Practice We Ran">
 <meta property="og:description" content="An actual 60-minute practice we ran with our 8 and 9-year-olds. Five games. Every kid moved. Every kid wanted to come back the next week.">
 <meta property="og:url" content="https://dugoutlab.com/practice-example">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
   .practice-flow { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
   .practice-block {
@@ -33,81 +34,45 @@
     gap: 0;
     background: var(--forest2);
     border: 1px solid var(--rule);
-    border-radius: var(--radius);
+    border-radius: var(--dl-r-card);
     overflow: hidden;
     transition: border-color 0.15s;
   }
-  .practice-block:hover { border-color: var(--gold); }
-  .practice-time {
-    background: var(--forest-deep);
-    padding: 1.25rem 0.75rem;
-    text-align: center;
-    border-right: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
+  .practice-block:hover { border-color: var(--fill); }
+  .practice-time { background: none; padding: 1.25rem 0.75rem; text-align: center; border-right: 1px solid var(--rule); display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .practice-time .time-range {
     font-family: var(--mono);
-    font-size: 0.75rem;
+    font-size:0.8125rem;
     color: var(--gold);
     font-weight: 600;
-    letter-spacing: 0.05em;
+    
     line-height: 1.2;
   }
   .practice-time .time-min {
     font-family: var(--mono);
-    font-size: 0.62rem;
+    font-size:0.8125rem;
     color: var(--ink-faint);
-    letter-spacing: 0.12em;
+    
     margin-top: 0.4rem;
-    text-transform: uppercase;
+
   }
   .practice-body {
     padding: 1.1rem 1.25rem;
   }
-  .practice-eyebrow {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 0.35rem;
-  }
-  .practice-name {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.015em;
-    margin-bottom: 0.5rem;
-  }
   .practice-name a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
-  .practice-name a:hover { color: var(--gold); border-color: var(--gold); }
+  .practice-name a:hover { color: var(--gold); border-color: var(--fill); }
   .practice-desc {
     color: var(--ink-soft);
     font-size: 0.92rem;
     line-height: 1.6;
   }
-  .practice-coach-note {
-    background: rgba(200,134,46,0.1);
-    border-left: 3px solid var(--gold);
-    padding: 0.65rem 0.85rem;
-    border-radius: 0 6px 6px 0;
-    margin-top: 0.65rem;
-    color: var(--gold-light);
-    font-size: 0.85rem;
-    line-height: 1.55;
-    font-style: italic;
-  }
-  .practice-coach-note strong { color: var(--gold); font-style: normal; font-weight: 600; }
+  .practice-coach-note { background: var(--tint); padding: 0.65rem 0.85rem; border-radius: var(--dl-r-input); margin-top: 0.65rem; color: var(--ink-soft); font-size: 0.85rem; line-height: 1.55; }
+  .practice-coach-note strong { color: var(--ink); font-style: normal; font-weight: 600; }
 
   @media (max-width: 600px) {
     .practice-block { grid-template-columns: 72px 1fr; }
-    .practice-time { padding: 0.85rem 0.4rem; }
-    .practice-time .time-range { font-size: 0.7rem; }
+    .practice-time { padding: 0.85rem 0.4rem; background: none; }
+    .practice-time .time-range { font-size:0.8125rem; }
     .practice-body { padding: 0.9rem 1rem; }
   }
 </style>
@@ -142,7 +107,7 @@
   <div class="page-hero-inner">
     <div class="breadcrumb"><a href="games.html">&larr; Games Library</a></div>
     <div class="eyebrow">A 60-Minute Practice We Actually Ran</div>
-    <h1>Five Games. <em style="color:var(--gold);font-style:italic">One Tuesday Night.</em></h1>
+    <h1>Five Games. <em>One Tuesday Night.</em></h1>
     <p style="margin-top:0.7rem">This is a real practice we ran with our 8 and 9-year-olds. Nothing exotic. Five games stitched together. Kids were moving almost the whole time. They asked to play it again the next week.</p>
   </div>
 </div>
@@ -156,15 +121,15 @@
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:0.5rem">
         <div>
           <div style="font-family:var(--serif);font-size:1.5rem;color:var(--gold);font-weight:600;letter-spacing:-0.02em">12</div>
-          <div style="font-size:0.78rem;color:var(--ink-faint);letter-spacing:0.05em">Players</div>
+          <div style="font-size:0.8125rem;color:var(--ink-faint);">Players</div>
         </div>
         <div>
           <div style="font-family:var(--serif);font-size:1.5rem;color:var(--gold);font-weight:600;letter-spacing:-0.02em">60 MIN</div>
-          <div style="font-size:0.78rem;color:var(--ink-faint);letter-spacing:0.05em">Practice length</div>
+          <div style="font-size:0.8125rem;color:var(--ink-faint);">Practice length</div>
         </div>
         <div>
           <div style="font-family:var(--serif);font-size:1.5rem;color:var(--gold);font-weight:600;letter-spacing:-0.02em">8&ndash;9</div>
-          <div style="font-size:0.78rem;color:var(--ink-faint);letter-spacing:0.05em">Age</div>
+          <div style="font-size:0.8125rem;color:var(--ink-faint);">Age</div>
         </div>
       </div>
     </div>
@@ -250,14 +215,14 @@
           <li style="margin-bottom:0.4rem"><strong>Multiple kids moving:</strong> never one kid working while ten stand around</li>
         </ol>
         <p style="margin-bottom:0.85rem">When a skill is brand new, we swap one block for 8 to 10 minutes of straight reps (tee swings, short flips, easy rollers) to get it started, then play a game that uses it. Drill to get it started. Play to make it work in a game.</p>
-        <p style="margin-bottom:0;font-size:0.85rem;opacity:0.85">The research on games vs drills is mixed: about a draw on technique, a modest edge for games on decision-making, mostly from small soccer studies (Bromilow et al., 2025). <a href="articles/drillers-vs-play.html">Read more &rarr;</a></p>
+        <p style="margin-bottom:0;font-size:0.875rem">The research on games vs drills is mixed: about a draw on technique, a modest edge for games on decision-making, mostly from small soccer studies (Bromilow et al., 2025). <a href="articles/drillers-vs-play.html">Read more &rarr;</a></p>
       </div>
     </div>
 
     <!-- LINKS -->
     <div style="margin-top:2rem;display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center">
       <a href="downloads/tuesday-night-practice.pdf" class="btn btn-primary" style="margin-right:0.5rem" download data-gate>Printable version (PDF)</a>
-    <a href="games.html" class="btn btn-primary">See all the games &rarr;</a>
+    <a href="games.html" class="btn btn-primary">See all the games <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
       <a href="framework.html" class="btn btn-outline">Build your own practice</a>
     </div>
 
@@ -317,7 +282,7 @@
   </div>
 </footer>
 
-<script src="js/email-gate.js" data-mode="actions"></script>
-<script src="js/site.js"></script>
+<script src="js/email-gate.js?v=20261227n" data-mode="actions"></script>
+<script src="js/site.js?v=20261227n"></script>
 </body>
 </html>

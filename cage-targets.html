@@ -12,51 +12,49 @@
 <meta property="og:title" content="The Hit Window: Where to Hang Cage Targets">
 <meta property="og:description" content="A cage target tool for youth baseball and softball. Works backward from your field and exit velocity to show which launch angles land in open grass, and where to hang a target in your cage.">
 <meta property="og:url" content="https://dugoutlab.com/cage-targets">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
 .tool-wrap { max-width: 860px; margin: 0 auto; }
-.tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
-.tool-step { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.55rem; }
-.tool-h { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 0.9rem; line-height: 1.2; }
+.tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
+.tool-step { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: var(--gold); margin-bottom: 0.55rem; }
 .tool-note { font-size: 0.82rem; color: var(--ink-faint); line-height: 1.55; margin-top: 0.7rem; }
 .preset-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.2rem; }
 .field-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
-.field label { display: block; font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 0.35rem; }
-.field input[type=number], .field input[type=text] { width: 100%; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.6rem 0.7rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
-.field input:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+.field label { display: block; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
+.field input[type=number], .field input[type=text] { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: var(--dl-r-input); min-height: 48px; padding: 0.6rem 0.7rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
 .ev-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .ev-val { font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--gold); min-width: 5.2ch; line-height: 1; }
-.ev-val small { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-faint); font-weight: 500; margin-left: 0.25rem; }
-input[type=range] { flex: 1; min-width: 180px; accent-color: #C8862E; height: 28px; }
+.ev-val small { font-family: var(--sans); font-size:0.8125rem; color: var(--ink-faint); font-weight: 500; margin-left: 0.25rem; }
+input[type=range] { flex: 1; min-width: 180px; accent-color: var(--fill); height: 44px; }
 details.setup { margin-top: 1.2rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
-details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 details.setup .field-grid { margin-top: 0.9rem; }
 .big-num { font-family: var(--serif); font-size: clamp(2.3rem, 8vw, 3.8rem); font-weight: 600; color: var(--gold); line-height: 1; letter-spacing: -0.02em; }
-.big-num small { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; margin-left: 0.4rem; }
+.big-num small { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); margin-left: 0.4rem; }
 .big-line { font-size: 1rem; color: var(--ink-soft); line-height: 1.6; margin: 0.8rem 0 1.2rem; max-width: 640px; }
-.viz { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 8px 6px; margin-top: 0.9rem; }
+.viz { background: var(--dl-forest); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 10px 8px 6px; margin-top: 0.9rem; }
 .viz svg { width: 100%; height: auto; display: block; }
-.viz-cap { font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.08em; text-transform: uppercase; margin: 1.3rem 0 0; font-weight: 600; }
+.viz-cap { font-size:0.8125rem; color: var(--ink-faint);  margin: 1.3rem 0 0; font-weight: 600; }
 .zone-list { list-style: none; margin-top: 1rem; display: grid; gap: 0.45rem; }
-.zone-list li { display: grid; grid-template-columns: 14px 1fr auto; gap: 0.7rem; align-items: center; font-size: 0.9rem; color: var(--ink-soft); padding: 0.5rem 0.7rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 8px; }
-.zone-list li.is-hit { border-color: var(--gold); color: var(--ink); }
+.zone-list li { display: grid; grid-template-columns: 14px 1fr auto; gap: 0.7rem; align-items: center; font-size: 0.9rem; color: var(--ink-soft); padding: 0.5rem 0.7rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); }
+.zone-list li.is-hit { border-color: transparent; color: var(--ink); background: var(--cue-bg); }
 .zone-list .sw { width: 14px; height: 14px; border-radius: 3px; }
 .zone-list .rg { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); white-space: nowrap; }
 .cage-split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.25rem; align-items: start; margin-top: 1.2rem; }
 .cage-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.cage-table th { text-align: left; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); font-weight: 600; padding: 0 0.5rem 0.5rem 0; }
+.cage-table th { text-align: left; font-size:0.8125rem;  color: var(--ink-faint); font-weight: 600; padding: 0 0.5rem 0.5rem 0; }
 .cage-table td { padding: 0.75rem 0.5rem 0.75rem 0; border-top: 1px solid var(--rule); color: var(--ink-soft); vertical-align: top; line-height: 1.45; }
 .cage-table td.ht { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--gold-light); white-space: nowrap; }
 .cage-table td b { color: var(--ink); font-weight: 600; }
@@ -64,66 +62,67 @@ details.setup .field-grid { margin-top: 0.9rem; }
 .src-list { margin: 0.6rem 0 0 1.2rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.65; }
 .src-list li { margin-bottom: 0.5rem; }
 .src-list strong { color: var(--ink); }
-.model-flag { display: inline-block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(200,134,46,0.4); border-radius: 999px; padding: 0.25rem 0.7rem; margin-bottom: 0.9rem; }
-.sight { position: fixed; inset: 0; z-index: 2000; background: #050b08; display: none; color: #f4efe6; }
+.model-flag { display: inline-block; margin-bottom: 0.9rem; }
+.sight { position: fixed; inset: 0; z-index: 2000; background: #0A1D17; display: none; color: #FAF8F4; }
 .sight.open { display: block; }
 .sight video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.sight-top { position: absolute; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px 40px; background: linear-gradient(rgba(5,11,8,0.92), rgba(5,11,8,0)); text-align: center; }
-.sight-zone { font-family: var(--serif); font-size: 2.1rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
-.sight-zone.is-hit { color: #e2a85a; }
+.sight-top { position: absolute; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px 40px; background: linear-gradient(rgba(10,29,23,0.92), rgba(10,29,23,0)); text-align: center; }
+.sight-zone { font-family: var(--serif); font-size: 2.1rem; font-weight: var(--dl-w-bold); line-height: 1.05; letter-spacing: -0.01em; }
+.sight-zone.is-hit { color: #DDB566; }
 .sight-sub { font-size: 1.05rem; font-weight: 600; margin-top: 0.4rem; }
-.sight-sub2 { font-size: 0.92rem; color: rgba(244,239,230,0.8); margin-top: 0.2rem; }
-.sight-ring { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; border: 4px solid #f4efe6; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0,0,0,0.5); }
-.sight-ring::before, .sight-ring::after { content: ""; position: absolute; background: #f4efe6; }
+.sight-sub2 { font-size: 0.92rem; color: rgba(250,248,244,0.8); margin-top: 0.2rem; }
+.sight-ring { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; border: 4px solid #FAF8F4; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0,0,0,0.5); }
+.sight-ring::before, .sight-ring::after { content: ""; position: absolute; background: #FAF8F4; }
 .sight-ring::before { left: 50%; top: 38%; bottom: 38%; width: 2px; margin-left: -1px; }
 .sight-ring::after { top: 50%; left: 38%; right: 38%; height: 2px; margin-top: -1px; }
-.sight-ring.is-hit { border-color: #C8862E; border-width: 8px; box-shadow: 0 0 0 8px rgba(200,134,46,0.35); }
+.sight-ring.is-hit { border-color: #C89B46; border-width: 8px; box-shadow: 0 0 0 8px rgba(200,155,70,0.35); }
 .sight-ring.is-liner { border-color: #7ad6a8; }
-.sight-gauge { position: absolute; right: 14px; top: 24%; bottom: 24%; width: 18px; border-radius: 9px; background: rgba(5,11,8,0.6); border: 1px solid rgba(244,239,230,0.5); }
+.sight-gauge { position: absolute; right: 14px; top: 24%; bottom: 24%; width: 18px; border-radius: var(--dl-r-input); background: rgba(10,29,23,0.6); border: 1px solid rgba(250,248,244,0.5); }
 .sight-gauge i { position: absolute; left: 0; right: 0; }
-.sight-gauge b { position: absolute; left: -10px; right: -10px; height: 4px; margin-bottom: -2px; background: #f4efe6; border-radius: 2px; box-shadow: 0 0 0 1px #000; }
+.sight-gauge b { position: absolute; left: -10px; right: -10px; height: 4px; margin-bottom: -2px; background: #FAF8F4; border-radius: 99px; box-shadow: 0 0 0 1px #000; }
 #cv canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
 #cv .sight-top, #cv .sight-bot { pointer-events: none; }
 #cv .sight-btns .btn { pointer-events: auto; }
 .sight [hidden] { display: none !important; }
+.cv-mini .btn { pointer-events: auto; }
 .cv-mini { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; z-index: 2; }
-.cv-mini button { pointer-events: auto; background: rgba(5,11,8,0.75); color: #f4efe6; border: 1.5px solid rgba(244,239,230,0.5); border-radius: 999px; padding: 0.4rem 0.8rem; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; }
-#cv.lining .sight-bot, #cv:not(.lining) .cv-mini { display: none; }
+#cv.lining .sight-bot, #cv:not(.lining) .cv-mini .btn { pointer-events: auto; }
+.cv-mini { display: none; }
 #cv.lining .sight-top { padding-top: calc(env(safe-area-inset-top, 0px) + 48px); }
 .sight-zone.cv-small { font-size: 1.45rem; }
-.sight-eb { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; color: #e2a85a; margin-bottom: 0.3rem; }
+.sight-eb { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: #DDB566; margin-bottom: 0.3rem; }
 .sight-ar { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 20px solid transparent; filter: drop-shadow(0 0 3px #000); }
-.sight-ar.l { margin: -20px 0 0 -130px; border-right-color: #e2a85a; border-left-width: 0; }
-.sight-ar.r { margin: -20px 0 0 110px; border-left-color: #e2a85a; border-right-width: 0; }
-.sight-ar.u { margin: -130px 0 0 -20px; border-bottom-color: #e2a85a; border-top-width: 0; }
-.sight-ar.d { margin: 110px 0 0 -20px; border-top-color: #e2a85a; border-bottom-width: 0; }
-.sight-pin { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 4px solid #C8862E; border-radius: 50%; background: rgba(200,134,46,0.28); box-shadow: 0 0 0 2px rgba(0,0,0,0.5); }
+.sight-ar.l { margin: -20px 0 0 -130px; border-right-color: #DDB566; border-left-width: 0; }
+.sight-ar.r { margin: -20px 0 0 110px; border-left-color: #DDB566; border-right-width: 0; }
+.sight-ar.u { margin: -130px 0 0 -20px; border-bottom-color: #DDB566; border-top-width: 0; }
+.sight-ar.d { margin: 110px 0 0 -20px; border-top-color: #DDB566; border-bottom-width: 0; }
+.sight-pin { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 4px solid #C89B46; border-radius: 50%; background: rgba(200,155,70,0.28); box-shadow: 0 0 0 2px rgba(0,0,0,0.5); }
 .sight-pin.edge { width: 0; height: 0; border-radius: 0; background: none; border: 22px solid transparent; box-shadow: none; margin: -22px 0 0 -22px; filter: drop-shadow(0 0 3px #000); }
-.sight-pin.edge.l { border-right-color: #C8862E; border-left-width: 0; }
-.sight-pin.edge.r { border-left-color: #C8862E; border-right-width: 0; }
-.sight-pin.edge.u { border-bottom-color: #C8862E; border-top-width: 0; }
-.sight-pin.edge.d { border-top-color: #C8862E; border-bottom-width: 0; }
+.sight-pin.edge.l { border-right-color: #C89B46; border-left-width: 0; }
+.sight-pin.edge.r { border-left-color: #C89B46; border-right-width: 0; }
+.sight-pin.edge.u { border-bottom-color: #C89B46; border-top-width: 0; }
+.sight-pin.edge.d { border-top-color: #C89B46; border-bottom-width: 0; }
 .sight-pin.edge.l span { top: -12px; left: 30px; transform: none; font-size: 0.85rem; }
 .sight-pin.edge.r span { top: -12px; left: auto; right: 30px; transform: none; font-size: 0.85rem; }
 .sight-pin.edge.u span { top: 26px; font-size: 0.85rem; }
 .sight-pin.edge.d span { top: auto; bottom: 26px; font-size: 0.85rem; }
 .sight-locked { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 0.55rem; }
-.sight-locked span { font-size: 0.74rem; font-weight: 700; color: #0a1610; background: #C8862E; padding: 3px 9px; border-radius: 999px; }
+.sight-locked span { font-size:0.8125rem; font-weight: var(--dl-w-bold); color: #0F2C24; background: #C89B46; padding: 3px 9px; border-radius: 99px; }
 .sight-h { display: flex; justify-content: center; gap: 1.2rem; margin-top: 0.45rem; font-size: 0.95rem; }
-.sight-h b { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: #f4efe6; }
-.sight-h i { font-style: normal; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244,239,230,0.7); }
-.sight-h b.ok { color: #e2a85a; }
-.sight-pin span { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.74rem; font-weight: 700; background: rgba(5,11,8,0.8); padding: 2px 8px; border-radius: 6px; }
+.sight-h b { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: #FAF8F4; }
+.sight-h i { font-style: normal; font-size:0.8125rem;  color: rgba(250,248,244,0.7); }
+.sight-h b.ok { color: #DDB566; }
+.sight-pin span { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size:0.8125rem; font-weight: var(--dl-w-bold); background: rgba(10,29,23,0.8); padding: 2px 8px; border-radius: 99px; }
 .sight-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; -webkit-overflow-scrolling: touch; }
-.sight-chip { flex: 0 0 auto; border: 2px solid rgba(244,239,230,0.55); background: rgba(5,11,8,0.65); color: #f4efe6; border-radius: 999px; padding: 0.5rem 0.9rem; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; }
-.sight-chip.cur { border-color: #e2a85a; color: #e2a85a; }
-.sight-chip.locked { background: #C8862E; border-color: #C8862E; color: #0a1610; }
+.sight-chip { flex: 0 0 auto; border: 1px solid rgba(255,255,255,.6); background: rgba(23,26,29,.72); color: #fff; border-radius: var(--dl-r-button); padding: 8px 16px; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; min-height: 44px; }
+.sight-chip.cur { border-color: #F3F0E8; color: var(--dl-forest); background: #F3F0E8; }
+.sight-chip.locked { background: #F3F0E8; border-color: #F3F0E8; color: var(--dl-forest); }
 .sight .btn[disabled] { opacity: 0.4; }
 .lock-list { list-style: none; display: grid; gap: 0.45rem; margin-top: 1rem; }
-.lock-list li { background: var(--forest-deep); border: 1px solid var(--gold); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.45; }
+.lock-list li { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.6rem 0.8rem; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.45; }
 .lock-list li b { color: var(--ink); display: block; }
-.sight-bot { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px 16px calc(env(safe-area-inset-bottom, 0px) + 18px); background: linear-gradient(rgba(5,11,8,0), rgba(5,11,8,0.92)); text-align: center; }
-.sight-warn { font-size: 0.9rem; color: #e2a85a; min-height: 1.3em; margin-bottom: 0.7rem; }
+.sight-bot { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px 16px calc(env(safe-area-inset-bottom, 0px) + 18px); background: linear-gradient(rgba(10,29,23,0), rgba(10,29,23,0.92)); text-align: center; }
+.sight-warn { font-size: 0.9rem; color: #DDB566; min-height: 1.3em; margin-bottom: 0.7rem; }
 .sight-btns { display: flex; gap: 10px; justify-content: center; }
 @media (max-width: 768px) {
   .field-grid { grid-template-columns: repeat(2, 1fr); }
@@ -132,7 +131,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
 }
 </style>
 </head>
-<body>
+<body class="paper">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
@@ -202,16 +201,16 @@ details.setup .field-grid { margin-top: 0.9rem; }
     <!-- STEP 2 -->
     <div class="tool-card">
       <div class="tool-step">Step 02 &middot; The window</div>
-      <div class="model-flag">Model estimate &middot; not measured data</div>
+      <div class="tag tag-gold model-flag">Model estimate &middot; not measured data</div>
       <div class="big-num" id="win-num">--</div>
       <p class="big-line" id="win-line"></p>
 
       <div class="viz-cap">Every launch angle, sorted by what happens</div>
-      <div class="viz" id="strip"></div>
+      <div class="viz on-dark" id="strip"></div>
       <ul class="zone-list" id="zones"></ul>
 
       <div class="viz-cap">Side view of your field (height stretched to fit)</div>
-      <div class="viz" id="traj"></div>
+      <div class="viz on-dark" id="traj"></div>
     </div>
 
     <!-- STEP 3 -->
@@ -232,7 +231,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
 
       <div class="cage-split">
         <div>
-          <div class="viz" id="cage" style="margin-top:0"></div>
+          <div class="viz on-dark" id="cage" style="margin-top:0"></div>
           <div class="tool-note" style="text-align:center">View from the tee. Gold is the hit window. Green is the low liner band.</div>
         </div>
         <div>
@@ -247,7 +246,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
         <div class="tool-h">Walk it off. Drop a target in each lane.</div>
         <div class="big-num" id="fd-num">--</div>
         <p class="big-line" id="fd-line"></p>
-        <div class="viz" id="fieldmap"></div>
+        <div class="viz on-dark" id="fieldmap"></div>
         <div class="tool-note" style="text-align:center">View from above. Gold is where hit-window balls first touch down. Rings are the five targets. Dots are fielders.</div>
         <ul class="zone-list" id="fd-list"></ul>
         <div class="tool-note">A big step is counted as 3 ft. Use a tape if you want it exact. Hula hoops, cones, or buckets all work.</div>
@@ -289,7 +288,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
     </div>
 
     <!-- PLAY -->
-    <div class="tool-card" style="border-color:var(--gold)">
+    <div class="tool-card">
       <div class="tool-step">Now play</div>
       <div class="tool-h">Targets are up. Keep score.</div>
       <p class="big-line" style="margin-bottom:1rem">Ten balls. Call your shot. Middle 30, gaps 20, lines 10. Challenge a teammate or run head-to-head. Free with an email.</p>
@@ -297,7 +296,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
     </div>
 
     <details class="setup" style="border-top:none;margin-top:0.5rem">
-      <summary style="font-size:0.8rem;color:var(--ink-faint)">Sources and assumptions</summary>
+      <summary>Sources and assumptions</summary>
       <ul class="src-list" style="margin-top:0.8rem">
         <li><strong>MLB Statcast glossary, Launch Angle.</strong> Ground ball below 10 degrees, line drive 10 to 25, fly ball 25 to 50, pop up above 50. Measured on major league hitters. Used here as a cross-check, not as the youth answer.</li>
         <li><strong>Kagan, D., and Nathan, A. M. (2014).</strong> Simplified models for the drag coefficient of a pitched baseball. <em>The Physics Teacher.</em> Drag coefficient of roughly 0.31 to 0.35 from pitch tracking. We use 0.35 for every ball and speed. That is a simplification.</li>
@@ -316,10 +315,10 @@ details.setup .field-grid { margin-top: 0.9rem; }
   </div>
 </section>
 
-<div class="sight" id="cv">
+<div class="sight on-dark" id="cv">
   <video id="cv-video" playsinline muted autoplay></video>
   <canvas id="cv-canvas"></canvas>
-  <div class="cv-mini"><button type="button" id="cv-undo2">Undo tap</button><button type="button" id="cv-x">Close</button></div>
+  <div class="cv-mini"><button type="button" class="btn btn-secondary btn-sm" id="cv-undo2">Undo tap</button><button type="button" class="btn btn-secondary btn-sm" id="cv-x">Close</button></div>
   <div class="sight-top">
     <div class="sight-eb" id="cv-eb"></div>
     <div class="sight-zone" id="cv-title"></div>
@@ -341,7 +340,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
   </div>
 </div>
 
-<div class="sight" id="sight">
+<div class="sight on-dark" id="sight">
   <video id="sight-video" playsinline muted autoplay></video>
   <div id="sight-pins"></div>
   <div class="sight-top">
@@ -688,7 +687,7 @@ function callHit(f, launch, s) {
     { id: 'sb12', label: 'Softball 12U',   ball: 'soft12',   age: 12, ev: 50, ifd: 75,  ofd: 135, fence: 200, run: 15, reach: 6.5 },
     { id: 'sb14', label: 'Softball 14U+',  ball: 'soft12',   age: 14, ev: 58, ifd: 80,  ofd: 155, fence: 200, run: 17, reach: 7.5 }
   ];
-  var COL = { ground: '#55685d', liner: '#7ad6a8', hit: '#C8862E', caught: '#8d9690', over: '#9dc5e0' };
+  var COL = { ground: '#59616A', liner: '#7ad6a8', hit: '#C89B46', caught: '#8d9690', over: '#9dc5e0' };
   var NAME = {
     ground: 'Ground ball. A play for an infielder.',
     liner:  'Low liner. A hit in a gap, an out at a glove.',
@@ -754,12 +753,12 @@ function callHit(f, launch, s) {
     });
     if (win) {
       var wa = X(win.lo - 0.25), wb = X(win.hi + 0.25), mid = (wa + wb) / 2;
-      s += '<rect x="' + wa.toFixed(1) + '" y="42" width="' + (wb - wa).toFixed(1) + '" height="46" fill="none" stroke="#f4efe6" stroke-width="3"/>';
-      s += '<text x="' + Math.max(110, Math.min(610, mid)).toFixed(1) + '" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#f4efe6">HIT WINDOW</text>';
+      s += '<rect x="' + wa.toFixed(1) + '" y="42" width="' + (wb - wa).toFixed(1) + '" height="46" fill="none" stroke="#FAF8F4" stroke-width="3"/>';
+      s += '<text x="' + Math.max(110, Math.min(610, mid)).toFixed(1) + '" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#FAF8F4">HIT WINDOW</text>';
     }
     for (var a = 0; a <= 50; a += 10) {
-      s += '<line x1="' + X(a) + '" y1="84" x2="' + X(a) + '" y2="94" stroke="#f4efe6" stroke-opacity="0.5" stroke-width="2"/>';
-      s += '<text x="' + X(a) + '" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="20" fill="#f4efe6" fill-opacity="0.7">' + a + '&#176;</text>';
+      s += '<line x1="' + X(a) + '" y1="84" x2="' + X(a) + '" y2="94" stroke="#FAF8F4" stroke-opacity="0.5" stroke-width="2"/>';
+      s += '<text x="' + X(a) + '" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="20" fill="#FAF8F4" fill-opacity="0.7">' + a + '&#176;</text>';
     }
     return s + '</svg>';
   }
@@ -777,11 +776,11 @@ function callHit(f, launch, s) {
     function X(x) { return px0 + x / xMax * (px1 - px0); }
     function Y(y) { return gy - y / (maxY * 1.08) * (gy - top); }
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Side view of ball flights by launch angle">';
-    s += '<line x1="' + px0 + '" y1="' + gy + '" x2="' + px1 + '" y2="' + gy + '" stroke="#f4efe6" stroke-opacity="0.45" stroke-width="2"/>';
+    s += '<line x1="' + px0 + '" y1="' + gy + '" x2="' + px1 + '" y2="' + gy + '" stroke="#FAF8F4" stroke-opacity="0.45" stroke-width="2"/>';
     function post(x, h, label) {
-      s += '<line x1="' + X(x).toFixed(1) + '" y1="' + gy + '" x2="' + X(x).toFixed(1) + '" y2="' + Y(h).toFixed(1) + '" stroke="#f4efe6" stroke-width="5" stroke-linecap="round"/>';
-      s += '<text x="' + X(x).toFixed(1) + '" y="' + (gy + 26) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="700" fill="#f4efe6">' + label + '</text>';
-      s += '<text x="' + X(x).toFixed(1) + '" y="' + (gy + 48) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" fill="#f4efe6" fill-opacity="0.6">' + Math.round(x) + ' ft</text>';
+      s += '<line x1="' + X(x).toFixed(1) + '" y1="' + gy + '" x2="' + X(x).toFixed(1) + '" y2="' + Y(h).toFixed(1) + '" stroke="#FAF8F4" stroke-width="5" stroke-linecap="round"/>';
+      s += '<text x="' + X(x).toFixed(1) + '" y="' + (gy + 26) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="700" fill="#FAF8F4">' + label + '</text>';
+      s += '<text x="' + X(x).toFixed(1) + '" y="' + (gy + 48) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" fill="#FAF8F4" fill-opacity="0.6">' + Math.round(x) + ' ft</text>';
     }
     arcs.forEach(function (o) {
       var d = '', step = Math.max(1, Math.floor(o.sim.pts.length / 80));
@@ -796,7 +795,7 @@ function callHit(f, launch, s) {
     post(f.ifDepth, f.reach, 'Infield');
     post(f.ofDepth, f.reach, 'Outfield');
     post(f.fence, 6, 'Fence');
-    s += '<text x="' + px0 + '" y="' + (gy + 26) + '" font-family="Inter,sans-serif" font-size="19" font-weight="700" fill="#f4efe6">Home</text>';
+    s += '<text x="' + px0 + '" y="' + (gy + 26) + '" font-family="Inter,sans-serif" font-size="19" font-weight="700" fill="#FAF8F4">Home</text>';
     return s + '</svg>';
   }
 
@@ -805,17 +804,17 @@ function callHit(f, launch, s) {
     var w = cw * sc, h = ch * sc, x0 = (W - w) / 2, y0 = 22, gy = y0 + h;
     function Yh(ft) { return gy - Math.max(0, Math.min(ch, ft)) * sc; }
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cage end view with target band">';
-    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="none" stroke="#f4efe6" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 5"/>';
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="none" stroke="#FAF8F4" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 5"/>';
     if (liner && liner.lo !== null && liner.hi !== null && liner.hi > liner.lo) {
       s += '<rect x="' + x0 + '" y="' + Yh(liner.hi) + '" width="' + w + '" height="' + (Yh(liner.lo) - Yh(liner.hi)) + '" fill="#7ad6a8" opacity="0.45"/>';
     }
     if (mid && mid.lo !== null && mid.hi !== null) {
       var yt = Yh(mid.hi), yb = Yh(mid.lo);
-      s += '<rect x="' + x0 + '" y="' + yt + '" width="' + w + '" height="' + Math.max(2, yb - yt) + '" fill="#C8862E" opacity="0.9"/>';
-      s += '<text x="' + (W / 2) + '" y="' + ((yt + yb) / 2 + 7) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="700" fill="#0a1610">' + ftin(Math.min(ch, mid.lo)) + ' to ' + ftin(Math.min(ch, mid.hi)) + '</text>';
+      s += '<rect x="' + x0 + '" y="' + yt + '" width="' + w + '" height="' + Math.max(2, yb - yt) + '" fill="#C89B46" opacity="0.9"/>';
+      s += '<text x="' + (W / 2) + '" y="' + ((yt + yb) / 2 + 7) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="700" fill="#0F2C24">' + ftin(Math.min(ch, mid.lo)) + ' to ' + ftin(Math.min(ch, mid.hi)) + '</text>';
     }
-    s += '<line x1="' + (x0 - 8) + '" y1="' + gy + '" x2="' + (x0 + w + 8) + '" y2="' + gy + '" stroke="#f4efe6" stroke-width="3"/>';
-    s += '<text x="' + (W / 2) + '" y="' + (gy + 26) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" fill="#f4efe6" fill-opacity="0.65">' + cw + ' ft wide, ' + ch + ' ft high</text>';
+    s += '<line x1="' + (x0 - 8) + '" y1="' + gy + '" x2="' + (x0 + w + 8) + '" y2="' + gy + '" stroke="#FAF8F4" stroke-width="3"/>';
+    s += '<text x="' + (W / 2) + '" y="' + (gy + 26) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" fill="#FAF8F4" fill-opacity="0.65">' + cw + ' ft wide, ' + ch + ' ft high</text>';
     return s + '</svg>';
   }
 
@@ -823,30 +822,30 @@ function callHit(f, launch, s) {
     var W = 360, H = 300, hx = 180, hy = 282, sc = 250 / (f.fence * 1.04), r = Math.PI / 180;
     function P(d, a) { return (hx + d * sc * Math.sin(a * r)).toFixed(1) + ',' + (hy - d * sc * Math.cos(a * r)).toFixed(1); }
     function arc(d, dash, op, w) {
-      return '<path d="M' + P(d, -45) + ' A' + (d * sc).toFixed(1) + ' ' + (d * sc).toFixed(1) + ' 0 0 1 ' + P(d, 45) + '" fill="none" stroke="#f4efe6" stroke-opacity="' + op + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="5 5"' : '') + '/>';
+      return '<path d="M' + P(d, -45) + ' A' + (d * sc).toFixed(1) + ' ' + (d * sc).toFixed(1) + ' 0 0 1 ' + P(d, 45) + '" fill="none" stroke="#FAF8F4" stroke-opacity="' + op + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="5 5"' : '') + '/>';
     }
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Field from above with the landing zone and five target spots">';
-    s += '<path d="M' + hx + ',' + hy + ' L' + P(f.fence, -45) + ' A' + (f.fence * sc).toFixed(1) + ' ' + (f.fence * sc).toFixed(1) + ' 0 0 1 ' + P(f.fence, 45) + ' Z" fill="#15291f" stroke="#f4efe6" stroke-opacity="0.6" stroke-width="2"/>';
+    s += '<path d="M' + hx + ',' + hy + ' L' + P(f.fence, -45) + ' A' + (f.fence * sc).toFixed(1) + ' ' + (f.fence * sc).toFixed(1) + ' 0 0 1 ' + P(f.fence, 45) + ' Z" fill="#20493D" stroke="#FAF8F4" stroke-opacity="0.6" stroke-width="2"/>';
     if (land) {
       var ri = land.lo * sc, ro = Math.min(land.hi, f.fence) * sc;
-      s += '<path d="M' + P(land.lo, -45) + ' A' + ri.toFixed(1) + ' ' + ri.toFixed(1) + ' 0 0 1 ' + P(land.lo, 45) + ' L' + P(Math.min(land.hi, f.fence), 45) + ' A' + ro.toFixed(1) + ' ' + ro.toFixed(1) + ' 0 0 0 ' + P(Math.min(land.hi, f.fence), -45) + ' Z" fill="#C8862E" opacity="0.85"/>';
+      s += '<path d="M' + P(land.lo, -45) + ' A' + ri.toFixed(1) + ' ' + ri.toFixed(1) + ' 0 0 1 ' + P(land.lo, 45) + ' L' + P(Math.min(land.hi, f.fence), 45) + ' A' + ro.toFixed(1) + ' ' + ro.toFixed(1) + ' 0 0 0 ' + P(Math.min(land.hi, f.fence), -45) + ' Z" fill="#C89B46" opacity="0.85"/>';
     }
     s += arc(f.ifDepth, true, 0.45, 1.5) + arc(f.ofDepth, true, 0.45, 1.5);
     [[-30, f.ifDepth], [-10, f.ifDepth], [10, f.ifDepth], [30, f.ifDepth], [-27, f.ofDepth], [0, f.ofDepth], [27, f.ofDepth]].forEach(function (q) {
       var c = P(q[1], q[0]).split(',');
-      s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="#f4efe6"/>';
+      s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="#FAF8F4"/>';
     });
     if (land) {
       var m = (land.lo + Math.min(land.hi, f.fence)) / 2;
       [-40, -22, 0, 22, 40].forEach(function (a) {
         var c = P(m, a).split(',');
-        s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="9" fill="#0a1610" stroke="#f4efe6" stroke-width="3"/>';
+        s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="9" fill="#0F2C24" stroke="#FAF8F4" stroke-width="3"/>';
       });
       var a = P(land.lo, -45).split(','), b = P(Math.min(land.hi, f.fence), -45).split(',');
-      s += '<text x="' + (a[0] - 8) + '" y="' + (+a[1] + 12) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#e2a85a">' + land.lo + ' ft</text>';
-      s += '<text x="' + (b[0] - 8) + '" y="' + (+b[1] + 6) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#e2a85a">' + land.hi + ' ft</text>';
+      s += '<text x="' + (a[0] - 8) + '" y="' + (+a[1] + 12) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#DDB566">' + land.lo + ' ft</text>';
+      s += '<text x="' + (b[0] - 8) + '" y="' + (+b[1] + 6) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#DDB566">' + land.hi + ' ft</text>';
     }
-    s += '<text x="' + hx + '" y="' + (hy + 15) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#f4efe6">Home</text>';
+    s += '<text x="' + hx + '" y="' + (hy + 15) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">Home</text>';
     return s + '</svg>';
   }
 
@@ -923,7 +922,7 @@ function callHit(f, launch, s) {
         if (tb.lo === null || tb.hi === null) ht = 'Too far';
         else if (tb.lo >= ch) ht = 'Above the roof';
         else ht = ftin(tb.lo) + '<br>to ' + ftin(Math.min(ch, tb.hi));
-        var note = (tb.hi !== null && tb.hi > ch && tb.lo < ch) ? '<br><span style="font-size:0.8rem;color:var(--ink-faint)">Top of the window is above the roof. Move the target closer to see all of it.</span>' : '';
+        var note = (tb.hi !== null && tb.hi > ch && tb.lo < ch) ? '<br><span style="font-size:0.8125rem;color:var(--ink-faint)">Top of the window is above the roof. Move the target closer to see all of it.</span>' : '';
         rows += '<tr><td><b>' + a[0] + '</b></td><td>' + where + note + '</td><td class="ht">' + ht + '</td></tr>';
       });
     }
@@ -1259,15 +1258,15 @@ function callHit(f, launch, s) {
     if (!cam) {
       cv.taps.forEach(function (q, i) {
         var X = q[0] + z.w / 2, Y = q[1] + z.h / 2;
-        g.beginPath(); g.arc(X, Y, 13, 0, 6.2832); g.fillStyle = '#C8862E'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#f4efe6'; g.stroke();
-        g.fillStyle = '#0a1610'; g.font = '700 14px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), X, Y + 1);
+        g.beginPath(); g.arc(X, Y, 13, 0, 6.2832); g.fillStyle = '#C89B46'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#FAF8F4'; g.stroke();
+        g.fillStyle = '#0F2C24'; g.font = '700 14px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), X, Y + 1);
       });
       return;
     }
     function S(P) { var q = projR(cam.R, cam.C, cam.f, P); return q ? [q[0] + z.w / 2, q[1] + z.h / 2] : null; }
     function line(a, b) { var A = S(a), B = S(b); if (!A || !B) return; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); }
     var k = state.cage, w = k.cw / 2;
-    g.lineWidth = 2; g.strokeStyle = 'rgba(244,239,230,0.8)';
+    g.lineWidth = 2; g.strokeStyle = 'rgba(250,248,244,0.8)';
     [[-w, 0], [w, 0], [w, k.ch], [-w, k.ch]].forEach(function (q, i, arr) {
       var n = arr[(i + 1) % 4];
       line([q[0], q[1], k.dist], [n[0], n[1], k.dist]); line([q[0], q[1], 0.5], [q[0], q[1], k.dist]);
@@ -1275,16 +1274,16 @@ function callHit(f, launch, s) {
     cv.targets.forEach(function (T) {
       var P = tCorners(T).map(S); if (P.some(function (q) { return !q; })) return;
       g.beginPath(); g.moveTo(P[0][0], P[0][1]); P.slice(1).forEach(function (q) { g.lineTo(q[0], q[1]); }); g.closePath();
-      g.fillStyle = 'rgba(200,134,46,0.45)'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#C8862E'; g.stroke();
+      g.fillStyle = 'rgba(200,155,70,0.45)'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#C89B46'; g.stroke();
       var m = S([T.x, T.y, T.z]); if (m) m = [m[0], Math.max.apply(null, P.map(function (q) { return q[1]; })) + 14];
-      if (m && T.name) { g.font = '700 13px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; var tw = g.measureText(T.name).width + 12; g.fillStyle = 'rgba(5,11,8,0.8)'; g.fillRect(m[0] - tw / 2, m[1] - 10, tw, 20); g.fillStyle = '#f4efe6'; g.fillText(T.name, m[0], m[1] + 1); }
+      if (m && T.name) { g.font = '700 13px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; var tw = g.measureText(T.name).width + 12; g.fillStyle = 'rgba(10,29,23,0.8)'; g.fillRect(m[0] - tw / 2, m[1] - 10, tw, 20); g.fillStyle = '#FAF8F4'; g.fillText(T.name, m[0], m[1] + 1); }
     });
     cv.calls.forEach(function (q, i) {
       var m = S([q.P.x, q.P.y, q.P.z]); if (!m) return;
       var last = i === cv.calls.length - 1;
       g.beginPath(); g.arc(m[0], m[1], last ? 12 : 7, 0, 6.2832);
-      g.fillStyle = q.kind === 'hit' ? '#e2a85a' : (q.kind === 'out' ? '#8d9690' : '#55685d'); g.fill();
-      g.lineWidth = last ? 3 : 1.5; g.strokeStyle = '#f4efe6'; g.stroke();
+      g.fillStyle = q.kind === 'hit' ? '#DDB566' : (q.kind === 'out' ? '#8d9690' : '#59616A'); g.fill();
+      g.lineWidth = last ? 3 : 1.5; g.strokeStyle = '#FAF8F4'; g.stroke();
     });
   }
   function cvText() {
@@ -1409,6 +1408,6 @@ function callHit(f, launch, s) {
   window.addEventListener('resize', function () { if (cv.on && (cv.pose || cv.taps.length)) { cv.taps = []; cv.pose = null; cv.msg = 'The screen changed. Line it up again. Targets stay.'; cvText(); } });
 })();
 </script>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261227n"></script>
 </body>
 </html>

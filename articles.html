@@ -12,19 +12,20 @@
 <meta property="og:title" content="Field Notes">
 <meta property="og:description" content="Short, honest field notes for volunteer youth baseball and softball coaches and parents: practice design, player development, the mental side, and what to say when it gets hard. Every article opens with a TL;DR and cites its sources.">
 <meta property="og:url" content="https://dugoutlab.com/articles">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 </head>
 <body class="paper">
 
@@ -52,204 +53,74 @@
   <a href="about.html" class="mm-small">About</a>
 </div>
 
-<div class="page-hero hub-hero">
+<div class="page-hero">
   <div class="page-hero-inner">
-    <div class="eyebrow">Learn</div>
     <h1>Field Notes</h1>
-    <p>Short, honest reads on coaching kids, with sources cited. Every one opens with a thirty-second TL;DR you can read in the parking lot.</p>
-    <div class="hub-jump"><a href="#practice-design">Practice design</a><a href="#development">Player development</a><a href="#person">Coaching the person</a><a href="#pressure">The Pressure Series</a><a href="parents.html">For parents</a></div>
+    <p>Practical answers to the moments nobody prepares you for. Every note opens with a thirty-second TL;DR you can read in the parking lot, with sources cited.</p>
+    <nav class="tl-jump" aria-label="Topics"><a href="#situations">Situations</a><a href="#person">Coaching the person</a><a href="#practice-design">Practice design</a><a href="#development">Player development</a><a href="#pressure">The Pressure Series</a></nav>
   </div>
 </div>
 
-<section class="section section-cream">
-  <div class="container">
-
-    <!-- FEATURED PHILOSOPHY -->
-    <div style="background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:2rem 2.25rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.25rem">
-      <div>
-        <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.16em;color:var(--gold);margin-bottom:0.6rem">Featured &middot; The Philosophy Behind DugoutLab</div>
-        <div style="font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--ink);margin-bottom:0.5rem;letter-spacing:-0.015em">Your One Job as a Youth Coach</div>
-        <p style="font-size:0.95rem;color:var(--ink-soft);margin:0;max-width:560px;line-height:1.55">Every piece of research in this library points to the same conclusion. Nine researchers. One sentence. Here&#39;s what it means for how you run practice today.</p>
-      </div>
-      <a href="articles/one-job.html" class="btn btn-primary" style="white-space:nowrap">Read the article &#8594;</a>
-    </div>
-
-    <!-- THE PRESSURE SERIES -->
-    <div id="pressure" style="scroll-margin-top:80px;background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:2rem 2.25rem;margin-bottom:2.5rem">
-      <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.16em;color:var(--gold);margin-bottom:0.6rem">A Field Notes Series &middot; Read in Order</div>
-      <div style="font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--ink);margin-bottom:0.5rem;letter-spacing:-0.015em">The Pressure Series</div>
-      <p style="font-size:0.95rem;color:var(--ink-soft);margin:0 0 1.5rem;max-width:620px;line-height:1.55">One coach&#39;s hunch that pressure beats power, tested against MLB data from 2024 to 2026. Lost twice, learned plenty, and brought it home to 10U.</p>
-      <div class="grid-2" style="margin-bottom:1.25rem">
-      <a href="articles/pressure-vs-power.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Part 1 &middot; Moneyball</div>
-        <div class="card-title">I Tried to Prove Pressure Beats Power</div>
-        <div class="card-summary">Three MLB seasons, one coach&#39;s hunch, and a lost argument. Traffic wins. Speed barely matters.</div>
-        <div class="card-meta">Includes a next-practice game</div>
-      </a>
-      <a href="articles/big-league-swing.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Part 2 &middot; The MVP Machine</div>
-        <div class="card-title">The Big League Swing</div>
-        <div class="card-summary">Why the pros accept strikeouts, and why Little League runs on different math.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/fielders-dont-crack.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Part 3 &middot; The Battery</div>
-        <div class="card-title">The Fielders Don&#39;t Crack</div>
-        <div class="card-summary">Every play of two MLB seasons. Aggressive teams don&#39;t rattle fielders. The battery is another story.</div>
-        <div class="card-meta">Includes a next-practice game</div>
-      </a>
-      <a href="articles/ten-times.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Companion &middot; Youth Data</div>
-        <div class="card-title">Ten Times the Chances</div>
-        <div class="card-summary">One coach counted. At 9 and 10, reaching on an error is ten times as common as in the majors.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      </div>
-    </div>
-
-    <!-- FIELD NOTES -->
-    <div class="section-label mb-2" style="color:var(--gold-dark)">Field Notes</div>
-    <div class="grid-3 mb-4">
-      <a href="articles/back-pocket.html" class="card card-link article-card" style="text-decoration:none;border-color:var(--gold)">
-        <span style="display:inline-block;background:var(--fill);color:var(--on-fill);font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:999px;margin-bottom:0.6rem">Latest</span>
-        <div class="card-eyebrow">Field Notes &middot; The Mental Side</div>
-        <div class="card-title">Put It in Your Back Pocket</div>
-        <div class="card-summary">Where are you going to hit it? A card for every hitter, and what the research says about seeing it and saying it.</div>
-      </a>
-      <a href="articles/low-tee.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Field Notes &middot; Purpose &amp; Process</div>
-        <div class="card-title">The Low Tee, the Long Road, and the Blueprint</div>
-        <div class="card-summary">A nine-spot Wiffle ball routine, a vision board, and a two-out single. Before the process, the aim.</div>
-      </a>
-      <a href="articles/hang-a-hoop.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Field Notes &middot; Cage Work</div>
-        <div class="card-title">Hang a Hoop</div>
-        <div class="card-summary">The cage net lies. A ten-dollar target tells hitters where the ball really went.</div>
-      </a>
-      <a href="articles/four-stations.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Field Notes &middot; Practice Design</div>
-        <div class="card-title">Four Stations, Nobody Sits</div>
-        <div class="card-summary">A real rotation: groups of three, a four-second count, a kid at first, and live balls in the dirt.</div>
-      </a>
-      <a href="articles/stress-dial.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Field Notes &middot; Scrimmage Design</div>
-        <div class="card-title">The Stress Dial</div>
-        <div class="card-summary">Pitch caps, nobody walks, and pressure you turn up or down on purpose. Never say why.</div>
-      </a>
-      <a href="articles/white-rabbit.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Field Notes &middot; Game Tempo</div>
-        <div class="card-title">You Can't Outrun the White Rabbit</div>
-        <div class="card-summary">Teach game tempo in five minutes. Time every runner to first and let the defense feel the race.</div>
-      </a>
-    </div>
-
-
-    <!-- THE BIG DEBATE + STORIES -->
-    <div class="section-label mb-2" style="color:var(--gold-dark)">The Big Debate &amp; Stories From the Dugout</div>
-    <div class="grid-3 mb-4">
-      <a href="articles/the-week-before.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Stories From the Dugout</div>
-        <div class="card-title">The Week Before</div>
-        <div class="card-summary">A coach&#39;s reflection on the week before a high-stakes tournament. Why staying loose under rising stakes is the harder, better call.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/drillers-vs-play.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">The Big Debate</div>
-        <div class="card-title">Drillers Make Killers vs. Let Them Play</div>
-        <div class="card-summary">The fight that splits every youth complex. Where each side is right, what the evidence says, and when to shift so kids keep loving the game.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/kid-in-the-dugout.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">For Coaches Who Feel It</div>
-        <div class="card-title" style="font-style:italic">The Kid in the Dugout Isn&#39;t My Son</div>
-        <div class="card-summary">Why your chest gets tight before a game that, deep down, you know isn&#39;t life or death, and what to do with it. For moms and dads both.</div>
-        <div class="card-meta">10 min read</div>
-      </a>
-    </div>
-
-    <!-- PRACTICE DESIGN -->
-    <div class="section-label mb-2" id="practice-design" style="scroll-margin-top:80px">Practice Design</div>
-    <div class="grid-3 mb-4">
-      <a href="articles/one-cue.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Coaching Cues · Gabriele Wulf</div>
-        <div class="card-title">The One Cue Rule: Say Less, Say It Clearly</div>
-        <div class="card-summary">Kids can hold one idea at a time. How to pick the one cue that matters and aim it at the target.</div>
-        <div class="card-meta">4 min read</div>
-      </a>
-      <a href="articles/blocked-vs-random.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Practice Structure · Motor Learning</div>
-        <div class="card-title">When to Mix Up Your Practice Reps</div>
-        <div class="card-summary">Straight reps help a new skill start. Mixed reps look messier but look more like the game. When to use each.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/constraints-led.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Practice Design · Constraints-Led</div>
-        <div class="card-title">Let the Game Teach the Game</div>
-        <div class="card-summary">Change the game so it teaches the skill. What the evidence supports, and where drills still fit.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/challenge-point.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Practice Difficulty · Guadagnoli &amp; Lee</div>
-        <div class="card-title">How Hard Should Practice Be?</div>
-        <div class="card-summary">Too easy and nothing changes. Too hard and kids shut down. How to find the middle for each player.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/ask-dont-tell.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Coaching Language &middot; Questioning</div>
-        <div class="card-title">Ask, Don&#39;t Tell: Coaching With Questions</div>
-        <div class="card-summary">The player was there. We were watching. How to ask what she saw, wait, and add only what she missed.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/decision-training.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Decisions · Joan Vickers</div>
-        <div class="card-title">How to Train Decision-Making, Not Just Mechanics</div>
-        <div class="card-summary">Kids make the decision in games, so they need to practice making it. Simple ways to build "Where's the play?" into every rep.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-    </div>
-
-    <!-- PLAYER DEVELOPMENT -->
-    <div class="section-label mb-2" id="development" style="scroll-margin-top:80px">Player Development</div>
-    <div class="grid-3 mb-4">
-      <a href="articles/why-kids-quit.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Retention · Youth Sport Research</div>
-        <div class="card-title">Why Kids Quit Baseball, and What You Can Control</div>
-        <div class="card-summary">The top reason kids give isn't losing. It's that it stopped being fun. What a rec coach can control.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/growth-mindset.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Mindset · Carol Dweck</div>
-        <div class="card-title">Growth Mindset on the Baseball Field</div>
-        <div class="card-summary">What to say after an error, how to praise the work, and what the research does and does not show.</div>
-        <div class="card-meta">4 min read</div>
-      </a>
-      <a href="articles/early-specialization.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Long-Term Development · AAP / AOSSM</div>
-        <div class="card-title">Early Specialization: What the Research Actually Says</div>
-        <div class="card-summary">What the evidence says about one sport, year-round, at a young age, and where it is still thin.</div>
-        <div class="card-meta">5 min read</div>
-      </a>
-      <a href="articles/parent-sideline.html" class="card card-link article-card" style="text-decoration:none"><div class="card-eyebrow">For Moms &amp; Dads</div><div class="card-title">The Sideline That Helps</div><div class="card-summary">Six words help more than any tip you could shout. What to say from the stands so your kid is free to play, and how to find your own calm.</div></a>
-    </div>
-
-    <!-- COACHING THE PERSON -->
-    <div class="section-label mb-2" id="person" style="scroll-margin-top:80px">Coaching the Person</div>
-    <div class="grid-3 mb-4">
-      <a href="articles/one-job.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">The Philosophy Behind DugoutLab</div>
-        <div class="card-title">Your One Job as a Youth Coach</div>
-        <div class="card-summary">Nine researchers, one sentence. What it means for how you run practice today.</div>
-      </a>
-      <a href="articles/player-cries.html" class="card card-link article-card" style="text-decoration:none">
-        <div class="card-eyebrow">Emotional Coaching</div>
-        <div class="card-title">What to Say When a Player Cries</div>
-        <div class="card-summary">Specific language for after an error, a strikeout, and a loss, Name it, give it a minute, then get back in the game.</div>
-        <div class="card-meta">6 min read</div>
-      </a>
-    </div>
-
+<main class="section" id="main"><div class="container tl-groups">
+<section class="tl-group" id="situations" aria-labelledby="h-situations">
+  <h2 id="h-situations">Real coaching situations</h2>
+  <div class="rows">
+    <a href="articles/player-cries.html"><span class="tx"><b>A player is crying on the bench</b><span>What to say in the first minute.</span></span></a>
+    <a href="articles/why-kids-quit.html"><span class="tx"><b>Kids are bored and drifting off</b><span>Usually the line, not the kid.</span></span></a>
+    <a href="articles/four-stations.html"><span class="tx"><b>Practice feels like chaos</b><span>Four stations, groups of three.</span></span></a>
+    <a href="articles/growth-mindset.html"><span class="tx"><b>A kid has stopped believing</b><span>Action words, not talent words.</span></span></a>
+    <a href="articles/parent-sideline.html"><span class="tx"><b>A parent is yelling from the stands</b><span>Six words that help more than any tip.</span></span></a>
+    <a href="pods.html"><span class="tx"><b>Parents are counting innings</b><span>Every kid plays, nobody sits twice.</span></span></a>
+    <a href="situations.html"><span class="tx"><b>All real situations</b><span>The scenario, your role, and what to say.</span></span></a>
   </div>
 </section>
+<section class="tl-group" id="person" aria-labelledby="h-person">
+  <h2 id="h-person">Coaching the person</h2>
+  <div class="rows">
+    <a href="articles/one-job.html"><span class="tx"><b>Your One Job as a Youth Coach</b><span>Nine researchers, one sentence. What it means for how you run practice today.</span></span></a>
+    <a href="articles/player-cries.html"><span class="tx"><b>What to Say When a Player Cries</b><span>Specific language for after an error, a strikeout, and a loss, Name it, give it a minute, then get back in the game.</span></span></a>
+    <a href="articles/kid-in-the-dugout.html"><span class="tx"><b>The Kid in the Dugout Isn&#39;t My Son</b><span>Why your chest gets tight before a game that, deep down, you know isn&#39;t life or death, and what to do with it. For moms and dads both.</span></span></a>
+    <a href="articles/the-week-before.html"><span class="tx"><b>The Week Before</b><span>A coach&#39;s reflection on the week before a high-stakes tournament. Why staying loose under rising stakes is the harder, better call.</span></span></a>
+  </div>
+</section>
+<section class="tl-group" id="practice-design" aria-labelledby="h-practice-design">
+  <h2 id="h-practice-design">Practice design</h2>
+  <div class="rows">
+    <a href="articles/four-stations.html"><span class="tx"><b>Four Stations, Nobody Sits</b><span>A real rotation: groups of three, a four-second count, a kid at first, and live balls in the dirt.</span></span></a>
+    <a href="articles/one-cue.html"><span class="tx"><b>The One Cue Rule: Say Less, Say It Clearly</b><span>Kids can hold one idea at a time. How to pick the one cue that matters and aim it at the target.</span></span></a>
+    <a href="articles/blocked-vs-random.html"><span class="tx"><b>When to Mix Up Your Practice Reps</b><span>Straight reps help a new skill start. Mixed reps look messier but look more like the game. When to use each.</span></span></a>
+    <a href="articles/constraints-led.html"><span class="tx"><b>Let the Game Teach the Game</b><span>Change the game so it teaches the skill. What the evidence supports, and where drills still fit.</span></span></a>
+    <a href="articles/challenge-point.html"><span class="tx"><b>How Hard Should Practice Be?</b><span>Too easy and nothing changes. Too hard and kids shut down. How to find the middle for each player.</span></span></a>
+    <a href="articles/ask-dont-tell.html"><span class="tx"><b>Ask, Don&#39;t Tell: Coaching With Questions</b><span>The player was there. We were watching. How to ask what she saw, wait, and add only what she missed.</span></span></a>
+    <a href="articles/decision-training.html"><span class="tx"><b>How to Train Decision-Making, Not Just Mechanics</b><span>Kids make the decision in games, so they need to practice making it. Simple ways to build "Where's the play?" into every rep.</span></span></a>
+    <a href="articles/stress-dial.html"><span class="tx"><b>The Stress Dial</b><span>Pitch caps, nobody walks, and pressure you turn up or down on purpose. Never say why.</span></span></a>
+    <a href="articles/white-rabbit.html"><span class="tx"><b>You Can't Outrun the White Rabbit</b><span>Teach game tempo in five minutes. Time every runner to first and let the defense feel the race.</span></span></a>
+  </div>
+</section>
+<section class="tl-group" id="development" aria-labelledby="h-development">
+  <h2 id="h-development">Player development</h2>
+  <div class="rows">
+    <a href="articles/back-pocket.html"><span class="tx"><b>Put It in Your Back Pocket</b><span>Where are you going to hit it? A card for every hitter, and what the research says about seeing it and saying it.</span></span></a>
+    <a href="articles/low-tee.html"><span class="tx"><b>The Low Tee, the Long Road, and the Blueprint</b><span>A nine-spot Wiffle ball routine, a vision board, and a two-out single. Before the process, the aim.</span></span></a>
+    <a href="articles/hang-a-hoop.html"><span class="tx"><b>Hang a Hoop</b><span>The cage net lies. A ten-dollar target tells hitters where the ball really went.</span></span></a>
+    <a href="articles/why-kids-quit.html"><span class="tx"><b>Why Kids Quit Baseball, and What You Can Control</b><span>The top reason kids give isn't losing. It's that it stopped being fun. What a rec coach can control.</span></span></a>
+    <a href="articles/growth-mindset.html"><span class="tx"><b>Growth Mindset on the Baseball Field</b><span>What to say after an error, how to praise the work, and what the research does and does not show.</span></span></a>
+    <a href="articles/early-specialization.html"><span class="tx"><b>Early Specialization: What the Research Actually Says</b><span>What the evidence says about one sport, year-round, at a young age, and where it is still thin.</span></span></a>
+    <a href="articles/drillers-vs-play.html"><span class="tx"><b>Drillers Make Killers vs. Let Them Play</b><span>The fight that splits every youth complex. Where each side is right, what the evidence says, and when to shift so kids keep loving the game.</span></span></a>
+    <a href="articles/parent-sideline.html"><span class="tx"><b>The Sideline That Helps</b><span>Six words help more than any tip you could shout. What to say from the stands so your kid is free to play, and how to find your own calm.</span></span></a>
+  </div>
+</section>
+<section class="tl-group" id="pressure" aria-labelledby="h-pressure">
+  <h2 id="h-pressure">The Pressure Series</h2>
+  <p class="fn-sub">One coach&#39;s hunch that pressure beats power, tested against MLB data from 2024 to 2026. Read in order.</p>
+  <div class="rows">
+    <a href="articles/pressure-vs-power.html"><span class="tx"><b>I Tried to Prove Pressure Beats Power</b><span>Three MLB seasons, one coach&#39;s hunch, and a lost argument. Traffic wins. Speed barely matters.</span></span></a>
+    <a href="articles/big-league-swing.html"><span class="tx"><b>The Big League Swing</b><span>Why the pros accept strikeouts, and why Little League runs on different math.</span></span></a>
+    <a href="articles/fielders-dont-crack.html"><span class="tx"><b>The Fielders Don&#39;t Crack</b><span>Every play of two MLB seasons. Aggressive teams don&#39;t rattle fielders. The battery is another story.</span></span></a>
+    <a href="articles/ten-times.html"><span class="tx"><b>Ten Times the Chances</b><span>One coach counted. At 9 and 10, reaching on an error is ten times as common as in the majors.</span></span></a>
+  </div>
+</section>
+</div></main>
 
 <footer class="footer">
   <div class="footer-inner">
@@ -303,6 +174,6 @@
     <span>Your job is to make them want to come back tomorrow.</span>
   </div>
 </footer>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261227n"></script>
 </body>
 </html>

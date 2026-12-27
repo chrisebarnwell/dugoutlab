@@ -12,59 +12,58 @@
 <meta property="og:title" content="Pod Rotation Builder">
 <meta property="og:description" content="Free two-pod lineup rotation for youth baseball and softball. Every kid plays a new spot each inning, nobody sits twice in a row, and pods switch sides every game.">
 <meta property="og:url" content="https://dugoutlab.com/pods">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
-.mode-switch { max-width: 1040px; margin: 1.5rem auto 0; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.mode-tab { display: block; border: 1.5px solid var(--rule); border-radius: 12px; padding: 1rem 1.15rem; text-decoration: none; color: var(--ink); background: var(--forest2); }
-.mode-tab:hover { border-color: var(--gold); text-decoration: none; color: var(--ink); }
-.mode-tab.active { border-color: var(--gold); background: rgba(200,134,46,0.1); }
-.mode-tab .mt-k { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
-.mode-tab .mt-t { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0.2rem 0; }
-.mode-tab .mt-d { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.45; }
-.pb-wrap { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
-.pb-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.25rem; }
-.pb-card h2 { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.35rem; }
+.mode-switch { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 18px auto 0; padding: 0 var(--dl-gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mode-tab { display: block; padding: 14px 16px; border: 1px solid var(--choice); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-decoration: none; }
+.mode-tab:hover { border-color: var(--fill); color: var(--ink); text-decoration: none; }
+.mode-tab b { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: var(--dl-w-head) 1.0625rem/1.2 var(--dl-head); }
+.mode-tab b::after { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid var(--line-strong); border-radius: 50%; }
+.mode-tab span { display: block; margin-top: 4px; font-size: var(--dl-size-small); line-height: 1.35; color: var(--ink-soft); }
+.mode-tab.active { border-color: var(--fill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--fill); }
+.mode-tab.active b::after { border: 6px solid var(--fill); }
+.mode-switch + .wizard-wrap { margin-top: 16px; }
+.lu-hero .page-hero-inner { max-width: 820px; }
+.pb-wrap { max-width: 1040px; margin: 0 auto; padding: 24px var(--dl-gutter) 64px; }
+.pb-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 1.5rem; margin-bottom: 1.25rem; }
 .pb-card .hint { font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 1rem; }
 .pb-row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.45rem; flex-wrap: wrap; }
-.pb-row input[type=text], .pb-row input[type=number], .pb-row select, textarea, .pb-in { background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.55rem 0.7rem; font: inherit; font-size: 0.92rem; }
-.pb-row input[type=number] { width: 70px; }
+.pb-row input[type=text], .pb-row input[type=number], .pb-row select, textarea, .pb-in { min-height: 48px; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: var(--dl-r-input); padding: 0.55rem 0.7rem; font: inherit; font-size: 0.92rem; }
+.pb-row input[type=number] { width: 64px; }
+.pb-row .x-btn { width: 44px; height: 44px; min-width: 44px; }
 textarea { width: 100%; min-height: 150px; }
-.pod-pill { border: 1.5px solid var(--rule); background: transparent; color: var(--ink-soft); border-radius: 999px; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-weight: 600; }
-.pod-pill.right { border-color: #6E9476; color: #a9cdb2; }
-.pod-pill.left { border-color: var(--gold); color: var(--gold-light); }
-.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
-.seg button { background: transparent; border: 0; color: var(--ink-soft); padding: 0.5rem 1rem; font-weight: 600; font-size: 0.85rem; }
-.seg button.active { background: var(--fill); color: var(--on-fill); }
-.x-btn { background: none; border: 1px solid var(--rule); color: var(--ink-faint); border-radius: 6px; width: 30px; height: 30px; }
-.add-btn { background: none; border: 1px dashed var(--rule); color: var(--gold); border-radius: 8px; padding: 0.45rem 0.9rem; font-weight: 600; font-size: 0.85rem; margin-top: 0.3rem; }
+
+.pod-pill.right { border-color: #6F8F74; color: var(--ink); }
+.pod-pill.left { border-color: var(--dl-gold); color: var(--ink); }
 .grid-2c { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-.flags { background: rgba(200,134,46,0.1); border: 1px solid rgba(200,134,46,0.35); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.86rem; color: var(--gold-light); margin-top: 1rem; }
+.flags { background: var(--tint); border: 1px solid var(--choice); border-radius: var(--dl-r-input); padding: 0.75rem 1rem; font-size: 0.86rem; color: var(--gold-light); margin-top: 1rem; }
 /* output card (prints black on white) */
-.lc { background: #fff; color: #111; border-radius: 10px; padding: 1.25rem; font-family: Helvetica, Arial, sans-serif; overflow-x: auto; }
-.lc h3 { font-size: 1.05rem; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
-.lc .sub { font-size: 0.78rem; color: #444; margin-bottom: 0.6rem; }
-.lc .plan { font-size: 0.8rem; margin-bottom: 0.15rem; }
+.lc { background: #fff; color: #111; border-radius: var(--dl-r-input); padding: 1.25rem; font-family: Helvetica, Arial, sans-serif; overflow-x: auto; }
+.lc h3 { font-size: 1.05rem;  margin-bottom: 0.2rem; }
+.lc .sub { font-size:0.8125rem; color: #444; margin-bottom: 0.6rem; }
+.lc .plan { font-size:0.8125rem; margin-bottom: 0.15rem; }
 .lc table { border-collapse: collapse; width: 100%; margin-top: 0.6rem; min-width: 520px; }
 .lc th, .lc td { border: 1px solid #999; padding: 5px 6px; text-align: center; font-size: 0.86rem; }
-.lc td.nm { text-align: left; font-weight: 700; white-space: nowrap; }
-.lc tr.podh td { background: #f1f1f1; text-align: left; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.08em; }
-.lc td.pc { border: 2.5px solid #000; font-weight: 700; }
+.lc td.nm { text-align: left; font-weight: var(--dl-w-bold); white-space: nowrap; }
+.lc tr.podh td { background: #f1f1f1; text-align: left; font-weight: var(--dl-w-bold); font-size:0.8125rem;  }
+.lc td.pc { border: 2.5px solid #000; font-weight: var(--dl-w-bold); }
 .lc td.sit { color: #888; }
-.lc td.warm { color: #555; font-style: italic; }
+.lc td.warm { color: #555;  }
 .lc td.cap { min-width: 60px; }
-@media (max-width: 520px) { .lc { padding: 0.85rem 0.6rem; } .lc table { min-width: 0; } .lc th, .lc td { padding: 5px 2px; font-size: 0.78rem; } .lc td.nm { white-space: normal; overflow-wrap: anywhere; } .lc td.cap { min-width: 0; } }
+@media (max-width: 520px) { .lc { padding: 0.85rem 0.6rem; } .lc table { min-width: 0; } .lc th, .lc td { padding: 5px 2px; font-size:0.8125rem; } .lc td.nm { white-space: normal; overflow-wrap: anywhere; } .lc td.cap { min-width: 0; } }
 /* Pod explainer: right pod = sage, left pod = gold, P/C = plain ink ring */
 .podx { --pr: var(--sage); --pr-ink: var(--sage-ink); --pl: var(--fill); --pl-ink: var(--gold); }
 .podx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
@@ -76,11 +75,11 @@ textarea { width: 100%; min-height: 150px; }
 .fx-line { fill: none; stroke: var(--ink-faint); stroke-opacity: 0.45; stroke-width: 1.2; }
 .fx-split { stroke: var(--ink-faint); stroke-opacity: 0.4; stroke-width: 1; stroke-dasharray: 3 4; }
 .fx-p circle { stroke-width: 1.5; }
-.fx-p text { font-family: var(--mono); font-size: 10px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.fx-p text { font-family: var(--mono); font-size:13px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
 .fx-p.r circle { fill: var(--pr); fill-opacity: 0.30; stroke: var(--pr); }
 .fx-p.l circle { fill: var(--pl); fill-opacity: 0.24; stroke: var(--pl); }
 .fx-p.pc circle { fill: var(--bg); stroke: var(--ink-faint); }
-.fx-tag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; font-weight: 600; text-anchor: middle; }
+.fx-tag { font-family: var(--mono); font-size:13px;  font-weight: 600; text-anchor: middle; }
 .fx-tag.r { fill: var(--pr-ink); }
 .fx-tag.l { fill: var(--pl-ink); }
 .podx-key { border-left: 3px solid var(--rule); padding: 0.15rem 0 0.15rem 0.9rem; margin-bottom: 0.95rem; }
@@ -89,51 +88,50 @@ textarea { width: 100%; min-height: 150px; }
 .podx-key.l { border-left-color: var(--pl); }
 .podx-key.pc { border-left-color: var(--ink-faint); border-left-style: dashed; }
 .pk-name { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; }
-.pk-name span { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; color: var(--ink-faint); margin-left: 0.4rem; }
+.pk-name span { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: var(--ink-faint); margin-left: 0.4rem; }
 .podx-key p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5; margin: 0.15rem 0 0; }
 .podx-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; margin-bottom: 1.25rem; }
-.podx-k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.45rem; }
 .podx-rules ul { list-style: none; margin: 0; padding: 0; }
 .podx-rules li { font-size: 0.9rem; color: var(--ink-soft); padding: 0.42rem 0; border-bottom: 1px solid var(--rule); line-height: 1.4; }
 .podx-rules li:last-child { border-bottom: 0; }
 .podx-strip { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
-.ps-lbl { font-size: 0.8rem; font-weight: 600; width: 7.2rem; flex-shrink: 0; }
+.ps-lbl { font-size:0.8125rem; font-weight: 600; width: 7.2rem; flex-shrink: 0; }
 .ps-lbl.r { color: var(--pr-ink); }
 .ps-lbl.l { color: var(--pl-ink); }
-.ch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.7rem; height: 2rem; padding: 0 0.55rem; border-radius: 7px; font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--ink); border: 1.5px solid transparent; }
+.ch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.7rem; height: 2rem; padding: 0 0.55rem; border-radius: 99px; font-family: var(--mono); font-size:0.8125rem; font-weight: 600; color: var(--ink); border: 1.5px solid transparent; }
 .ch.r { background: color-mix(in srgb, var(--pr) 24%, transparent); border-color: color-mix(in srgb, var(--pr) 60%, transparent); }
 .ch.l { background: color-mix(in srgb, var(--pl) 18%, transparent); border-color: color-mix(in srgb, var(--pl) 55%, transparent); }
 .ch.pc { background: transparent; border-color: var(--ink-faint); }
-.ch.sit { background: transparent; border: 1.5px dashed var(--rule); color: var(--ink-faint); font-weight: 500; font-style: italic; }
+.ch.sit { background: transparent; border: 1.5px dashed var(--rule); color: var(--ink-faint); font-weight: 500;  }
 .ch.wide { min-width: 0; padding: 0 0.85rem; font-family: var(--sans); font-size: 0.82rem; }
 .podx-flip { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .podx-arrow { color: var(--ink-faint); }
 .podx-flip-t { font-size: 0.86rem; color: var(--ink-soft); margin-left: 0.4rem; }
 .podx-why { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; margin: 1rem 0 0; }
 .podx-why strong { color: var(--ink); }
-.podx-src { color: var(--ink-faint); font-style: italic; }
+.podx-src { color: var(--ink-faint);  }
 @media (max-width: 640px) {
   .podx-top, .podx-rules { grid-template-columns: 1fr; }
   .podx-field { max-width: 300px; margin: 0 auto; }
   .ps-lbl { width: 100%; }
   .podx-flip-t { margin-left: 0; width: 100%; }
-  .ch { min-width: 2.15rem; padding: 0 0.3rem; font-size: 0.72rem; }
+  .ch { min-width: 2.15rem; padding: 0 0.3rem; font-size:0.8125rem; border-radius: 99px; }
   .podx-strip { gap: 0.25rem; }
   .pk-name span { display: block; margin-left: 0; }
 }
-@media (max-width: 768px) { .mode-switch, .grid-2c { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .grid-2c { grid-template-columns: 1fr; } }
 @media print {
   .nav, .mobile-menu, .page-hero, .mode-switch, .pb-card, .footer, .no-print { display: none !important; }
   body { background: #fff; }
-  .pb-wrap { padding: 0; }
+  .pb-wrap { padding: 24px var(--dl-gutter) 64px; }
   .lc { padding: 0; border-radius: 0; break-inside: avoid; }
   /* Print this sheet: only the pod explainer, light paper, toner-light */
   html:has(body.print-podx), body.print-podx { background: #fff !important; color-scheme: light; }
   body.print-podx #out, body.print-podx #email-slot, body.print-podx .flags { display: none !important; }
   body.print-podx .pb-card.podx { display: block !important; background: #fff; border: 0; padding: 0; margin: 0; break-inside: avoid;
-    --bg: #fff; --ink: #14241b; --ink-soft: #3d4a41; --ink-faint: #5a655d; --rule: rgba(15,31,24,0.18); --gold: #8a5a12; --sage-ink: #4a6b50; color: #14241b; }
+    --bg: #fff; --ink: #171A1D; --ink-soft: #4A5157; --ink-faint: #59616A; --rule: rgba(23,61,50,0.18); --gold: #173D32; --sage-ink: #4a6b50; color: #171A1D; }
   body.print-podx .podx-print-title { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; margin-bottom: 0.2rem; }
-  body.print-podx .podx-head h2 { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #5a655d; }
+  body.print-podx .podx-head h2 { font-family: var(--sans); font-size:0.8125rem; font-weight: 600;  color: #59616A; }
   body.print-podx .podx-top { grid-template-columns: 260px 1fr; }
   body.print-podx .podx-rules { grid-template-columns: 1fr 1fr; }
 }
@@ -165,24 +163,19 @@ textarea { width: 100%; min-height: 150px; }
   <a href="about.html" class="mm-small">About</a>
 </div>
 
-<div class="page-hero">
+<div class="page-hero lu-hero">
   <div class="page-hero-inner">
-    <div class="eyebrow">Lineup Builder &middot; Pod Rotation</div>
-    <h1>Two pods. <em style="color:var(--gold);font-style:italic">Every kid, every spot.</em></h1>
-    <p>Split the field in two. Kids rotate inside their pod, sit once at most in a row, and switch sides next game. Runs in your browser. Your roster is saved in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
+    <h1>Build your game-day lineup.</h1>
+    <p>Pod Rotation, for rec and younger teams. Split the field in two. Kids rotate inside their pod, sit once at most in a row, and switch sides next game. You set who pitches and catches.</p>
   </div>
 </div>
 
-<div class="mode-switch">
-  <a href="pods.html" class="mode-tab active">
-    <div class="mt-k">Mode A &middot; Development</div>
-    <div class="mt-t">Pod Rotation</div>
-    <div class="mt-d">Rec and younger teams. Everybody plays everywhere over the season. You set who pitches and catches.</div>
+<div class="mode-switch" role="group" aria-label="Kind of lineup">
+  <a href="pods.html" class="mode-tab active" aria-current="page">
+    <b>Development</b><span>Rotate positions and distribute playing time.</span>
   </a>
   <a href="lineup.html" class="mode-tab">
-    <div class="mt-k">Mode B &middot; Competitive</div>
-    <div class="mt-t">Compete Mode</div>
-    <div class="mt-d">All-Stars and travel. Tiers, a deeper pitching staff, and win / balanced / development priorities.</div>
+    <b>Competitive</b><span>Balance player development and competitive priorities.</span>
   </a>
 </div>
 
@@ -268,7 +261,7 @@ textarea { width: 100%; min-height: 150px; }
 
   <div class="pb-card">
     <h2>1. Roster</h2>
-    <p class="hint">Paste names, one per line. Tap a pod tag to flip a kid's side. Saved in this browser.</p>
+    <p class="hint">Paste names, one per line. Tap a pod tag to flip a kid's side. Saved in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
     <div class="grid-2c">
       <div>
         <input class="pb-in" id="team" type="text" placeholder="Team name" style="width:100%;margin-bottom:0.6rem">
@@ -278,7 +271,7 @@ textarea { width: 100%; min-height: 150px; }
           <button class="btn btn-sm btn-forest" onclick="resplit()">Auto-split pods</button>
         </div>
         <div id="roster-import"></div>
-        <a href="lineups.html" class="lh-link no-print">Use a roster or lineup from a past game &rarr;</a>
+        <a href="lineups.html" class="lh-link no-print">Use a roster or lineup from a past game&nbsp;&rarr;</a>
       </div>
       <div id="podlist"></div>
     </div>
@@ -290,7 +283,7 @@ textarea { width: 100%; min-height: 150px; }
       <span style="font-size:0.9rem">Innings</span>
       <input type="number" id="innings" value="6" min="1" max="9">
       <span style="font-size:0.9rem;margin-left:1rem">Which game</span>
-      <div class="seg" id="gameSeg">
+      <div class="segs" id="gameSeg">
         <button class="active" onclick="setGame(1,this)">Game 1</button>
         <button onclick="setGame(2,this)">Game 2 (switch sides)</button>
       </div>
@@ -302,13 +295,13 @@ textarea { width: 100%; min-height: 150px; }
     <h2>3. Pitchers and catchers</h2>
     <p class="hint">Rows are an order, not a clock. If someone hits a cap early, the next row slides up. Pitch caps follow your league's rules.</p>
     <div class="grid-2c">
-      <div><div class="section-label">Pitchers</div><div id="pList"></div><button class="add-btn" onclick="addPlan('p')">+ Pitcher</button></div>
-      <div><div class="section-label">Catchers</div><div id="cList"></div><button class="add-btn" onclick="addPlan('c')">+ Catcher</button></div>
+      <div><div class="section-label">Pitchers</div><div id="pList"></div><button class="btn btn-secondary btn-sm" onclick="addPlan('p')">+ Pitcher</button></div>
+      <div><div class="section-label">Catchers</div><div id="cList"></div><button class="btn btn-secondary btn-sm" onclick="addPlan('c')">+ Catcher</button></div>
     </div>
   </div>
 
   <div class="pb-row no-print" style="margin-bottom:1.25rem">
-    <button class="btn btn-primary btn-lg" onclick="generate()">Build the card &#8594;</button>
+    <button class="btn btn-primary btn-lg" onclick="generate()">Build the card <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
     <button class="btn btn-outline" onclick="generate()">Reshuffle</button>
     <button class="btn btn-outline" onclick="window.print()">Print</button>
   </div>
@@ -375,7 +368,7 @@ textarea { width: 100%; min-height: 150px; }
   </div>
 </footer>
 
-<script src="js/roster-import.js?v=20261107b"></script>
+<script src="js/roster-import.js?v=20261227n"></script>
 <script>
   RosterImport.mount(document.getElementById('roster-import'), function (names, recs) {
     recs.forEach(function (r) { if (r.pod) S.pods[r.name] = r.pod; });
@@ -392,10 +385,10 @@ textarea { width: 100%; min-height: 150px; }
     onTeamName: function (n) { var el = document.getElementById('team'); if (!el.value.trim()) { el.value = n; S.team = n; save(); } }
   } });
 </script>
-<script src="js/site.js"></script>
-<script src="js/pods.js?v=20261227"></script>
-<script src="js/lineup-email.js"></script>
-<script src="js/lineup-history.js?v=20261107"></script>
+<script src="js/site.js?v=20261227n"></script>
+<script src="js/pods.js?v=20261227n"></script>
+<script src="js/lineup-email.js?v=20261227n"></script>
+<script src="js/lineup-history.js?v=20261227n"></script>
 <style>.lh-link{display:inline-block;font-size:0.86rem;font-weight:600;margin-top:0.6rem}</style>
 <script>
 var KEY = 'dugout_pods_v1';
@@ -445,8 +438,8 @@ function renderPlans() {
     S[k].forEach(function (row, i) {
       h += '<div class="pb-row"><select onchange="setPlan(\'' + k + '\',' + i + ',\'name\',this.value)">' + opts(row.name) + '</select>'
         + '<input type="number" min="1" max="9" value="' + (row.innings || 1) + '" onchange="setPlan(\'' + k + '\',' + i + ',\'innings\',this.value)" title="Innings">'
-        + '<span style="font-size:0.8rem;color:var(--ink-faint)">inn</span>'
-        + (k === 'p' ? '<input class="pb-in" type="text" style="width:90px" placeholder="Cap" value="' + esc(row.cap || '') + '" onchange="setPlan(\'p\',' + i + ',\'cap\',this.value)">' : '')
+        + '<span style="font-size:0.8125rem;color:var(--ink-faint)">inn</span>'
+        + (k === 'p' ? '<input class="pb-in" type="text" style="width:66px" placeholder="Cap" value="' + esc(row.cap || '') + '" onchange="setPlan(\'p\',' + i + ',\'cap\',this.value)">' : '')
         + '<button class="x-btn" onclick="delPlan(\'' + k + '\',' + i + ')" aria-label="Remove">&#215;</button></div>';
     });
     document.getElementById(k + 'List').innerHTML = h;

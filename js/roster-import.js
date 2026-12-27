@@ -123,16 +123,15 @@
     });
   }
 
-  var css = '.ri{border:1px dashed rgba(200,134,46,0.5);border-radius:10px;padding:0.8rem 0.9rem;margin:0.4rem 0 0.9rem;background:rgba(200,134,46,0.05)}' +
-    '.ri-h{font-size:0.9rem;font-weight:600;color:var(--ink,#f4efe6);margin-bottom:0.45rem}' +
-    '.ri-row{display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center}' +
-    '.ri-btn{display:inline-flex;align-items:center;min-height:38px;padding:0.4rem 0.9rem;border:1px solid rgba(200,134,46,0.6);border-radius:999px;background:transparent;color:var(--ink,#f4efe6);font:inherit;font-size:0.85rem;font-weight:600;cursor:pointer}' +
-    '.ri-btn:hover{border-color:#C8862E;color:var(--gold-light,#e2a85a)}' +
-    '.ri-paste{display:none;width:100%;min-height:96px;margin-top:0.5rem;background:var(--forest-deep,#0a1610);border:1px solid var(--rule,rgba(244,239,230,0.16));border-radius:8px;color:var(--ink,#f4efe6);padding:0.6rem 0.75rem;font:inherit;font-size:0.9rem}' +
-    '.ri-paste.on{display:block}' +
-    '.ri-msg{font-size:0.82rem;color:var(--ink-soft,rgba(244,239,230,0.75));margin-top:0.5rem;min-height:1.2em}' +
-    '.ri-msg.ok{color:var(--ok,#7ad6a8);font-weight:600}.ri-msg.err{color:var(--gold-light,#e2a85a);font-weight:600}' +
-    '.ri-fine{font-size:0.78rem;color:var(--ink-faint,rgba(244,239,230,0.6));margin-top:0.35rem}';
+  var css = '.ri{margin:8px 0 14px;padding:14px;border:1px solid var(--rule);border-radius:var(--dl-r-card);background:var(--forest3)}' +
+    '.ri-h{margin-bottom:10px;font:700 var(--dl-size-tool)/1.2 var(--dl-head);color:var(--ink)}' +
+    '.ri-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:0 8px 8px 0;padding:0 16px;border:1.5px solid var(--line-strong);border-radius:var(--dl-r-button);background:var(--forest2);color:var(--ink);font-size:1rem;font-weight:600;cursor:pointer}' +
+    '.ri-btn:hover{border-color:var(--fill)}' +
+    '.ri-paste{display:none;width:100%;min-height:96px;margin-top:4px;padding:12px;border:1.5px solid var(--line-strong);border-radius:var(--dl-r-input);background:var(--forest2);color:var(--ink);font:400 1rem/1.4 var(--dl-body)}' +
+    '.ri-paste.on{display:block}.ri-row{display:flex;flex-wrap:wrap}' +
+    '.ri-msg{margin-top:4px;font-size:15px;color:var(--ink-soft)}' +
+    '.ri-msg.ok{color:var(--ok);font-weight:600}.ri-msg.err{color:var(--danger);font-weight:600}' +
+    '.ri-fine{margin-top:6px;font-size:14px;line-height:1.45;color:var(--ink-soft)}';
 
   /* My Team (team.html) from this phone's cache: { name, players: [first names] } or null */
   function myTeamFull() {

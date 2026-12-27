@@ -12,14 +12,18 @@
 <meta property="og:title" content="Stay Loose: The Game Nobody Sees">
 <meta property="og:description" content="A Coach Dad lesson for parents who coach their own kid: how to stay loose on game day so the pressure you feel does not land on your player. Progress saves on this phone.">
 <meta property="og:url" content="https://dugoutlab.com/coach-dad-stay-loose">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
 <!-- /dl:head -->
 <!--
   COACH DAD PROJECT | STAY LOOSE | THE GAME NOBODY SEES
@@ -27,118 +31,106 @@
   Edit content in the INNINGS and CARDS arrays in the script. Progress saves
   to the reader's browser. Print a lesson with the Print button (toner light).
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
-  :root {
+  body, body.paper {
     /* DugoutLab palette, pulled from the repo css/main.css */
-    --field:#0F1F18; --field-2:#0a1610; --chalk:#faf7ef; --paper:#f4efe6;
-    --clay:#a06e1f; --amber:#C8862E; --amber-d:#a06e1f; --ink:#0F1F18; --ink-2:#5b574c;
-    --seam:#3e6b4e; --line:#d8d0bf;
-    --display:"Playfair Display","Lora",Georgia,serif;
-    --body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+    --field:#173D32; --field-2:#0F2C24; --chalk:#FFFFFF; --paper:#FAF8F4;
+    --clay:#C89B46; --amber:#DDB566; --amber-d:#C89B46; --ink-2:#59616A;
+    --seam:#3e6b4e; --line:#E6E2D8;
+    --display:var(--dl-head);
+    --body:var(--dl-body);
+    --mono:var(--dl-body);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{margin:0;font-family:var(--body);color:var(--ink);background:var(--field-2);line-height:1.6;-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:760px;margin:0 auto;padding:0 18px;}
+  body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 var(--dl-gutter);}
 
-  header.board{background:repeating-linear-gradient(0deg,rgba(255,255,255,0.02) 0 2px,transparent 2px 4px),linear-gradient(180deg,var(--field),var(--field-2));border-bottom:4px solid var(--amber);color:var(--chalk);padding:28px 0 20px;}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber);margin:0 0 6px;}
-  .board h1{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:0.92;font-size:clamp(38px,9vw,70px);margin:0 0 2px;}
-  .board .sub{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;opacity:0.85;font-size:clamp(14px,3.4vw,19px);margin:0 0 18px;}
+  header.board { background: none; border-bottom: 0; color: var(--ink); padding: 28px 0 14px; }
+  .board h1 { font-family:var(--display); font-weight: 600; line-height: 1.16; font-size: var(--dl-size-title); margin: 0 0 4px; color: var(--title); }
+  .board .sub { font-family: var(--dl-body); font-weight: 400; opacity: 1; font-size: 1rem; margin: 0 0 16px; color: var(--ink-soft); }
 
-  .score{display:grid;grid-template-columns:auto repeat(6,1fr) auto;gap:5px;background:var(--field-2);border:2px solid rgba(232,178,58,0.35);border-radius:6px;padding:9px;}
-  .score .cell{text-align:center;padding:7px 3px;border-radius:4px;background:rgba(255,255,255,0.03);}
+  .score { display:grid; grid-template-columns:auto repeat(6,1fr) auto; gap:5px; background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding:9px; }
+  .score .cell { text-align:center; padding:7px 3px; border-radius: var(--dl-r-input); background: var(--forest3); color: var(--ink); }
   .score button.cell{border:0;cursor:pointer;color:inherit;font:inherit;}
-  .score button.cell:hover{background:rgba(232,178,58,0.10);}
-  .score button.cell:focus-visible{outline:2px solid var(--amber);}
-  .score .label{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.6;display:block;}
-  .score .bulb{font-family:var(--display);font-weight:800;font-size:clamp(18px,4.6vw,26px);color:rgba(246,242,231,0.30);transition:color .5s,text-shadow .5s;}
-  .score .cell.lit .bulb{color:var(--amber);text-shadow:0 0 12px rgba(232,178,58,0.7);}
+  .score button.cell:hover { background: var(--tint); }
+  .score .label { font-family:var(--mono); font-size:13px; opacity: 1; display:block; color: var(--ink-soft); }
+  .score .bulb { font-family:var(--display); font-weight: 600; font-size:clamp(18px,4.6vw,26px); color: var(--ink-soft); transition: color .5s; }
+  .score .cell.lit .bulb { color: var(--title); }
   .score .cell.head{background:transparent;display:flex;align-items:center;}
-  .score .cell.head .bulb{font-size:12px;color:var(--chalk);opacity:0.7;}
-  .score .cell.final .bulb{color:rgba(232,178,58,0.30);}
-  .score .cell.final.lit .bulb{color:var(--amber);}
+  .score .cell.head .bulb { font-size:13px; color: var(--ink-soft); opacity: 1; }
+  .score .cell.final .bulb { color: var(--ink-soft); }
+  .score .cell.final.lit .bulb { color: var(--title); }
 
   /* dashboard */
-  #dashboard{background:var(--field);color:var(--chalk);border-bottom:1px solid rgba(255,255,255,0.1);padding:14px 0;}
+  #dashboard { background: none; color: var(--ink); border-bottom: 0; padding: 0 0 8px; }
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-  .stat{background:rgba(255,255,255,0.04);border-radius:6px;padding:9px 6px;text-align:center;}
-  .stat .v{font-family:var(--display);font-weight:800;font-size:clamp(20px,5vw,28px);color:var(--amber);line-height:1;}
-  .stat .l{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7;margin-top:4px;display:block;}
-  .joke{margin-top:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.02em;opacity:0.82;text-align:center;}
-  .joke b{color:var(--amber);font-weight:400;}
+  .stat { background: var(--forest3); border-radius: var(--dl-r-input); padding:9px 6px; text-align:center; }
+  .stat .v { font-family:var(--display); font-weight: 600; font-size:clamp(20px,5vw,28px); color: var(--title); line-height:1; }
+  .stat .l { font-family:var(--mono); font-size:13px; opacity: 1; margin-top:4px; display:block; color: var(--ink-soft); }
+  .joke { margin-top:10px; font-family:var(--mono); font-size:13px; opacity: 1; text-align:center; color: var(--ink-soft); }
+  .joke b { color: var(--ink); font-weight: 600; }
 
-  main{background:var(--paper);}
+  main{--clay:var(--dl-green);--seam:var(--dl-green);--ink:var(--dl-text);background:var(--paper);color:var(--ink);}
+  main .finalbox{--ink:#fff;}
+  html[data-theme="dark"] main{--paper:var(--dl-forest);--chalk:var(--dl-forest-2);--ink:#fff;--ink-2:var(--dl-on-forest-2);--clay:#DDB566;--seam:#DDB566;--line:rgba(255,255,255,.16);}
+  html[data-theme="dark"] .block.breath .blockh{color:var(--clay);}
   #player{padding:26px 0 10px;min-height:50vh;}
-  .lessonmeta{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--clay);text-transform:uppercase;margin:0 0 6px;}
-  .lessontitle{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(26px,6vw,40px);line-height:0.96;margin:0 0 16px;color:var(--ink);}
-  h2.sec{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(22px,5vw,32px);margin:0 0 6px;}
-  h2 .tag{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--clay);display:block;margin-bottom:4px;text-transform:uppercase;}
+  .lessonmeta{font-family:var(--mono);font-size:13px;color:var(--clay);margin:0 0 6px;}
+  .lessontitle { font-family:var(--display); font-weight: 600; font-size: var(--dl-size-section); line-height: 1.16; margin:0 0 16px; color: var(--title); }
+  h2.sec{font-family:var(--display);font-weight:var(--dl-w-bold);font-size:clamp(22px,5vw,32px);margin:0 0 6px;}
+  h2 .tag{font-family:var(--mono);font-size:13px;color:var(--clay);display:table;margin-bottom:6px;}
   .lead{font-size:16px;color:var(--ink-2);margin:0 0 14px;}
 
-  .innbrief{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 20px;background:var(--chalk);}
-  .innbrief .quote{font-family:var(--display);font-weight:600;font-size:clamp(17px,4vw,21px);line-height:1.2;border-left:4px solid var(--clay);padding-left:12px;margin:0 0 12px;}
-  .innbrief .quote .by{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0.08em;color:var(--ink-2);margin-top:5px;text-transform:uppercase;}
+  .innbrief{border:1px solid var(--line);border-radius:var(--dl-r-input);padding:14px 16px;margin:0 0 20px;background:var(--chalk);}
+  .innbrief .quote{font-family:var(--display);font-weight:600;font-size:clamp(17px,4vw,21px);line-height:1.2;margin:0 0 12px;}
+  .innbrief .quote .by{display:block;font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink-2);margin-top:5px;}
   .innbrief .sci{font-size:14px;color:var(--ink-2);margin:0;}
-  .innbrief .sci b{color:var(--clay);font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;display:block;margin-bottom:5px;font-weight:400;}
+  .innbrief .sci b{color:var(--clay);font-family:var(--mono);font-size:13px;display:block;margin-bottom:5px;font-weight:400;}
 
   .art{font-size:16.5px;margin:0 0 14px;color:var(--ink);}
 
-  .block{background:var(--chalk);border:1px solid var(--line);border-left:4px solid var(--clay);border-radius:6px;padding:13px 15px;margin:16px 0;}
-  .block.breath{border-left-color:var(--field);}
-  .block.reflect{border-left-color:var(--amber-d);}
-  .blockh{font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:7px;}
+  .block{background:var(--chalk);border:1px solid var(--line);border-radius:var(--dl-r-card);padding:13px 15px;margin:16px 0;}
+  .blockh{font-family:var(--mono);font-size:13px;color:var(--clay);display:block;margin-bottom:7px;}
   .block.breath .blockh{color:var(--field);}
   .block p{margin:0 0 8px;font-size:15px;}
-  .check{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;margin-top:8px;}
-  .check input{width:20px;height:20px;accent-color:var(--clay);cursor:pointer;}
-  .reflect input[type=text]{width:100%;margin-top:8px;font-family:var(--body);font-size:15px;padding:9px;border:1px solid var(--line);border-radius:5px;background:var(--paper);}
-  .reflect input[type=text]:focus-visible{outline:2px solid var(--clay);}
+  .check{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;color:var(--ink-2);cursor:pointer;margin-top:8px;}
+  .check input{width:20px;height:20px;accent-color:var(--fill);cursor:pointer;}
+  .reflect input[type=text] { width:100%; margin-top:8px; padding: 8px 12px; }
 
-  .example{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--seam);border-radius:6px;padding:11px 13px;margin:16px 0;}
-  .example .exh{font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--seam);display:block;margin-bottom:7px;}
+  .example{background:var(--paper);border:1px solid var(--line);border-radius:var(--dl-r-card);padding:11px 13px;margin:16px 0;}
+  .example .exh{font-family:var(--mono);font-size:13px;color:var(--seam);display:block;margin-bottom:7px;}
   .example .exrow{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:14px;margin:4px 0;}
-  .example .exrow .ek{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);padding-top:2px;}
+  .example .exrow .ek{font-family:var(--mono);font-size:13px;color:var(--ink-2);padding-top:2px;}
 
   .watch{font-size:14px;color:var(--ink-2);margin:14px 0 0;}
-  .watch b{color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;}
-  .anchorline{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(18px,4.4vw,24px);color:var(--clay);border-top:2px solid var(--line);margin-top:18px;padding-top:14px;letter-spacing:0.01em;}
+  .watch b{color:var(--ink);font-family:var(--mono);font-size:13px;}
+  .anchorline{font-family:var(--display);font-weight:var(--dl-w-bold);font-size:clamp(18px,4.4vw,24px);color:var(--clay);border-top:2px solid var(--line);margin-top:18px;padding-top:14px;}
 
   .wizardnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);}
-  .btn{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:0.03em;font-size:15px;cursor:pointer;border:0;border-radius:6px;padding:11px 20px;}
-  .btn.primary{background:var(--field);color:var(--chalk);}
-  .btn.primary.done{background:var(--amber);color:var(--ink);}
-  .btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line);}
-  .btn:focus-visible{outline:3px solid var(--clay);outline-offset:2px;}
   .btn.pushright{margin-left:auto;}
-  .printbtn{background:transparent;border:1px solid var(--line);color:var(--ink-2);font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;border-radius:5px;padding:8px 12px;cursor:pointer;}
 
   .setup{display:grid;gap:14px;margin:16px 0;}
-  .field-box{background:var(--chalk);border:1px solid var(--line);border-radius:8px;padding:14px 16px;}
-  .field-box label{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:7px;}
-  .field-box textarea,.field-box input[type=number]{width:100%;font-family:var(--body);font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:9px;background:var(--paper);resize:vertical;}
-  .field-box textarea:focus-visible,.field-box input:focus-visible{outline:2px solid var(--clay);}
+  .field-box{background:var(--chalk);border:1px solid var(--line);border-radius:var(--dl-r-input);padding:14px 16px;}
+  .field-box label{font-family:var(--mono);font-size:13px;color:var(--clay);display:block;margin-bottom:7px;}
+  .field-box textarea,.field-box input[type=number] { width:100%; padding: 8px 12px; resize:vertical; }
   .hint{font-size:13px;color:var(--ink-2);margin:4px 0 0;}
-  .note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--seam);border-radius:6px;padding:13px 16px;font-size:14px;color:var(--ink-2);margin:16px 0;}
+  .note{background:var(--paper);border:1px solid var(--line);border-radius:var(--dl-r-card);padding:13px 16px;font-size:14px;color:var(--ink-2);margin:16px 0;}
   .note b{color:var(--ink);}
 
-  .finalbox{text-align:center;background:var(--field);color:var(--chalk);border:2px solid var(--amber);border-radius:8px;padding:26px 20px;}
-  .finalbox .big{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(30px,8vw,52px);color:var(--amber);margin:0 0 6px;}
+  .finalbox { text-align:center; background:var(--field); color:var(--chalk); border: 0; border-radius:var(--dl-r-input); padding:26px 20px; }
+  .finalbox .big { font-family:var(--display); font-weight: 600; font-size:clamp(30px,8vw,52px); color: #fff; margin:0 0 6px; }
 
-  footer.src-foot{background:var(--field-2);color:var(--chalk);padding:24px 0 28px;}
-  footer.src-foot h4{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);margin:0 0 8px;}
-  footer.src-foot .src{font-size:12px;opacity:0.8;line-height:1.7;}
-  footer.src-foot .sponsor{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:12px;opacity:0.7;font-family:var(--mono);}
+  footer.src-foot { background: none; color: var(--ink-soft); padding:24px 0 28px; border-top: 1px solid var(--rule); }
+  footer.src-foot h4 { font-family:var(--mono); font-size: 1rem; color: var(--ink); margin:0 0 8px; }
+  footer.src-foot .src { font-size:13px; opacity: 1; line-height:1.7; }
+  footer.src-foot .sponsor { margin-top:18px; padding-top:14px; border-top: 1px solid var(--rule); font-size:13px; opacity: 1; font-family:var(--mono); }
 
   a.skip{position:absolute;left:-999px;}
-  a.skip:focus{left:8px;top:8px;background:var(--amber);color:var(--ink);padding:8px;z-index:9;border-radius:4px;}
+  a.skip:focus { left:8px; top:8px; background: var(--dl-forest); color: #fff; padding:8px; z-index:9; border-radius:4px; }
 
-  @media (max-width:560px){ .score{grid-template-columns:repeat(4,1fr);} .score .cell.head{display:none;} .stats{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .score { grid-template-columns:repeat(4,1fr); border: 1px solid var(--rule); background: var(--forest2); border-radius: var(--dl-r-card); } .score .cell.head{display:none;} .stats{grid-template-columns:repeat(2,1fr);} }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
 
   @media print {
@@ -153,8 +145,6 @@
     .art,.block p{font-size:12pt;}
   }
   #workbook{display:none;}
-  .wbbtn{background:transparent;border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;border-radius:5px;padding:7px 12px;cursor:pointer;}
-  .wbbtn:focus-visible{outline:2px solid var(--amber);}
   @media print {
     body.printall header.board, body.printall #dashboard, body.printall #scoreboard, body.printall #player, body.printall footer .sponsor { display:none !important; }
     body.printall #workbook { display:block; font-family:Helvetica,Arial,sans-serif; color:#000; }
@@ -162,19 +152,18 @@
     #workbook .wbcover{ page-break-after:always; text-align:center; padding-top:28vh; }
     #workbook .wbcover h1{ font-size:34pt; margin:0 0 8pt; }
     #workbook .wbtitle{ font-size:18pt; margin:6pt 0; }
-    #workbook .wbinn{ font-weight:bold; border-bottom:1px solid #000; padding-bottom:4pt; text-transform:uppercase; }
-    #workbook .wbmeta{ font-size:9pt; letter-spacing:0.05em; text-transform:uppercase; }
-    #workbook .wbquote{ font-style:italic; }
+    #workbook .wbinn{ font-weight:bold; border-bottom:1px solid #000; padding-bottom:4pt; }
+    #workbook .wbmeta{ font-size:9pt;  }
+    #workbook .wbquote{  }
     #workbook .wbanchor{ font-weight:bold; border-top:1px solid #000; padding-top:6pt; margin-top:8pt; }
     #workbook .wbline{ letter-spacing:2px; color:#000; }
     #workbook p{ font-size:11pt; line-height:1.5; margin:6pt 0; }
   }
   /* Site shell (nav, menu, footer) keeps the main site colors on this page */
-  .nav, .mobile-menu, .footer, .fieldbar { --ink:#f4efe6; --ink-soft:rgba(244,239,230,0.72); }
   @media print { .nav, .mobile-menu, .footer, .fieldbar { display:none !important; } }
 </style>
 </head>
-<body>
+<body class="paper">
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
   <ul class="nav-links">
@@ -221,7 +210,7 @@
       <div class="stat"><span class="v" id="statAB">0</span><span class="l">At bats</span></div>
     </div>
     <p class="joke"><b>Dugout joke of the day:</b> <span id="joke"></span></p>
-    <p style="text-align:center;margin-top:8px;"><button class="wbbtn" data-printall="1">Print all 42 as a workbook</button></p>
+    <p style="text-align:center;margin-top:8px;"><button class="btn btn-secondary btn-sm" data-printall="1">Print all 42 as a workbook</button></p>
   </div>
 </div>
 
@@ -297,7 +286,7 @@
     <span>Your job is to make them want to come back tomorrow.</span>
   </div>
 </footer>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261227n"></script>
 
 <script>
 /* ====================  CONTENT  ==================== */
@@ -523,7 +512,7 @@ function orientationHTML(){
     +'<div class="field-box"><label for="plan">Your one if-then plan</label><textarea id="plan" rows="2" placeholder="If I feel the surge, then I take one sigh and reach for something light."></textarea><p class="hint">Deciding the move before the moment usually beats willpower in the moment.</p></div>'
     +'</div>'
     +'<p class="note"><b>What this is, and is not.</b> A reflective course that borrows from research, mostly on adults, plus plain coaching sense. Where the evidence is thin, we say so in the sources. Not a clinical treatment, and not couples therapy. It trains your skills and warms your home, the part you control. If a deeper wound needs more, getting help is strength.</p>'
-    +'<div class="wizardnav"><button class="btn primary pushright" data-go="1">Start inning 1</button></div>';
+    +'<div class="wizardnav"><button class="btn btn-primary pushright" data-go="1">Start inning 1</button></div>';
 }
 function lessonHTML(c){
   const inn=INNINGS[c.i];
@@ -552,11 +541,11 @@ function lessonHTML(c){
 
   const last=lessonNum(c)===7;
   let primary;
-  if(done){ primary=(c.d===42)?'<button class="btn primary pushright" data-go="43">See your final</button>':'<button class="btn primary done pushright" data-go="'+(c.d+1)+'">'+(last?'Next inning':'Next lesson')+' &rsaquo;</button>'; }
-  else { primary='<button class="btn primary pushright" data-complete="'+c.d+'">'+(last?'Finish the inning':'Mark complete')+' &rsaquo;</button>'; }
+  if(done){ primary=(c.d===42)?'<button class="btn btn-primary pushright" data-go="43">See your final</button>':'<button class="btn btn-primary pushright" data-go="'+(c.d+1)+'">'+(last?'Next inning':'Next lesson')+' <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>'; }
+  else { primary='<button class="btn btn-primary pushright" data-complete="'+c.d+'">'+(last?'Finish the inning':'Mark complete')+' <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>'; }
   h+='<div class="wizardnav">';
-  h+= (c.d>1)?'<button class="btn ghost" data-go="'+(c.d-1)+'">&lsaquo; Back</button>':'<button class="btn ghost" data-go="0">&lsaquo; Pregame</button>';
-  h+='<button class="printbtn" data-print="1">Print this lesson</button>';
+  h+= (c.d>1)?'<button class="btn btn-secondary" data-go="'+(c.d-1)+'">Back</button>':'<button class="btn btn-secondary" data-go="0">Pregame</button>';
+  h+='<button class="btn btn-secondary btn-sm printbtn" data-print="1">Print this lesson</button>';
   h+=primary;
   h+='</div>';
   return h;
@@ -564,8 +553,8 @@ function lessonHTML(c){
 function finalHTML(){
   return '<div class="finalbox"><p class="big">Complete Game</p>'
     +'<p>Final out recorded. You threw all six innings. The crowd never saw this game, and it is the one that counted most. Six weeks does not finish a man, it builds a longer fuse and a louder laugh. Pick the one rep that helped most and keep it for life. The coach is home now.</p></div>'
-    +'<div class="wizardnav"><button class="btn ghost" data-go="42">&lsaquo; Back</button>'
-    +'<button class="btn primary pushright" data-go="1">Run it again</button></div>';
+    +'<div class="wizardnav"><button class="btn btn-secondary" data-go="42">Back</button>'
+    +'<button class="btn btn-primary pushright" data-go="1">Run it again</button></div>';
 }
 
 /* ====================  NAV + EVENTS  ==================== */

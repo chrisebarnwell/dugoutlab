@@ -12,67 +12,71 @@
 <meta property="og:title" content="What to Say When a Player Cries">
 <meta property="og:description" content="Practical language for coaches when a player cries after an error, a strikeout, or a loss. What to say, what to skip, and why.">
 <meta property="og:url" content="https://dugoutlab.com/articles/player-cries">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What to Say When a Player Cries", "description": "Practical language for coaches when a player cries after an error, a strikeout, or a loss. What to say, what to skip, and why.", "url": "https://dugoutlab.com/articles/player-cries", "image": "https://dugoutlab.com/assets/brand/og-default.png", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "DugoutLab", "url": "https://dugoutlab.com/", "logo": {"@type": "ImageObject", "url": "https://dugoutlab.com/assets/brand/apple-touch-icon.png"}}}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What to Say When a Player Cries", "description": "Practical language for coaches when a player cries after an error, a strikeout, or a loss. What to say, what to skip, and why.", "url": "https://dugoutlab.com/articles/player-cries", "image": "https://dugoutlab.com/assets/brand/og-default.png?v=20261227n", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "DugoutLab", "url": "https://dugoutlab.com/", "logo": {"@type": "ImageObject", "url": "https://dugoutlab.com/assets/brand/apple-touch-icon.png"}}}</script>
+<!-- /dl:head -->
+<link rel="stylesheet" href="../css/main.css?v=20261227n">
 <style>
 .say-card {
-  border-radius: 8px;
+  border-radius: var(--dl-r-input);
   padding: 0.9rem 1.1rem;
   margin-bottom: 0.75rem;
 }
-.say-yes { background: rgba(45,106,74,0.07); border: 1px solid rgba(45,106,74,0.25); }
-.say-no  { background: rgba(192,57,43,0.06); border: 1px solid rgba(192,57,43,0.2); }
+.say-yes { background: var(--tint); border: 1px solid var(--rule); }
+.say-no  { background: transparent; border: 1px solid var(--rule); }
 .say-label {
-  font-size: 0.62rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size:0.8125rem;
+  font-weight: var(--dl-w-bold);
+
+  
   margin-bottom: 0.4rem;
 }
-.say-yes .say-label { color: #2d6a4a; }
-.say-no  .say-label { color: #c0392b; }
-.say-text { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6; font-style: italic; }
-.say-why  { font-size: 0.78rem; color: var(--text-light); margin-top: 0.35rem; }
+.say-yes .say-label { color: var(--ok); }
+.say-no  .say-label { color: var(--danger); }
+.say-text { font-size: 0.92rem; color: var(--text-mid); line-height: 1.6;  }
+.say-why  { font-size:0.8125rem; color: var(--text-light); margin-top: 0.35rem; }
 
 .scenario-header {
-  background: var(--forest);
-  border-radius: 8px 8px 0 0;
-  padding: 0.75rem 1.1rem;
+  background: var(--forest2);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--dl-r-card) var(--dl-r-card) 0 0;
+  padding: 1.1rem 1.1rem 0;
   font-family: var(--serif);
-  font-size: 1rem;
-  font-weight: 700;
-  color: white;
+  font-size: 1.125rem;
+  font-weight: var(--dl-w-bold);
+  color: var(--ink);
 }
 .scenario-body {
   border: 1px solid var(--border);
   border-top: none;
-  border-radius: 0 0 8px 8px;
-  padding: 1rem 1.1rem;
+  border-radius: 0 0 var(--dl-r-card) var(--dl-r-card);
+  background: var(--forest2);
+  padding: 0.35rem 1.1rem 0.6rem;
   margin-bottom: 1.5rem;
 }
 
 .cheat-card {
   background: var(--forest);
-  border-radius: var(--radius);
+  border-radius: var(--dl-r-card);
   padding: 1.5rem;
   margin: 2rem 0;
 }
 .cheat-card h3 {
   font-family: var(--serif);
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: var(--dl-w-bold);
   color: white;
   margin-bottom: 1rem;
 }
@@ -84,11 +88,11 @@
 }
 .cheat-step {
   background: var(--fill);
-  color: white;
+  color: var(--on-fill);
   border-radius: 50%;
   width: 22px; height: 22px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.7rem;
+  font-size:0.8125rem;
   font-weight: 900;
   flex-shrink: 0;
   margin-top: 1px;
@@ -125,7 +129,7 @@
     <div class="breadcrumb"><a href="../articles.html">&#8592; Field Notes</a></div>
     <div class="eyebrow">Emotional Coaching</div>
     <h1>What to Say When a Player Cries</h1>
-    <p style="margin-top:0.5rem;font-size:0.85rem;color:rgba(255,255,255,0.5)">6 min read</p>
+    <p class="page-time">6 min read</p>
   </div>
 </div>
 
@@ -158,7 +162,7 @@
 
   <h2>The in-the-moment cheat card</h2>
 
-  <div class="cheat-card">
+  <div class="cheat-card on-dark">
     <h3>When a player cries: 4 steps</h3>
     <div class="cheat-row">
       <div class="cheat-step">1</div>
@@ -183,7 +187,7 @@
   <!-- SCENARIO 1: ERROR -->
   <div class="scenario-header">After an error that cost a run or the game</div>
   <div class="scenario-body">
-    <p style="font-size:0.88rem;color:#555;margin-bottom:1rem">They already know what happened. They need to know you still value them.</p>
+    <p style="font-size:1rem;color:var(--ink-soft);margin-bottom:1rem">They already know what happened. They need to know you still value them.</p>
 
     <div class="say-card say-yes">
       <div class="say-label">Say this</div>
@@ -213,7 +217,7 @@
   <!-- SCENARIO 2: STRIKEOUT -->
   <div class="scenario-header">After striking out with runners on</div>
   <div class="scenario-body">
-    <p style="font-size:0.88rem;color:#555;margin-bottom:1rem">A strikeout happens alone, with everyone watching. It can feel very personal.</p>
+    <p style="font-size:1rem;color:var(--ink-soft);margin-bottom:1rem">A strikeout happens alone, with everyone watching. It can feel very personal.</p>
 
     <div class="say-card say-yes">
       <div class="say-label">Say this</div>
@@ -243,7 +247,7 @@
   <!-- SCENARIO 3: TEAM LOSS -->
   <div class="scenario-header">After a close team loss</div>
   <div class="scenario-body">
-    <p style="font-size:0.88rem;color:#555;margin-bottom:1rem">Kids often cry after a loss because they feel they let teammates down. Make it about the team, not one play.</p>
+    <p style="font-size:1rem;color:var(--ink-soft);margin-bottom:1rem">Kids often cry after a loss because they feel they let teammates down. Make it about the team, not one play.</p>
 
     <div class="say-card say-yes">
       <div class="say-label">Say this</div>
@@ -308,7 +312,7 @@
     <li><strong>Tamminen, K. A., Poucher, Z. A., &amp; Povilaitis, V. (2017).</strong> The car ride home. <em>Sport, Exercise, and Performance Psychology</em>. Athletes were more open to post-game talk when adults read their emotions first and kept it two-way.</li>
     <li><strong>Gross, J. J., &amp; John, O. P. (2003).</strong> Individual differences in two emotion regulation processes. <em>Journal of Personality and Social Psychology</em>. Habitual suppression of emotion was linked to worse well-being. Adult samples.</li>
   </ul>
-  <p style="font-size:0.9rem;color:var(--ink-soft)"><em>Note on certainty: We know of no controlled studies on exactly what a youth coach should say to a crying player. The advice here borrows from family research on emotion coaching and from interviews with young athletes about timing. The specific phrases are practical suggestions, not tested scripts.</em></p>
+  <p style="font-size:0.9rem;color:var(--ink-soft)">Note on certainty: We know of no controlled studies on exactly what a youth coach should say to a crying player. The advice here borrows from family research on emotion coaching and from interviews with young athletes about timing. The specific phrases are practical suggestions, not tested scripts.</p>
 
 </div>
 
@@ -382,6 +386,6 @@
     <span>Your job is to make them want to come back tomorrow.</span>
   </div>
 </footer>
-<script src="../js/site.js"></script>
+<script src="../js/site.js?v=20261227n"></script>
 </body>
 </html>

@@ -12,19 +12,20 @@
 <meta property="og:title" content="About DugoutLab">
 <meta property="og:description" content="DugoutLab is a free coaching resource for Little League and rec ball coaches. Games first, drills where they help, and honest about the evidence. Written in plain English.">
 <meta property="og:url" content="https://dugoutlab.com/about">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 </head>
 <body class="paper">
 
@@ -70,91 +71,103 @@
       <p style="margin-top:1rem">We also treat coaching as a run of small experiments, not a set of resolutions. Try a new game or a new way to run a station, watch what the kids enjoy and what sticks, then keep it or change it. You can't fail an experiment. You just learn something about your team, and about yourself as a coach. Aim for 1% better each week. Those small gains add up over a season. This is a coaching mindset we believe in, not a research finding.</p>
     </div>
 
+    <!-- HOW WE COACH: linked from the home page and the tools page -->
+    <section id="philosophy" class="phil on-dark" aria-labelledby="phil-h">
+      <h2 id="phil-h">Your job is to make them want to come back tomorrow.</h2>
+      <p class="phil-tag">No bad practices. Only experiments.</p>
+      <dl>
+        <div><dt>Games first</dt><dd>Kids learn a moving game by playing it. Drills come in where they help, not by default.</dd></div>
+        <div><dt>Everybody moves</dt><dd>Small groups and short turns. Nobody spends practice standing in a line.</dd></div>
+        <div><dt>Honest about the evidence</dt><dd>We cite sources and say when something is our judgment, not a research finding.</dd></div>
+        <div><dt>Run it as an experiment</dt><dd>Try a new game, watch what the kids enjoy, keep what works. You can't fail an experiment, you just learn. Small gains stack up.</dd></div>
+      </dl>
+      <p class="phil-more"><a href="articles/one-job.html">Read Your One Job as a Youth Coach</a><a href="how-kids-learn.html">How kids learn a moving game</a></p>
+    </section>
+
     <!-- HONEST DISCLOSURE -->
-    <div style="background:white;border:1.5px solid var(--gold);border-radius:var(--radius);padding:1.5rem 1.75rem;margin-bottom:2rem">
+    <div class="card" style="margin-bottom:2rem">
       <div style="display:flex;align-items:flex-start;gap:0.75rem">
-        <div style="font-size:1.25rem;flex-shrink:0;margin-top:2px">&#9888;</div>
         <div>
-          <div style="font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--forest);margin-bottom:0.5rem">A note on accuracy</div>
+          <div style="font-family:var(--serif);font-size:1rem;font-weight:var(--dl-w-bold);color:var(--ink);margin-bottom:0.5rem">A note on accuracy</div>
           <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.65;margin-bottom:0.75rem">DugoutLab summarizes published research in motor learning, sport psychology, and youth athletic development. Much of that research is small, done with adults, or done in other sports like soccer. We say so where it matters. Ideas like the constraints-led approach and external focus are lenses we find useful, not proven winners. No content on this site has been independently verified by a certified coach or sports scientist.</p>
           <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.65;margin-bottom:0.75rem">Age recommendations, practice weighting, and coaching language represent our best interpretation of the available research. Apply your own coaching judgment with the kids in front of you.</p>
-          <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.65;margin:0">If you spot an error, in the baseball, the science, or anything else, we want to know. This site improves because coaches tell us what's wrong. <strong style="color:var(--forest)">Corrections are always welcome.</strong></p>
+          <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.65;margin:0">If you spot an error, in the baseball, the science, or anything else, we want to know. This site improves because coaches tell us what's wrong. <strong style="color:var(--ink)">Corrections are always welcome.</strong></p>
         </div>
       </div>
     </div>
 
     <!-- HOW THIS SITE IS MADE -->
-    <div style="background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.75rem;margin-bottom:2rem">
-      <div style="font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--forest);margin-bottom:0.5rem">How this site is made</div>
+    <div class="card" style="margin-bottom:2rem">
+      <div style="font-family:var(--serif);font-size:1rem;font-weight:var(--dl-w-bold);color:var(--ink);margin-bottom:0.5rem">How this site is made</div>
       <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.65;margin:0">The ideas, concepts, situations, and processes on DugoutLab are original. AI assisted with the research and writing.</p>
     </div>
 
     <!-- RESEARCH SOURCES -->
-    <div style="background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem">
-      <div style="font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--forest);margin-bottom:1rem">The research this site draws from</div>
+    <div class="card" style="margin-bottom:2rem">
+      <div style="font-family:var(--serif);font-size:1.1rem;font-weight:var(--dl-w-bold);color:var(--ink);margin-bottom:1rem">The research this site draws from</div>
       <div class="grid-2" style="gap:0.75rem">
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Gabriele Wulf</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Gabriele Wulf</div>
           External focus of attention, OPTIMAL theory (cheap to try; recent reanalysis finds a small average effect)
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Rob Gray</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Rob Gray</div>
           Perception-action coupling, ecological dynamics (a guiding lens)
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Mark Guadagnoli</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Mark Guadagnoli</div>
           Challenge point framework: match difficulty to the learner
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Joan Vickers</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Joan Vickers</div>
           Quiet Eye research, Decision Training
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Keith Davids</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Keith Davids</div>
           Constraints-led approach, ecological dynamics (a guiding lens)
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Carol Dweck</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Carol Dweck</div>
           Growth mindset (meta-analyses show weak effects)
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Richard Ryan &amp; Edward Deci</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Richard Ryan &amp; Edward Deci</div>
           Self-determination theory, intrinsic motivation
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Frank Smoll &amp; Ronald Smith</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Frank Smoll &amp; Ronald Smith</div>
           Coaching climate, youth sport dropout
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Amanda Visek</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Amanda Visek</div>
           FUN MAPS: what makes youth sport fun
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Aspen Institute Project Play</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Aspen Institute Project Play</div>
           Why kids quit, youth sport participation
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">ASMI / James Andrews</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">ASMI / James Andrews</div>
           Youth pitching injuries, arm care, workload
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">USA Baseball ADM</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">USA Baseball ADM</div>
           American Development Model, age-appropriate coaching
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">Driveline Baseball</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">Driveline Baseball</div>
           Data-driven pitching development, velocity research
         </div>
         <div style="font-size:0.85rem;color:var(--text-mid)">
-          <div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">LTAD Framework</div>
+          <div style="font-weight:var(--dl-w-bold);color:var(--text);margin-bottom:0.2rem">LTAD Framework</div>
           Long-Term Athletic Development, Istvan Balyi ("windows of trainability" are contested)
         </div>
       </div>
     </div>
 
     <!-- CORE CONTENT FREE -->
-    <div class="on-dark" style="background:var(--forest);border-radius:var(--radius);padding:1.5rem;text-align:center;margin-bottom:2rem">
-      <div style="font-family:var(--serif);font-size:1.1rem;font-weight:700;color:white;margin-bottom:0.4rem">The core coaching content is free.</div>
+    <div class="on-dark" style="background:var(--forest);border-radius:var(--dl-r-card);padding:1.5rem;text-align:center;margin-bottom:2rem">
+      <div style="font-family:var(--serif);font-size:1.1rem;font-weight:var(--dl-w-bold);color:white;margin-bottom:0.4rem">The core coaching content is free.</div>
       <p style="font-size:0.88rem;color:rgba(255,255,255,0.7);margin:0">No ads. If it's useful, share it with the next coach who gets voluntold.</p>
     </div>
 
@@ -217,6 +230,6 @@
     <span>Your job is to make them want to come back tomorrow.</span>
   </div>
 </footer>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261227n"></script>
 </body>
 </html>

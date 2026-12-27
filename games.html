@@ -12,19 +12,20 @@
 <meta property="og:title" content="The Games Library">
 <meta property="og:description" content="Real games we ran with our 8 and 9-year-olds. Warmups, fielding games, relay races, end-of-season parties. The stuff that makes kids want to come back tomorrow.">
 <meta property="og:url" content="https://dugoutlab.com/games">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
   .games-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
   @media (min-width: 720px) { .games-grid { grid-template-columns: 1fr 1fr; } }
@@ -32,17 +33,13 @@
   .game-card {
     background: var(--forest2);
     border: 1px solid var(--rule);
-    border-radius: var(--radius-lg);
+    border-radius: var(--dl-r-card);
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
   }
-  .game-card.featured {
-    border-color: var(--gold);
-    grid-column: 1 / -1;
-    background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest2) 100%);
-  }
+  .game-card.featured { grid-column: 1 / -1; }
   .game-header {
     display: flex;
     align-items: flex-start;
@@ -50,63 +47,22 @@
     gap: 1rem;
     flex-wrap: wrap;
   }
-  .game-eyebrow {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
-  }
-  .game-title {
-    font-family: var(--serif);
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    margin-bottom: 0;
-  }
-  .game-title em {
-    font-style: italic;
-    color: var(--gold);
-    font-weight: 500;
-  }
   .game-meta-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
   }
-  .game-pill {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    background: var(--forest-deep);
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 0.3rem 0.65rem;
-    color: var(--ink-soft);
-    white-space: nowrap;
-  }
-  .game-pill.warmup    { color: #7ad6a8; border-color: rgba(82,183,136,0.4); }
-  .game-pill.fielding  { color: var(--gold-light); border-color: rgba(200,134,46,0.45); }
-  .game-pill.throwing  { color: #9dc5e0; border-color: rgba(125,179,212,0.4); }
-  body.paper .game-pill.warmup { color: var(--ok); border-color: rgba(45,106,74,0.4); }
-  body.paper .game-pill.throwing { color: #2b5f80; border-color: rgba(43,95,128,0.35); }
-  body.paper .game-pill.party { color: #8a5a12; }
-  .game-pill.party     { color: #e7b04f; border-color: rgba(231,176,79,0.45); background: rgba(231,176,79,0.08); }
   .game-section {
     border-top: 1px solid var(--rule);
     padding-top: 0.85rem;
   }
   .game-section-label {
     font-family: var(--mono);
-    font-size: 0.66rem;
+    font-size:0.8125rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
+    
     color: var(--ink-faint);
-    text-transform: uppercase;
+
     margin-bottom: 0.4rem;
   }
   .game-section-body {
@@ -115,19 +71,11 @@
     line-height: 1.65;
   }
   .game-section-body strong { color: var(--ink); font-weight: 600; }
-  .game-section-body em { color: var(--gold-light); font-style: italic; }
+  .game-section-body em { color: var(--ink); }
   .game-section ul { margin: 0; padding-left: 1.2rem; }
   .game-section li { margin-bottom: 0.35rem; }
-  .game-why {
-    background: rgba(200,134,46,0.08);
-    border-left: 3px solid var(--gold);
-    padding: 0.85rem 1rem;
-    border-radius: 0 8px 8px 0;
-    color: var(--ink-soft);
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-  .game-why strong { color: var(--gold); }
+  .game-why { background: var(--tint); padding: 0.85rem 1rem; border-radius: var(--dl-r-input); color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6; }
+  .game-why strong { color: var(--ink); }
 </style>
 </head>
 <body class="paper">
@@ -160,9 +108,9 @@
   <div class="page-hero-inner">
     <div class="breadcrumb"><a href="tools.html">&larr; Tools</a></div>
     <div class="eyebrow">Real Practices &middot; Real Coaches</div>
-    <h1>The Games <em style="color:var(--gold);font-style:italic">Library</em></h1>
+    <h1>The Games <em>Library</em></h1>
     <p style="margin-top:0.7rem">These aren't textbook drills. These are games we actually ran with our 8 and 9-year-olds. We lean on them for a simple reason: small-sided, game-like play gives kids more touches, more decisions, and more fun than standing in line. Does it beat drills for learning? The research (mostly small soccer studies) finds about a draw on technique and a modest edge for games on decision-making. So we play first and drill when a brand-new skill needs it. The specific games are ours. Most of these land hardest at ages 6 to 10; older kids want the competition without the costume, so strip the theme and keep the constraint.</p>
-    <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.8">Source: Bromilow et al. (2025), <em>Sports Medicine Open</em>. <a href="articles/drillers-vs-play.html">What the games vs drills research says &rarr;</a></p>
+    <p style="margin-top:0.5rem;font-size:0.9375rem">Source: Bromilow et al. (2025), <em>Sports Medicine Open</em>. <a href="articles/drillers-vs-play.html">What the games vs drills research says &rarr;</a></p>
   </div>
 </div>
 
@@ -186,9 +134,9 @@
             <h2 class="game-title">Dodgeball <em>Warmup</em></h2>
           </div>
           <div class="game-meta-pills">
-            <span class="game-pill warmup">WARMUP</span>
-            <span class="game-pill">10&ndash;15 MIN</span>
-            <span class="game-pill">ANY AGE</span>
+            <span class="tag">WARMUP</span>
+            <span class="tag">10&ndash;15 MIN</span>
+            <span class="tag">ANY AGE</span>
           </div>
         </div>
 
@@ -224,9 +172,9 @@
             <h2 class="game-title">Back-Up <em>Catch</em></h2>
           </div>
           <div class="game-meta-pills">
-            <span class="game-pill throwing">THROWING</span>
-            <span class="game-pill">10 MIN</span>
-            <span class="game-pill">AGES 7+</span>
+            <span class="tag">THROWING</span>
+            <span class="tag">10 MIN</span>
+            <span class="tag">AGES 7+</span>
           </div>
         </div>
 
@@ -258,10 +206,10 @@
             <h2 class="game-title">2-2 Relay <em>Race</em></h2>
           </div>
           <div class="game-meta-pills">
-            <span class="game-pill fielding">FIELDING</span>
-            <span class="game-pill throwing">THROWING</span>
-            <span class="game-pill">15&ndash;20 MIN</span>
-            <span class="game-pill">AGES 7+</span>
+            <span class="tag">FIELDING</span>
+            <span class="tag">THROWING</span>
+            <span class="tag">15&ndash;20 MIN</span>
+            <span class="tag">AGES 7+</span>
           </div>
         </div>
 
@@ -296,9 +244,9 @@
             <h2 class="game-title">Tennis Ball <em>Fly Game</em></h2>
           </div>
           <div class="game-meta-pills">
-            <span class="game-pill fielding">FIELDING</span>
-            <span class="game-pill">15 MIN</span>
-            <span class="game-pill">AGES 7+</span>
+            <span class="tag">FIELDING</span>
+            <span class="tag">15 MIN</span>
+            <span class="tag">AGES 7+</span>
           </div>
         </div>
 
@@ -330,9 +278,9 @@
             <h2 class="game-title">Hat <em>Tag</em></h2>
           </div>
           <div class="game-meta-pills">
-            <span class="game-pill warmup">WARMUP</span>
-            <span class="game-pill">8&ndash;10 MIN</span>
-            <span class="game-pill">ANY AGE</span>
+            <span class="tag">WARMUP</span>
+            <span class="tag">8&ndash;10 MIN</span>
+            <span class="tag">ANY AGE</span>
           </div>
         </div>
 
@@ -370,9 +318,9 @@
             <h2 class="game-title">Small-Sided <em>Football Catch</em></h2>
           </div>
           <div class="game-meta-pills">
-            <span class="game-pill throwing">THROWING</span>
-            <span class="game-pill">10&ndash;15 MIN</span>
-            <span class="game-pill">AGES 7+</span>
+            <span class="tag">THROWING</span>
+            <span class="tag">10&ndash;15 MIN</span>
+            <span class="tag">AGES 7+</span>
           </div>
         </div>
 
@@ -405,9 +353,9 @@
             <h2 class="game-title">Water Balloon <em>Fights</em></h2>
           </div>
           <div class="game-meta-pills">
-            <span class="game-pill warmup">FUN</span>
-            <span class="game-pill">15&ndash;20 MIN</span>
-            <span class="game-pill">SUMMER ONLY</span>
+            <span class="tag">FUN</span>
+            <span class="tag">15&ndash;20 MIN</span>
+            <span class="tag">SUMMER ONLY</span>
           </div>
         </div>
 
@@ -444,9 +392,9 @@
             <h2 class="game-title">Players vs. <em>Old Farts</em></h2>
           </div>
           <div class="game-meta-pills">
-            <span class="game-pill party">SEASON FINALE</span>
-            <span class="game-pill">60&ndash;90 MIN</span>
-            <span class="game-pill">ALL AGES</span>
+            <span class="tag">SEASON FINALE</span>
+            <span class="tag">60&ndash;90 MIN</span>
+            <span class="tag">ALL AGES</span>
           </div>
         </div>
 
@@ -495,7 +443,7 @@
     <div class="section-label">Tying It All Together</div>
     <div class="section-title">Want to see how these fit into a real 60-minute practice?</div>
     <p class="section-subtitle" style="margin:0.7rem auto 1.5rem;max-width:560px">We wrote up an actual practice from a Tuesday night with our 8 and 9-year-olds. Five games in 60 minutes, with kids moving almost the whole time.</p>
-    <a href="practice-example.html" class="btn btn-primary btn-lg">See the practice &rarr;</a>
+    <a href="practice-example.html" class="btn btn-primary btn-lg">See the practice <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -552,7 +500,7 @@
   </div>
 </footer>
 
-<script src="js/email-gate.js" data-mode="actions"></script>
-<script src="js/site.js"></script>
+<script src="js/email-gate.js?v=20261227n" data-mode="actions"></script>
+<script src="js/site.js?v=20261227n"></script>
 </body>
 </html>
