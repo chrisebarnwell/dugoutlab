@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Pod Rotation Builder | DugoutLab</title>
-<meta name="description" content="Free two-pod lineup rotation for youth baseball and softball. Every kid plays a new spot each inning, nobody sits twice in a row, and pods switch sides every game.">
+<title>Rec Ball Lineup Rotation | DugoutLab</title>
+<meta name="description" content="Free lineup rotation for rec baseball and softball. Every kid plays a new spot each inning and nobody sits twice in a row. Turn on the pod system if you use it.">
 <!-- dl:head -->
 <link rel="canonical" href="https://dugoutlab.com/pods">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DugoutLab">
-<meta property="og:title" content="Pod Rotation Builder">
-<meta property="og:description" content="Free two-pod lineup rotation for youth baseball and softball. Every kid plays a new spot each inning, nobody sits twice in a row, and pods switch sides every game.">
+<meta property="og:title" content="Rec Ball Lineup Rotation">
+<meta property="og:description" content="Free lineup rotation for rec baseball and softball. Every kid plays a new spot each inning and nobody sits twice in a row. Turn on the pod system if you use it.">
 <meta property="og:url" content="https://dugoutlab.com/pods">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227s">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227t">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="/assets/brand/favicon.svg?v=20261227s" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227s">
-<link rel="icon" href="/assets/brand/icon-32.png?v=20261227s" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227t" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227t">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227t" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css?v=20261227s">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227t">
 <!-- /dl:head -->
-<link rel="stylesheet" href="css/main.css?v=20261227r">
+<link rel="stylesheet" href="css/main.css?v=20261227t">
 <style>
 .mode-switch { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 18px auto 0; padding: 0 var(--dl-gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .mode-tab { display: block; padding: 14px 16px; border: 1px solid var(--choice); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-decoration: none; }
@@ -46,6 +46,18 @@
 .pb-row .x-btn { width: 44px; height: 44px; min-width: 44px; }
 textarea { width: 100%; min-height: 150px; }
 
+/* The pod system is a switch, off until the coach turns it on */
+#pb:not(.pods) .pods-on { display: none; }
+#pb:not(.pods) .pod-roster { grid-template-columns: minmax(0, 1fr); }
+.pod-sw { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.pod-sw .tx { flex: 1; min-width: 0; }
+.pod-sw b { display: block; font: var(--dl-w-head) 1.0625rem/1.2 var(--dl-head); }
+.pod-sw .tx span { display: block; margin-top: 4px; font-size: var(--dl-size-small); line-height: 1.4; color: var(--ink-soft); }
+.sw { position: relative; flex: none; width: 52px; height: 32px; border: 2px solid var(--line-strong); border-radius: 99px; background: var(--input-bg); }
+.sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--line-strong); transition: transform .15s; }
+[aria-checked="true"] > .sw { border-color: var(--fill); background: var(--fill); }
+[aria-checked="true"] > .sw::after { background: var(--on-fill); transform: translateX(20px); }
+@media (prefers-reduced-motion: reduce) { .sw::after { transition: none; } }
 .pod-pill.right { border-color: #6F8F74; color: var(--ink); }
 .pod-pill.left { border-color: var(--dl-gold); color: var(--ink); }
 .grid-2c { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
@@ -161,7 +173,7 @@ textarea { width: 100%; min-height: 150px; }
 <div class="page-hero lu-hero">
   <div class="page-hero-inner">
     <h1>Build your game-day lineup.</h1>
-    <p>Pod Rotation, for rec and younger teams. Split the field in two. Kids rotate inside their pod, sit once at most in a row, and switch sides next game. You set who pitches and catches.</p>
+    <p>For rec and younger teams. Every kid gets a new spot each inning and nobody sits twice in a row. You set who pitches and catches.</p>
   </div>
 </div>
 
@@ -174,9 +186,14 @@ textarea { width: 100%; min-height: 150px; }
   </a>
 </div>
 
-<div class="pb-wrap">
+<div class="pb-wrap" id="pb">
 
-  <div class="pb-card podx" id="podx">
+  <button type="button" class="pb-card pod-sw" id="podSw" role="switch" aria-checked="false" onclick="setPods(!S.on)">
+    <span class="tx"><b>Pod system</b><span>Split the field in two. Each kid stays on one side all game, then switches sides next game.</span></span>
+    <span class="sw" aria-hidden="true"></span>
+  </button>
+
+  <div class="pb-card podx pods-on" id="podx">
     <div class="podx-head">
       <div>
         <div class="podx-print-title" id="podxTitle">DugoutLab.com Pod System</div>
@@ -256,19 +273,19 @@ textarea { width: 100%; min-height: 150px; }
 
   <div class="pb-card">
     <h2>1. Roster</h2>
-    <p class="hint">Paste names, one per line. Tap a pod tag to flip a kid's side. Saved in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
-    <div class="grid-2c">
+    <p class="hint">Paste names, one per line. <span class="pods-on">Tap a pod tag to flip a kid's side. </span>Saved in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
+    <div class="grid-2c pod-roster">
       <div>
         <input class="pb-in" id="team" type="text" placeholder="Team name" style="width:100%;margin-bottom:0.6rem">
-        <textarea id="names" placeholder="Adrian&#10;Colin&#10;Matty J"></textarea>
+        <textarea id="names" placeholder="Sam&#10;Maya&#10;Theo B"></textarea>
         <div class="pb-row" style="margin-top:0.6rem">
           <button class="btn btn-sm btn-forest" onclick="loadNames()">Load names</button>
-          <button class="btn btn-sm btn-forest" onclick="resplit()">Auto-split pods</button>
+          <button class="btn btn-sm btn-forest pods-on" onclick="resplit()">Auto-split pods</button>
         </div>
         <div id="roster-import"></div>
         <a href="lineups.html" class="lh-link no-print">Use a roster or lineup from a past game&nbsp;&rarr;</a>
       </div>
-      <div id="podlist"></div>
+      <div id="podlist" class="pods-on"></div>
     </div>
   </div>
 
@@ -277,8 +294,8 @@ textarea { width: 100%; min-height: 150px; }
     <div class="pb-row">
       <span style="font-size:0.9rem">Innings</span>
       <input type="number" id="innings" value="6" min="1" max="9">
-      <span style="font-size:0.9rem;margin-left:1rem">Which game</span>
-      <div class="segs" id="gameSeg">
+      <span class="pods-on" style="font-size:0.9rem;margin-left:1rem">Which game</span>
+      <div class="segs pods-on" id="gameSeg">
         <button class="active" onclick="setGame(1,this)">Game 1</button>
         <button onclick="setGame(2,this)">Game 2 (switch sides)</button>
       </div>
@@ -352,7 +369,7 @@ textarea { width: 100%; min-height: 150px; }
   </div>
 </footer>
 
-<script src="js/roster-import.js?v=20261227r"></script>
+<script src="js/roster-import.js?v=20261227t"></script>
 <script>
   RosterImport.mount(document.getElementById('roster-import'), function (names, recs) {
     recs.forEach(function (r) { if (r.pod) S.pods[r.name] = r.pod; });
@@ -361,22 +378,22 @@ textarea { width: 100%; min-height: 150px; }
   }, { template: {
     file: 'dugoutlab-pods-roster.csv',
     cols: ['Name', 'Pod'],
-    rows: [['Example Adrian', 'Right'], ['Example Colin', 'Left']],
-    note: 'Pod is Right or Left. Leave it blank and we split the pods for you.'
+    rows: [['Example Sam', 'Right'], ['Example Maya', 'Left']],
+    note: 'Pod is only for the pod system: Right or Left. Leave it blank and we split the pods for you.'
   }, auto: {
     key: 'pods',
     isEmpty: function () { return !S.names.length; },
     onTeamName: function (n) { var el = document.getElementById('team'); if (!el.value.trim()) { el.value = n; S.team = n; save(); } }
   } });
 </script>
-<script src="js/site.js?v=20261227r"></script>
-<script src="js/pods.js?v=20261227r"></script>
-<script src="js/lineup-email.js?v=20261227r"></script>
-<script src="js/lineup-history.js?v=20261227r"></script>
+<script src="js/site.js?v=20261227t"></script>
+<script src="js/pods.js?v=20261227t"></script>
+<script src="js/lineup-email.js?v=20261227t"></script>
+<script src="js/lineup-history.js?v=20261227t"></script>
 <style>.lh-link{display:inline-block;font-size:0.86rem;font-weight:600;margin-top:0.6rem}</style>
 <script>
-var KEY = 'dugout_pods_v1';
-var S = { team: '', names: [], pods: {}, innings: 6, game: 1, opp: '', p: [], c: [] };
+var LAST = null, KEY = 'dugout_pods_v1';
+var S = { on: false, team: '', names: [], pods: {}, innings: 6, game: 1, opp: '', p: [], c: [] };
 
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() {
@@ -391,6 +408,21 @@ function loadNames() {
   list.forEach(function (n) { if (!S.pods[n]) S.pods[n] = fresh[n]; });
   S.names = list; save(); renderAll();
 }
+/* Pod system on or off. A card already on the page was built the other way, so it goes. */
+function setPods(on) {
+  S.on = !!on; save(); showPods();
+  if (LAST) { LAST = null; document.getElementById('out').innerHTML = ''; document.getElementById('email-slot').style.display = 'none'; document.getElementById('from-note').hidden = true; }
+}
+function showPods() {
+  document.getElementById('pb').classList.toggle('pods', S.on);
+  document.getElementById('podSw').setAttribute('aria-checked', S.on ? 'true' : 'false');
+}
+/* The kids in card order: by side with pods on, in roster order with pods off. */
+function cardGroups(L) {
+  if (L.open) return [[null, L.names]];
+  return [['RIGHT POD: 1B / 2B / RF / CF', 'right'], ['LEFT POD: 3B / SS / LF', 'left']].map(function (g) { return [g[0], L.names.filter(function (n) { return L.pod[n] === g[1]; })]; });
+}
+function cardTitle(L) { return (L.team || 'Lineup Card') + (L.open ? '' : ' / Game ' + L.game); }
 function printPodSheet() {
   var cur = null; try { cur = window.DLTeam && DLTeam.current(); } catch (e) {}
   var t = ((cur && cur.name) || document.getElementById('team').value || '').trim();
@@ -447,11 +479,11 @@ function generate() {
   var typed = document.getElementById('names').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
   if (typed.length && typed.join('|') !== S.names.join('|')) loadNames();
   var out = document.getElementById('out');
-  if (S.names.length < 9) { out.innerHTML = '<div class="flags">FLAG: Pods need at least 9 players. You have ' + S.names.length + '.</div>'; return; }
+  if (S.names.length < 9) { out.innerHTML = '<div class="flags">FLAG: This rotation needs at least 9 players. You have ' + S.names.length + '.</div>'; return; }
   var inn = S.innings;
   var P = expandPlan(S.p.filter(function (r) { return r.name; }), inn);
   var C = expandPlan(S.c.filter(function (r) { return r.name; }), inn);
-  var res = buildPods({ players: S.names, pods: S.pods, innings: inn, pitchers: P, catchers: C, swap: S.game === 2 });
+  var res = buildPods({ players: S.names, pods: S.pods, innings: inn, pitchers: P, catchers: C, swap: S.game === 2, open: !S.on });
   var flags = auditPods(res, S.names, inn);
   if (P.indexOf(null) !== -1) flags.push('Pitching plan covers fewer innings than the game.');
   if (C.indexOf(null) !== -1) flags.push('Catching plan covers fewer innings than the game.');
@@ -459,7 +491,7 @@ function generate() {
   if (res.moved && res.moved.length) flags.push('Moved to balance pods after the switch: ' + res.moved.join(', ') + '.');
 
   var caps = {}; S.p.forEach(function (r) { if (r.name && r.cap) caps[r.name] = r.cap; });
-  LAST = { team: S.team, game: S.game, opp: S.opp, inn: inn, P: P, C: C, caps: caps, pod: res.pod, grid: res.grid, names: S.names.slice() };
+  LAST = { open: !S.on, team: S.team, game: S.on ? S.game : 1, opp: S.opp, inn: inn, P: P, C: C, caps: caps, pod: res.pod, grid: res.grid, names: S.names.slice() };
   document.getElementById('from-note').hidden = true;
   renderCard(LAST, flags, null);
 }
@@ -467,21 +499,21 @@ function generate() {
 /* Draw the lineup card from a finished plan (a fresh build, or a game from Lineup History). */
 function renderCard(L, flags, fromRec) {
   var out = document.getElementById('out');
-  var inn = L.inn, P = L.P, C = L.C, caps = L.caps || {}, res = { pod: L.pod, grid: L.grid };
+  var inn = L.inn, P = L.P, C = L.C, caps = L.caps || {}, res = { grid: L.grid };
   function planLine(arr) {
     var parts = [], i = 0;
     while (i < arr.length) { var j = i; while (j + 1 < arr.length && arr[j + 1] === arr[i]) j++; if (arr[i]) parts.push(esc(arr[i]) + ' ' + (i + 1) + (j > i ? '-' + (j + 1) : '')); i = j + 1; }
     return parts.join(' &middot; ');
   }
-  var h = '<div class="lc"><h3>' + esc(L.team || 'Lineup Card') + ' / Game ' + L.game + (L.opp ? ' vs ' + esc(L.opp) : '') + '</h3>'
+  var h = '<div class="lc"><h3>' + esc(cardTitle(L)) + (L.opp ? ' vs ' + esc(L.opp) : '') + '</h3>'
     + '<div class="sub">Bold box = pitcher or catcher &middot; warm = getting loose to pitch next' + (L.game === 2 ? ' &middot; Every kid switched sides' : '') + '</div>'
     + '<div class="plan"><b>Pitchers</b> ' + planLine(P) + '</div><div class="plan"><b>Catchers</b> ' + planLine(C) + '</div>'
     + '<table><tr><th style="text-align:left">Player</th>';
   for (var i = 1; i <= inn; i++) h += '<th>' + i + '</th>';
   h += '<th>Pitch cap</th></tr>';
-  [['right', 'RIGHT POD &nbsp;1B / 2B / RF / CF'], ['left', 'LEFT POD &nbsp;3B / SS / LF']].forEach(function (pd) {
-    h += '<tr class="podh"><td colspan="' + (inn + 2) + '">' + pd[1] + '</td></tr>';
-    L.names.filter(function (n) { return res.pod[n] === pd[0]; }).forEach(function (n) {
+  cardGroups(L).forEach(function (g) {
+    if (g[0]) h += '<tr class="podh"><td colspan="' + (inn + 2) + '">' + g[0] + '</td></tr>';
+    g[1].forEach(function (n) {
       h += '<tr><td class="nm">' + esc(n) + '</td>';
       res.grid[n].forEach(function (v) {
         var cls = v === 'P' || v === 'C' ? 'pc' : (v === 'sit' ? 'sit' : (v === 'warm' ? 'warm' : ''));
@@ -503,15 +535,14 @@ function renderCard(L, flags, fromRec) {
 function lineupForHistory() {
   var L = LAST; if (!L) return null;
   var rows = [];
-  ['right', 'left'].forEach(function (side) {
-    L.names.filter(function (n) { return L.pod[n] === side; }).forEach(function (n) { rows.push({ name: n, pod: side, cells: L.grid[n].slice() }); });
-  });
+  function kid(n, x) { x.name = n; if (!L.open) x.pod = L.pod[n]; return x; }
+  cardGroups(L).forEach(function (g) { g[1].forEach(function (n) { rows.push(kid(n, { cells: L.grid[n].slice() })); }); });
   return {
     tool: 'pods', team: L.team, opp: L.opp, innings: L.inn,
-    title: (L.team || 'Lineup Card') + ' / Game ' + L.game,
+    title: cardTitle(L),
     rows: rows,
-    players: L.names.map(function (n) { return { name: n, pod: L.pod[n] }; }),
-    config: { game: L.game, P: L.P, C: L.C, caps: L.caps, plan: { p: S.p.slice(), c: S.c.slice() } }
+    players: L.names.map(function (n) { return kid(n, {}); }),
+    config: { open: L.open, game: L.game, P: L.P, C: L.C, caps: L.caps, plan: { p: S.p.slice(), c: S.c.slice() } }
   };
 }
 
@@ -526,6 +557,7 @@ function loadFromHistory() {
   var fresh = autoSplit(S.names); S.names.forEach(function (n) { if (!S.pods[n]) S.pods[n] = fresh[n]; });
   S.team = r.team || S.team;
   if (r.tool === 'pods') {
+    S.on = !cfg.open; showPods(); /* a saved game opens the way it was built */
     S.innings = r.innings || S.innings; S.game = cfg.game || 1;
     if (cfg.plan && cfg.plan.p && cfg.plan.p.length) S.p = cfg.plan.p; if (cfg.plan && cfg.plan.c && cfg.plan.c.length) S.c = cfg.plan.c;
   }
@@ -534,14 +566,13 @@ function loadFromHistory() {
   if (h.mode !== 'lineup' || r.tool !== 'pods') { window.scrollTo({ top: document.getElementById('team').getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); return; }
   var grid = {}, pod = {};
   r.rows.forEach(function (x) { grid[x.name] = x.cells.slice(); pod[x.name] = x.pod || S.pods[x.name]; });
-  LAST = { team: r.team, game: cfg.game || 1, opp: r.opp || '', inn: r.innings, P: cfg.P || [], C: cfg.C || [], caps: cfg.caps || {}, pod: pod, grid: grid, names: r.rows.map(function (x) { return x.name; }) };
+  LAST = { open: !!cfg.open, team: r.team, game: cfg.game || 1, opp: r.opp || '', inn: r.innings, P: cfg.P || [], C: cfg.C || [], caps: cfg.caps || {}, pod: pod, grid: grid, names: r.rows.map(function (x) { return x.name; }) };
   var note = document.getElementById('from-note');
   note.innerHTML = '<b>From ' + esc(LineupHistory.fmtDate(r.date)) + (r.opp ? ' vs ' + esc(r.opp) : '') + '.</b> This is the card exactly as you saved it. Build the card to make a new one.';
   note.hidden = false;
   renderCard(LAST, [], r);
 }
 
-var LAST = null;
 // The card exactly as shown: pods, names, positions, plans, caps. Nothing else.
 function lineupForEmail() {
   var L = LAST; if (!L) return null;
@@ -552,9 +583,9 @@ function lineupForEmail() {
   }
   var cols = []; for (var i = 1; i <= L.inn; i++) cols.push(String(i)); cols.push('Pitch cap');
   var rows = [];
-  [['right', 'RIGHT POD: 1B / 2B / RF / CF'], ['left', 'LEFT POD: 3B / SS / LF']].forEach(function (pd) {
-    rows.push({ group: pd[1] });
-    L.names.filter(function (n) { return L.pod[n] === pd[0]; }).forEach(function (n) {
+  cardGroups(L).forEach(function (g) {
+    if (g[0]) rows.push({ group: g[0] });
+    g[1].forEach(function (n) {
       var cap = String(L.caps[n] || '').slice(0, 12);
       rows.push({ name: n, cells: L.grid[n].concat([cap]) });
     });
@@ -562,13 +593,14 @@ function lineupForEmail() {
   var details = ['Pitchers: ' + plain(L.P), 'Catchers: ' + plain(L.C), L.inn + ' innings'];
   if (L.game === 2) details.push('Game 2: every kid switched sides.');
   return {
-    title: (L.team || 'Lineup Card') + ' / Game ' + L.game + (L.opp ? ' vs ' + L.opp : ''),
-    mode: 'Pod Rotation', details: details, firstCol: 'Player', columns: cols, rows: rows,
+    title: cardTitle(L) + (L.opp ? ' vs ' + L.opp : ''),
+    mode: L.open ? 'Rec Ball Rotation' : 'Pod Rotation', details: details, firstCol: 'Player', columns: cols, rows: rows,
     legend: 'P and C in bold. warm = getting loose to pitch next. sit = sitting this inning.'
   };
 }
 
 function renderAll() {
+  showPods();
   document.getElementById('team').value = S.team || '';
   document.getElementById('opp').value = S.opp || '';
   document.getElementById('innings').value = S.innings;

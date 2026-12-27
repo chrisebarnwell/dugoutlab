@@ -104,7 +104,7 @@ FOOTER_RE = re.compile(r'<footer class="footer">.*?</footer>', re.S)
 # Generated from each page's own <title> and description, so a new page only needs those two.
 SITE = 'https://dugoutlab.com'
 # Bump V when icons, the share image or css/tokens.css change, so phones do not keep a saved old copy
-V = '?v=20261227s'
+V = '?v=20261227t'
 HEAD_RE = re.compile(r'\n?<!-- dl:head -->.*?<!-- /dl:head -->', re.S)
 def head_block(f, s):
     import html as H, json
