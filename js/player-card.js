@@ -6,7 +6,7 @@
   var cards = K.load(KEY, []), id = null, gone = null;
   /* Starting points. Tap one, then make it true. */
   var START = {
-    w: ['First one to back up a throw', 'Runs hard through first every time', 'Picks up teammates after a mistake', 'Swings at good pitches', 'Moves before the ball gets there'],
+    w: ['Backs up throws without being told', 'Runs hard through first every time', 'Picks up teammates after a mistake', 'Swings at good pitches', 'Moves before the ball gets there'],
     b: ['Catching fly balls on the run', 'Swinging at pitches you can hit', 'Calling for the ball out loud', 'Running through first base', 'Fielding with two hands'],
     h: ['Toss a tennis ball up and catch it while walking. Ten each way.', 'Watch an inning together. Ask where the next play is.', 'Ten easy swings off a tee or a sock. Stop while it is still fun.', 'Race to a tree and back three times. Run past it, not to it.']
   };
