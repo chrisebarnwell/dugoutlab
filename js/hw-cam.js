@@ -171,22 +171,21 @@
   var CSS = '' +
     '.hwc{margin-bottom:0.8rem}' +
     '.hwc-bar{display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;margin-bottom:0.5rem}' +
-    '.hwc-bar button{background:transparent;border:1.5px solid var(--rule);color:var(--ink-soft);border-radius:10px;padding:0.45rem 0.9rem;font-family:var(--sans);font-size:0.85rem;font-weight:600;min-height:40px}' +
     '.hwc-bar button.go{background:var(--fill);color:var(--on-fill);border-color:var(--gold)}' +
     '.hwc-bar .st{font-size:0.8125rem;color:var(--ink-faint);margin-left:auto;font-family:var(--mono);}' +
     '.hwc-bar .st.live{color:#7ad6a8}' +
-    '.hwc-view{position:relative;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--rule);touch-action:none}' +
+    '.hwc-view{position:relative;border-radius:var(--dl-r-card);overflow:hidden;background:#000;border:1px solid var(--rule);touch-action:none}' +
     '.hwc-view video{display:block;width:100%;height:auto}' +
     '.hwc-view canvas{position:absolute;inset:0;width:100%;height:100%}' +
     '.hwc-flash{position:absolute;left:0;right:0;top:40%;text-align:center;font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,9vw,3.2rem);color:var(--gold);text-shadow:0 2px 16px #000;opacity:0;transition:opacity .15s;pointer-events:none}' +
     '.hwc-flash.on{opacity:1}' +
     '.hwc-set{display:flex;gap:0.3rem;flex-wrap:wrap;margin-top:0.5rem;align-items:center;font-size:0.8125rem;color:var(--ink-soft)}' +
     '.hwc-set label{display:flex;align-items:center;gap:0.4rem}' +
-    '.hwc-set input[type=range]{accent-color:var(--gold)}' +
+    '.hwc-set input[type=range]{accent-color:var(--fill)}' +
     '.hwc-tip{font-size:0.8125rem;color:var(--ink-faint);line-height:1.45;margin-top:0.45rem}' +
     '.hwc-manual-hide .net-grid,.hwc-manual-hide .kind,.hwc-manual-hide .kind-row{display:none}.hwc-manual-hide .net{border-style:solid;padding:0.4rem}' +
     '.hwc-fix{display:flex;gap:0.3rem;flex-wrap:wrap;margin-top:0.45rem;align-items:center;font-size:0.8125rem;color:var(--ink-soft)}' +
-    '.hwc-fix button{background:transparent;border:1px solid var(--rule);color:var(--ink-soft);border-radius:8px;padding:0.35rem 0.6rem;font-size:0.8125rem;font-family:var(--sans);min-height:36px}';
+    '';
 
   function load() { try { var c = JSON.parse(localStorage.getItem('dl_hw_cam') || 'null'); if (c && c.boxes) return c; } catch (e) {} return clone(DEFAULT); }
   function save(c) { try { localStorage.setItem('dl_hw_cam', JSON.stringify(c)); } catch (e) {} }

@@ -42,8 +42,9 @@ Parts never use a color directly. They use names like `--bg`, `--ink`, `--fill`,
 
 Light is the default. The footer switch stores `dl_theme`.
 
-`--fill` is the action color of the surface: forest on light, gold on forest,
-cream in Dark (gold beside the neon in the header fights). `--on-fill` is the text on it. `--select-bg` is a picked choice.
+`--fill` is the action color of the surface: forest on light, cream on forest and in
+Dark. There is one button treatment on dark panels: cream main button, outlined second
+button. Gold there is only a small drawn detail, never a button. `--on-fill` is the text on it. `--select-bg` is a picked choice.
 
 ## Rules
 
@@ -58,6 +59,27 @@ cream in Dark (gold beside the neon in the header fights). `--on-fill` is the te
 - Diagrams drawn for a dark field get `.on-dark` on their box.
 - Evidence labels (Research supported, Field tested, Coaching experiment) go on
   only when they are true.
+
+## Shared parts (a page does not draw its own)
+
+All of these live in `css/main.css` under "One product: the shared part behind every tool".
+
+| Need | Use |
+| --- | --- |
+| Main button | `btn btn-primary` |
+| Second button | `btn btn-secondary` |
+| Pick one or more | a pill button that turns solid when it has `on`, `active` or `sel` |
+| Switch between views | pill segments: `segs`, `dl-tabs`, `tm-seg` |
+| Label | `tag`, or `tag tag-gold` with the small diamond |
+| Close, help, add | 48px round icon button |
+| Box | `card`. A box inside a box is the quiet beige one |
+| Words to say to a kid | the pale gold cue box. Nothing else uses pale gold as a box |
+| Opens and closes | `details` with the shared arrow |
+| Behind a pop-up | `--dl-dim` |
+
+Corners come from `--dl-r-button`, `--dl-r-input` and `--dl-r-card`. The checker fails
+a page that sets its own corner size, main button, gold border or backdrop, so old
+styles cannot come back.
 
 ## Contrast (WCAG 2.2 AA asks for 4.5 for text, 3 for large text and controls)
 

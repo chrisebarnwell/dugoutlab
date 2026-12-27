@@ -123,7 +123,7 @@
     });
   }
 
-  var css = '.ri{margin:8px 0 14px;padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--forest3)}' +
+  var css = '.ri{margin:8px 0 14px;padding:14px;border:1px solid var(--rule);border-radius:var(--dl-r-card);background:var(--forest3)}' +
     '.ri-h{margin-bottom:10px;font:700 var(--dl-size-tool)/1.2 var(--dl-head);color:var(--ink)}' +
     '.ri-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:0 8px 8px 0;padding:0 16px;border:1.5px solid var(--line-strong);border-radius:var(--dl-r-button);background:var(--forest2);color:var(--ink);font-size:1rem;font-weight:600;cursor:pointer}' +
     '.ri-btn:hover{border-color:var(--fill)}' +

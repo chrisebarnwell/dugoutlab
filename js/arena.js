@@ -501,9 +501,9 @@
     function pt(a, r) { var t = (a - 90) * Math.PI / 180; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; }
     var svg = '<svg viewBox="0 0 320 214" role="img" aria-label="Spray chart" style="max-width:420px;margin:0 auto">';
     wedges.forEach(function (w) {
-      var p1 = pt(w[1], R), p2 = pt(w[2], R), op = z[w[0]] ? 0.15 + 0.8 * z[w[0]] / max : 0.05, lp = pt((w[1] + w[2]) / 2, R * 0.66), share = pct(z[w[0]], hits);
+      var p1 = pt(w[1], R), p2 = pt(w[2], R), op = z[w[0]] ? 0.15 + 0.8 * z[w[0]] / max : 0.05, lp = pt((w[1] + w[2]) / 2, R * (w[2] - w[1] < 18 ? 0.82 : 0.6)), share = pct(z[w[0]], hits);
       svg += '<path d="M' + cx + ' ' + cy + ' L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z" fill="#C89B46" fill-opacity="' + op.toFixed(2) + '" stroke="#0F2C24" stroke-width="2"/>';
-      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#FAF8F4">' + share + '%</text>';
+      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="' + (w[2] - w[1] < 18 ? 13 : 16) + '" font-weight="700" fill="' + (op > 0.45 ? '#173D32' : '#FAF8F4') + '">' + share + '%</text>';
       var lq = pt((w[1] + w[2]) / 2, R + 13);
       svg += '<text x="' + lq[0].toFixed(1) + '" y="' + lq[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="rgba(250,248,244,0.75)">' + ({ ll: 'L line', lg: 'L gap', mid: 'Middle', rg: 'R gap', rl: 'R line' })[w[0]] + '</text>';
     });

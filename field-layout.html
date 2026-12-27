@@ -28,34 +28,31 @@
 <link rel="stylesheet" href="css/main.css">
 <style>
 .tool-wrap { max-width: 860px; margin: 0 auto; }
-.tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
+.tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
 .tool-step { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: var(--gold); margin-bottom: 0.55rem; }
-.tool-h { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 0.9rem; line-height: 1.2; }
 .tool-note { font-size: 0.85rem; color: var(--ink-faint); line-height: 1.55; margin-top: 0.7rem; }
 .field label { display: block; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
-.field select, .field input { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: 8px; padding: 0.7rem 0.75rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
-.field select:focus, .field input:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+.field select, .field input { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: var(--dl-r-input); padding: 0.7rem 0.75rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
 .custom-row[hidden] { display: none; }
 .custom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.8rem; }
 .dist-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.2rem; }
-.dist { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem 1rem; }
+.dist { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.9rem 1rem; }
 .dist i { display: block; font-style: normal; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
 .dist b { font-family: var(--serif); font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 600; color: var(--gold); line-height: 1; }
-.viz { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 8px 6px; margin-top: 1rem; }
+.viz { background: var(--dl-forest); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 10px 8px 6px; margin-top: 1rem; }
 .viz svg { width: 100%; height: auto; display: block; max-width: 440px; margin: 0 auto; }
 .tape { list-style: none; display: grid; gap: 0.4rem; margin-top: 1rem; }
-.tape li { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 0.95rem; color: var(--ink-soft); padding: 0.55rem 0.75rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 8px; }
+.tape li { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 0.95rem; color: var(--ink-soft); padding: 0.55rem 0.75rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); }
 .tape li b { font-family: var(--mono); font-size: 0.9rem; color: var(--ink); white-space: nowrap; }
-.tape li.key { border-color: var(--gold); }
+.tape li.key { border-color: transparent; background: var(--cue-bg); color: var(--ink); }
 .built-list { margin: 0 0 0 1.2rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.7; }
 .src-list { margin: 0.6rem 0 0 1.2rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.65; }
 .src-list li { margin-bottom: 0.5rem; }
 .src-list strong { color: var(--ink); }
 .lock-list { list-style: none; display: grid; gap: 0.45rem; margin-top: 1rem; }
-.lock-list li { background: var(--forest-deep); border: 1px solid var(--gold); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.45; }
+.lock-list li { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.6rem 0.8rem; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.45; }
 .lock-list li b { color: var(--ink); display: block; }
 details.setup { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
-details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 
 .sight { position: fixed; inset: 0; z-index: 2000; background: #0A1D17; display: none; color: #FAF8F4; }
 .sight.open { display: block; }
@@ -82,13 +79,13 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
 .sight-bot { position: absolute; bottom: 0; left: 0; right: 0; padding: 36px 16px calc(env(safe-area-inset-bottom, 0px) + 18px); background: linear-gradient(rgba(10,29,23,0), rgba(10,29,23,0.92)); text-align: center; }
 .sight-warn { font-size: 0.9rem; color: #DDB566; min-height: 1.3em; margin-bottom: 0.5rem; }
 .sight-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 2px 2px 12px; }
-.sight-chip { border: 2px solid rgba(250,248,244,0.55); background: rgba(10,29,23,0.65); color: #FAF8F4; border-radius:10px; padding: 0.45rem 0.85rem; font-family: var(--sans); font-size: 0.88rem; font-weight: 600; }
-.sight-chip.cur { border-color: #DDB566; color: #DDB566; }
-.sight-chip.locked { background: #C89B46; border-color: #C89B46; color: #0F2C24; }
+.sight-chip { border: 1px solid rgba(255,255,255,.6); background: rgba(23,26,29,.72); color: #fff; border-radius: var(--dl-r-button); padding: 8px 16px; font-family: var(--sans); font-size: 0.88rem; font-weight: 600; min-height: 44px; }
+.sight-chip.cur { border-color: #F3F0E8; background: #F3F0E8; color: var(--dl-forest); }
+.sight-chip.locked { background: #F3F0E8; border-color: #F3F0E8; color: var(--dl-forest); }
 .sight-btns { display: flex; gap: 10px; justify-content: center; }
 .sight .btn[disabled] { opacity: 0.4; }
 .lock-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1rem 0 0.4rem; }
-.lock-steps div { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.7rem 0.6rem; text-align: center; }
+.lock-steps div { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.7rem 0.6rem; text-align: center; }
 .lock-steps b { display: block; font-family: var(--mono); font-size:0.8125rem; color: var(--gold);  margin-bottom: 0.3rem; }
 .lock-steps span { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.35; display: block; }
 @media (max-width: 768px) { .tool-card { padding: 1.3rem 1.1rem; } }
@@ -180,7 +177,7 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
     </div>
 
     <!-- PLAY -->
-    <div class="tool-card" style="border-color:var(--gold)">
+    <div class="tool-card">
       <div class="tool-step">Field is up</div>
       <div class="tool-h">Now play.</div>
       <p style="color:var(--ink-soft);margin-bottom:1rem;line-height:1.6">Bases down, kids running. Small-sided games teach the skill for you.</p>
@@ -188,7 +185,7 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
     </div>
 
     <details class="setup" style="border-top:none;margin-top:0.5rem">
-      <summary style="padding:12px 0;font-size:0.9375rem;color:var(--ink-soft)">Guidelines &amp; sources</summary>
+      <summary>Guidelines &amp; sources</summary>
       <ul class="src-list" style="margin-top:0.8rem">
         <li><strong>Little League International, Field Specifications.</strong> Minors and Majors baseball 60 ft bases and 46 ft pitching. Intermediate 50/70 uses 70 ft bases and 50 ft pitching as its local option. Junior and up 90 ft and 60 ft 6 in. Softball 60 ft bases at every level, 35 ft Minors, 40 ft Majors, 43 ft Junior and Senior. Tee Ball 60 ft, with 50 ft as a local option.</li>
         <li><strong>NFHS high school rules.</strong> Baseball 90 ft and 60 ft 6 in. Fastpitch softball 60 ft and 43 ft.</li>

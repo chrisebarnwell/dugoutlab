@@ -32,16 +32,15 @@
 .lh-sync { font-size: 0.85rem; color: var(--ink-soft); }
 .lh-sync a { font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.chip { min-height: 40px; padding: 0.4rem 0.95rem; border-radius:10px; border: 1.5px solid var(--rule); background: var(--forest2); color: var(--ink-soft); font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
-.chip.on { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
+
 .lh-sec { margin-top: 2rem; }
 .lh-sec h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.25rem; }
 .lh-sec .sub { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.9rem; }
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-.kpi { background: var(--forest2); border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem 0.9rem; }
+.kpi { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.8rem 0.9rem; }
 .kpi b { display: block; font-family: var(--mono); font-size: 1.6rem; font-weight: 500; color: var(--ink); line-height: 1.1; }
 .kpi span { font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); }
-.heat-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--forest2); }
+.heat-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--dl-r-input); background: var(--forest2); }
 table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 .heat th { font-family: var(--mono); font-size:0.8125rem; font-weight: 500; color: var(--gold); padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--rule); text-align: center; white-space: nowrap; position: sticky; top: 0; background: var(--forest2); }
 .heat th.nm, .heat td.nm { text-align: left; position: sticky; left: 0; background: var(--forest2); z-index: 1; }
@@ -49,21 +48,18 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 .heat td .c { display: block; padding: 0.55rem 0.3rem; font-weight: 600; color: var(--ink); }
 .heat td .c.z { color: var(--ink-faint); font-weight: 400; }
 .heat td.nm button { all: unset; cursor: pointer; display: block; padding: 0.55rem 0.75rem; min-height: 24px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; white-space: nowrap; }
-.heat td.nm button:focus-visible { outline: 2px solid var(--gold); }
 .heat .sep { border-left: 1px solid var(--rule); }
 .legend { display: flex; align-items: center; gap: 0.5rem; font-size:0.8125rem; color: var(--ink-faint); margin-top: 0.5rem; }
 .legend i { display: inline-block; width: 64px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--fill)); border: 1px solid var(--rule); }
 .games { display: grid; gap: 0.6rem; }
 .month { font-size:0.8125rem; font-weight: 600;  color: var(--gold); margin: 1rem 0 0.2rem; }
-.game { background: var(--forest2); border: 1px solid var(--rule); border-radius: 10px; }
+.game { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-input); }
 .game > button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 64px 1fr auto; gap: 0.8rem; align-items: center; padding: 0.8rem 0.95rem; min-height: 56px; }
-.game > button:focus-visible { outline: 2px solid var(--gold); border-radius: 10px; }
 .gd { text-align: center; border-right: 1px solid var(--rule); padding-right: 0.6rem; }
 .gd b { display: block; font-family: var(--mono); font-size: 1.35rem; font-weight: 500; line-height: 1; color: var(--ink); }
 .gd span { font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); }
 .gt { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); line-height: 1.2; }
 .gm { font-size:0.8125rem; color: var(--ink-faint); margin-top: 0.15rem; }
-.tag { font-size:0.8125rem; font-weight: 600;  padding: 0.2rem 0.55rem; border-radius:10px; border: 1px solid var(--rule); color: var(--ink-soft); white-space: nowrap; }
 .gbody { display: none; padding: 0 0.95rem 1rem; }
 .game.open .gbody { display: block; }
 .mini { overflow-x: auto; margin: 0.25rem 0 0.8rem; }
@@ -77,23 +73,23 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
 .acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .acts .btn { min-height: 44px; }
 .del { background: none; border: none; color: var(--ink-faint); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 0.5rem; margin-left: auto; }
-.empty { background: var(--forest2); border: 1px dashed var(--rule); border-radius: 12px; padding: 2rem 1.25rem; text-align: center; }
+.empty { background: var(--forest2); border: 1px dashed var(--rule); border-radius: var(--dl-r-card); padding: 2rem 1.25rem; text-align: center; }
 .empty h2 { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.4rem; }
 .empty p { color: var(--ink-soft); margin: 0 auto 1rem; max-width: 460px; }
-.flow { font-family: var(--mono); font-size:0.8125rem; color: var(--ink-soft); margin: 0 auto 1.1rem; display: inline-block; max-width: 100%; text-align: left; white-space: pre-wrap; background: var(--forest3); border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 0.9rem; }
+.flow { font-family: var(--mono); font-size:0.8125rem; color: var(--ink-soft); margin: 0 auto 1.1rem; display: inline-block; max-width: 100%; text-align: left; white-space: pre-wrap; background: var(--forest3); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.7rem 0.9rem; }
 /* Kid sheet */
-.sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1200; display: none; align-items: flex-end; justify-content: center; }
+.sheet-bg { position: fixed; inset: 0; background: var(--dl-dim); z-index: 1200; display: none; align-items: flex-end; justify-content: center; }
 .sheet-bg.open { display: flex; }
-.sheet { background: var(--bg); color: var(--ink); width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; border-radius: 16px 16px 0 0; padding: 1.1rem 1.1rem 2rem; border: 1px solid var(--rule); }
-@media (min-width: 700px) { .sheet-bg { align-items: center; } .sheet { border-radius: 16px; } }
+.sheet { background: var(--bg); color: var(--ink); width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; border-radius: var(--dl-r-card) var(--dl-r-card) 0 0; padding: 1.1rem 1.1rem 2rem; border: 0; box-shadow: var(--shadow-lg); }
+@media (min-width: 700px) { .sheet-bg { align-items: center; background: var(--dl-dim); } .sheet { border-radius: var(--dl-r-card); border: 0; box-shadow: var(--shadow-lg); } }
 .sheet-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.9rem; }
 .sheet-h h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.015em; }
-.sheet-h .x { min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: var(--forest2); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+
 .sheet h4 { font-size:0.8125rem; font-weight: 600;  color: var(--gold); margin: 1.2rem 0 0.5rem; }
 .bars { display: grid; gap: 0.35rem; }
 .bar { display: grid; grid-template-columns: 44px 1fr 34px; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
 .bar .k { font-family: var(--mono); font-weight: 500; color: var(--ink-soft); }
-.bar .t { height: 14px; background: var(--forest3); border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); }
+.bar .t { height: 14px; background: var(--forest3); border-radius: 99px; overflow: hidden; border: 1px solid var(--rule); }
 .bar .t i { display: block; height: 100%; background: var(--fill); }
 .bar .t i.off { background: var(--ink-faint); opacity: 0.45; }
 .bar .n { font-family: var(--mono); text-align: right; color: var(--ink); }
@@ -253,7 +249,7 @@ table.heat { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
   function heatCell(n, max) {
     if (!n) return '<td><span class="c z">0</span></td>';
     var pct = Math.round(18 + 62 * (n / Math.max(1, max)));
-    return '<td><span class="c" style="background:color-mix(in srgb, var(--fill) ' + pct + '%, transparent)">' + n + '</span></td>';
+    return '<td><span class="c" style="background:color-mix(in srgb, var(--fill) ' + pct + '%, transparent)' + (pct > 45 ? ';color:var(--on-fill)' : '') + '">' + n + '</span></td>';
   }
 
   function render() {

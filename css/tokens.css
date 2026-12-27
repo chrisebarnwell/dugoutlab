@@ -12,7 +12,7 @@
   --dl-well:         #F3F0E8;  /* a well inside a card: table heads, unfilled bars */
   --dl-sand:         #F1EDE3;  /* the footer, the outfield in a field drawing */
   --dl-line:         #E6E2D8;  /* card borders and dividers */
-  --dl-line-2:       #CFC8B7;  /* a quiet border on a choice, the thread down a timeline */
+  --dl-line-2:       #CFC8B7;  /* the border of a choice, the thread down a timeline */
   --dl-line-strong:  #7F8579;  /* borders of inputs and second buttons: 3.6:1, so they show in sunlight */
   --dl-text:         #171A1D;  /* graphite. 16.5:1 on the page */
   --dl-text-2:       #59616A;  /* slate. 5.9:1 on the page */
@@ -53,6 +53,7 @@
   --dl-h-button:   54px;  /* main button */
   --dl-h-button-2: 48px;  /* second button, choices, inputs */
   --dl-tap:        48px;  /* nothing a coach taps is smaller */
+  --dl-dim: rgba(23,26,29,.55);  /* the page behind anything that opens over it */
   --dl-shadow: none;
   --dl-shadow-over: 0 12px 40px rgba(23,61,50,.22);  /* only for things that float over the page */
 
@@ -95,17 +96,17 @@ html[data-theme="dark"] body.paper, html[data-theme="dark"] .surface-paper {
   --text: #FFFFFF; --text-mid: var(--dl-on-forest-2); --text-light: #B9C9C2;
   --rule: rgba(255,255,255,.16); --border: rgba(255,255,255,.24); --border2: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.5);
   --gold: #DDB566; --gold-light: #E6C27A; --gold-dark: #DDB566;   /* gold as text is a step lighter: 6.2:1 on forest */
-  --fill: var(--dl-gold); --fill-hover: var(--dl-gold-press); --on-fill: #0F2C24;
-  --select-bg: var(--dl-gold); --select-ink: #0F2C24;
+  /* one treatment on every dark panel: a cream main button with forest text, an outlined second one. Gold stays a small drawn detail */
+  --fill: #F3F0E8; --fill-hover: #FFFFFF; --on-fill: #173D32;
+  --select-bg: #F3F0E8; --select-ink: #173D32; --choice: rgba(255,255,255,.34);
   --tint: rgba(200,155,70,.16); --cue-bg: rgba(200,155,70,.16); --cue-line: rgba(200,155,70,.45); --cue-ink: #FFFFFF;
   --ok: #8FD3AE; --danger: #F2A79C; --sage-ink: #D3DEDA; --icon: #DDB566;
-  --title: #FFFFFF; --bar: var(--dl-forest); --thread: rgba(255,255,255,.28); --arrow: #0F2C24;
+  --title: #FFFFFF; --bar: var(--dl-forest); --thread: rgba(255,255,255,.28); --arrow: var(--dl-green);
   --logo-now: var(--logo-dark);
   --shadow: none; --shadow-lg: 0 12px 40px rgba(0,0,0,.45);
   color-scheme: dark;
 }
-/* At night the main button is cream, so gold stays small and never sits beside the neon in the header */
-html[data-theme="dark"] body.paper { --fill: #F3F0E8; --fill-hover: #FFFFFF; --bg: #0F211B; --forest2: #18322A; --forest3: #204036; --bar: #132920; --input-bg: #0B1A15; --forest-deep: #0B1A15; }
+html[data-theme="dark"] body.paper { --bg: #0F211B; --forest2: #18322A; --forest3: #204036; --bar: #132920; --input-bg: #0B1A15; --forest-deep: #0B1A15; }
 /* Light */
 body.paper, .surface-paper {
   --bg: var(--dl-page);
@@ -119,7 +120,7 @@ body.paper, .surface-paper {
   --rule: var(--dl-line); --border: #D8D3C6; --border2: var(--dl-line); --line-strong: var(--dl-line-strong);
   --gold: var(--dl-green); --gold-light: var(--dl-green); --gold-dark: var(--dl-green);   /* accent text is forest on white */
   --fill: var(--dl-green); --fill-hover: var(--dl-green-press); --on-fill: #FFFFFF;
-  --select-bg: var(--dl-forest); --select-ink: #FFFFFF;
+  --select-bg: var(--dl-forest); --select-ink: #FFFFFF; --choice: var(--dl-line-2);
   --tint: var(--dl-green-tint); --cue-bg: var(--dl-gold-tint); --cue-line: var(--dl-line); --cue-ink: var(--dl-text);
   --ok: #1F6B4A; --danger: var(--dl-danger); --sage-ink: var(--dl-green); --icon: var(--dl-green);
   --title: var(--dl-forest); --bar: var(--dl-page); --thread: var(--dl-line-2); --arrow: var(--dl-neon);

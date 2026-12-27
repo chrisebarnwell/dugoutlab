@@ -61,12 +61,12 @@
 <section class="section section-cream" style="padding-top:1.75rem">
   <div class="container-sm">
 
-    <div style="background:var(--forest2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.75rem;margin-bottom:1.75rem;box-shadow:var(--shadow)">
+    <div class="card" style="margin-bottom:1.75rem">
       <p style="font-size:0.95rem;line-height:1.65;margin:0">Drill lists are easy to find. The harder part is the <b>shape of the hour</b>: how much play, how much skill work, how much focused technique, and in what order. Drill to get a new skill started. Play to make it work in a game. Keep kids moving and keep it fun, and lots of different activities will work. <a href="how-kids-learn.html" style="font-weight:600">The reasoning lives here &rarr;</a></p>
     </div>
 
     <!-- WIZARD -->
-    <div style="background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:1.75rem 1.5rem">
+    <div class="card">
 
       <div class="fw-q-label">1. Player ages</div>
       <div class="wz-opts-row" id="fw-age" style="margin-bottom:1.25rem">
@@ -99,7 +99,7 @@
       </div>
 
       <div style="border-top:1px solid var(--rule);padding-top:1.5rem">
-        <div id="fw-mixbar" style="display:flex;height:38px;border-radius:8px;overflow:hidden;margin-bottom:0.5rem"></div>
+        <div id="fw-mixbar" style="display:flex;height:38px;border-radius:var(--dl-r-input);overflow:hidden;margin-bottom:0.5rem"></div>
         <div id="fw-mixlegend" style="display:flex;flex-wrap:wrap;gap:1rem;font-size:0.8125rem;color:var(--text-light);margin-bottom:1.5rem"></div>
         <div id="fw-blocks" style="display:grid;gap:0.6rem;margin-bottom:1.25rem"></div>
         <p style="font-size:0.8125rem;color:var(--text-light);line-height:1.55;margin-bottom:1.1rem">Our starting point, not a tested prescription. The percentages are our judgment, not research findings. Warm-up counts as play time when the warm-up is a game. Adjust for what your team needs this week.</p>
@@ -114,7 +114,7 @@
 <section class="section section-white">
   <div class="container-sm">
     <div class="section-label mb-2">The Anatomy of a Block</div>
-    <h2 style="font-family:var(--serif);font-weight:600;color:var(--ink);font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:1.5rem">Every practice, five jobs</h2>
+    <h2 class="section-title">Every practice, five jobs</h2>
 
     <div class="grid-1" style="display:grid;gap:1rem">
       <div class="card">
@@ -144,7 +144,7 @@
       </div>
     </div>
 
-    <div style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-top:1.75rem">
+    <div class="card" style="margin-top:1.75rem">
       <p style="font-size:0.9rem;color:var(--ink-soft);line-height:1.65;margin:0">There are no drill names here on purpose. Lots of activities can fill these blocks, games and drills both. Your job is to keep the shape and keep the kids moving and having fun inside it. If you want help thinking through what to put in a block, the <a href="articles.html" style="font-weight:600">articles</a> walk through the principles, and <a href="stages.html" style="font-weight:600">the 4 Stages</a> show how the weighting shifts as they grow.</p>
     </div>
   </div>
@@ -154,7 +154,7 @@
 <section class="section section-cream">
   <div class="container-sm">
     <div class="section-label mb-2">Guidelines &amp; Sources This Framework Follows</div>
-    <ul style="font-size:0.9rem;color:var(--ink-soft);line-height:1.7">
+    <ul style="font-size:0.9rem;color:var(--ink-soft);line-height:1.7;padding-left:1.25rem">
       <li>Contextual interference (Shea &amp; Morgan 1979, adult lab study): mixed practice helped later tests. Czyz et al. (2024) meta-analysis: benefit near zero in applied settings, not significant for young players. Guadagnoli &amp; Lee (2004): beginners need simpler practice first.</li>
       <li>Bromilow et al. (2025), <em>Sports Medicine - Open</em>: game-based vs drill-based training mostly tied on technique, modest edge for game-based on decisions. 9 small studies, mostly soccer, none in youth baseball.</li>
       <li>Ecological dynamics and the constraints-led approach (Davids; Gray): a guiding lens we use, not a proven superior method.</li>
@@ -305,7 +305,7 @@
     var wrap=document.getElementById('fw-blocks'); wrap.innerHTML='';
     bl.forEach(function(b,i){
       var row=document.createElement('div');
-      row.style.cssText='display:flex;gap:0.9rem;align-items:flex-start;background:var(--forest2);border:1px solid var(--rule);border-radius:12px;padding:0.85rem 1rem';
+      row.style.cssText='display:flex;gap:0.9rem;align-items:flex-start;background:var(--forest2);border:1px solid var(--rule);border-radius:var(--dl-r-card);padding:0.85rem 1rem';
       row.innerHTML='<div style="font-family:var(--mono);font-size:1.05rem;font-weight:var(--dl-w-bold);color:var(--ink);min-width:82px;white-space:nowrap"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:'+b.color+'"></span>'+b.min+' min</div>'
         +'<div><div style="font-weight:var(--dl-w-bold);color:var(--ink);font-size:0.95rem;margin-bottom:0.15rem">'+b.name+'</div>'
         +'<div style="font-size:0.8125rem;color:var(--text-light);line-height:1.45">'+b.desc+'</div></div>';
@@ -333,8 +333,8 @@
       +'<p style="font-size:13px;color:#555;margin-top:14px"><b>Sport note ('+sp.label+'):</b> '+sp.note+'</p>'
       +'<p style="font-size:13px;color:#555;margin-top:6px;line-height:1.5"><b>A starting point, not a prescription.</b> Percentages are our judgment. Games first, drills where they help. Reasoning and sources at dugoutlab.com/how-kids-learn.html.</p>'
       +'<p style="font-size:13px;color:#555">dugoutlab.com &middot; For volunteer coaches</p>'
-      +'<div style="margin-top:14px"><button onclick="window.print()" style="background:var(--forest2);color:#111;border:2px solid #333;border-radius:8px;padding:9px 22px;font-size:13px;font-weight:bold;cursor:pointer;margin-right:8px">Print / Save PDF</button>'
-      +'<button onclick="window.close()" style="background:#eee;color:#333;border:none;border-radius:8px;padding:9px 22px;font-size:13px;cursor:pointer">Close</button></div>'
+      +'<div style="margin-top:14px"><button onclick="window.print()" style="background:#173D32;color:#fff;border:0;border-radius:99px;padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer;margin-right:8px">Print / Save PDF</button>'
+      +'<button onclick="window.close()" style="background:#fff;color:#171A1D;border:1px solid #7F8579;border-radius:99px;padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer">Close</button></div>'
       +'<style>@media print{button{display:none}}</style></body></html>';
     var w=window.open('','_blank'); w.document.write(html); w.document.close();
   };

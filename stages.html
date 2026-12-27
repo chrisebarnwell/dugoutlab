@@ -65,17 +65,17 @@
   <div class="container-sm">
 
     <div style="margin-bottom:1.75rem">
-      <div style="font-family:var(--mono);font-size:0.8125rem;font-weight:500;color:var(--gold);margin-bottom:0.6rem">The Framework</div>
-      <h2 style="font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.4rem);font-weight:600;color:var(--ink);line-height:1.1;letter-spacing:-0.015em;margin-bottom:0.85rem">The Evolution of <em>Practice</em></h2>
+      <div class="eyebrow">The Framework</div>
+      <h2 class="section-title">The Evolution of <em>Practice</em></h2>
       <p style="font-size:1rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1.2rem">How we suggest the balance of practice time shifts as players grow. Games-first at every age, with drills where they help: a brand-new skill, safety, or a stuck kid. The percentages are our rule of thumb, not numbers from a study.</p>
-      <a href="#why-this-matters" class="btn btn-outline btn-sm">Why this matters &rarr;</a>
+      <a href="#why-this-matters" class="btn btn-outline btn-sm">Why this matters</a>
     </div>
 
     <!-- THE CHART -->
-    <div id="evo-chart-wrap" class="on-dark" style="background:var(--dl-forest);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:1.5rem 1rem 1.25rem;position:relative">
+    <div id="evo-chart-wrap" class="on-dark" style="background:var(--dl-forest);border:1px solid var(--rule);border-radius:var(--dl-r-card);padding:1.5rem 1rem 1.25rem;position:relative">
 
       <!-- Hover tooltip (initially hidden) -->
-      <div id="evo-tooltip" style="position:absolute;pointer-events:none;background:var(--forest2);border:1px solid var(--gold);border-radius:8px;padding:0.65rem 0.85rem;font-size:0.8125rem;color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,0.5);opacity:0;transition:opacity 0.12s;z-index:10;min-width:160px"></div>
+      <div id="evo-tooltip" style="position:absolute;pointer-events:none;background:var(--forest2);border:1px solid var(--rule);border-radius:var(--dl-r-input);padding:0.65rem 0.85rem;font-size:0.8125rem;color:var(--ink);box-shadow:var(--dl-shadow-over);opacity:0;transition:opacity 0.12s;z-index:10;min-width:160px"></div>
 
       <svg id="evo-chart" viewBox="0 0 800 460" style="width:100%;height:auto;display:block" preserveAspectRatio="xMidYMid meet"></svg>
 
@@ -104,13 +104,13 @@
   <div class="container-sm">
     <div style="max-width:680px;margin-bottom:1.5rem">
       <div class="eyebrow" style="color:var(--gold)">Make It Yours</div>
-      <h2 style="font-family:var(--serif);font-size:clamp(1.5rem,3.5vw,2rem);font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-0.015em;margin-bottom:0.7rem">Your Team's Practice Mix</h2>
+      <h2 class="section-title">Your Team's Practice Mix</h2>
       <p style="font-size:0.95rem;color:var(--ink-soft);line-height:1.65">The chart above shows our suggested balance by stage. Answer three questions and get the weighting for your team, in minutes, ready to print and tape to your clipboard. No drills prescribed. The mix is yours to fill.</p>
     </div>
 
-    <div style="background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:1.75rem 1.5rem">
+    <div class="card">
 
-      <div class="wz-q-label" style="color:var(--gold);font-size:0.8125rem;font-weight:var(--dl-w-bold);margin-bottom:0.5rem">1. Player ages</div>
+      <div class="wz-q-label">1. Player ages</div>
       <div class="wz-opts-row" id="pm-age" style="margin-bottom:1.25rem">
         <button class="wz-opt" onclick="pmPick('age','a46',this)">4-6</button>
         <button class="wz-opt active" onclick="pmPick('age','a79',this)">7-9</button>
@@ -119,14 +119,14 @@
         <button class="wz-opt" onclick="pmPick('age','a16',this)">16+</button>
       </div>
 
-      <div class="wz-q-label" style="color:var(--gold);font-size:0.8125rem;font-weight:var(--dl-w-bold);margin-bottom:0.5rem">2. Where is the group?</div>
+      <div class="wz-q-label">2. Where is the group?</div>
       <div class="wz-opts-row" id="pm-skill" style="margin-bottom:1.25rem">
         <button class="wz-opt" onclick="pmPick('skill','first',this)">First season</button>
         <button class="wz-opt active" onclick="pmPick('skill','dev',this)">Developing</button>
         <button class="wz-opt" onclick="pmPick('skill','adv',this)">Advanced</button>
       </div>
 
-      <div class="wz-q-label" style="color:var(--gold);font-size:0.8125rem;font-weight:var(--dl-w-bold);margin-bottom:0.5rem">3. Practice length</div>
+      <div class="wz-q-label">3. Practice length</div>
       <div class="wz-opts-row" id="pm-len" style="margin-bottom:1.5rem">
         <button class="wz-opt" onclick="pmPick('len','60',this)">60 min</button>
         <button class="wz-opt active" onclick="pmPick('len','75',this)">75 min</button>
@@ -136,7 +136,7 @@
 
       <!-- Result -->
       <div style="border-top:1px solid var(--rule);padding-top:1.5rem">
-        <div id="pm-bar" style="display:flex;height:46px;border-radius:9px;overflow:hidden;margin-bottom:1rem"></div>
+        <div id="pm-bar" style="display:flex;height:46px;border-radius:var(--dl-r-input);overflow:hidden;margin-bottom:1rem"></div>
         <div id="pm-rows" style="display:grid;gap:0.45rem;margin-bottom:1.25rem"></div>
         <p style="font-size:0.8125rem;color:var(--text-light);line-height:1.55;margin-bottom:1.1rem">Our rule of thumb, a starting point, not a prescription. Warm-up counts toward play time if the warm-up is a game. Adjust for what your team needs this week.</p>
         <button class="btn btn-primary btn-sm" onclick="pmPrint()">Print / Save PDF</button>
@@ -244,8 +244,8 @@
       + '<table style="width:100%;border-collapse:collapse;font-size:14px">' + rowsHtml + '</table>'
       + '<p style="font-size:13px;color:#555;margin-top:18px;line-height:1.5"><b>A starting point, not a prescription.</b> Warm-up counts toward play time when the warm-up is a game. The percentages are our rule of thumb, not from a study. Games-first, drills where they help. The evidence behind it, including where it is thin, is at dugoutlab.com/how-kids-learn.html.</p>'
       + '<p style="font-size:13px;color:#555">dugoutlab.com &middot; For volunteer coaches</p>'
-      + '<div style="margin-top:14px"><button onclick="window.print()" style="background:var(--forest2);color:#111;border:2px solid #333;border-radius:8px;padding:9px 22px;font-size:13px;font-weight:bold;cursor:pointer;margin-right:8px">Print / Save PDF</button>'
-      + '<button onclick="window.close()" style="background:#eee;color:#333;border:none;border-radius:8px;padding:9px 22px;font-size:13px;cursor:pointer">Close</button></div>'
+      + '<div style="margin-top:14px"><button onclick="window.print()" style="background:#173D32;color:#fff;border:0;border-radius:99px;padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer;margin-right:8px">Print / Save PDF</button>'
+      + '<button onclick="window.close()" style="background:#fff;color:#171A1D;border:1px solid #7F8579;border-radius:99px;padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer">Close</button></div>'
       + '<style>@media print{button{display:none}}</style>'
       + '</body></html>';
     var w = window.open('', '_blank');
@@ -261,14 +261,14 @@
 <section class="section section-cream" id="why-this-matters">
   <div class="container-sm">
 
-    <div style="background:var(--forest2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2rem">
+    <div class="card" style="margin-bottom:2rem">
       <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.65;margin:0">The stage names (Sampling, Specializing, Investment) come from C&ocirc;t&eacute;'s Developmental Model of Sport Participation. The priorities also draw on Long-Term Athlete Development (LTAD, Balyi / Canadian Sport for Life) and USA Baseball's Long-Term Athlete Development Plan. These are consensus frameworks built by experts, not tested science. LTAD's age-based &quot;windows of trainability&quot; are contested (Ford et al., 2011), so we treat ages as rough guides. We use them because they give rec coaches clear priorities by age group.</p>
     </div>
 
     <!-- STAGE 1 -->
     <div style="margin-bottom:2.5rem">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">1</div>
+        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.1rem;flex-shrink:0">1</div>
         <div>
           <div style="font-family:var(--serif);font-size:1.3rem;font-weight:var(--dl-w-bold);color:var(--ink)">Ages 4-6</div>
           <div style="font-size:0.82rem;color:var(--text-light)">Where most kids start</div>
@@ -276,7 +276,7 @@
       </div>
       <div style="padding-left:3.5rem">
         <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">At this stage, the game is about one thing: moving and having fun. Most kids this age are still building basic coordination, and long or multi-step instructions tend to go right past them. Keep it short and keep them moving.</p>
-        <div style="background:rgba(82,183,136,0.08);border:1px solid rgba(82,183,136,0.25);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem">
+        <div class="card" style="background:var(--tint);border-color:transparent;margin-bottom:1rem">
           <div style="font-size:0.8125rem;font-weight:var(--dl-w-bold);color:var(--gold);margin-bottom:0.6rem">Your priorities at this stage</div>
           <ul style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;padding-left:1.25rem;margin:0">
             <li>Every child participates, every rep. No lines.</li>
@@ -296,7 +296,7 @@
     <!-- STAGE 2 -->
     <div style="margin-bottom:2.5rem">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">2</div>
+        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.1rem;flex-shrink:0">2</div>
         <div>
           <div style="font-family:var(--serif);font-size:1.3rem;font-weight:var(--dl-w-bold);color:var(--ink)">Sampling Stage</div>
           <div style="font-size:0.82rem;color:var(--text-light)">Ages 7-12 &middot; Most rec teams</div>
@@ -304,7 +304,7 @@
       </div>
       <div style="padding-left:3.5rem">
         <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">This is the most important stage for the majority of rec ball coaches. Most Little League teams of 8-12 year olds are in the Sampling Stage. Kids are ready to learn real skills now. The frameworks above put the emphasis on <em>variety</em>: variety of movements, variety of sports, variety of challenges within the game itself.</p>
-        <div style="background:rgba(200,155,70,0.08);border:1px solid rgba(200,155,70,0.25);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem">
+        <div class="card" style="background:var(--tint);border-color:transparent;margin-bottom:1rem">
           <div style="font-size:0.8125rem;font-weight:var(--dl-w-bold);color:var(--gold);margin-bottom:0.6rem">Your priorities at this stage</div>
           <ul style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;padding-left:1.25rem;margin:0">
             <li>Games-first. Use simple, repeated reps to get a brand-new skill started, then put it into a game.</li>
@@ -317,7 +317,7 @@
         <p style="font-size:0.85rem;color:var(--text-light)">What can wait: specializing in one sport and year-round baseball or softball.</p>
         <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap">
           <a href="framework.html" class="btn btn-sm btn-forest">Build an Ages 7-9 practice</a>
-          <a href="framework.html" class="btn btn-sm" style="background:var(--forest2);border:1px solid var(--border);color:var(--text-mid)">Build an Ages 10-12 practice</a>
+          <a href="framework.html" class="btn btn-secondary btn-sm">Build an Ages 10-12 practice</a>
         </div>
       </div>
     </div>
@@ -325,7 +325,7 @@
     <!-- STAGE 3 -->
     <div style="margin-bottom:2.5rem">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">3</div>
+        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.1rem;flex-shrink:0">3</div>
         <div>
           <div style="font-family:var(--serif);font-size:1.3rem;font-weight:var(--dl-w-bold);color:var(--ink)">Specializing Stage</div>
           <div style="font-size:0.82rem;color:var(--text-light)">Ages 13-15 &middot; High school freshman, travel ball</div>
@@ -333,7 +333,7 @@
       </div>
       <div style="padding-left:3.5rem">
         <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">Many players are now ready to focus more on one sport. Readiness depends on maturity, not the birthday. C&ocirc;t&eacute;'s model describes these years as a gradual shift toward more structured practice, with play still in the mix. Players can start to explore positions in more depth. Competition matters more to them now. What we recognize stays the same: effort, decisions, and improvement.</p>
-        <div style="background:rgba(23,61,50,0.06);border:1px solid rgba(23,61,50,0.2);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem">
+        <div class="card" style="background:var(--tint);border-color:transparent;margin-bottom:1rem">
           <div style="font-size:0.8125rem;font-weight:var(--dl-w-bold);color:var(--ink);margin-bottom:0.6rem">Your priorities at this stage</div>
           <ul style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;padding-left:1.25rem;margin:0">
             <li>More structured skill practice, still wrapped in game-like work (C&ocirc;t&eacute; et al., 2007).</li>
@@ -353,7 +353,7 @@
     <!-- STAGE 4 -->
     <div style="margin-bottom:2.5rem">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;flex-shrink:0">4</div>
+        <div style="background:var(--dl-forest);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.1rem;flex-shrink:0">4</div>
         <div>
           <div style="font-family:var(--serif);font-size:1.3rem;font-weight:var(--dl-w-bold);color:var(--ink)">Investment Stage</div>
           <div style="font-size:0.82rem;color:var(--text-light)">Ages 16+ &middot; High school varsity, college</div>
@@ -361,7 +361,7 @@
       </div>
       <div style="padding-left:3.5rem">
         <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">C&ocirc;t&eacute;'s model describes this stage as a full commitment to one sport, with more practice time and specific goals. That is a description of what committed athletes tend to do, not a prescription. The athlete is driving their own development and the coach's role shifts toward strategy and mental performance.</p>
-        <div style="background:rgba(26,82,118,0.06);border:1px solid rgba(26,82,118,0.2);border-radius:var(--radius);padding:1rem 1.25rem">
+        <div class="card" style="background:var(--tint);border-color:transparent;">
           <div style="font-size:0.8125rem;font-weight:var(--dl-w-bold);color:var(--ink);margin-bottom:0.6rem">Your priorities at this stage</div>
           <ul style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;padding-left:1.25rem;margin:0">
             <li>Preparation the athlete owns: their goals, their plan.</li>
@@ -374,7 +374,7 @@
     </div>
 
     <!-- SOURCES -->
-    <div style="background:var(--forest2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.5rem;margin-bottom:2rem">
+    <div class="card" style="margin-bottom:2rem">
       <div style="font-size:0.8125rem;font-weight:var(--dl-w-bold);color:var(--ink);margin-bottom:0.5rem">Guidelines &amp; Sources</div>
       <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.6;margin:0">C&ocirc;t&eacute;, Baker &amp; Abernethy (2007), Developmental Model of Sport Participation. Balyi / Canadian Sport for Life, LTAD (consensus framework). Ford et al. (2011), J Sports Sci, critique of LTAD trainability windows. USA Baseball Long-Term Athlete Development Plan. Brenner / AAP (2016), sports specialization. Lloyd et al. (2014), Br J Sports Med, international consensus on youth resistance training. Bodyweight-first, no explosive lifts under load, and the growth-spurt caution are our conservative rules, not tested findings. Practice-mix percentages are our rule of thumb. Evidence on games vs drills and practice design: <a href="how-kids-learn.html">How Kids Learn</a>.</p>
     </div>

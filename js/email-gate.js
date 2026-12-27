@@ -19,22 +19,19 @@
   function mark(email) { try { localStorage.setItem(KEY, JSON.stringify({ email: email, at: Date.now() })); localStorage.setItem('dl_last_email', email); } catch (e) {} }
   function page() { return (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; }
 
+  /* The box is the shared sheet: css/main.css paints .modal-overlay, .btn and inputs. Only the fit is here. */
   var css = '' +
-    '.dl-gate{position:fixed;inset:0;z-index:2000;background:rgba(15,44,36,0.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem}' +
-    '.dl-gate-box{background:#20493D;border:1px solid #C89B46;border-radius:16px;max-width:420px;width:100%;padding:1.6rem 1.3rem;color:#FAF8F4;box-shadow:0 8px 32px rgba(0,0,0,0.4)}' +
-    '.dl-gate-eb{font-family:\'Inter\',system-ui,sans-serif;font-size:0.8125rem;color:#C89B46;margin-bottom:0.5rem}' +
-    '.dl-gate-h{font-family:\'Plus Jakarta Sans\',Inter,sans-serif;font-size:1.5rem;font-weight:600;line-height:1.15;letter-spacing:-0.015em;margin-bottom:0.5rem}' +
-    '.dl-gate-p{color:rgba(250,248,244,0.72);font-size:1rem;line-height:1.5;margin-bottom:1rem}' +
-    '.dl-gate input[type=email]{width:100%;background:#0F2C24;border:1px solid rgba(250,248,244,0.16);color:#FAF8F4;border-radius:9px;padding:0.8rem 0.9rem;font-family:\'Inter\',system-ui,sans-serif;font-size:1rem;margin-bottom:0.7rem}' +
-    '.dl-gate input[type=email]:focus{outline:2px solid #C89B46;outline-offset:-1px}' +
-    '.dl-gate label{display:flex;gap:0.55rem;align-items:flex-start;font-size:0.92rem;color:rgba(250,248,244,0.72);line-height:1.4;margin-bottom:0.9rem;cursor:pointer}' +
-    '.dl-gate label input{width:20px;height:20px;flex:0 0 20px;accent-color:#C89B46;margin-top:1px}' +
-    '.dl-gate-err{color:#DDB566;font-size:0.9rem;min-height:1.2em;margin:-0.3rem 0 0.5rem}' +
-    '.dl-gate-note{color:rgba(250,248,244,0.5);font-size:0.8125rem;line-height:1.45;margin-top:0.8rem}' +
-    '.dl-gate-x{background:none;border:0;color:rgba(250,248,244,0.5);font-size:0.85rem;margin-top:0.6rem;padding:0;text-decoration:underline}' +
-    '.dl-gate-btn{display:block;width:100%;background:#C89B46;color:#0F2C24;border:0;border-radius:10px;padding:0.95rem 1rem;font-family:\'Inter\',system-ui,sans-serif;font-size:1rem;font-weight:600;cursor:pointer}' +
-    '.dl-gate-btn:disabled{opacity:0.6}' +
-    '.dl-gate a{color:#DDB566}' +
+    '.dl-gate{z-index:2000}' +
+    '.dl-gate-box{width:100%;max-width:420px;padding:24px 20px;border-radius:var(--dl-r-card);background:var(--forest2);color:var(--ink);box-shadow:var(--shadow-lg)}' +
+    '.dl-gate-eb{margin-bottom:4px;font-size:var(--dl-size-small);font-weight:600;color:var(--gold)}' +
+    '.dl-gate-h{margin-bottom:8px;font:var(--dl-w-head) 1.5rem/1.2 var(--dl-head);letter-spacing:-.015em;color:var(--title)}' +
+    '.dl-gate-p{margin-bottom:16px;color:var(--ink-soft);font-size:1rem;line-height:1.5}' +
+    '.dl-gate input[type=email]{width:100%;min-height:52px;margin-bottom:12px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--dl-r-input);background:var(--input-bg);color:var(--ink);font:400 1rem var(--dl-body)}' +
+    '.dl-gate label{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;color:var(--ink-soft);font-size:var(--dl-size-small);line-height:1.4;cursor:pointer}' +
+    '.dl-gate label input{width:22px;height:22px;flex:none;accent-color:var(--fill)}' +
+    '.dl-gate-err{min-height:1.2em;margin-bottom:8px;color:var(--danger);font-size:var(--dl-size-small)}' +
+    '.dl-gate-note{margin-top:10px;color:var(--ink-soft);font-size:var(--dl-size-small)}' +
+    '.dl-gate-x{min-height:44px;padding:0;border:0;background:none;color:var(--gold);font-size:var(--dl-size-small);font-weight:600;text-decoration:underline;text-underline-offset:3px}' +
     '.dl-gate .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}' +
     'body.dl-gated{overflow:hidden}';
 
@@ -43,7 +40,7 @@
       var st = document.createElement('style'); st.id = 'dl-gate-css'; st.textContent = css; document.head.appendChild(st);
     }
     var wrap = document.createElement('div');
-    wrap.className = 'dl-gate'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'dl-gate-h');
+    wrap.className = 'modal-overlay open dl-gate'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'dl-gate-h');
     wrap.innerHTML =
       '<div class="dl-gate-box">' +
         '<div class="dl-gate-eb">One quick thing</div>' +
@@ -53,8 +50,8 @@
         '<input type="text" class="hp" id="dl-gate-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<label id="dl-gate-adult-row"><input type="checkbox" id="dl-gate-adult"> <span>I\'m 18 or older (a coach or parent).</span></label>' +
         '<div class="dl-gate-err" id="dl-gate-err"></div>' +
-        '<button type="button" class="dl-gate-btn" id="dl-gate-go">Continue</button>' +
-        '<div class="dl-gate-note" style="font-size:0.95rem;color:rgba(250,248,244,0.72)"><span id="dl-gate-swap-t">Already signed up?</span> <button type="button" class="dl-gate-x" style="margin:0;color:#DDB566;font-weight:600;font-size:0.95rem" id="dl-gate-swap">Sign in</button></div>' +
+        '<button type="button" class="btn btn-primary btn-full" id="dl-gate-go">Continue</button>' +
+        '<div class="dl-gate-note"><span id="dl-gate-swap-t">Already signed up?</span> <button type="button" class="dl-gate-x" id="dl-gate-swap">Sign in</button></div>' +
                 (canClose ? '<button type="button" class="dl-gate-x" id="dl-gate-x">Not now, just continue</button>' : '') +
       '</div>';
     document.body.appendChild(wrap);

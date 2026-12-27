@@ -27,6 +27,17 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Low Tee, the Long Road, and the Blueprint", "description": "A nine-spot Wiffle ball tee routine, a vision board, and a two-out single. Why the aim has to come before the process, and what the research says about the boring work.", "url": "https://dugoutlab.com/articles/low-tee", "image": "https://dugoutlab.com/assets/brand/og-default.png", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "DugoutLab", "url": "https://dugoutlab.com/", "logo": {"@type": "ImageObject", "url": "https://dugoutlab.com/assets/brand/apple-touch-icon.png"}}}</script>
 <!-- /dl:head -->
 <link rel="stylesheet" href="/css/main.css">
+<style>
+.tee-map { display: block; width: 100%; height: auto; background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); }
+.tee-map text { font: 500 10.5px Inter, sans-serif; fill: var(--ink-soft); }
+.tee-map .tt { font: 700 16px "Plus Jakarta Sans", sans-serif; fill: var(--title); }
+.tee-map .b { font-weight: 700; fill: var(--ink); }
+.tee-map .plate { fill: var(--forest3); stroke: var(--title); stroke-width: 2; stroke-linejoin: round; }
+.tee-map .box { fill: none; stroke: var(--line-strong); }
+.tee-map .ln { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.tee-map .sp { fill: var(--fill); } .tee-map .sp.st { fill: var(--dl-gold); }
+.tee-map .n { font-size: 14px; font-weight: 700; fill: var(--on-fill); } .tee-map .n.st { fill: var(--dl-forest); }
+</style>
 </head>
 <body class="paper">
 
@@ -116,7 +127,31 @@
   <p>The routine was methodical. Start with the ball low and away, out front. Then move it back to the middle of the outside corner, then the deep outside corner. Next, the middle of the plate, again front to middle to deep. Finally, the inside part of the plate, same progression.</p>
 
 <figure style="margin:1.4rem 0">
-  <img src="/assets/articles/low-tee-routine.png" alt="Top-down view of home plate with nine numbered tee spots. Start at 1, outside and in front of the plate, then work back to the deep outside corner, then the middle of the plate front to deep, then the inside corner front to deep. Tee set very low, about 8 inches. Plastic ball, wood bat." width="800" height="600" loading="lazy" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:8px">
+  <svg class="tee-map" viewBox="0 0 360 330" role="img" aria-label="Top-down view of home plate with nine numbered tee spots. Start at 1, outside and in front of the plate, then work back to the deep outside corner, then the middle of the plate front to deep, then the inside corner front to deep. Tee set very low, about 8 inches. Plastic ball, wood bat.">
+<text x="16" y="30" class="tt">9-location tee routine</text><text x="16" y="48">Top-down view</text>
+<g text-anchor="middle"><text x="200" y="66" class="b">Pitcher</text><text x="150" y="82">Inside</text><text x="200" y="82">Middle</text><text x="250" y="82">Outside</text><text x="200" y="312" class="b">Catcher</text></g>
+<path class="plate" d="M120 88H280V180L200 292L120 180Z"/>
+<rect class="box" x="16" y="96" width="72" height="150" rx="4"/><g text-anchor="middle"><text x="52" y="160" class="b">Right-</text><text x="52" y="175" class="b">handed</text><text x="52" y="190" class="b">hitter</text></g>
+<path class="ln" d="M150 121L150 133"/>
+<path class="ln" d="M150 165L150 177"/>
+<path class="ln" d="M200 121L200 133"/>
+<path class="ln" d="M200 165L200 177"/>
+<path class="ln" d="M250 121L250 133"/>
+<path class="ln" d="M250 165L250 177"/>
+<path class="ln" d="M240 181L210 119"/>
+<path class="ln" d="M190 181L160 119"/>
+<circle class="sp st" cx="250" cy="106" r="14"/><text class="n st" x="250" y="111" text-anchor="middle">1</text>
+<circle class="sp" cx="250" cy="150" r="14"/><text class="n" x="250" y="155" text-anchor="middle">2</text>
+<circle class="sp" cx="250" cy="194" r="14"/><text class="n" x="250" y="199" text-anchor="middle">3</text>
+<circle class="sp" cx="200" cy="106" r="14"/><text class="n" x="200" y="111" text-anchor="middle">4</text>
+<circle class="sp" cx="200" cy="150" r="14"/><text class="n" x="200" y="155" text-anchor="middle">5</text>
+<circle class="sp" cx="200" cy="194" r="14"/><text class="n" x="200" y="199" text-anchor="middle">6</text>
+<circle class="sp" cx="150" cy="106" r="14"/><text class="n" x="150" y="111" text-anchor="middle">7</text>
+<circle class="sp" cx="150" cy="150" r="14"/><text class="n" x="150" y="155" text-anchor="middle">8</text>
+<circle class="sp" cx="150" cy="194" r="14"/><text class="n" x="150" y="199" text-anchor="middle">9</text>
+<text x="290" y="104" class="b">Start</text><text x="290" y="118">Front</text><text x="290" y="154">Mid</text><text x="290" y="198">Deep</text>
+<text x="248" y="262">Tee set very low,</text><text x="248" y="276">about 8 inches.</text><text x="248" y="294">Plastic ball,</text><text x="248" y="308">wood bat.</text>
+</svg>
 </figure>
 
   <p>Nine locations, each with a purpose.</p>

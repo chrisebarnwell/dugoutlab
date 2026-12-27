@@ -77,7 +77,7 @@
       <div class="tm-field" style="flex:2"><label for="su-name">Team name</label><input id="su-name" maxlength="40" placeholder="e.g. Rockets 9U" autocomplete="off"></div>
       <div class="tm-field"><label for="su-age">Age</label><select id="su-age"></select></div>
     </div>
-    <div class="tm-row"><button type="button" class="btn btn-primary" id="su-go">Save team</button><button type="button" class="tm-ghost hidden" id="su-cancel">Cancel</button></div>
+    <div class="tm-row"><button type="button" class="btn btn-primary" id="su-go">Save team</button><button type="button" class="btn btn-secondary btn-sm hidden" id="su-cancel">Cancel</button></div>
     <div class="tm-err" id="su-err"></div>
   </section>
 
@@ -88,7 +88,7 @@
           <div class="tm-eb" id="tm-age"></div>
           <div class="tm-h" id="tm-name" style="margin:0"></div>
         </div>
-        <button type="button" class="tm-ghost" id="tm-edit">Edit</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="tm-edit" style="flex:none">Edit</button>
       </div>
       <div class="tm-row hidden" id="tm-switch-row" style="margin-top:0.8rem">
         <div class="tm-field" style="margin:0"><label for="tm-switch">Team</label><select id="tm-switch"></select></div>
@@ -97,8 +97,8 @@
         <a href="h2f.html" class="btn btn-primary">Home-to-First Timer</a>
       </div>
       <div class="tm-row" style="margin-top:0.6rem">
-        <button type="button" class="tm-ghost" id="tm-csv">Export times (CSV)</button>
-        <button type="button" class="tm-ghost" id="tm-new">Add another team</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="tm-csv">Export times (CSV)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="tm-new">Add another team</button>
       </div>
       <div class="tm-err" id="tm-err"></div>
     </div>
@@ -116,7 +116,7 @@
       <div class="tm-row"><button type="button" class="btn btn-primary" id="ap-go">Add player</button></div>
       <div class="tm-err" id="ap-err"></div>
       <details style="margin-top:0.6rem" id="bulk">
-        <summary class="tm-link" style="list-style:none">Upload or paste a whole list</summary>
+        <summary>Upload or paste a whole list</summary>
         <div id="roster-import" style="margin-top:0.7rem"></div>
         <div class="tm-field"><label for="bk-text">One player per line</label><textarea id="bk-text" placeholder="Will 7&#10;Maya 12&#10;Theo 3"></textarea></div>
         <div class="tm-note" id="bk-preview" style="margin:-0.3rem 0 0.7rem">First name, then jersey number. Last names are left off.</div>
@@ -132,8 +132,8 @@
       </div>
       <ul class="tm-list" id="rs-list"></ul>
       <div class="tm-row hidden" id="pc-row" style="margin-top:0.8rem">
-        <a class="tm-ghost" id="pc-mail" href="#">Email all parents</a>
-        <button type="button" class="tm-ghost" id="pc-copy">Copy parent emails</button>
+        <a class="btn btn-secondary btn-sm" id="pc-mail" href="#">Email all parents</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="pc-copy">Copy parent emails</button>
         <span class="tm-note" id="pc-msg" style="margin:0"></span>
       </div>
       <p class="tm-note">Tap a name for that player's page. Kids are first names and jersey numbers only: no last names, no photos. Parent contacts are for you only. DugoutLab never emails them.</p>

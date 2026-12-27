@@ -28,34 +28,31 @@
 <link rel="stylesheet" href="css/main.css">
 <style>
 .tool-wrap { max-width: 860px; margin: 0 auto; }
-.tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
+.tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
 .tool-step { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: var(--gold); margin-bottom: 0.55rem; }
-.tool-h { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 0.9rem; line-height: 1.2; }
 .tool-note { font-size: 0.85rem; color: var(--ink-faint); line-height: 1.55; margin-top: 0.7rem; }
 .field label { display: block; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
-.field select, .field input { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: 8px; padding: 0.7rem 0.75rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
-.field select:focus, .field input:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+.field select, .field input { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: var(--dl-r-input); padding: 0.7rem 0.75rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
 .custom-row[hidden] { display: none; }
 .custom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.8rem; }
 .dist-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.2rem; }
-.dist { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem 1rem; }
+.dist { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.9rem 1rem; }
 .dist i { display: block; font-style: normal; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
 .dist b { font-family: var(--serif); font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 600; color: var(--gold); line-height: 1; }
-.viz { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 8px 6px; margin-top: 1rem; }
+.viz { background: var(--dl-forest); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 10px 8px 6px; margin-top: 1rem; }
 .viz svg { width: 100%; height: auto; display: block; max-width: 440px; margin: 0 auto; }
 .tape { list-style: none; display: grid; gap: 0.4rem; margin-top: 1rem; }
-.tape li { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 0.95rem; color: var(--ink-soft); padding: 0.55rem 0.75rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 8px; }
+.tape li { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 0.95rem; color: var(--ink-soft); padding: 0.55rem 0.75rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); }
 .tape li b { font-family: var(--mono); font-size: 0.9rem; color: var(--ink); white-space: nowrap; }
-.tape li.key { border-color: var(--gold); }
+.tape li.key { border-color: transparent; background: var(--cue-bg); color: var(--ink); }
 .built-list { margin: 0 0 0 1.2rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.7; }
 .src-list { margin: 0.6rem 0 0 1.2rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.65; }
 .src-list li { margin-bottom: 0.5rem; }
 .src-list strong { color: var(--ink); }
 .lock-list { list-style: none; display: grid; gap: 0.45rem; margin-top: 1rem; }
-.lock-list li { background: var(--forest-deep); border: 1px solid var(--gold); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.45; }
+.lock-list li { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.6rem 0.8rem; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.45; }
 .lock-list li b { color: var(--ink); display: block; }
 details.setup { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
-details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 
 .ar-btn { display: inline-flex; align-items: center; gap: 0.6rem; }
 .ar-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
@@ -66,12 +63,11 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
 @media (max-width: 768px) { .tool-card { padding: 1.3rem 1.1rem; } }
 
 .step-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; margin-top: 1rem; }
-.stepper { background: var(--forest2); border: 1px solid var(--rule); border-radius: 12px; padding: 0.8rem 0.5rem; min-width: 0; }
+.stepper { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 0.8rem 0.5rem; min-width: 0; }
 .stepper i { display: block; font-style: normal; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.15rem; }
 .stepper small { display: block; font-size:0.8125rem; color: var(--ink-faint); margin-bottom: 0.5rem; }
 .stepper .ctl { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 0.2rem; }
-.stepper .ctl button { height: 48px; padding: 0; border-radius: 10px; border: 1.5px solid var(--gold); background: transparent; color: var(--gold-light); font-size: 1.4rem; font-weight: 600; font-family: var(--sans); touch-action: manipulation; }
-.stepper .ctl button:active { transform: scale(0.95); }
+.stepper .ctl button { touch-action: manipulation; }
 .stepper .ctl b { text-align: center; font-family: var(--serif); font-size: clamp(1.45rem, 5.5vw, 2.2rem); font-weight: 600; color: var(--gold); line-height: 1; }
 </style>
 </head>
@@ -154,7 +150,7 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
     </div>
 
     <!-- NEXT -->
-    <div class="tool-card" style="border-color:var(--gold)">
+    <div class="tool-card">
       <div class="tool-step">Zone is up</div>
       <div class="tool-h">Now chart it.</div>
       <p style="color:var(--ink-soft);margin-bottom:1rem;line-height:1.6">Tap where each pitch crossed. Same 9 boxes, plus high, low, left, and right. Strike percent and a heat map build over time.</p>
@@ -162,7 +158,7 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
     </div>
 
     <details class="setup" style="border-top:none;margin-top:0.5rem">
-      <summary style="padding:12px 0;font-size:0.9375rem;color:var(--ink-soft)">Guidelines &amp; sources</summary>
+      <summary>Guidelines &amp; sources</summary>
       <ul class="src-list" style="margin-top:0.8rem">
         <li><strong>Little League International, Definition of the Little League Strike Zone.</strong> The space over home plate between the batter's armpits and the top of the knees in a natural stance. The umpire sets it from the batter's usual stance when swinging. The zone stays over the plate wherever the batter stands in the box.</li>
         <li><strong>Referee magazine, Strike Zone Math (2021).</strong> USA Softball fastpitch and NFHS softball: armpit to the top of the knees. NCAA softball uses the bottom of the sternum for the top. Not modeled here.</li>

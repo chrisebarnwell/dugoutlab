@@ -30,7 +30,7 @@
 /* ── Lineup Builder. Shared parts come from css/main.css. ─────────── */
 .wizard-wrap { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 24px auto 40px; padding: 0 var(--dl-gutter); }
 .mode-switch { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 18px auto 0; padding: 0 var(--dl-gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.mode-tab { display: block; padding: 14px 16px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-decoration: none; }
+.mode-tab { display: block; padding: 14px 16px; border: 1px solid var(--choice); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-decoration: none; }
 @media (hover: hover) {
   .mode-tab:hover { border-color: var(--fill); color: var(--ink); text-decoration: none; }
 }
@@ -44,7 +44,7 @@
 
 /* Steps: tap any number to jump */
 .step-bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 24px 0 14px; }
-.step-pip { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 4px 0; border: 1px solid var(--border); border-radius: var(--dl-r-input); background: var(--forest2); color: var(--ink-soft); font-size: 1rem; font-weight: var(--dl-w-bold); line-height: 1.2; cursor: pointer; user-select: none; }
+.step-pip { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 4px 0; border: 1px solid var(--choice); border-radius: 99px; background: var(--forest2); color: var(--ink-soft); font-size: 1rem; font-weight: var(--dl-w-bold); line-height: 1.2; cursor: pointer; user-select: none; }
 .step-pip span { font-size: 13px; font-weight: 500; }
 @media (hover: hover) {
   .step-pip:hover { border-color: var(--fill); }
@@ -59,17 +59,12 @@
 .field-group { margin-bottom: 20px; }
 .field-label { display: block; margin-bottom: 8px; font-weight: var(--dl-w-bold); font-size: 1rem; color: var(--ink); }
 .field-hint { display: block; margin: 4px 0 8px; font-size: var(--dl-size-small); color: var(--ink-soft); }
-input[type="text"], input[type="number"], select, textarea { width: 100%; min-height: var(--dl-h-button-2); padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-input); background: var(--forest2); color: var(--ink); font: 400 1rem/1.3 var(--dl-body); }
+input[type="text"], input[type="number"], select, textarea { width: 100%; min-height: var(--dl-h-button-2); padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--dl-r-input); background: var(--forest2); color: var(--ink); font: 400 1rem/1.3 var(--dl-body); }
 input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: 1; }
 input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus { outline: 3px solid var(--fill); outline-offset: 0; border-color: var(--fill); }
 .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .input-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
-.toggle-btn { min-height: var(--dl-h-button-2); padding: 8px 16px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font-size: 1rem; font-weight: 600; }
-.toggle-btn.active { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
-@media (hover: hover) {
-  .toggle-btn:hover:not(.active) { border-color: var(--fill); background: var(--tint); }
-}
 
 /* Roster */
 .roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
@@ -82,17 +77,13 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
 @media (hover: hover) {
   .remove-btn:hover { color: var(--danger); }
 }
-.add-player-btn { width: 100%; min-height: var(--dl-h-button-2); border: 1.5px dashed var(--line-strong); border-radius: var(--dl-r-button); background: none; color: var(--ink); font-size: 1rem; font-weight: 600; }
-@media (hover: hover) {
-  .add-player-btn:hover { border-color: var(--fill); background: var(--tint); }
-}
 
 .inning-assign { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 8px; }
 .inning-col { padding: 10px; border: 1px solid var(--rule); border-radius: var(--dl-r-input); background: var(--forest3); }
 .inning-col-head { margin-bottom: 6px; font-size: var(--dl-size-small); font-weight: var(--dl-w-bold); text-align: center; }
 .inning-col select { padding: 6px 8px; }
 .priority-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.priority-card { padding: 16px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-card); background: var(--forest2); cursor: pointer; }
+.priority-card { padding: 16px; border: 1px solid var(--choice); border-radius: var(--dl-r-card); background: var(--forest2); cursor: pointer; }
 @media (hover: hover) {
   .priority-card:hover { border-color: var(--fill); }
 }
@@ -107,19 +98,12 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
 .check-row input[type="checkbox"] { flex: none; width: 24px; height: 24px; accent-color: var(--fill); }
 .check-label { font-size: 1rem; color: var(--ink-soft); }
 .check-label strong { color: var(--ink); }
-.eh-box { padding: 14px 16px; border-radius: 12px; background: var(--forest3); }
+.eh-box { padding: 14px 16px; border-radius: var(--dl-r-card); background: var(--forest3); }
 .eh-box b { display: block; font: var(--dl-w-head) 1.5rem/1.2 var(--dl-head); }
 .eh-box .field-label { margin: 0; }
 .eh-box .field-hint { margin: 2px 0 0; }
 
 .wizard-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
-.btn-prev, .btn-next, .btn-generate { min-height: var(--dl-h-button); padding: 0 26px; border-radius: var(--dl-r-button); font-size: var(--dl-size-button); font-weight: var(--dl-w-bold); }
-.btn-prev { border: 1.5px solid var(--line-strong); background: var(--forest2); color: var(--ink); }
-.btn-next, .btn-generate { border: 0; background: var(--fill); color: var(--on-fill); }
-@media (hover: hover) {
-  .btn-next:hover, .btn-generate:hover { background: var(--fill-hover); }
-}
-.btn-generate:disabled { opacity: .5; cursor: not-allowed; }
 .generating-overlay { display: none; margin-bottom: 16px; padding: 48px 24px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); text-align: center; }
 .generating-overlay.show { display: block; }
 .spinner { width: 40px; height: 40px; margin: 0 auto 16px; border: 3px solid var(--rule); border-top-color: var(--fill); border-radius: 50%; animation: spin .8s linear infinite; }
@@ -132,28 +116,19 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
 .lineup-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
 .lineup-header h3 { font-size: var(--dl-size-section); }
 .lineup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn-print, .btn-pdf { display: inline-flex; align-items: center; justify-content: center; min-height: var(--dl-h-button-2); padding: 0 16px; border-radius: var(--dl-r-button); font-size: 1rem; font-weight: 600; text-decoration: none; }
-.btn-print { border: 1.5px solid var(--line-strong); background: var(--forest2); color: var(--ink); }
-@media (hover: hover) {
-  .btn-print:hover { border-color: var(--fill); background: var(--tint); color: var(--ink); text-decoration: none; }
-}
-.btn-pdf { border: 0; background: var(--fill); color: var(--on-fill); font-weight: var(--dl-w-bold); }
-@media (hover: hover) {
-  .btn-pdf:hover { background: var(--fill-hover); }
-}
 .lineup-table-wrap { overflow-x: auto; }
 .lineup-table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
 .lineup-table th { padding: 10px 8px; background: var(--forest3); font-size: 14px; font-weight: var(--dl-w-bold); text-align: center; }
 .lineup-table th.player-col { text-align: left; }
 .lineup-table td { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: center; }
 .lineup-table td.player-name { text-align: left; font-weight: 600; white-space: nowrap; }
-.pos-badge { display: inline-block; min-width: 40px; padding: 5px 6px; border-radius: 6px; font-size: var(--dl-size-small); font-weight: var(--dl-w-bold); line-height: 1.2; }
+.pos-badge { display: inline-block; min-width: 40px; padding: 5px 6px; border-radius: var(--dl-r-input); font-size: var(--dl-size-small); font-weight: var(--dl-w-bold); line-height: 1.2; }
 .pos-P { background: var(--dl-green); color: #fff; }
 .pos-C { background: var(--dl-gold); color: var(--dl-forest); }
 .pos-SS, .pos-2B, .pos-1B, .pos-3B { background: var(--forest3); color: var(--ink); }
 .pos-LF, .pos-CF, .pos-RF, .pos-LC, .pos-RC { color: var(--ink); font-weight: 600; }
 .pos-EH { color: var(--ink-soft); font-weight: 400; }
-.error-box { display: none; margin-bottom: 16px; padding: 14px 16px; border: 1.5px solid var(--danger); border-radius: 12px; background: var(--forest2); color: var(--ink); font-size: 1rem; }
+.error-box { display: none; margin-bottom: 16px; padding: 14px 16px; border: 1.5px solid var(--danger); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); font-size: 1rem; }
 .error-box.show { display: block; }
 .error-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .lineup-notes { margin-top: 14px; font-size: 1rem; }
@@ -268,12 +243,12 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
     <div class="field-group">
       <div class="field-label">Players <span id="player-count" style="font-weight:400;color:var(--ink-soft)">(0 added)</span></div>
       <div id="roster-import"></div>
-      <a href="lineups.html" class="lh-link">Use a roster or lineup from a past game &rarr;</a>
+      <a href="lineups.html" class="lh-link">Use a roster or lineup from a past game&nbsp;&rarr;</a>
       <div id="player-list" class="roster-grid"></div>
-      <button class="add-player-btn" onclick="addPlayer()">+ Add Player</button>
-      <div id="roster-saved-note" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:0.75rem;padding:0.6rem 0.85rem;background:rgba(23,61,50,0.12);border:1px solid var(--rule);border-radius:8px;font-size:0.82rem;color:var(--ink-soft);">
+      <button class="btn btn-secondary btn-full add-player-btn" onclick="addPlayer()">+ Add Player</button>
+      <div id="roster-saved-note" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:0.75rem;padding:10px 14px;background:var(--forest3);border:0;border-radius:var(--dl-r-input);font-size:0.82rem;color:var(--ink-soft);">
         <span>&#10003; Roster saved in this browser. It will be here next time you open the builder.</span>
-        <button onclick="clearRoster()" style="background:none;border:1px solid var(--rule);color:var(--ink-soft);border-radius:6px;padding:4px 10px;font-size:0.8125rem;cursor:pointer;white-space:nowrap;">Clear roster</button>
+        <button onclick="clearRoster()" class="btn btn-secondary btn-sm" style="white-space:nowrap">Clear roster</button>
       </div>
     </div>
   </div>
@@ -439,14 +414,14 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
       <div class="field-label">Player Locks</div>
       <span class="field-hint">e.g. "Will plays IF only" or "Maya must play CF every inning"</span>
       <div id="player-locks"></div>
-      <button class="add-player-btn" onclick="addLock()" style="margin-top:0.4rem">+ Add Player Lock</button>
+      <button class="btn btn-secondary btn-full add-player-btn" onclick="addLock()" style="margin-top:0.4rem">+ Add Player Lock</button>
     </div>
 
     <div class="field-group">
       <div class="field-label">Inning Overrides</div>
       <span class="field-hint">Force a specific player to a specific position in a specific inning.</span>
       <div id="inning-overrides"></div>
-      <button class="add-player-btn" onclick="addOverride()" style="margin-top:0.4rem">+ Add Inning Override</button>
+      <button class="btn btn-secondary btn-full add-player-btn" onclick="addOverride()" style="margin-top:0.4rem">+ Add Inning Override</button>
     </div>
 
     <div class="field-group">
@@ -457,8 +432,8 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
 
   <!-- ── WIZARD FOOTER ──────────────────────────────────────────── -->
   <div class="wizard-footer" id="wizard-footer">
-    <button class="btn-prev" id="btn-prev" onclick="prevStep()" style="visibility:hidden">← Back</button>
-    <button class="btn-next" id="btn-next" onclick="nextStep()">Next →</button>
+    <button class="btn btn-secondary btn-prev" id="btn-prev" onclick="prevStep()" style="visibility:hidden">Back</button>
+    <button class="btn btn-primary btn-next" id="btn-next" onclick="nextStep()">Next <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
   </div>
 
   <!-- ── GENERATING OVERLAY ─────────────────────────────────────── -->
@@ -473,11 +448,11 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
     <div class="lineup-header">
       <h3 id="lineup-title">Your lineup</h3>
       <div class="lineup-actions">
-        <button class="btn-print" onclick="window.print()">Print</button>
-        <button class="btn-pdf" onclick="downloadPDF()">Download PDF</button>
-        <button class="btn-print" onclick="goEmail()">Email</button>
-        <button class="btn-print" onclick="resetWizard()">New Lineup</button>
-        <a class="btn-print" href="lineups.html">Past games</a>
+        <button class="btn btn-secondary btn-print" onclick="window.print()">Print</button>
+        <button class="btn btn-primary btn-pdf" onclick="downloadPDF()">Download PDF</button>
+        <button class="btn btn-secondary btn-print" onclick="goEmail()">Email</button>
+        <button class="btn btn-secondary btn-print" onclick="resetWizard()">New Lineup</button>
+        <a class="btn btn-secondary btn-print" href="lineups.html">Past games</a>
       </div>
     </div>
     <div class="lu-sample-note" id="lu-from-note" hidden role="status">
@@ -932,11 +907,11 @@ function goToStep(n) {
   var nextBtn = document.getElementById('btn-next');
   if (n === state.totalSteps) {
     nextBtn.textContent = 'Generate Lineup';
-    nextBtn.className = 'btn-generate';
+    nextBtn.className = 'btn btn-primary btn-generate';
     nextBtn.onclick = generateLineup;
   } else {
-    nextBtn.textContent = 'Next →';
-    nextBtn.className = 'btn-next';
+    nextBtn.innerHTML = 'Next <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg>';
+    nextBtn.className = 'btn btn-primary btn-next';
     nextBtn.onclick = nextStep;
   }
 

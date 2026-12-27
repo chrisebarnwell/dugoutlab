@@ -106,6 +106,11 @@ BANNED = [
     ('old breadcrumb label "Articles"', r'class="breadcrumb"><a href="[^"]*articles\.html">[^<]*Articles<'),
     ('color from before the design system (run restyle.py)', r'(?i)#(?:0f1f18|c8862e|f4efe6|e2a85a|f7f3e9|0a1610|15291f|102b20|e8ad38|f2c566|216044|0b2018|17382a)\b|200,\s*134,\s*46|244,\s*239,\s*230|232,\s*173,\s*56'),
     ('font outside the two in css/tokens.css (run restyle.py)', r'(?i)playfair|fraunces|jetbrains|\bLora\b|barlow|geist'),
+    # One product: pages use the shared parts in css/main.css, they do not draw their own (docs/DESIGN.md)
+    ('own corner size (use --dl-r-button, --dl-r-input or --dl-r-card)', r'border-radius:\s*(?!99px)(?:[5-9]|[1-9]\d+)(?:\.\d+)?px|border-radius:\s*0?\.[3-9]\d*rem|border-radius:\s*[1-9][\d.]*rem'),
+    ('own main button (use class="btn btn-primary" or "btn btn-secondary")', r'(?m)^\s*\.(?:cta|go|primary|big|main)(?:-?btn)?\s*\{[^}]*background'),
+    ('old gold border', r'border[^;{}]*rgba\(200,\s*155,\s*70'),
+    ('old backdrop (use --dl-dim)', r'rgba\(15,\s*44,\s*36,\s*\.\d+\)'),
     ('email gate on page load', r'email-gate\.js"[^>]*data-mode="page"'),
 ]
 # rules that do not apply to specific files

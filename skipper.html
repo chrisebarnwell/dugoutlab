@@ -27,27 +27,21 @@
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
-  .sk-wrap { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
-  .sk-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1rem; color: var(--ink); }
-  .sk-h { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
-  .sk-label { font-size:0.8125rem; font-weight: 600;  color: var(--gold); margin-bottom: 0.4rem; }
+  .sk-wrap { max-width: 1100px; margin: 0 auto; padding: 20px var(--dl-gutter) 48px; }
+  @media (min-width: 1000px) { .sk-wrap { max-width: 1200px; } }
+  .sk-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 1rem; color: var(--ink); }
   .sk-hint { font-size: 0.82rem; color: var(--ink-faint); line-height: 1.45; }
-  .sk-sel { width: 100%; min-height: 48px; background: var(--input-bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0.65rem 0.75rem; font: inherit; font-size: 16px; margin-top: 0.3rem; }
-  .sk-btn { background: var(--fill); color: var(--on-fill); border: none; border-radius: 12px; padding: 0.9rem 1rem; font-size: 1.05rem; font-weight: var(--dl-w-bold); width: 100%; cursor: pointer; }
-  .sk-btn:hover { background: var(--fill-hover); }
-  .sk-btn:disabled { background: var(--forest-deep); color: var(--ink-faint); border: 1.5px dashed var(--rule); cursor: not-allowed; }
-  .sk-btn2 { background: var(--forest-deep); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 10px; padding: 0.65rem 0.8rem; font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; width: 100%; }
-  .sk-btn2:hover { border-color: var(--gold); }
+  .sk-sel { width: 100%; min-height: 48px; background: var(--input-bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--dl-r-input); padding: 0.65rem 0.75rem; font: inherit; font-size: 16px; margin-top: 0.3rem; }
   .sk-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
   .sk-row > * { flex: 1; }
   .sk-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
-  .sk-pick button { background: var(--forest-deep); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 9px; padding: 0.6rem 0.4rem; font: inherit; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer; }
+  .sk-pick button { text-align: left; }
   .sk-pick button small { display: block; font-weight: 400; font-size:0.8125rem; color: var(--ink-faint); margin-top: 0.1rem; }
-  .sk-pick button.on { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
+  
   .sk-pick button.on small { color: inherit; }
   .sk-pick button:disabled { opacity: 0.4; cursor: not-allowed; }
   .sk-tog { display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 600; padding: 0.45rem 0; }
-  .sk-tog input { width: 20px; height: 20px; accent-color: var(--gold); }
+  .sk-tog input { width: 20px; height: 20px; accent-color:var(--fill); }
   .sk-tog small { font-weight: 400; color: var(--ink-faint); }
 
   .sk-game { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
@@ -59,7 +53,7 @@
   }
 
   .sk-score { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.82rem; }
-  .sk-score th, .sk-score td { padding: 0.3rem 0.35rem; text-align: center; border-bottom: 1px solid var(--rule); }
+  .sk-score th, .sk-score td { padding: 0.3rem 0.2rem; text-align: center; border-bottom: 1px solid var(--rule); }
   .sk-score th { color: var(--ink-faint); font-weight: 500; font-size:0.8125rem; }
   .sk-score td:first-child, .sk-score th:first-child { text-align: left; font-family: var(--sans, Inter, sans-serif); font-weight: 600; white-space: nowrap; }
   .sk-score td.cur { background: var(--tint); }
@@ -72,15 +66,15 @@
   .sk-sit svg { width: 120px; height: 120px; display: block; }
   .sk-count { font-family: var(--mono); font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.3rem; }
   .sk-match { display: grid; gap: 0.5rem; }
-  .sk-pcard { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 9px; padding: 0.55rem 0.7rem; }
+  .sk-pcard { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.55rem 0.7rem; }
   .sk-pcard .nm { font-weight: var(--dl-w-bold); font-size: 0.95rem; }
   .sk-pcard .nm span { font-weight: 400; color: var(--ink-faint); font-size:0.8125rem; }
   .sk-bars { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.35rem; }
   .sk-bar { font-size:0.8125rem; color: var(--ink-faint); min-width: 44px; }
-  .sk-bar i { display: block; height: 5px; background: var(--rule); border-radius: 3px; margin-top: 2px; overflow: hidden; }
+  .sk-bar i { display: block; height: 5px; background: var(--rule); border-radius: 99px; margin-top: 2px; overflow: hidden; }
   .sk-bar i b { display: block; height: 100%; background: var(--fill); }
   .sk-bar.lo i b { background: var(--danger); } .sk-bar.hi i b { background: var(--ok); }
-  .sk-gas { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; margin-top: 0.35rem; }
+  .sk-gas { height: 8px; background: var(--rule); border-radius: 99px; overflow: hidden; margin-top: 0.35rem; }
   .sk-gas b { display: block; height: 100%; background: var(--ok); }
   .sk-gas.warn b { background: var(--fill); } .sk-gas.bad b { background: var(--danger); }
 
@@ -88,15 +82,13 @@
   .sk-res.hit { color: var(--gold-light); } .sk-res.hr { color: var(--gold);  } .sk-res.bad { color: var(--danger); }
   .sk-sub { font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.25rem; line-height: 1.5; }
   .sk-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
-  .sk-chip { font-family: var(--mono); font-size:0.8125rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 6px; padding: 0.25rem 0.5rem; color: var(--ink-soft); }
-  .sk-chip b { color: var(--ink); font-weight: 500; }
   .sk-chip.up { border-color: var(--ok); color: var(--ok); } .sk-chip.dn { border-color: var(--danger); color: var(--danger); }
   .sk-why { list-style: none; margin: 0.5rem 0 0; padding: 0; }
   .sk-why li { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.45; padding: 0.35rem 0 0.35rem 1rem; border-top: 1px solid var(--rule); position: relative; }
   .sk-why li::before { content: ""; position: absolute; left: 0; top: 0.85rem; width: 6px; height: 6px; border-radius: 50%; background: var(--fill); }
   .sk-why li b { color: var(--ink); }
 
-  .sk-field { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+  .sk-field { background: var(--dl-forest); border: 1px solid var(--rule); border-radius: var(--dl-r-card); overflow: hidden; }
   .sk-field svg { display: block; width: 100%; height: auto; }
 
   .sk-log { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; }
@@ -117,21 +109,20 @@
   .sk-re th, .sk-re td { padding: 0.28rem 0.3rem; text-align: center; border-bottom: 1px solid var(--rule); }
   .sk-re th { color: var(--ink-faint); font-weight: 500; }
   .sk-re td:first-child { text-align: left; color: var(--ink-soft); }
-  .sk-re td.now { background: var(--fill); color: var(--on-fill); font-weight: 500; border-radius: 4px; }
+  .sk-re td.now { background: var(--dl-gold); color: var(--dl-forest); font-weight: 500; border-radius: 4px; }
 
   .sk-report { display: grid; gap: 0.5rem; }
   .sk-big { font-family: var(--serif); font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
   .sk-stat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-  .sk-stat { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 8px; padding: 0.55rem; text-align: center; }
+  .sk-stat { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.55rem; text-align: center; }
   .sk-stat .n { font-family: var(--mono); font-size: 1.4rem; color: var(--gold-light); line-height: 1.1; }
   .sk-stat .l { font-size:0.8125rem; color: var(--ink-faint);  margin-top: 0.15rem; }
   .sk-dec { list-style: none; margin: 0; padding: 0; }
   .sk-dec li { font-size: 0.88rem; color: var(--ink-soft); padding: 0.4rem 0; border-top: 1px solid var(--rule); line-height: 1.45; }
   .sk-dec li b { color: var(--ink); }
-  .sk-notice { background: var(--tint); border: 1px solid var(--gold); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.6rem; line-height: 1.45; }
+  .sk-notice { background: var(--cue-bg); border: 1px solid var(--cue-line); border-radius: var(--dl-r-input); padding: 0.55rem 0.75rem; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.6rem; line-height: 1.45; }
   .sk-flash { animation: skflash 0.8s ease; }
   @keyframes skflash { 0% { background: var(--tint); } 100% { background: transparent; } }
-  details.sk-roster summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; padding: 0.3rem 0; }
   .sk-roster table { width: 100%; border-collapse: collapse; font-size:0.8125rem; font-family: var(--mono); }
   .sk-roster td, .sk-roster th { padding: 0.25rem 0.3rem; text-align: right; border-bottom: 1px solid var(--rule); }
   .sk-roster td:first-child, .sk-roster th:first-child { text-align: left; font-family: Inter, sans-serif; }
@@ -140,15 +131,15 @@
   .sk-pick3 { grid-template-columns: 1fr 1fr 1fr; }
   .sk-pick3 button small { font-size:0.8125rem; }
   .sk-cb { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0.35rem 0 0.4rem; }
-  .sk-cb-c { display: inline-flex; flex-direction: column; align-items: center; min-width: 46px; padding: 0.3rem 0.4rem; border-radius: 8px; background: var(--forest-deep); border: 1.5px solid var(--rule); font-family: var(--mono); font-size:0.8125rem; color: var(--ink-soft); line-height: 1.25; }
+  .sk-cb-c { display: inline-flex; flex-direction: column; align-items: center; min-width: 46px; padding: 0.3rem 0.4rem; border-radius: var(--dl-r-input); background: var(--forest-deep); border: 1.5px solid var(--rule); font-family: var(--mono); font-size:0.8125rem; color: var(--ink-soft); line-height: 1.25; }
   .sk-cb-c b { font-size: 0.95rem; color: var(--ink); font-weight: 500; }
   .sk-cb-c.up { border-color: var(--ok); color: var(--ok); } .sk-cb-c.dn { border-color: var(--danger); color: var(--danger); }
   .sk-cb-c.end { border-style: dashed; }
   .sk-cb-a { color: var(--ink-faint); font-size: 1.1rem; }
   .sk-cb-f { font-family: var(--mono); font-size:0.8125rem; color: var(--ink-faint); border: 1px dashed var(--rule); border-radius: 50%; width: 22px; height: 22px; display: inline-grid; place-items: center; }
-  .sk-modal { position: fixed; inset: 0; z-index: 1200; background: rgba(10,29,23,0.8); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 0.6rem; }
+  .sk-modal { position: fixed; inset: 0; z-index: 1200; background: var(--dl-dim); display: flex; align-items: center; justify-content: center; padding: 0.6rem; }
   .sk-modal[hidden] { display: none; }
-  .sk-modal-card { width: 100%; max-width: 560px; max-height: calc(100vh - 1.2rem); max-height: calc(100dvh - 1.2rem); overflow: auto; background: var(--forest2); border: 1.5px solid var(--gold); border-radius: var(--radius-lg); box-shadow: 0 20px 60px rgba(0,0,0,0.6); display: flex; flex-direction: column; animation: skmodal 0.25s ease; }
+  .sk-modal-card { width: 100%; max-width: 560px; max-height: calc(100vh - 1.2rem); max-height: calc(100dvh - 1.2rem); overflow: auto; background: var(--forest2); border: 0; border-radius: var(--dl-r-card); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; animation: skmodal 0.25s ease; }
   @keyframes skmodal { from { transform: translateY(18px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
   .sk-modal-body .sk-card { border: none; border-radius: 0; background: transparent; padding: 0.9rem 0.9rem 0.3rem; }
   .sk-modal-body .sk-field { margin: 0.6rem 0 0.2rem; }
@@ -160,7 +151,7 @@
   .sk-decide { scroll-margin-top: 112px; }
   .sk-ask { scroll-margin-top: 112px; }
   @media (max-width: 900px) {
-    .sk-strip { display: flex; position: sticky; top: 60px; z-index: 90; align-items: center; gap: 0.55rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.35rem 0.6rem; font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 0.5rem; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+    .sk-strip { display: flex; position: sticky; top: 60px; z-index: 90; align-items: center; gap: 0.55rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.35rem 0.6rem; font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 0.5rem; box-shadow: none; }
     .sk-strip[hidden] { display: none; }
     .sk-strip b { color: var(--ink); }
     .sk-strip svg { width: 30px; height: 30px; flex: 0 0 auto; }
@@ -171,19 +162,19 @@
   }
   .sk-count-big { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.2rem; }
   .sk-count-big b { font-family: var(--mono); font-size: 2rem; color: var(--gold-light); font-weight: 500; margin-right: 0.3rem; }
-  .sk-lastpitch { background: var(--forest-deep); border: 1px solid var(--rule);  border-radius: 8px; padding: 0.5rem 0.7rem; font-size: 0.95rem; margin-bottom: 0.6rem; }
+  .sk-lastpitch { background: var(--forest-deep); border: 1px solid var(--rule);  border-radius: var(--dl-r-input); padding: 0.5rem 0.7rem; font-size: 0.95rem; margin-bottom: 0.6rem; }
   .sk-lastpitch b { color: var(--gold-light); }
   .sk-pgrid { width: 100%; border-collapse: separate; border-spacing: 4px; margin: 0 -4px 0.4rem; table-layout: fixed; }
   .sk-pgrid th { font-size:0.8125rem; color: var(--ink-faint); font-weight: 600; text-align: center; padding: 0 0.1rem; line-height: 1.2; }
   .sk-pgrid tr th:first-child { text-align: left; width: 26%; color: var(--ink); font-size:0.8125rem; }
-  .sk-pgrid td button { width: 100%; min-height: 52px; background: var(--forest-deep); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 9px; font-family: var(--mono); padding: 0.3rem 0.2rem; cursor: pointer; }
+  .sk-pgrid td button { width: 100%; min-height: 52px; font-family: var(--mono); padding: 0.3rem 0.2rem; }
   .sk-pgrid td button b { display: block; font-size: 1.05rem; font-weight: 500; }
   .sk-pgrid td button small { display: block; font-size:0.8125rem; color: var(--ink-faint); }
-  .sk-pgrid td button.on { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
+  
   .sk-pgrid td button.on small { color: inherit; }
-  .sk-odds { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 9px; padding: 0.6rem 0.7rem; margin-bottom: 0.2rem; }
+  .sk-odds { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.6rem 0.7rem; margin-bottom: 0.2rem; }
   .sk-odds-h { font-weight: var(--dl-w-bold); margin-bottom: 0.4rem; }
-  .sk-obar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin-bottom: 0.45rem; }
+  .sk-obar { display: flex; height: 14px; border-radius: 99px; overflow: hidden; margin-bottom: 0.45rem; }
   .sk-obar i, .sk-okey i { display: block; }
   .sk-obar .s, .sk-okey .s { background: var(--ok); } .sk-obar .w, .sk-okey .w { background: #3fa877; }
   .sk-obar .f, .sk-okey .f { background: #8a9a90; } .sk-obar .x, .sk-okey .x { background: #DDB566; } .sk-obar .b, .sk-okey .b { background: var(--danger); }
@@ -191,15 +182,14 @@
   .sk-okey span { display: inline-flex; align-items: center; gap: 0.3rem; }
   .sk-okey i { width: 10px; height: 10px; border-radius: 3px; }
   .sk-warn { font-size: 0.84rem; color: var(--gold-light); margin-top: 0.35rem; line-height: 1.4; }
-  .sk-learn { max-width: 760px; margin: 0 auto; padding: 0 1rem 3rem; }
-  .sk-learn details { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
-  .sk-learn summary { padding: 10px 0; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; cursor: pointer; }
+  .sk-learn { max-width: 760px; margin: 0 auto; padding: 0 var(--dl-gutter) 48px; }
+  .sk-learn details { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
   .sk-learn p, .sk-learn li { font-size: 1rem; color: var(--ink-soft); line-height: 1.65; }
   .sk-learn p { margin-top: 0.7rem; }
   .sk-learn ul { margin: 0.7rem 0 0 1.2rem; }
   .sk-learn li { margin-bottom: 0.45rem; }
   .sk-learn strong { color: var(--ink); }
-  .sk-learn pre { font-family: var(--mono); font-size:0.8125rem; color: var(--ink-soft); background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 8px; padding: 0.75rem; overflow-x: auto; margin-top: 0.7rem; line-height: 1.5; }
+  .sk-learn pre { font-family: var(--mono); font-size:0.8125rem; color: var(--ink-soft); background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.75rem; overflow-x: auto; margin-top: 0.7rem; line-height: 1.5; }
 </style>
 </head>
 <body class="paper">
@@ -228,7 +218,7 @@
   <a href="about.html" class="mm-small">About</a>
 </div>
 
-<section class="page-hero" style="padding:2.5rem 1.25rem 1.75rem">
+<section class="page-hero">
   <div class="page-hero-inner">
     <div class="eyebrow">New &middot; A manager's game</div>
     <h1>Skipper</h1>
@@ -252,7 +242,7 @@
       <button type="button" data-v="0">Away<small>Bat first. Set the tone.</small></button>
     </div>
     <div class="sk-row">
-      <button class="sk-btn" id="sk-start">Play ball</button>
+      <button class="btn btn-primary btn-full" style="margin-top:14px" id="sk-start">Play ball</button>
     </div>
     <div class="sk-hint" style="margin-top:0.6rem">Rosters are made up on the spot and graded on the 20 to 80 scouting scale. 50 is average for this level. Nobody here is a real person. Your game saves on this device after every play. No login.</div>
   </div>
@@ -261,14 +251,14 @@
   <div class="sk-game" id="sk-game" hidden>
 
     <div class="sk-card sk-board">
-      <table class="sk-score" id="sk-score"></table>
+      <div style="overflow-x:auto"><table class="sk-score" id="sk-score"></table></div>
       <div class="sk-status"><span id="sk-inn"></span><span id="sk-cap"></span></div>
     </div>
 
     <div class="sk-card sk-sit">
       <div class="sk-sit-grid">
         <div>
-          <svg id="sk-diamond" class="on-dark" style="border-radius:12px" viewBox="0 0 120 120" aria-label="Bases and outs"></svg>
+          <svg id="sk-diamond" class="on-dark" style="border-radius:var(--dl-r-card)" viewBox="0 0 120 120" aria-label="Bases and outs"></svg>
           <div class="sk-count" id="sk-count"></div>
         </div>
         <div class="sk-match" id="sk-match"></div>
@@ -316,7 +306,7 @@
   <div class="sk-modal" id="sk-modal" hidden role="dialog" aria-modal="true" aria-label="What happened">
     <div class="sk-modal-card">
       <div class="sk-modal-body" id="sk-modal-body"></div>
-      <div class="sk-modal-foot"><button class="sk-btn" id="sk-modal-close">Back to the dugout</button></div>
+      <div class="sk-modal-foot"><button class="btn btn-primary btn-full" id="sk-modal-close">Back to the dugout</button></div>
     </div>
   </div>
 
@@ -1360,7 +1350,7 @@ var SK = (function () {
     if (ev.ball) chips.push('EV <b>' + ev.ball.ev + '</b>', 'LA <b>' + ev.ball.la + '&deg;</b>');
     if (ev.r && !ev.r.ground) chips.push('Dist <b>' + r0(ev.r.f.dist) + ' ft</b>');
     chips.push('<span class="' + (ev.dRE >= 0 ? 'up' : 'dn') + '">Run expectancy ' + fmtRE(ev.dRE) + '</span>');
-    $('sk-chips').innerHTML = chips.map(function (c) { return '<span class="sk-chip">' + c + '</span>'; }).join('');
+    $('sk-chips').innerHTML = chips.map(function (c) { return '<span class="tag sk-chip">' + c + '</span>'; }).join('');
     var why = physicsWhy(ev).concat(ev.notes);
     $('sk-why').innerHTML = why.map(function (w) { return '<li>' + w + '</li>'; }).join('');
     $('sk-countbar').innerHTML = countBar(ev);
@@ -1388,7 +1378,7 @@ var SK = (function () {
   }
   function renderDecide() {
     var st = G.st, h = '';
-    if (G.over) { $('sk-dec-label').textContent = 'Game over'; $('sk-dec').innerHTML = '<button class="sk-btn" id="sk-again">New game</button>'; $('sk-again').onclick = reset; return; }
+    if (G.over) { $('sk-dec-label').textContent = 'Game over'; $('sk-dec').innerHTML = '<button class="btn btn-primary btn-full" id="sk-again">New game</button>'; $('sk-again').onclick = reset; return; }
     if (SK.userBats(G)) {
       $('sk-dec-label').textContent = 'Your call at the plate';
       var apps = ['normal', 'patient', 'power', 'contact'], subs = { normal: 'Balanced', patient: 'Take more pitches, walk more', power: 'More lift and velocity, more strikeouts', contact: 'Put it in play, less power' };
@@ -1414,8 +1404,8 @@ var SK = (function () {
       if (canSteal2) h += '<label class="sk-tog"><input type="checkbox" id="sk-steal2" ' + (UI.steal === 2 ? 'checked' : '') + '> Send the runner to second <small>' + stealLine(2) + '</small></label>';
       if (canSteal3) h += '<label class="sk-tog"><input type="checkbox" id="sk-steal3" ' + (UI.steal === 3 ? 'checked' : '') + '> Send the runner to third <small>' + stealLine(3) + '</small></label>';
       if (canSteal2 && st.outs < 2) h += '<label class="sk-tog"><input type="checkbox" id="sk-hitrun" ' + (UI.hitrun ? 'checked' : '') + '> Hit and run <small>Runner goes, batter must swing</small></label>';
-      h += '<div class="sk-row"><button class="sk-btn2" id="sk-ask-btn">Ask the numbers</button><button class="sk-btn" id="sk-play">Play the at-bat</button></div>';
-      h += '<div class="sk-row"><button class="sk-btn2" id="sk-auto">Auto-play the rest of this half</button></div>';
+      h += '<div class="sk-row"><button class="btn btn-secondary btn-full" id="sk-ask-btn">Ask the numbers</button><button class="btn btn-primary btn-full" id="sk-play">Play the at-bat</button></div>';
+      h += '<div class="sk-row"><button class="btn btn-secondary btn-full" id="sk-auto">Auto-play the rest of this half</button></div>';
       $('sk-dec').innerHTML = h;
       Array.prototype.forEach.call($('sk-app').children, function (btn) { btn.onclick = function () { UI.approach = btn.getAttribute('data-a'); if (UI.approach === 'bunt') UI.hitrun = false; renderDecide(); }; });
       if ($('sk-first')) Array.prototype.forEach.call($('sk-first').children, function (btn) { btn.onclick = function () { UI.first = btn.getAttribute('data-v') || null; renderDecide(); }; });
@@ -1446,8 +1436,8 @@ var SK = (function () {
       if (st.bases[2] && st.outs < 2) h += '<label class="sk-tog" style="margin-top:0.5rem"><input type="checkbox" id="sk-in" ' + (G.def[1 - G.half].infieldIn ? 'checked' : '') + '> Infield in <small>Cut off the run at home, give up more hits</small></label>';
       if (!st.bases[0] && (st.bases[1] || st.bases[2])) h += '<label class="sk-tog"><input type="checkbox" id="sk-ibb" ' + (UI.ibb ? 'checked' : '') + '> Intentional walk <small>Set up a force, face the next batter</small></label>';
       var dis = capped && fresh >= 0 ? ' disabled' : '';
-      h += '<div class="sk-row"><button class="sk-btn2" id="sk-call"' + dis + '>Call each pitch</button><button class="sk-btn" id="sk-play"' + dis + '>Pitch the at-bat</button></div>';
-      h += '<div class="sk-row"><button class="sk-btn2" id="sk-ask-btn">Ask the numbers</button><button class="sk-btn2" id="sk-auto">Auto-play this half</button></div>';
+      h += '<div class="sk-row"><button class="btn btn-secondary btn-full" id="sk-call"' + dis + '>Call each pitch</button><button class="btn btn-primary btn-full" id="sk-play"' + dis + '>Pitch the at-bat</button></div>';
+      h += '<div class="sk-row"><button class="btn btn-secondary btn-full" id="sk-ask-btn">Ask the numbers</button><button class="btn btn-secondary btn-full" id="sk-auto">Auto-play this half</button></div>';
       $('sk-dec').innerHTML = h;
       $('sk-pitcher').onchange = function (e) {
         var i = +e.target.value, old = SK.curPitcher(G);
@@ -1511,8 +1501,8 @@ var SK = (function () {
       '<div class="sk-okey"><span><i class="s"></i>Called strike ' + pct(o.called) + '</span><span><i class="w"></i>Swing and miss ' + pct(o.whiff) + '</span><span><i class="f"></i>Foul ' + pct(o.foul) + '</span><span><i class="x"></i>In play ' + pct(o.inplay) + '</span><span><i class="b"></i>Ball ' + pct(o.ball) + '</span></div>' +
       '<div class="sk-hint">If they hit it: ' + (o.evAdj <= -1.5 ? 'weaker contact than usual.' : (o.evAdj >= 1.5 ? 'harder contact than usual.' : 'normal contact.')) + '</div>' +
       (warn.length ? '<div class="sk-warn">' + warn.join(' ') + '</div>' : '') + '</div>';
-    h += '<div class="sk-row"><button class="sk-btn" id="sk-throw">Throw it</button></div>';
-    h += '<div class="sk-row"><button class="sk-btn2" id="sk-finish">Let the pitcher finish this at-bat</button></div>';
+    h += '<div class="sk-row"><button class="btn btn-primary btn-full" id="sk-throw">Throw it</button></div>';
+    h += '<div class="sk-row"><button class="btn btn-secondary btn-full" id="sk-finish">Let the pitcher finish this at-bat</button></div>';
     $('sk-dec').innerHTML = h;
     Array.prototype.forEach.call(document.querySelectorAll('.sk-pgrid button'), function (btn) { btn.onclick = function () { UI.pt = btn.getAttribute('data-t'); UI.pl = btn.getAttribute('data-l'); renderCalling(); }; });
     $('sk-throw').onclick = function () { throwOne({ type: UI.pt, loc: UI.pl }); };
@@ -1676,7 +1666,7 @@ var SK = (function () {
       });
       h += '</ul>';
     } else h += '<div class="sk-ask-note">You swung away all game and let the pitcher ride. That is a legitimate style. Next game, try one bunt and one steal and watch what the numbers say.</div>';
-    h += '<div class="sk-row"><button class="sk-btn" id="sk-again2">Play another</button></div>';
+    h += '<div class="sk-row"><button class="btn btn-primary btn-full" id="sk-again2">Play another</button></div>';
     $('sk-report').innerHTML = h; $('sk-final').hidden = false; $('sk-again2').onclick = reset;
     $('sk-final').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
@@ -1740,7 +1730,7 @@ var SK = (function () {
     var box = $('sk-saved'), saved = load(SAVE_KEY), c = load(CAREER_KEY), h = '';
     if (saved && saved.teams && !saved.over) {
       var you = saved.teams[saved.user] ? saved.teams[saved.user].name : 'Your team';
-      h += '<div class="sk-notice"><b>Game in progress:</b> ' + esc(you) + ', ' + (saved.half === 0 ? 'top' : 'bottom') + ' of the ' + ordinal(saved.inning) + ', ' + saved.score[saved.user] + ' to ' + saved.score[1 - saved.user] + '.<div class="sk-row"><button class="sk-btn" id="sk-resume">Resume</button><button class="sk-btn2" id="sk-discard">Start over</button></div></div>';
+      h += '<div class="sk-notice"><b>Game in progress:</b> ' + esc(you) + ', ' + (saved.half === 0 ? 'top' : 'bottom') + ' of the ' + ordinal(saved.inning) + ', ' + saved.score[saved.user] + ' to ' + saved.score[1 - saved.user] + '.<div class="sk-row"><button class="btn btn-primary btn-full" id="sk-resume">Resume</button><button class="btn btn-secondary btn-full" id="sk-discard">Start over</button></div></div>';
     }
     if (c && c.games) {
       h += '<div class="sk-stat3" style="margin-bottom:0.6rem"><div class="sk-stat"><div class="n">' + c.w + '-' + c.l + (c.t ? '-' + c.t : '') + '</div><div class="l">Your record</div></div><div class="sk-stat"><div class="n">' + (c.calls ? r0(c.agreed / c.calls * 100) + '%' : '--') + '</div><div class="l">Calls the numbers liked</div></div><div class="sk-stat"><div class="n">' + c.games + '</div><div class="l">Games managed</div></div></div>';

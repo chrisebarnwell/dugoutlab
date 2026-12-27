@@ -32,8 +32,8 @@
   
   padding: 1.25rem 1.5rem;
   margin: 2rem 0;
-  background: var(--cream);
-  border-radius:12px;
+  background: var(--tint);
+  border-radius:var(--dl-r-card);
 }
 .pull-quote p {
   font-family: var(--serif);
@@ -60,6 +60,7 @@
   padding-top: 2px;
   min-width: 140px;
 }
+@media (max-width: 640px) { .researcher-row { display: block; margin-bottom: 1rem; } }
 .researcher-finding {
   font-size: 0.9rem;
   color: var(--text-mid);
@@ -68,7 +69,7 @@
 
 .one-job-box {
   background: var(--forest);
-  border-radius: var(--radius);
+  border-radius: var(--dl-r-card);
   padding: 2rem 2.5rem;
   text-align: center;
   margin: 2.5rem 0;

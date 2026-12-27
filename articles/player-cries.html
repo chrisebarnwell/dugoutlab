@@ -29,12 +29,12 @@
 <link rel="stylesheet" href="../css/main.css">
 <style>
 .say-card {
-  border-radius: 8px;
+  border-radius: var(--dl-r-input);
   padding: 0.9rem 1.1rem;
   margin-bottom: 0.75rem;
 }
 .say-yes { background: var(--tint); border: 1px solid var(--rule); }
-.say-no  { background: color-mix(in srgb, var(--danger) 8%, var(--forest2)); border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent); }
+.say-no  { background: transparent; border: 1px solid var(--rule); }
 .say-label {
   font-size:0.8125rem;
   font-weight: var(--dl-w-bold);
@@ -48,25 +48,28 @@
 .say-why  { font-size:0.8125rem; color: var(--text-light); margin-top: 0.35rem; }
 
 .scenario-header {
-  background: var(--forest);
-  border-radius: 8px 8px 0 0;
-  padding: 0.75rem 1.1rem;
+  background: var(--forest2);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--dl-r-card) var(--dl-r-card) 0 0;
+  padding: 1.1rem 1.1rem 0;
   font-family: var(--serif);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: var(--dl-w-bold);
-  color: white;
+  color: var(--ink);
 }
 .scenario-body {
   border: 1px solid var(--border);
   border-top: none;
-  border-radius: 0 0 8px 8px;
-  padding: 1rem 1.1rem;
+  border-radius: 0 0 var(--dl-r-card) var(--dl-r-card);
+  background: var(--forest2);
+  padding: 0.35rem 1.1rem 0.6rem;
   margin-bottom: 1.5rem;
 }
 
 .cheat-card {
   background: var(--forest);
-  border-radius: var(--radius);
+  border-radius: var(--dl-r-card);
   padding: 1.5rem;
   margin: 2rem 0;
 }

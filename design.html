@@ -37,7 +37,7 @@
 .ds small { font-size: 14px; color: var(--ink-soft); }
 .ds-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px 24px; }
 .ds-sw li { display: flex; gap: 14px; align-items: center; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
-.ds-sw i { flex: none; width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--border); }
+.ds-sw i { flex: none; width: 56px; height: 56px; border-radius: var(--dl-r-card); border: 1px solid var(--border); }
 .ds-sw b { display: block; font-size: 1rem; color: var(--ink); }
 .ds code, .ds-code { font-family: ui-monospace, Menlo, Consolas, monospace; }
 .ds-sw code { margin-left: 4px; font-size: 14px; font-weight: 400; }
@@ -100,7 +100,7 @@
 
 <h2 id="logo">Logo</h2>
 <p>A diamond with a ball flight cut through it. On light, "Lab" is neon on a forest block with square corners, like the diamond. On forest or dark, the background is already green, so "Lab" is neon with no block. In one color, the letters are cut out of the block.</p>
-<div class="ds-two"><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/logo.svg" alt="DugoutLab logo on white" width="248" height="51"></div><div class="card ds-lg on-dark" style="border:0"><img src="/assets/brand/logo-white.svg" alt="DugoutLab logo on forest" width="240" height="51"></div><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/logo-black.svg" alt="DugoutLab logo in one color" width="248" height="51"></div><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/icon-192.png" alt="App icon" width="72" height="72" style="border-radius:16px"><img src="/assets/brand/mark.svg" alt="The mark" width="64" height="64"><img src="/assets/brand/favicon.svg" alt="Browser tab icon" width="24" height="24"></div></div>
+<div class="ds-two"><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/logo.svg" alt="DugoutLab logo on white" width="248" height="51"></div><div class="card ds-lg on-dark" style="border:0"><img src="/assets/brand/logo-white.svg" alt="DugoutLab logo on forest" width="240" height="51"></div><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/logo-black.svg" alt="DugoutLab logo in one color" width="248" height="51"></div><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/icon-192.png" alt="App icon" width="72" height="72" style="border-radius:var(--dl-r-card)"><img src="/assets/brand/mark.svg" alt="The mark" width="64" height="64"><img src="/assets/brand/favicon.svg" alt="Browser tab icon" width="24" height="24"></div></div>
 
 <h2 id="color">Color</h2>
 <p>Warm white, one forest green and one muted gold do the work. Neon is a pinch of salt: the logo, the menu and the arrow on a main button. Nowhere else.</p>
