@@ -5,6 +5,9 @@
      dl_age             shared age group (site.js DL.getAge)
      dl_practices_v1    [ saved practice ]            newest first, max 30
      dl_pp_again        { drillId: count }            "do again" votes from reflections
+     dl_pp_picks        [ drillId ]                   drills the coach added from the Drill Library
+   Skill blocks (stations and the focused fix) use the drills written in three levels (js/drills-levels.js).
+   Warm-ups, games and closers still come from the whole library.
    Every activity shown is a team activity: drills tagged solo in drills-data.js are backyard homework and never land in a plan.
    A saved practice: { id, title, created, len, sport, age, kids?, helpers?, blocks: [{ key, min, ids: [] }], reflection }
    Share links carry the plan in ?p= so an assistant coach sees the same practice: 60.b.a79.k12.h1~arr:5:id~...
@@ -15,13 +18,18 @@
 (function () {
   /* Minutes per block by age, same shares as the Practice Framework at "Developing". Our judgment, not research numbers. */
   /* core = ages an activity has to cover before we call it a fit for the group. */
-  var BASE = {
-    a46:   { label: 'ages 4-6',   lo: 4,  hi: 6, core: [6, 6],  arr: 15, sta: 26, fix: 4,  ssg: 45, clo: 10 },
-    a79:   { label: 'ages 7-9',   lo: 7,  hi: 9, core: [8, 9],  arr: 12, sta: 32, fix: 8,  ssg: 40, clo: 8  },
-    a1012: { label: 'ages 10-12', lo: 10, hi: 12, core: [11, 12], arr: 10, sta: 35, fix: 10, ssg: 38, clo: 7  },
-    a1315: { label: 'ages 13-15', lo: 13, hi: 15, core: [14, 14], arr: 8,  sta: 45, fix: 15, ssg: 25, clo: 7  },
-    a16:   { label: 'ages 16+',   lo: 16, hi: 18, core: [16, 17], arr: 7,  sta: 45, fix: 25, ssg: 18, clo: 5  }
+  var K = DrillKit, SHARES = {
+    a46:   { arr: 15, sta: 26, fix: 4,  ssg: 45, clo: 10 },
+    a79:   { arr: 12, sta: 32, fix: 8,  ssg: 40, clo: 8  },
+    a1012: { arr: 10, sta: 35, fix: 10, ssg: 38, clo: 7  },
+    a1315: { arr: 8,  sta: 45, fix: 15, ssg: 25, clo: 7  },
+    a16:   { arr: 7,  sta: 45, fix: 25, ssg: 18, clo: 5  }
   };
+  /* Seven age groups (js/drill-kit.js). Each keeps the minutes of the site age group it belongs to.
+     Older plans and links that say a79 open as the closest new group. */
+  var BASE = {};
+  K.BANDS.forEach(function (b) { var m = SHARES[b.old]; BASE[b.k] = { label: /\d/.test(b.label) ? 'ages ' + b.label : b.label, lo: b.lo, hi: b.hi, core: b.core, arr: m.arr, sta: m.sta, fix: m.fix, ssg: m.ssg, clo: m.clo }; });
+  function ageKey(a) { return BASE[a] ? a : (K.FROM_OLD[a] || ''); }
   var SLOTS = [
     { key: 'arr', slot: 'warmup',      label: 'Arrival',              n: 1 },
     { key: 'sta', slot: 'variable',    label: 'Skill stations',       n: 2 },
@@ -34,13 +42,13 @@
   /* The closer is a short team contest ("End on a compete", Practice Framework), picked from the library by id.
      No water balloons here: they have to be filled before practice, and this plan is for tonight. */
   var CLOSERS = { 'wu-race-to-first': 1, 'wu-rock-paper-scissors-sprint': 1, 'br-sprint-first': 1, 'br-first-step': 1, 'br-rounding-bases': 1,
-    'fd-two-team-pickup': 1, 'hit-home-run-derby': 1, 'ss-home-run-derby-field': 1 };
+    'fd-two-team-pickup': 1, 'lv-base-relay': 1, 'hit-home-run-derby': 1, 'ss-home-run-derby-field': 1 };
   var CLOSERS_TEEN = { 'wu-race-to-first': 1, 'wu-soccer-loose': 1, 'wu-flag-football': 1 };
   /* Leads off the bag are not allowed in fastpitch or most leagues this young, and these drills say so themselves. */
   var LEADS = { 'br-jump-read': 1, 'br-secondary-lead': 1, 'br-lead-off-first': 1, 'br-delayed-steal': 1, 'pt-pickoff-second': 1 };
   var FAVS_PER_BUILD = 3; /* favorites come back first, and the rest of the plan stays fresh */
   var LENS = [45, 60, 75, 90];
-  var KEY_SAVED = 'dl_practices_v1', KEY_PREFS = 'dl_pp_prefs', KEY_AGAIN = 'dl_pp_again';
+  var KEY_SAVED = 'dl_practices_v1', KEY_PREFS = 'dl_pp_prefs', KEY_AGAIN = 'dl_pp_again', KEY_PICKS = 'dl_pp_picks';
 
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -50,14 +58,18 @@
   function track(e) { if (window.DL && DL.track) DL.track(e); }
   function toast(m) { if (window.DL && DL.toast) DL.toast(m); }
 
+  var FOCUS = [''].concat(K.SKILLS.map(function (x) { return x[0]; }));
   /* ── State: remembered answers, sensible defaults ─────────────── */
   var prefs = load(KEY_PREFS, {});
-  var urlAge = new URLSearchParams(location.search).get('age');
-  var sharedAge = BASE[urlAge] ? urlAge : (window.DL && DL.getAge ? DL.getAge() : '');
+  var url0 = new URLSearchParams(location.search), siteAge = window.DL && DL.getAge ? DL.getAge() : '';
+  /* The coach's own last pick wins while it still matches the age set elsewhere on the site */
+  var mineAge = BASE[prefs.age] && (!siteAge || K.band(prefs.age).old === siteAge) ? prefs.age : '';
+  var startAge = ageKey(url0.get('age')) || mineAge || ageKey(siteAge) || ageKey(prefs.age) || 'a78', urlSport = url0.get('sport');
   var state = {
     len: LENS.indexOf(prefs.len) >= 0 ? prefs.len : 60,
-    sport: prefs.sport === 'softball' ? 'softball' : 'baseball',
-    age: BASE[sharedAge] ? sharedAge : (BASE[prefs.age] ? prefs.age : 'a79'),
+    sport: (urlSport || prefs.sport) === 'softball' ? 'softball' : 'baseball',
+    age: startAge,
+    focus: FOCUS.indexOf(prefs.focus) >= 0 ? prefs.focus : '',
     kids: Crew.KIDS.indexOf(prefs.kids) >= 0 ? prefs.kids : 0,
     helpers: [0, 1, 2].indexOf(prefs.helpers) >= 0 ? prefs.helpers : 1
   };
@@ -66,10 +78,11 @@
   var seed = Date.now() % 100000, used = {};
   function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
 
-  var ASKS = ['len', 'sport', 'age', 'kids', 'helpers'], NUMS = { len: 1, kids: 1, helpers: 1 };
+  var ASKS = ['len', 'sport', 'age', 'focus', 'kids', 'helpers'], NUMS = { len: 1, kids: 1, helpers: 1 };
   function syncButtons() {
     $('helpers-row').hidden = !state.kids;
-    $('custom-sum').textContent = state.kids ? Crew.kidsText(state.kids) + ', ' + Crew.adultsText(state.helpers + 1) : 'Optional: kids and helpers';
+    var sum = (state.focus ? ['Work on ' + CAT_LABELS[state.focus].toLowerCase()] : []).concat(state.kids ? [Crew.kidsText(state.kids) + ', ' + Crew.adultsText(state.helpers + 1)] : []);
+    $('custom-sum').textContent = sum.length ? sum.join('. ') : 'Optional: a skill to work on, kids and helpers';
     ASKS.forEach(function (k) {
       var row = $('q-' + k).querySelectorAll('.pp-opt');
       for (var i = 0; i < row.length; i++) {
@@ -80,13 +93,13 @@
       }
     });
   }
-  function savePrefs() { store(KEY_PREFS, state); if (window.DL && DL.setAge) DL.setAge(state.age); }
+  function savePrefs() { store(KEY_PREFS, state); if (window.DL && DL.setAge) DL.setAge(K.band(state.age).old); }
   ASKS.forEach(function (k) {
     var row = $('q-' + k);
     row.addEventListener('click', function (e) {
       var b = e.target.closest('.pp-opt'); if (!b) return;
       state[k] = NUMS[k] ? parseInt(b.getAttribute('data-v'), 10) : b.getAttribute('data-v');
-      syncButtons(); savePrefs();
+      syncButtons(); savePrefs(); drawPicks();
       if ($('out').hidden) return;
       current = null;
       if (k === 'helpers' || (k === 'kids' && state.kids)) refit(); else build(true);
@@ -114,11 +127,14 @@
   function fits(d, slot, tier) {
     var b = BASE[state.age];
     if (d.solo) return false; /* one kid and a wall: homework, not a team block */
+    var lv = K.leveled(d);
+    if (lv ? !K.covers(d, state.age) : (slot === 'variable' || slot === 'acquisition')) return false; /* skill work comes from the three-level drills, written for this age */
     if (slot === 'closing') { if (!(state.age === 'a16' ? CLOSERS_TEEN : CLOSERS)[d.id]) return false; }
     else if (d.practiceSlot !== slot || d.id === 'ss-water-balloon') return false;
     if (d.sport !== 'both' && d.sport !== state.sport) return false;
     if (state.kids && LEADS[d.id] && (state.sport === 'softball' || BASE[state.age].hi < 10)) return false;
-    if (d.category === 'throwing' || d.category === 'pitching') return false; /* no arm programs in a pinch plan */
+    if (/^(throwing|pitching|catching)$/.test(d.category) && d.category !== state.focus) return false; /* only when the coach asks for it */
+    if (lv) return true;
     if (tier === 0) return d.ageMin <= b.core[0] && d.ageMax >= b.core[1];
     if (tier === 1) return !(d.ageMax < b.lo || d.ageMin > b.hi);
     return d.ageMax >= b.lo - 3 && d.ageMin <= b.hi + 1;
@@ -139,6 +155,8 @@
     function playFirst(p) { var play = slot === 'acquisition' ? [] : p.filter(function (d) { return PLAY_FIRST[d.principle]; }); return play.length >= n ? play : p; }
     var kept = (opt.keep || []).filter(function (d) { return !used[d.id] && crewOk(d, opt.groups); }).slice(0, n);
     kept.forEach(function (d) { used[d.id] = 1; });
+    (opt.mine || []).slice().reverse().forEach(function (d) { used[d.id] = 1; kept.unshift(d); }); /* the coach's own picks always go in */
+    kept = kept.slice(0, n);
     var want = n; n -= kept.length;
     var p = playFirst(pool(0));
     if (p.length < n) p = playFirst(pool(1));
@@ -161,11 +179,15 @@
       var len = p.filter(function (d) { return d.duration <= opt.mins * 1.7 && (slot === 'closing' || d.duration * 1.7 >= opt.mins); });
       if (len.length >= n) p = len;
     }
+    /* Asked for a skill the crew rule left out (say, hitting with 16 kids and one adult)? The coach asked, so offer it anyway. */
+    if (state.focus && (slot === 'variable' || slot === 'acquisition') && !p.concat(kept).some(function (d) { return d.category === state.focus; }))
+      p = p.concat(DRILLS.filter(function (d) { return d.category === state.focus && !used[d.id] && d.id !== opt.avoid && enough(d, opt.groups) && (fits(d, 'variable', 1) || fits(d, 'acquisition', 1)); }));
     var again = load(KEY_AGAIN, {}), out = kept;
     while (out.length < want && p.length) {
       var c = p;
       if (opt.bat && !out.some(function (o) { return hits(o) || (slot === 'small-sided' && bats(o)); })) c = takeOut(c, slot === 'small-sided' ? bats : hits);
-      if (slot === 'variable' && out.length) c = takeOut(c, function (d) { return !out.some(function (o) { return o.category === d.category; }); });
+      if (state.focus && (slot === 'variable' || slot === 'acquisition') && !out.some(function (o) { return o.category === state.focus; })) c = takeOut(c, function (d) { return d.category === state.focus; });
+      else if (slot === 'variable' && out.length) c = takeOut(c, function (d) { return !out.some(function (o) { return o.category === d.category; }); });
       var loved = c.filter(function (d) { return again[d.id]; });
       if (loved.length && opt.favs && opt.favs.left > 0) { c = loved; opt.favs.left--; }
       else c = c.concat(loved); /* otherwise twice as likely */
@@ -179,18 +201,26 @@
   function howMany(s, min) { var n = s.n; while (min / n > MOST[s.key]) n++; return n; }
   /* Stations going at the same time in this block. One means everyone works together. */
   function groupsIn(key, min, n) { return key === 'sta' && crew ? Math.min(n, Crew.stationGroups(crew.kids, crew.adults, min)) : 1; }
+  /* Drills added in the Drill Library, by block. The ones for another age or sport sit out. */
+  function picked() { return load(KEY_PICKS, []).map(function (id) { return DRILL_INDEX[id]; }).filter(function (d) { return d && !d.solo && K.covers(d, state.age) && (d.sport === 'both' || d.sport === state.sport); }); }
+  function pickedByBlock(m) {
+    var to = { warmup: 'arr', variable: 'sta', acquisition: 'fix', 'small-sided': 'ssg', closing: 'clo' }, by = {};
+    picked().forEach(function (d) { var k = to[d.practiceSlot] || 'sta'; if ((k === 'fix' && (m.fix < 5 || by.fix)) || (by[k] && k !== 'sta')) k = 'sta'; (by[k] = by[k] || []).push(d); });
+    return by;
+  }
   /* favsFirst: the "Build" button brings back what the team loved. "New mix" shuffles freely. keep: { blockKey: [activities] } */
   function build(favsFirst, keep) {
     crew = state.kids ? { kids: state.kids, adults: state.helpers + 1 } : null;
-    used = {}; var m = minutes(), picks = {}, favs = favsFirst ? { left: FAVS_PER_BUILD } : null;
+    used = {}; var m = minutes(), mine = pickedByBlock(m), picks = {}, favs = favsFirst ? { left: FAVS_PER_BUILD } : null;
     ['ssg', 'clo', 'fix', 'sta', 'arr'].forEach(function (k) {
       var s = SLOT_BY_KEY[k]; if (m[k] <= 0) return;
       var n = howMany(s, m[k]), groups = 1, bat = false;
       /* Too many kids and too few hands for a hitting station? Then the game is where everybody bats. */
       if (k === 'ssg' && crew) bat = !DRILLS.some(function (d) { return hits(d) && (fits(d, 'variable', 1) || fits(d, 'acquisition', 1)) && crewOk(d, Crew.stationGroups(crew.kids, crew.adults, m.sta)); });
       if (k === 'sta' && crew) { groups = Crew.stationGroups(crew.kids, crew.adults, m[k]); n = Math.max(n, groups); }
+      if (mine[k]) n = Math.max(n, mine[k].length);
       if (k === 'sta') bat = !(picks.ssg || []).concat(picks.fix || []).some(bats); /* every plan gets the bats out at least once */
-      picks[k] = choose(s.slot, n, { mins: m[k] / n, favs: favs, bat: bat, groups: groups, keep: keep && keep[k] });
+      picks[k] = choose(s.slot, n, { mins: m[k] / n, favs: favs, bat: bat, groups: groups, keep: keep && keep[k], mine: mine[k] });
     });
     plan = SLOTS.filter(function (s) { return picks[s.key]; }).map(function (s) { return { s: s, min: m[s.key], drills: picks[s.key] }; });
     /* A slot with nothing that fits hands its minutes to the live block, so the clock still adds up. */
@@ -238,6 +268,7 @@
   function bring() {
     var seen = {}, out = [];
     steps().forEach(function (st) {
+      if (K.leveled(st.d)) { K.gear(K.fit(st.d, state.age, state.sport)).forEach(function (x) { var k = x.replace(/s$/, ''); if (!seen[k]) { seen[k] = 1; out.push(x); } }); return; }
       String(st.d.equipment || '').replace(/\([^)]*\)/g, '').split(/,|\band\b/).forEach(function (x) {
         x = x.trim().replace(/^\d+(\s*(-|to)\s*\d+)?\+?\s+/, ''); var k = x.toLowerCase().replace(/s$/, '');
         if (!x || /^(none|nothing|no equipment)/.test(k) || seen[k]) return; seen[k] = 1; out.push(/^[A-Z][a-z]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x);
@@ -247,16 +278,31 @@
   }
   function field(label, text) { return text ? '<p><b>' + label + '</b> ' + esc(text) + '</p>' : ''; }
 
+  /* Splitting one drill can change who is out for all of them, so every summary and paper copy is redrawn. */
+  var openLv = {};
+  function lvSummary(d) {
+    var s = K.split.get(d); if (!s.on || !s.names.length) return 'Three levels: split the team';
+    return K.LEVELS.filter(function (L) { return s[L[0]].length; }).map(function (L) { return s[L[0]].length + ' ' + L[1].toLowerCase(); }).join(', ');
+  }
+  function paper(d) { return '<ol class="dr-steps">' + d.run.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' + K.levels(d, { split: K.split.get(d) }); }
+  function splitChanged() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lvd]'), function (el) { var d = DRILL_INDEX[el.getAttribute('data-lvd')]; el.querySelector('summary').textContent = lvSummary(d); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-paper]'), function (el) { el.innerHTML = paper(K.fit(DRILL_INDEX[el.getAttribute('data-paper')], state.age, state.sport)); });
+  }
+  $('blocks').addEventListener('toggle', function (e) { var id = e.target.getAttribute && e.target.getAttribute('data-lvd'); if (id) openLv[id] = e.target.open; }, true);
+
   function render() {
     var again = load(KEY_AGAIN, {}), list = steps(), bag = bring();
     $('out-title').textContent = current ? current.title : titleFor();
     $('out-label').textContent = current ? 'Saved ' + new Date(current.created).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : (isSample() ? 'A real practice we ran' : 'Tonight\'s practice');
     $('out-sub').textContent = (state.sport === 'softball' ? 'Softball' : 'Baseball') + ' \u00b7 ' + list.length + ' activities' + (crew ? ' \u00b7 ' + Crew.kidsText(crew.kids) + ', ' + Crew.adultsText(crew.adults) : '');
+    var asked = state.focus && !current && !list.some(function (st) { return st.d.category === state.focus; });
+    $('out-miss').hidden = !asked; $('out-miss').textContent = asked ? 'No ' + CAT_LABELS[state.focus].toLowerCase() + ' drill fits these numbers. Pick one in the Drill Library and we will put it in.' : '';
     $('out-line').innerHTML = line(list);
     $('out-bring').innerHTML = bag.length ? '<b>Bring:</b> ' + esc(bag.join(', ')) + '.' : '';
     var html = '';
     list.forEach(function (st) {
-      var d = st.d, who = whoLine(d, st.groups);
+      var d = K.fit(st.d, state.age, state.sport), who = whoLine(d, st.groups), lv = K.leveled(d);
       if (st.groups > 1 && st.di === 0) {
         html += '<li class="pp-block pp-split"><div class="pp-time"><b>' + clock(st.start) + '</b><i>' + plan[st.pi].min + ' min</i></div><div class="pp-body">' +
           '<div class="pp-slot">' + esc(st.s.label) + '</div>' +
@@ -270,15 +316,23 @@
           '<div class="pp-slot">' + esc(st.label) + (again[d.id] ? ' <span class="tag tag-gold" title="Your team liked this one">Team favorite</span>' : '') + '</div>' +
           '<h3 class="pp-name">' + esc(d.name) + '</h3>' +
           (who ? '<p class="pp-who">' + esc(who) + '</p>' : '') +
-          '<p class="pp-run">' + esc(short(d.setup)) + '</p>' +
-          (d.cue ? '<p class="pp-cue"><span>Say</span> ' + esc(d.cue) + '</p>' : '') +
-          '<details class="pp-how"><summary>Steps, easier, harder</summary>' +
+          '<p class="pp-run">' + esc(lv ? d.setup : short(d.setup)) + '</p>' + K.picture(d) +
+          (d.cue ? '<p class="pp-cue"><span>Say</span> ' + (lv ? '"' + esc(d.cue) + '"' : esc(d.cue)) + '</p>' : '') +
+          (lv ? '<details class="pp-how"><summary>How to run it</summary><ol class="dr-steps">' + d.run.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+            field('Keep score.', d.win) + field('If you see:', d.miss) + field('Do this:', d.fix) + field('Safety.', d.safe) + field('Why this one.', d.why) + field('Bring.', d.equipment + '.') + '</details>' +
+            '<details class="pp-how pp-lvd"' + (openLv[d.id] ? ' open' : '') + ' data-lvd="' + d.id + '"><summary>' + lvSummary(d) + '</summary><div class="pp-lv" data-lv="' + st.pi + ':' + st.di + '"></div></details>' +
+            '<div class="pp-paper" data-paper="' + d.id + '">' + paper(d) + '</div>'
+          : '<details class="pp-how"><summary>Steps, easier, harder</summary>' +
             field('Setup.', d.setup && d.setup.length > 150 ? d.setup : '') + field('Run it.', d.execution) + field('Easier.', d.regression) + field('Harder.', d.progressions) + field('Watch for.', d.watchFor) + field('Why it works.', d.why) + field('Bring.', d.equipment) +
-          '</details>' +
+          '</details>') +
           '<button type="button" class="pp-swap" data-swap="' + st.pi + ':' + st.di + '" aria-label="Swap ' + esc(d.name) + ' for another activity">Swap</button>' +
         '</div></li>';
     });
     $('blocks').innerHTML = html;
+    Array.prototype.forEach.call($('blocks').querySelectorAll('[data-lv]'), function (el) {
+      var ix = el.getAttribute('data-lv').split(':'), d = K.fit(plan[+ix[0]].drills[+ix[1]], state.age, state.sport);
+      DrillView.panel(el, d, { adults: crew ? crew.adults : 0, onChange: splitChanged });
+    });
     $('out').hidden = false;
     $('build-wrap').hidden = true;
     document.body.classList.add('has-plan');
@@ -315,7 +369,7 @@
     return sp;
   }
   function restore(sp) {
-    state.len = sp.len; state.sport = sp.sport; state.age = sp.age; crew = null;
+    state.len = sp.len; state.sport = sp.sport; state.age = ageKey(sp.age) || state.age; crew = null;
     if (Crew.KIDS.indexOf(sp.kids) >= 0 && [0, 1, 2].indexOf(sp.helpers) >= 0) {
       state.kids = sp.kids; state.helpers = sp.helpers; crew = { kids: sp.kids, adults: sp.helpers + 1 };
     }
@@ -442,15 +496,19 @@
       var ds = plan[st.pi].drills;
       $('run-cue').hidden = true; $('run-who').hidden = false;
       $('run-who').innerHTML = st.at.map(function (di, i) {
-        return '<p class="run-grp"><b>Group ' + (i + 1) + ': ' + esc(ds[di].name) + '</b>' + (ds[di].cue ? 'Say: ' + esc(ds[di].cue) : '') + '</p>';
+        return '<p class="run-grp"><b>Group ' + (i + 1) + ': ' + esc(ds[di].name) + '</b>' + (ds[di].cue ? 'Say: ' + esc(K.fit(ds[di], state.age, state.sport).cue) : '') + '</p>';
       }).join('');
     } else {
       var who = crew ? whoLine(st.d, 1) : '';
       $('run-cue').innerHTML = st.d.cue ? '<span>Say</span> ' + esc(st.d.cue) : '';
       $('run-cue').hidden = !st.d.cue;
       $('run-who').hidden = !who; $('run-who').innerHTML = who ? '<p>' + esc(who) + '</p>' : '';
-      $('run-setup').textContent = st.d.execution || st.d.setup;
+      var fd = K.fit(st.d, state.age, state.sport), lvd = K.leveled(fd);
+      if (lvd) { $('run-cue').innerHTML = '<span>Say</span> "' + esc(fd.cue) + '"'; $('run-setup').innerHTML = K.picture(fd) + '<ol class="dr-steps">' + fd.run.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'; }
+      else $('run-setup').textContent = fd.execution || fd.setup;
     }
+    var one = st.groups > 1 ? null : K.fit(st.d, state.age, state.sport), sp = one && K.leveled(one) ? K.split.get(one) : null;
+    $('run-lv').hidden = !sp; $('run-lv').innerHTML = sp ? K.levels(one, { split: sp, only: true }) : '';
     $('run-up').innerHTML = nx ? '<span>Next</span> ' + esc(st.groups > 1 && nx.pi === st.pi ? 'Every group moves up one station' : stepName(nx)) + ' <i>' + nx.mins + ' min</i>' : 'Last one. Finish with something they will remember.';
     drawClock();
   }
@@ -509,8 +567,9 @@
   function fromCode(code) {
     var parts = String(code || '').split('~'), head = parts.shift().split('.');
     var len = parseInt(head[0], 10), age = head[2];
-    if (!BASE[age] || !(len > 0 && len <= 120)) return false;
+    if (!ageKey(age) || !(len > 0 && len <= 120)) return false;
     var blocks = parts.map(function (x) { var q = x.split(':'); return { key: q[0], min: parseInt(q[1], 10) || 0, ids: (q[2] || '').split(',') }; });
+    age = ageKey(age);
     var kids, helpers; head.slice(3).forEach(function (x) { var v = parseInt(x.slice(1), 10); if (x.charAt(0) === 'k') kids = v; if (x.charAt(0) === 'h') helpers = v; });
     return restore({ kids: kids, helpers: helpers, len: LENS.indexOf(len) >= 0 ? len : 60, sport: head[1] === 's' ? 'softball' : 'baseball', age: age, blocks: blocks });
   }
@@ -532,7 +591,15 @@
   }
 
   /* ── Start ─────────────────────────────────────────────────────── */
+  function drawPicks() {
+    var all = load(KEY_PICKS, []).filter(function (id) { return DRILL_INDEX[id]; }), ok = picked();
+    $('picks').hidden = !all.length; if (!all.length) return;
+    $('picks-n').textContent = 'Going in: ' + (ok.length ? ok.map(function (d) { return d.name; }).join(' \u00b7 ') : 'nothing yet');
+    $('picks-s').textContent = ok.length < all.length ? (all.length - ok.length) + ' of your picks ' + (all.length - ok.length === 1 ? 'is' : 'are') + ' for another age or sport.' : 'Picked in the Drill Library.';
+  }
+  $('picks-clear').addEventListener('click', function () { store(KEY_PICKS, []); drawPicks(); toast('Cleared. Picks are back to us.'); });
   syncButtons();
+  drawPicks();
   renderSaved();
   var qs = new URLSearchParams(location.search), q = qs.get('p'), mine = qs.get('open');
   if (q === 'tonight' && window.DL_SAMPLE) q = DL_SAMPLE.code;

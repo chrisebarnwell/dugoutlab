@@ -27,6 +27,7 @@
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css?v=20261227p">
 <link rel="stylesheet" href="css/practice.css?v=20261227p">
+<link rel="stylesheet" href="css/drills.css?v=20261227p">
 </head>
 <body class="paper">
 
@@ -62,6 +63,8 @@
 <main class="pp-wrap" id="main">
   <div class="pp-resume" id="resume" hidden></div>
 
+  <div class="pp-mine" id="picks" hidden><div><b id="picks-n"></b><span id="picks-s"></span></div><button type="button" class="btn btn-sm btn-outline" id="picks-clear">Clear</button></div>
+
   <form class="pp-form" id="pp-form" onsubmit="return false">
     <fieldset class="pp-q">
       <legend>How long is practice?</legend>
@@ -69,15 +72,17 @@
     </fieldset>
     <fieldset class="pp-q">
       <legend>How old are the players?</legend>
-      <div class="pp-opts" id="q-age" role="radiogroup" aria-label="Age group"><button type="button" class="pp-opt" role="radio" data-v="a46">4-6</button><button type="button" class="pp-opt" role="radio" data-v="a79">7-9</button><button type="button" class="pp-opt" role="radio" data-v="a1012">10-12</button><button type="button" class="pp-opt" role="radio" data-v="a1315">13-15</button><button type="button" class="pp-opt" role="radio" data-v="a16">16+</button></div>
+      <div class="pp-opts" id="q-age" role="radiogroup" aria-label="Age group"><button type="button" class="pp-opt" role="radio" data-v="tb">T-ball</button><button type="button" class="pp-opt" role="radio" data-v="a56">5-6</button><button type="button" class="pp-opt" role="radio" data-v="a78">7-8</button><button type="button" class="pp-opt" role="radio" data-v="a910">9-10</button><button type="button" class="pp-opt" role="radio" data-v="a1112">11-12</button><button type="button" class="pp-opt" role="radio" data-v="a1314">13-14</button><button type="button" class="pp-opt" role="radio" data-v="hs" aria-label="High school">HS</button></div>
     </fieldset>
     <fieldset class="pp-q">
       <legend>Baseball or softball?</legend>
       <div class="pp-opts" id="q-sport" role="radiogroup" aria-label="Sport"><button type="button" class="pp-opt" role="radio" data-v="baseball">Baseball</button><button type="button" class="pp-opt" role="radio" data-v="softball">Softball</button></div>
     </fieldset>
     <details class="pp-custom" id="q-who">
-      <summary><span><b>Customize practice</b><small id="custom-sum">Optional: kids and helpers</small></span></summary>
+      <summary><span><b>Customize practice</b><small id="custom-sum">Optional: a skill to work on, kids and helpers</small></span></summary>
       <div class="pp-custom-in">
+        <span class="pp-sub-l" id="l-focus">What do they need tonight?</span>
+        <div class="pp-opts" id="q-focus" role="radiogroup" aria-labelledby="l-focus"><button type="button" class="pp-opt" role="radio" data-v="">Any</button><button type="button" class="pp-opt" role="radio" data-v="throwing">Throwing</button><button type="button" class="pp-opt" role="radio" data-v="fielding">Fielding</button><button type="button" class="pp-opt" role="radio" data-v="hitting">Hitting</button><button type="button" class="pp-opt" role="radio" data-v="baserunning">Running</button><button type="button" class="pp-opt" role="radio" data-v="catching">Catching</button><button type="button" class="pp-opt" role="radio" data-v="pitching">Pitching</button><button type="button" class="pp-opt" role="radio" data-v="team">Team</button></div>
         <span class="pp-sub-l" id="l-kids">About how many players?</span>
         <div class="pp-opts" id="q-kids" role="radiogroup" aria-labelledby="l-kids"><button type="button" class="pp-opt" role="radio" data-v="0">Any</button><button type="button" class="pp-opt" role="radio" data-v="6">6</button><button type="button" class="pp-opt" role="radio" data-v="8">8</button><button type="button" class="pp-opt" role="radio" data-v="10">10</button><button type="button" class="pp-opt" role="radio" data-v="12">12</button><button type="button" class="pp-opt" role="radio" data-v="14">14</button><button type="button" class="pp-opt" role="radio" data-v="16">16+</button></div>
         <div id="helpers-row">
@@ -98,6 +103,7 @@
       <h2 id="out-title" tabindex="-1">60 minutes, ages 7-9</h2>
       <p class="pp-sum"><span id="out-sub"></span><button type="button" class="pp-link" id="change" aria-expanded="false" aria-controls="pp-form">Change</button></p>
     </div>
+    <p class="dk-fine" id="out-miss" hidden></p>
     <div class="pp-line" id="out-line" aria-hidden="true"></div>
     <div class="pp-actions" role="toolbar" aria-label="Practice actions">
       <button type="button" id="save"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16.500l-6-4.500-6 4.500z"/></svg><span>Save</span></button>
@@ -143,7 +149,8 @@
     <div class="run-bar" aria-hidden="true"><i id="run-bar"></i></div>
     <p class="run-cue" id="run-cue"></p>
     <div class="run-who" id="run-who" hidden></div>
-    <details class="run-how" id="run-how"><summary>How to run it</summary><p id="run-setup"></p></details>
+    <div class="run-lv" id="run-lv" hidden></div>
+    <details class="run-how" id="run-how"><summary>How to run it</summary><div id="run-setup"></div></details>
   </div>
   <p class="run-up" id="run-up"></p>
   <div class="run-ctrl">
@@ -230,7 +237,10 @@
 <script src="js/drills-data.js?v=20261227p"></script>
 <script src="js/site.js?v=20261227p"></script>
 <script src="js/crew.js?v=20261227p"></script>
+<script src="js/drill-kit.js?v=20261227p"></script>
+<script src="js/drills-levels.js?v=20261227p"></script>
+<script src="js/drill-view.js?v=20261227p"></script>
 <script src="js/sample-practice.js?v=20261227p"></script>
-<script src="js/practice.js?v=20261227p"></script>
+<script src="js/practice.js?v=20261227q"></script>
 </body>
 </html>

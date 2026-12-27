@@ -21,13 +21,13 @@
     { k: 'a910',  label: '9-10',        years: '9-10',  lo: 9,  hi: 10, core: [10, 10], old: 'a1012', near: 20, roll: 40, throw: 45, relay: 60,  toss: 15, base: 60, bb: 46,   sb: 35 },
     { k: 'a1112', label: '11-12',       years: '11-12', lo: 11, hi: 12, core: [12, 12], old: 'a1012', near: 20, roll: 50, throw: 60, relay: 80,  toss: 15, base: 60, bb: 46,   sb: 40 },
     { k: 'a1314', label: '13-14',       years: '13-14', lo: 13, hi: 14, core: [14, 14], old: 'a1315', near: 25, roll: 70, throw: 75, relay: 100, toss: 18, base: 90, bb: 60.5, sb: 43 },
-    { k: 'hs',    label: 'High school', years: '15-18', lo: 15, hi: 18, core: [16, 17], old: 'a16',   near: 30, roll: 90, throw: 90, relay: 130, toss: 20, base: 90, bb: 60.5, sb: 43 }
+    { k: 'hs',    label: 'High school', short: 'HS', years: '15-18', lo: 15, hi: 18, core: [16, 17], old: 'a16',   near: 30, roll: 90, throw: 90, relay: 130, toss: 20, base: 90, bb: 60.5, sb: 43 }
   ];
   var IX = {}; BANDS.forEach(function (b, i) { b.i = i; IX[b.k] = b; });
   var FROM_OLD = { a46: 'a56', a79: 'a78', a1012: 'a1112', a1315: 'a1314', a16: 'hs' };
   var SKILLS = [
-    ['throwing', 'Throwing'], ['fielding', 'Fielding'], ['hitting', 'Hitting'], ['baserunning', 'Baserunning'],
-    ['catching', 'Catching'], ['pitching', 'Pitching'], ['team', 'Team play']
+    ['throwing', 'Throwing'], ['fielding', 'Fielding'], ['hitting', 'Hitting'], ['baserunning', 'Running'],
+    ['catching', 'Catching'], ['pitching', 'Pitching'], ['team', 'Team']
   ];
   var LEVELS = [['b', 'Beginner'], ['i', 'Intermediate'], ['a', 'Advanced']];
   /* Who goes where. One line a first-time coach can check by watching five reps. */
@@ -92,11 +92,21 @@
     return out;
   }
 
+  /* What to put in the bag, in plain words, from a drill's own gear line */
+  var GEAR = [[/tennis ball/i, 'tennis balls'], [/plastic ball/i, 'plastic balls'], [/soft balls?\b/i, 'soft balls'], [/soft practice ball/i, 'soft practice balls'], [/baseball/i, 'baseballs'], [/softball/i, 'softballs'], [/fungo/i, 'a fungo bat'],
+    [/\bbats?\b(?! *for)/i, 'bats'], [/helmet/i, 'helmets'], [/\btee\b/i, 'a tee'], [/screen/i, 'a screen'], [/\bbases?\b|home plate|\bplate\b/i, 'bases'], [/cone/i, 'cones'], [/bucket|basket/i, 'buckets'], [/catcher's gear|catcher's mitt/i, "catcher's gear"], [/mask/i, 'a mask'],
+    [/hoop/i, 'a hoop'], [/\bnet\b/i, 'a net'], [/watch|timer/i, 'a timer'], [/cardboard|tarp/i, 'cardboard or a tarp'], [/balloon/i, 'balloons'], [/noodle/i, 'pool noodles'], [/beanbag/i, 'beanbags'], [/bottle/i, 'plastic bottles'], [/string|tape/i, 'string or tape']];
+  function gear(d) {
+    var t = String(d.equipment || '').replace(/fungo bat/ig, 'fungo'), out = GEAR.filter(function (g) { return g[0].test(t); }).map(function (g) { return g[1]; });
+    return out.filter(function (x) { return !(x === 'a mask' && out.indexOf("catcher's gear") >= 0); });
+  }
+
   /* ── The field drawing ─────────────────────────────────────────────
      f  field: inf (infield), dia (whole field), line (home to first), cage, open
      p  players [label, x, y]      r  runners [x, y]        c  coach or feeder [x, y]
      b  the ball [x1, y1, x2, y2, bend]     m  a player moving [x1, y1, x2, y2, bend]
-     k  cones [x, y]   u  buckets or targets [x, y]   t  tee [x, y]   s  screen [x, y]   n  words [x, y, text]
+     k  cones [x, y]   d  loose bases [x, y]   u  buckets or targets [x, y]   t  tee [x, y]   z  strike zone [x, y]
+     s  screen [x, y, 1 = lying across]   n  words [x, y, text]
      The page is 320 wide and 210 tall. */
   var AT = { inf: { H: [160, 190], 1: [244, 112], 2: [160, 34], 3: [76, 112], M: [160, 116] },
              dia: { H: [160, 196], 1: [208, 150], 2: [160, 104], 3: [112, 150], M: [160, 152] } };
@@ -123,20 +133,23 @@
     each(g.k, function (p) { return '<path class="cn" d="M' + p[0] + ' ' + (p[1] - 7) + 'l6 12h-12z"/>'; });
     each(g.u, function (p) { return '<path class="tg" d="M' + (p[0] - 8) + ' ' + (p[1] - 8) + 'h16l-2.500 16h-11z"/>'; });
     each(g.t, function (p) { return '<path class="te" d="M' + p[0] + ' ' + (p[1] - 2) + 'v13m-6 0h12"/><circle class="ba" cx="' + p[0] + '" cy="' + (p[1] - 6) + '" r="4"/>'; });
-    each(g.s, function (p) { return '<path class="sc" d="M' + p[0] + ' ' + (p[1] - 14) + 'v28"/>'; });
-    each(g.c, function (p) { return '<path class="co" d="M' + p[0] + ' ' + (p[1] - 12) + 'l12 12-12 12-12-12z"/><text class="ct" x="' + p[0] + '" y="' + (p[1] + 4) + '">C</text>'; });
+    each(g.d, function (p) { return base(p, 8); });
+    each(g.z, function (p) { return '<path class="tg" d="M' + (p[0] - 30) + ' ' + (p[1] - 40) + 'h60v80h-60zM' + p[0] + ' ' + (p[1] - 40) + 'v80M' + (p[0] - 30) + ' ' + p[1] + 'h60"/>'; });
+    each(g.s, function (p) { return '<path class="sc" d="M' + (p[2] ? (p[0] - 14) + ' ' + p[1] + 'h28' : p[0] + ' ' + (p[1] - 14) + 'v28') + '"/>'; });
+    each(g.c, function (p) { return '<path class="co" d="M' + p[0] + ' ' + (p[1] - 12) + 'l12 12-12 12-12-12z"/>'; });
     each(g.p, function (p) { return '<circle class="pl" cx="' + p[1] + '" cy="' + p[2] + '" r="11.500"/><text class="pt" x="' + p[1] + '" y="' + (p[2] + 4) + '">' + esc(p[0]) + '</text>'; });
     each(g.r, function (p) { return '<circle class="ru" cx="' + p[0] + '" cy="' + p[1] + '" r="11.500"/><text class="rt" x="' + p[0] + '" y="' + (p[1] + 4) + '">R</text>'; });
     if (!thumb) each(g.n, function (p) { return '<text class="nt" x="' + p[0] + '" y="' + p[1] + '">' + esc(p[2]) + '</text>'; });
     var key = [];
-    if (g.p) key.push('<span><i class="k-pl"></i>Player</span>'); if (g.r) key.push('<span><i class="k-ru"></i>Runner</span>'); if (g.c) key.push('<span><i class="k-co"></i>Feeder</span>');
+    if (g.p) key.push('<span><i class="k-pl"></i>Player</span>'); if (g.r) key.push('<span><i class="k-ru"></i>Runner</span>'); if (g.c) key.push('<span><i class="k-co"></i>Coach or feeder</span>');
     if (g.b) key.push('<span><i class="k-bl"></i>Ball</span>'); if (g.m) key.push('<span><i class="k-mv"></i>Running</span>');
     var svg = '<svg viewBox="0 0 320 210" ' + (thumb ? 'aria-hidden="true"' : 'role="img" aria-label="Field picture for ' + esc(d.name) + '"') + '>' + s + '</svg>';
     return thumb ? '<span class="dk-thumb">' + svg + '</span>' : '<figure class="dk-pic">' + svg + '<figcaption>' + key.join('') + '</figcaption></figure>';
   }
 
   /* ── Splitting the team ────────────────────────────────────────────
-     One record in this browser: { names: [], skill: { fielding: { Sam: 'b' } }, drill: { id: { Sam: 'a' } } }.
+     One record in this browser: { names: [], skill: { fielding: { Sam: 'b' } }, drill: { id: { Sam: 'a' } }, out: { Sam: 1 }, day: '2026-12-27' }.
+     Out is for every drill, and only for that day.
      A drill starts from the last split for that skill. Changing a drill changes that drill, and is where the next one starts. */
   var KEY = 'dl_split_v1';
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || { names: [], skill: {}, drill: {} }; } catch (e) { return { names: [], skill: {}, drill: {} }; } }
@@ -154,17 +167,20 @@
     var l = j('dugout_roster_v1'); if (Array.isArray(l) && l.length) return { from: 'Lineup Builder', names: clean(l.map(function (p) { return p && (p.name || p); })) };
     return null;
   }
+  function today() { var t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
+  function away(s) { return s.day === today() ? s.out || {} : {}; }
   function get(d) {
-    var s = read(), by = s.drill[d.id] || s.skill[d.category] || {}, out = { names: s.names, by: {}, on: !!s.drill[d.id], b: [], i: [], a: [], out: [] };
-    s.names.forEach(function (n) { var v = by[n] || 'i'; out.by[n] = v; (out[v === 'x' ? 'out' : v] || out.i).push(n); });
+    var s = read(), gone = away(s), by = s.drill[d.id] || s.skill[d.category] || {}, out = { names: s.names, by: {}, on: !!s.drill[d.id], b: [], i: [], a: [], out: [] };
+    s.names.forEach(function (n) { var v = gone[n] ? 'x' : (by[n] || 'i'); out.by[n] = v; (out[v === 'x' ? 'out' : v] || out.i).push(n); });
     return out;
   }
   function set(d, name, v) {
     var s = read(), by = Object.assign({}, s.drill[d.id] || s.skill[d.category] || {});
-    if (name) by[name] = v;
+    if (name) {
+      s.out = away(s); s.day = today();
+      if (v === 'x') s.out[name] = 1; else { delete s.out[name]; by[name] = v; }
+    }
     s.drill[d.id] = by; s.skill[d.category] = by;
-    /* Out tonight is out for every drill, and back in is back in everywhere */
-    if (name) [s.drill, s.skill].forEach(function (g) { Object.keys(g).forEach(function (k) { if (v === 'x') g[k][name] = 'x'; else if (g[k][name] === 'x') g[k][name] = 'i'; }); });
     return write(s);
   }
   function setNames(list) { var s = read(); s.names = clean(list); return write(s) ? s.names : []; }
@@ -195,6 +211,6 @@
   }
 
   root.DrillKit = { BANDS: BANDS, SKILLS: SKILLS, LEVELS: LEVELS, SORT: SORT, FROM_OLD: FROM_OLD, band: band, fit: fit, covers: covers, leveled: leveled, numbers: numbers,
-    picture: picture, levels: levels, groupsNote: groupsNote, esc: esc,
+    picture: picture, gear: gear, levels: levels, groupsNote: groupsNote, esc: esc,
     split: { get: get, set: set, names: function () { return read().names; }, setNames: setNames, off: unsplit, clear: clear, known: known } };
 })(typeof window !== 'undefined' ? window : this);

@@ -6,7 +6,7 @@
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var qs = new URLSearchParams(location.search), was = load('dl_dr_prefs', {}), prefs = load('dl_pp_prefs', {}), site = window.DL && DL.getAge ? DL.getAge() : '';
   var ages = {}; K.BANDS.forEach(function (b) { ages[b.k] = 1; });
-  var skills = K.SKILLS.concat([['games', 'Games and warm-ups']]);
+  var skills = K.SKILLS.concat([['games', 'Games']]);
   function ok(v, list) { return list.some(function (x) { return x[0] === v; }) ? v : ''; }
   var st = {
     age: ages[qs.get('age')] ? qs.get('age') : (K.FROM_OLD[qs.get('age')] || (ages[was.age] && was.age) || (ages[prefs.age] && prefs.age) || K.FROM_OLD[site] || 'a78'),
@@ -36,9 +36,9 @@
     return h === 'P' ? 'pairs' : h === 'T' ? 'groups of ' + n : h === 'G' || h === 'S' ? 'two teams' : h === 'A' ? 'everyone at once' : h === 'F' ? 'up to ' + n + ' per feeder' : d.minPlayers + ' or more players';
   }
   function draw() {
-    opts('q-age', K.BANDS.map(function (b) { return [b.k, b.label]; }), 'age');
+    opts('q-age', K.BANDS.map(function (b) { return [b.k, b.short || b.label]; }), 'age');
     opts('q-skill', skills, 'skill'); opts('q-sport', [['baseball', 'Baseball'], ['softball', 'Softball']], 'sport');
-    opts('q-lv', [['', 'All three']].concat(K.LEVELS), 'lv'); $('lv-row').hidden = st.skill === 'games';
+    opts('q-lv', [['', 'All']].concat(K.LEVELS), 'lv'); $('q-lv').hidden = st.skill === 'games';
     $('nums').innerHTML = K.numbers(st.age, st.sport).map(function (n) { return '<div><dt>' + n[0] + '</dt><dd>' + n[1] + '</dd></div>'; }).join('');
     var ds = list(st.skill), name = skills.filter(function (s) { return s[0] === st.skill; })[0][1];
     $('count').textContent = ds.length ? ds.length + (st.skill === 'games' ? ' games and warm-ups' : ' ' + name.toLowerCase() + (ds.length === 1 ? ' drill' : ' drills')) : 'Nothing here yet';
@@ -95,7 +95,7 @@
   window.addEventListener('popstate', function () { var id = location.hash.slice(1); if (DRILL_INDEX[id]) show(id); else if ($('dlg').open) $('dlg').close(); });
   $('dr-mine-clear').addEventListener('click', function () { store('dl_pp_picks', []); mineBar(); });
 
+  var h = location.hash.slice(1); /* read it before draw() tidies the address */
   draw();
-  var h = location.hash.slice(1);
   if (DRILL_INDEX[h]) { var d = DRILL_INDEX[h]; if (K.leveled(d) && !K.covers(d, st.age)) { st.age = K.BANDS[d.band[0]].k; draw(); } show(h); }
 })();

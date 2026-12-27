@@ -65,10 +65,12 @@
     <div><b id="dr-mine-n">1 drill picked</b><button type="button" class="pp-link" id="dr-mine-clear">Clear</button></div>
     <a class="btn btn-secondary btn-sm" id="dr-mine-go" href="practice.html">Build the practice</a>
   </div>
-  <fieldset class="dr-q"><legend>Who are you coaching?</legend><div class="dr-opts" id="q-age"></div></fieldset>
-  <fieldset class="dr-q"><legend>Sport</legend><div class="dr-opts" id="q-sport"></div></fieldset>
-  <fieldset class="dr-q"><legend>What do they need?</legend><div class="dr-opts" id="q-skill"></div></fieldset>
-  <fieldset class="dr-q" id="lv-row"><legend>Show me</legend><div class="dr-opts" id="q-lv"></div></fieldset>
+  <div class="dr-top3">
+    <div><fieldset class="dr-q"><legend>Who are you coaching?</legend><div class="dr-opts grid" id="q-age"></div></fieldset>
+    <div class="dr-segs" id="q-sport" role="group" aria-label="Sport"></div></div>
+    <div><fieldset class="dr-q"><legend>What do they need?</legend><div class="dr-opts grid" id="q-skill"></div></fieldset>
+    <div class="dr-segs" id="q-lv" role="group" aria-label="Level to show"></div></div>
+  </div>
   <h2 class="dr-count" id="count" aria-live="polite"></h2>
   <ul class="dr-list" id="list"></ul>
   <div class="dr-empty" id="empty" hidden></div>
