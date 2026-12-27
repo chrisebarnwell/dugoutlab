@@ -219,7 +219,7 @@
         <button type="button" class="btn btn-secondary" id="w-clear" style="grid-column:1/-1">Clear</button>
       </div>
       <div class="bw-saved" id="w-saved"></div>
-      <p class="bw-note">Safety stays on: no throwing work, bodyweight first, light dumbbells only 13 and up with no growth spurt. Stop any move that hurts.</p>
+      <p class="bw-note">Learn the move first, then make it harder. An adult watches anything with a weight. No throwing work here. Stop any move that hurts.</p>
     </aside>
   </div>
 </main>
@@ -287,8 +287,8 @@
 </footer>
 
 <script src="js/site.js?v=20261227p"></script>
-<script src="js/athlete-rules.js?v=20261227p"></script>
-<script src="js/athlete-howto.js?v=20261227p"></script>
+<script src="js/athlete-rules.js?v=20261227ev"></script>
+<script src="js/athlete-howto.js?v=20261227ev"></script>
 <script src="js/email-gate.js?v=20261227p" data-mode="actions"></script>
 <script>
 (function () {
@@ -313,10 +313,12 @@
   var DOSE = { str: '2 x 8', pow: '2 x 5', hop: '2 x 10', hold: '2 x 20 sec', trip: '2-3 trips' };
   var GEAR = {}; R.GEAR.forEach(function (g) { GEAR[g.id] = g.label.split(' (')[0].replace('Box, step or sturdy bench', 'Box').replace('Cones or markers', 'Cones'); });
   var ORDER = ['fun', 'learn', 'train', 'compete'], AGES = { fun: '6-9', learn: '10-12', train: '13-15', compete: '16+' };
+  var LEVELS = { 2: 'Next step', 3: 'Advanced' };
   function ages(m) {
     var lo = m.min ? ORDER.indexOf(m.min) : 0, hi = m.max ? ORDER.indexOf(m.max) : 3;
-    if (m.load) lo = Math.max(lo, 2);
-    return { lo: lo, hi: hi, txt: lo === 0 && hi === 3 ? 'All ages' : hi === 3 ? AGES[ORDER[lo]].split('-')[0].replace('+', '') + '+' : AGES[ORDER[lo]].split('-')[0].replace('+', '') + '-' + AGES[ORDER[hi]].split('-').pop().replace('+', '') };
+    var level = m.ageOnly ? 0 : lo === 1 ? 2 : lo > 1 ? 3 : 1; /* same steps as levelOf in js/athlete-rules.js */
+    if (!m.ageOnly) lo = 0;
+    return { lo: lo, hi: hi, txt: m.ageOnly ? AGES[ORDER[lo]].split('-')[0] + '+' : level > 1 ? LEVELS[level] : hi === 3 ? 'All ages' : 'Up to ' + AGES[ORDER[hi]].split('-').pop() };
   }
   var MOVES = LIB.map(function (m) {
     var a = ages(m), tags = [TYPE[m.slot] || ''];
@@ -484,7 +486,7 @@
     if (!count()) { toast('Add a card first'); return; }
     var h = '<h2>' + esc(W.name) + '</h2><div class="m">DugoutLab Movement Library &middot; ' + count() + ' moves &middot; check a box for each set</div>';
     BLOCKS.forEach(function (b, bi) { if (!W.items[b.k].length) return; var L = String.fromCharCode(65 + bi); h += '<h3>' + L + '. ' + b.n + '</h3>' + W.items[b.k].map(function (it, i) { var m = BY[it.id]; return '<div class="r"><b>' + L + (i + 1) + '</b><span><b>' + esc(m.name) + '</b><br><span style="font-size:9pt;color:#555">' + esc(m.cue) + '</span></span><b>' + esc(it.dose) + (rest(it.id) ? '<br><span style="font-size:8.5pt;font-weight:400;color:#555">' + rest(it.id) + '</span>' : '') + '</b><span class="bx"></span><span class="bx"></span><span class="bx"></span></div>'; }).join(''); });
-    h += '<div class="src"><b>Guidelines and sources this workout follows:</b> Lloyd et al. (2014) International consensus on youth resistance training; Faigenbaum et al. (2009) NSCA youth resistance training position statement; Lloyd et al. (2016) NSCA long-term athletic development; Webster and Hewett (2018) neuromuscular training meta-analysis. Bodyweight first. No throwing work. Cut jumping during a growth spurt. Educational, not medical advice.</div>';
+    h += '<div class="src"><b>Guidelines and sources this workout follows:</b> AAP (2020) resistance training for children and adolescents; Lloyd et al. (2014) International consensus on youth resistance training; Faigenbaum et al. (2009) NSCA youth resistance training position statement; Lloyd et al. (2016) NSCA long-term athletic development; Webster and Hewett (2018) neuromuscular training meta-analysis. Technique first, then load. No throwing work. Easing off jumps in a growth spurt is our caution, not a finding. Educational, not medical advice.</div>';
     $('print').innerHTML = h; window.print();
   });
   function drawSaved() {

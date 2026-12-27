@@ -373,10 +373,10 @@
   <div class="g-card">
     <div class="g-eb">Guidelines &amp; sources</div>
     <ul class="sources">
-      <li><a href="https://www.mlb.com/pitch-smart/pitching-guidelines" target="_blank" rel="noopener">MLB and USA Baseball, Pitch Smart: Pitching Guidelines for Youth and Adolescent Pitchers</a>. Daily max and rest days by age. Checked October 2026.</li>
+      <li><a href="https://www.mlb.com/pitch-smart/pitching-guidelines" target="_blank" rel="noopener">MLB and USA Baseball, Pitch Smart: Pitching Guidelines for Youth and Adolescent Pitchers</a>. Daily max and rest days by age. Checked December 2026. This is official expert guidance. No study has yet shown that pitch limits by themselves cut injuries. Pitching tired is one of the clearest warning signs in the research (Norton et al., 2019).</li>
       <li>Pitch Smart numbers are written for game pitches. We count every pitch logged here that day, home and practice included, to stay on the safe side.</li>
-      <li>Pitch Smart's chart starts at ages 7 to 8. For 6-year-olds we show the 7 to 8 numbers.</li>
-      <li>This tool counts pitches. It is not medical advice. Warnings never block you. Any pain or soreness, stop and talk to a doctor.</li>
+      <li>Pitch Smart's chart starts at ages 7 to 8. For 6-year-olds we show the 7 to 8 numbers, the same 50 a day <a href="https://www.littleleague.org/playing-rules/pitch-count/">Little League</a> uses for ages 6 to 8.</li>
+      <li>This tool counts pitches. It is not medical advice. These limits were written for baseball. Softball has no tested pitch limit, so follow your softball league's rules. Warnings never block you. Any pain or soreness, stop and talk to a doctor.</li>
     </ul>
   </div>
 
@@ -442,7 +442,7 @@
   var PT_AGES = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
   /* MLB / USA Baseball Pitch Smart, checked 2026-10-19. rest[i] = most pitches that still need only i days of rest. */
   var PT_SMART = [
-    { lo: 6, hi: 8, max: 50, rest: [20, 35, 50] },
+    { lo: 6, hi: 8, max: 50, rest: [20, 35, 50, 65, 999] }, /* over the 50 max: Little League still asks 3 days for 51 to 65 and 4 days for 66 or more */
     { lo: 9, hi: 10, max: 75, rest: [20, 35, 50, 65, 75] },
     { lo: 11, hi: 12, max: 85, rest: [20, 35, 50, 65, 85] },
     { lo: 13, hi: 14, max: 95, rest: [20, 35, 50, 65, 95] },
@@ -515,7 +515,7 @@
     var b = band(kid.age), t = dayTotals(kid.id), done = (t[today()] || 0) + (extra || 0), rw = restWindow(kid);
     var msg = [], on = false;
     if (rw) { on = true; msg.push('<b>Rest day.</b> ' + esc(kid.nickname) + ' threw ' + rw.pitches + ' on ' + nice(rw.date) + '. Pitch Smart says rest through ' + nice(rw.until) + '.'); }
-    if (done >= b.max) { on = true; msg.push('<b>Daily max reached.</b> ' + done + ' of ' + b.max + ' today. Pitch Smart says ' + b.max + ' is the most for one day at age ' + kid.age + '.'); }
+    if (done >= b.max) { on = true; msg.push('<b>Daily max reached.</b> ' + done + ' of ' + b.max + ' today. Pitch Smart sets ' + b.max + ' as the most in a game at age ' + kid.age + '.'); }
     else if (done >= b.max - 10) { on = true; msg.push('<b>Getting close.</b> ' + done + ' of ' + b.max + ' today.'); }
     else msg.push('Today: <b>' + done + '</b> of ' + b.max + ' (Pitch Smart daily max, age ' + kid.age + ').');
     var r = restFor(done, b);
