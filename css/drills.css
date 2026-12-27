@@ -144,6 +144,7 @@
   .dk-pic .rt, .dk-pic .pt, .dk-pic .ct, .dk-pic .nt { fill: #000; } .dk-pic .tg, .dk-pic .te, .dk-pic .sc { stroke: #000; } .dk-pic svg .ba { fill: #000; }
   .dk-pic figcaption, .dk-split { display: none; }
   .pp-paper { display: block; } .pp-paper .dr-steps { margin-top: 4px; } .pp-paper .dr-steps li { padding: 0 0 2px 22px; font-size: 10.500pt; line-height: 1.3; } .pp-paper .dr-steps li::before { width: 16px; height: 16px; line-height: 16px; font-size: 9pt; background: none; color: #000; text-align: left; }
+  .pp-body .pp-cue { display: flow-root; }
   .pp-body .dk-pic { max-width: 2in; float: right; margin: 0 0 6px 12px; }
   .dk-lv { border-color: #999; clear: none; } .dk-l { padding: 4px 8px 4px 28px; } .dk-l::before { left: 8px; top: 8px; } .dk-l p { font-size: 10.500pt; line-height: 1.3; }
 }

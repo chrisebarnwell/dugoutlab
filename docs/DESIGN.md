@@ -46,6 +46,13 @@ Light is the default. The footer switch stores `dl_theme`.
 Dark. There is one button treatment on dark panels: cream main button, outlined second
 button. Gold there is only a small drawn detail, never a button. `--on-fill` is the text on it. `--select-bg` is a picked choice.
 
+## What gets a menu spot
+
+Four things: Practice, Lineups, Drills, More. The first three are what a coach uses
+every week. Every other tool lives on `tools.html` (More), in one of its five groups.
+The menu, footer and bottom bar come from `NAV` in `check_site.py` and `tabs` in
+`js/site.js`. A new tool gets a line on More, not a menu spot.
+
 ## Rules
 
 - One main button per screen. 54px tall. Second button 48px.
