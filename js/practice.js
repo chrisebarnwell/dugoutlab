@@ -27,9 +27,10 @@
   ];
   var SLOT_BY_KEY = {}; SLOTS.forEach(function (s) { SLOT_BY_KEY[s.key] = s; });
   var PLAY_FIRST = { 'game-based-play': 1, 'modified-play-adm': 1, 'classic-staple': 1, 'perception-decision': 1, 'variable-practice': 1 };
-  /* The closer is a short team contest ("End on a compete", Practice Framework), picked from the library by id. */
+  /* The closer is a short team contest ("End on a compete", Practice Framework), picked from the library by id.
+     No water balloons here: they have to be filled before practice, and this plan is for tonight. */
   var CLOSERS = { 'wu-race-to-first': 1, 'wu-rock-paper-scissors-sprint': 1, 'br-sprint-first': 1, 'br-first-step': 1, 'br-rounding-bases': 1,
-    'fd-two-team-pickup': 1, 'ss-water-balloon': 1, 'hit-home-run-derby': 1, 'ss-home-run-derby-field': 1 };
+    'fd-two-team-pickup': 1, 'hit-home-run-derby': 1, 'ss-home-run-derby-field': 1 };
   var CLOSERS_TEEN = { 'wu-race-to-first': 1, 'wu-soccer-loose': 1, 'wu-flag-football': 1 };
   var FAVS_PER_BUILD = 3; /* favorites come back first, and the rest of the plan stays fresh */
   var LENS = [45, 60, 75, 90];
@@ -100,7 +101,7 @@
     var b = BASE[state.age];
     if (d.solo) return false; /* one kid and a wall: homework, not a team block */
     if (slot === 'closing') { if (!(state.age === 'a16' ? CLOSERS_TEEN : CLOSERS)[d.id]) return false; }
-    else if (d.practiceSlot !== slot || (slot === 'small-sided' && d.id === 'ss-water-balloon')) return false;
+    else if (d.practiceSlot !== slot || d.id === 'ss-water-balloon') return false;
     if (d.sport !== 'both' && d.sport !== state.sport) return false;
     if (d.category === 'throwing' || d.category === 'pitching') return false; /* no arm programs in a pinch plan */
     if (tier === 0) return d.ageMin <= b.core[0] && d.ageMax >= b.core[1];
