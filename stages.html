@@ -27,7 +27,7 @@
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body class="paper">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
@@ -599,20 +599,20 @@
       // Two-line label
       addEl('text', {
         x: xPositions[i], y: H - padB + 22,
-        'font-family': 'Barlow Semi Condensed',Inter,sans-serif',
+        'font-family': 'Barlow Semi Condensed,Inter,sans-serif',
         'font-size': 16, 'font-weight': 600, fill: '#F7F8F5',
         'text-anchor': 'middle'
       }, labelLines[0].trim());
       addEl('text', {
         x: xPositions[i], y: H - padB + 41,
-        'font-family': 'Barlow Semi Condensed',Inter,sans-serif',
+        'font-family': 'Barlow Semi Condensed,Inter,sans-serif',
         'font-size': 16, 'font-weight': 600, fill: '#F7F8F5',
         'text-anchor': 'middle'
       }, 'Years');
     } else {
       addEl('text', {
         x: xPositions[i], y: H - padB + 32,
-        'font-family': 'Barlow Semi Condensed',Inter,sans-serif',
+        'font-family': 'Barlow Semi Condensed,Inter,sans-serif',
         'font-size': 16, 'font-weight': 600, fill: '#F7F8F5',
         'text-anchor': 'middle'
       }, s.name);
@@ -620,7 +620,7 @@
     // Age sub-label
     addEl('text', {
       x: xPositions[i], y: H - padB + 60,
-      'font-family': 'Inter',system-ui,sans-serif',
+      'font-family': 'Inter,system-ui,sans-serif',
       'font-size': 11, fill: 'rgba(247,248,245,0.55)',
       'text-anchor': 'middle', 'letter-spacing': '0.08em'
     }, s.age.toUpperCase());

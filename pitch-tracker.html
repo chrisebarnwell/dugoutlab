@@ -48,7 +48,7 @@
 .chk input { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--gold); margin-top: 1px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--ink-faint); }
 .topbar b { color: var(--ink); }
-.topbar button { background: none; border: 1px solid var(--rule); color: var(--ink-soft); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.82rem; font-family: var(--sans); white-space: nowrap; }
+.topbar button { background: none; border: 1px solid var(--rule); color: var(--ink-soft); border-radius:10px; padding: 0.35rem 0.85rem; font-size: 0.82rem; font-family: var(--sans); white-space: nowrap; }
 .list { list-style: none; display: grid; gap: 0.45rem; }
 .list li { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.75rem 0.9rem; font-size: 0.95rem; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
 .list li b { color: var(--ink); font-family: var(--serif); font-size: 1.1rem; }
@@ -56,7 +56,7 @@
 .list li .acts { display: flex; gap: 0.4rem; flex: 0 0 auto; }
 .pill-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
 .hidden { display: none !important; }
-.badge { display: inline-block; font-size:0.8125rem; font-weight: 600;  padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-soft); margin-left: 0.3rem; vertical-align: 2px; }
+.badge { display: inline-block; font-size:0.8125rem; font-weight: 600;  padding: 0.15rem 0.5rem; border-radius:10px; border: 1px solid var(--rule); color: var(--ink-soft); margin-left: 0.3rem; vertical-align: 2px; }
 .badge.warn { border-color: var(--gold); color: var(--gold-light); }
 /* logging */
 .count { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
@@ -124,7 +124,7 @@
 @media (max-width: 380px) { .count .big b { font-size: 2.6rem; } .tap { min-height: 132px; } }
 </style>
 </head>
-<body>
+<body class="paper">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>

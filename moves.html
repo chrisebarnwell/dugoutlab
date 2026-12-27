@@ -36,7 +36,7 @@
 
   /* filters */
   .ml-f { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0.4rem; }
-  .ml-f button { font: inherit; font-size:0.8125rem; font-weight: 600; color: var(--ink-soft); background: var(--forest2); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .ml-f button { font: inherit; font-size:0.8125rem; font-weight: 600; color: var(--ink-soft); background: var(--forest2); border: 1px solid var(--rule); border-radius:10px; padding: 6px 12px; cursor: pointer; }
   .ml-f button.on { background: var(--fill); border-color: var(--gold); color:var(--on-fill); }
   .ml-search { width: 100%; margin-top: 0.8rem; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--rule); background: var(--forest-deep); color: var(--ink); font: inherit; font-size: 0.95rem; box-sizing: border-box; }
   .ml-search:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
@@ -64,7 +64,7 @@
   .run.hidden { display: none; }
   .run-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 12px; background: var(--forest); border-bottom: 1px solid var(--rule); }
   .run-h { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; margin-top: 2px; }
-  .run-end { font: inherit; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--rule); background: none; color: var(--ink-soft); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .run-end { font: inherit; font-weight: 700; font-size: 0.85rem; border: 1px solid var(--rule); background: none; color: var(--ink-soft); border-radius:10px; padding: 8px 14px; cursor: pointer; }
   .run-body { max-width: 560px; margin: 0 auto; }
   .rblk { font-family: var(--mono); font-size:0.8125rem;  color: var(--gold); margin: 22px 0 8px; }
   .rc { background: var(--forest2); border: 1px solid var(--rule); border-radius: 14px; padding: 14px; margin-top: 10px; }
@@ -152,16 +152,16 @@
   @media (max-width: 900px) {
     .bw { position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); top: auto; z-index: 950; border-radius: 20px 20px 0 0; max-height: 72vh; overflow-y: auto; transform: translateY(110%); transition: transform 0.3s cubic-bezier(.2,.8,.2,1); box-shadow: 0 -20px 50px rgba(0,0,0,0.6); }
     body.tray-open .bw { transform: none; }
-    .bw-x { display: block; font: inherit; background: none; border: 1px solid var(--rule); color: var(--ink-soft); border-radius: 999px; padding: 5px 12px; font-size:0.8125rem; cursor: pointer; }
+    .bw-x { display: block; font: inherit; background: none; border: 1px solid var(--rule); color: var(--ink-soft); border-radius:10px; padding: 5px 12px; font-size:0.8125rem; cursor: pointer; }
     .tray { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 940; align-items: center; gap: 10px; background: var(--fill); color: var(--on-fill); border-radius: 14px; padding: 12px 14px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.5); cursor: pointer; transition: transform 0.15s; }
     .tray.hot { transform: scale(1.04); box-shadow: 0 0 0 3px var(--gold-light), 0 12px 30px rgba(0,0,0,0.5); }
-    .tray .n { background: #102B20; color: var(--gold); border-radius: 999px; min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size:0.8125rem; }
+    .tray .n { background: #102B20; color: var(--gold); border-radius:10px; min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size:0.8125rem; }
     .tray .t { flex: 1; } .tray .t small { display: block; font-weight: 500; font-size:0.8125rem; opacity: 0.75; }
     body.tray-open .tray { display: none; }
   }
 
   /* toast */
-  .toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; z-index: 10001; background: #0B2018; color: var(--ink); border: 1px solid var(--gold); border-radius: 999px; padding: 9px 16px; font-size: 0.85rem; font-weight: 600; transition: all 0.25s; pointer-events: none; }
+  .toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; z-index: 10001; background: #0B2018; color: var(--ink); border: 1px solid var(--gold); border-radius:10px; padding: 9px 16px; font-size: 0.85rem; font-weight: 600; transition: all 0.25s; pointer-events: none; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
   /* print */
@@ -178,7 +178,7 @@
   }
 </style>
 </head>
-<body>
+<body class="paper">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>

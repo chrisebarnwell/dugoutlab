@@ -82,7 +82,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
 .sight-bot { position: absolute; bottom: 0; left: 0; right: 0; padding: 36px 16px calc(env(safe-area-inset-bottom, 0px) + 18px); background: linear-gradient(rgba(8,22,16,0), rgba(8,22,16,0.92)); text-align: center; }
 .sight-warn { font-size: 0.9rem; color: #F2C566; min-height: 1.3em; margin-bottom: 0.5rem; }
 .sight-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 2px 2px 12px; }
-.sight-chip { border: 2px solid rgba(247,248,245,0.55); background: rgba(8,22,16,0.65); color: #F7F8F5; border-radius: 999px; padding: 0.45rem 0.85rem; font-family: var(--sans); font-size: 0.88rem; font-weight: 600; }
+.sight-chip { border: 2px solid rgba(247,248,245,0.55); background: rgba(8,22,16,0.65); color: #F7F8F5; border-radius:10px; padding: 0.45rem 0.85rem; font-family: var(--sans); font-size: 0.88rem; font-weight: 600; }
 .sight-chip.cur { border-color: #F2C566; color: #F2C566; }
 .sight-chip.locked { background: #E8AD38; border-color: #E8AD38; color: #0B2018; }
 .sight-btns { display: flex; gap: 10px; justify-content: center; }
@@ -94,7 +94,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
 @media (max-width: 768px) { .tool-card { padding: 1.3rem 1.1rem; } }
 </style>
 </head>
-<body>
+<body class="paper">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>

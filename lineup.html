@@ -27,548 +27,167 @@
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
-/* ── WIZARD CHROME ─────────────────────────────────────────────── */
-.wizard-wrap {
-  max-width: 820px;
-  margin: 2rem auto;
-  padding: 0 1.25rem;
+/* ── Lineup Builder. Shared parts come from css/main.css. ─────────── */
+.wizard-wrap { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 24px auto 40px; padding: 0 var(--dl-gutter); }
+.mode-switch { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 18px auto 0; padding: 0 var(--dl-gutter); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mode-tab { display: block; padding: 14px 16px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-decoration: none; }
+@media (hover: hover) {
+  .mode-tab:hover { border-color: var(--fill); color: var(--ink); text-decoration: none; }
+}
+.mode-tab b { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 700 1.25rem/1.2 var(--dl-head); }
+.mode-tab b::after { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid var(--line-strong); border-radius: 50%; }
+.mode-tab span { display: block; margin-top: 4px; font-size: var(--dl-size-small); line-height: 1.35; color: var(--ink-soft); }
+.mode-tab.active { border-color: var(--fill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--fill); }
+.mode-tab.active b::after { border: 6px solid var(--fill); }
+.mode-switch + .wizard-wrap { margin-top: 16px; }
+.lu-hero .page-hero-inner { max-width: 820px; }
+
+/* Steps: tap any number to jump */
+.step-bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 24px 0 14px; }
+.step-pip { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 4px 0; border: 1px solid var(--border); border-radius: var(--dl-r-input); background: var(--forest2); color: var(--ink-soft); font-size: 1rem; font-weight: 700; line-height: 1.2; cursor: pointer; user-select: none; }
+.step-pip span { font-size: 13px; font-weight: 500; }
+@media (hover: hover) {
+  .step-pip:hover { border-color: var(--fill); }
+}
+.step-pip.done { background: var(--tint); border-color: transparent; color: var(--gold); }
+.step-pip.active { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
+.wizard-card { margin-bottom: 16px; padding: 24px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); box-shadow: var(--shadow); }
+.wizard-card h2 { font-size: var(--dl-size-section); margin-bottom: 4px; }
+.wizard-card .step-desc { margin-bottom: 20px; color: var(--ink-soft); font-size: 1rem; }
+
+/* Form controls */
+.field-group { margin-bottom: 20px; }
+.field-label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 1rem; color: var(--ink); }
+.field-hint { display: block; margin: 4px 0 8px; font-size: var(--dl-size-small); color: var(--ink-soft); }
+input[type="text"], input[type="number"], select, textarea { width: 100%; min-height: var(--dl-h-button-2); padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-input); background: var(--forest2); color: var(--ink); font: 400 1rem/1.3 var(--dl-body); }
+input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: 1; }
+input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus { outline: 3px solid var(--fill); outline-offset: 0; border-color: var(--fill); }
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.input-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.toggle-btn { min-height: var(--dl-h-button-2); padding: 8px 16px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font-size: 1rem; font-weight: 600; }
+.toggle-btn.active { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
+@media (hover: hover) {
+  .toggle-btn:hover:not(.active) { border-color: var(--fill); background: var(--tint); }
 }
 
-.step-bar {
-  display: flex;
-  gap: 0;
-  margin-bottom: 2rem;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--forest-deep);
+/* Roster */
+.roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.player-row { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 2px 2px 2px 12px; border: 1.5px solid var(--border); border-radius: var(--dl-r-input); background: var(--forest2); }
+.player-row:focus-within { border-color: var(--fill); }
+.player-row input[type="text"] { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; }
+.player-row input[type="text"]:focus { outline: 0; }
+.tier-select { width: 74px; min-height: 40px; padding: 4px 8px; border-color: var(--border); font-size: var(--dl-size-small); }
+.remove-btn { width: 44px; height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); font-size: 1rem; }
+@media (hover: hover) {
+  .remove-btn:hover { color: var(--danger); }
 }
-.step-pip {
-  flex: 1;
-  padding: 0.6rem 0.4rem;
-  text-align: center;
-  font-size:0.8125rem;
-  font-weight: 600;
-
-  
-  color: var(--ink-faint);
-  background: var(--forest-deep);
-  border-right: 1px solid var(--rule);
-  cursor: pointer;
-  transition: all 0.15s;
-  line-height: 1.35;
-  user-select: none;
-}
-.step-pip:hover { color: var(--ink-soft); background: var(--forest2); }
-.step-pip:last-child { border-right: none; }
-@media (max-width: 560px) {
-  .step-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .step-pip { border-bottom: 1px solid var(--rule); min-height: 44px; font-size:0.8125rem; padding: 0.55rem 0.15rem; overflow-wrap: anywhere; }
-  .step-pip:nth-child(4n) { border-right: none; }
-  .step-pip:nth-child(n+5) { border-bottom: none; }
-}
-.step-pip.active {
-  background: var(--fill);
-  color:var(--on-fill);
-}
-.step-pip.done {
-  background: var(--forest3);
-  color: var(--ink);
-}
-.step-pip.done::after {
-  content: '';
-  display: inline-block;
-  width: 5px; height: 9px;
-  margin-left: 7px;
-  border: solid var(--gold);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg) translateY(-2px);
+.add-player-btn { width: 100%; min-height: var(--dl-h-button-2); border: 1.5px dashed var(--line-strong); border-radius: var(--dl-r-button); background: none; color: var(--ink); font-size: 1rem; font-weight: 600; }
+@media (hover: hover) {
+  .add-player-btn:hover { border-color: var(--fill); background: var(--tint); }
 }
 
-.wizard-card {
-  background: var(--forest2);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 1.75rem 2rem;
-  margin-bottom: 1.25rem;
-  color: var(--ink);
+.inning-assign { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 8px; }
+.inning-col { padding: 10px; border: 1px solid var(--rule); border-radius: var(--dl-r-input); background: var(--forest3); }
+.inning-col-head { margin-bottom: 6px; font-size: var(--dl-size-small); font-weight: 700; text-align: center; }
+.inning-col select { padding: 6px 8px; }
+.priority-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.priority-card { padding: 16px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-card); background: var(--forest2); cursor: pointer; }
+@media (hover: hover) {
+  .priority-card:hover { border-color: var(--fill); }
 }
-.wizard-card h2 {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  color: var(--ink);
-  margin-bottom: 0.3rem;
-  letter-spacing: -0.015em;
-  font-weight: 600;
-}
-.wizard-card .step-desc {
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  margin-bottom: 1.4rem;
-  line-height: 1.55;
-}
-
-/* ── FORM CONTROLS ─────────────────────────────────────────────── */
-.field-group { margin-bottom: 1.1rem; }
-.field-label {
-  display: block;
-  font-size:0.8125rem;
-  font-weight: 600;
-
-  
-  color: var(--gold);
-  margin-bottom: 0.45rem;
-}
-.field-hint {
-  font-size:0.8125rem;
-  color: var(--ink-faint);
-  margin-bottom: 0.45rem;
-  display: block;
-  
-}
-input[type="text"], input[type="number"], select, textarea {
-  width: 100%;
-  border: 1px solid var(--rule);
-  border-radius: 7px;
-  padding: 0.6rem 0.8rem;
-  font-family: var(--sans);
-  font-size: 0.92rem;
-  color: var(--ink);
-  background: var(--forest-deep);
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-input[type="text"]::placeholder, input[type="number"]::placeholder, textarea::placeholder {
-  color: var(--ink-faint);
-}
-input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(232,173,56,0.15);
-}
-select option { background: var(--forest-deep); color: var(--ink); }
-.input-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
-.input-row-3 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 0.75rem;
-}
-
-/* ── TOGGLE GROUP ──────────────────────────────────────────────── */
-.toggle-group {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-.toggle-btn {
-  padding: 0.5rem 1.05rem;
-  border: 1.5px solid var(--rule);
-  border-radius: 7px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  background: transparent;
-  color: var(--ink-soft);
-  transition: all 0.15s;
-  font-family: var(--sans);
-}
-.toggle-btn.active {
-  background: var(--fill);
-  border-color: var(--gold);
-  color:var(--on-fill);
-}
-.toggle-btn:hover:not(.active) {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* ── ROSTER TABLE ──────────────────────────────────────────────── */
-.roster-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-.player-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--forest-deep);
-  border: 1px solid var(--rule);
-  border-radius: 7px;
-  padding: 0.45rem 0.65rem;
-}
-.player-row:focus-within { border-color: var(--gold); }
-.player-row input[type="text"] {
-  flex: 1;
-  border: none;
-  background: transparent;
-  padding: 0.2rem 0;
-  font-size: 0.88rem;
-  color: var(--ink);
-}
-.player-row input[type="text"]::placeholder { color: var(--ink-faint); }
-.player-row input[type="text"]:focus {
-  box-shadow: none;
-  border: none;
-}
-.tier-select {
-  width: 72px;
-  font-size:0.8125rem;
-  padding: 0.25rem 0.4rem;
-  border-radius: 5px;
-  background: var(--forest2);
-  color: var(--ink);
-  border: 1px solid var(--rule);
-}
-.remove-btn {
-  background: none;
-  border: none;
-  color: var(--ink-faint);
-  cursor: pointer;
-  font-size: 1.05rem;
-  padding: 0 4px;
-  line-height: 1;
-}
-.remove-btn:hover { color: #e08071; }
-.add-player-btn {
-  background: transparent;
-  border: 1.5px dashed var(--rule);
-  border-radius: 7px;
-  padding: 0.6rem;
-  font-size: 0.85rem;
-  color: var(--ink-soft);
-  font-weight: 600;
-  cursor: pointer;
-  width: 100%;
-  text-align: center;
-  font-family: var(--sans);
-  transition: all 0.15s;
-}
-.add-player-btn:hover {
-  background: var(--forest-deep);
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* ── PITCHER / CATCHER ASSIGNMENT ─────────────────────────────── */
-.inning-assign {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.55rem;
-  margin-bottom: 0.5rem;
-}
-.inning-col {
-  background: var(--forest-deep);
-  border: 1px solid var(--rule);
-  border-radius: 7px;
-  padding: 0.55rem;
-}
-.inning-col-head {
-  font-size:0.8125rem;
-  font-weight: 600;
-
-  
-  color: var(--gold);
-  text-align: center;
-  margin-bottom: 0.45rem;
-}
-.inning-col select {
-  font-size:0.8125rem;
-  padding: 0.3rem 0.4rem;
-  background: var(--forest2);
-  color: var(--ink);
-  border: 1px solid var(--rule);
-}
-
-/* ── PRIORITY CARDS ────────────────────────────────────────────── */
-.priority-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 0.75rem;
-}
-.priority-card {
-  border: 1.5px solid var(--rule);
-  border-radius: 9px;
-  padding: 1rem 0.85rem;
-  cursor: pointer;
-  transition: all 0.15s;
-  text-align: center;
-  background: var(--forest-deep);
-}
-.priority-card:hover { border-color: var(--gold); }
-.priority-card.active {
-  border-color: var(--gold);
-  background: rgba(232,173,56,0.08);
-}
-.priority-card .pc-icon { margin-bottom: 0.4rem; }
-.priority-card .pc-name {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--ink);
-  margin-bottom: 0.3rem;
-  letter-spacing: -0.01em;
-}
-.priority-card .pc-desc {
-  font-size:0.8125rem;
-  color: var(--ink-soft);
-  line-height: 1.45;
-}
-
-/* ── SPECIAL RULES ─────────────────────────────────────────────── */
-.rule-row {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.55rem;
-  flex-wrap: wrap;
-}
-.rule-row select {
-  width: auto;
-  min-width: 140px;
-  background: var(--forest-deep);
-  color: var(--ink);
-  border: 1px solid var(--rule);
-}
-.rule-row .rule-verb {
-  font-size: 0.85rem;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
+.priority-card.active { border-color: var(--fill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--fill); }
+.priority-card .pc-name { margin-bottom: 4px; font: 700 var(--dl-size-tool)/1.2 var(--dl-head); }
+.priority-card .pc-desc { font-size: var(--dl-size-small); color: var(--ink-soft); line-height: 1.4; }
+.rule-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.rule-row select { width: auto; min-width: 140px; }
 .rule-row select.pos-select { min-width: 90px; }
+.rule-row .rule-verb { color: var(--ink-soft); white-space: nowrap; }
+.check-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.check-row input[type="checkbox"] { flex: none; width: 24px; height: 24px; accent-color: var(--fill); }
+.check-label { font-size: 1rem; color: var(--ink-soft); }
+.check-label strong { color: var(--ink); }
+.eh-box { padding: 14px 16px; border-radius: 12px; background: var(--forest3); }
+.eh-box b { display: block; font: 700 1.5rem/1.2 var(--dl-head); }
+.eh-box .field-label { margin: 0; }
+.eh-box .field-hint { margin: 2px 0 0; }
 
-/* ── CHECKBOX ROWS ─────────────────────────────────────────────── */
-.check-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  margin-bottom: 0.7rem;
+.wizard-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+.btn-prev, .btn-next, .btn-generate { min-height: var(--dl-h-button); padding: 0 26px; border-radius: var(--dl-r-button); font-size: var(--dl-size-button); font-weight: 700; }
+.btn-prev { border: 1.5px solid var(--line-strong); background: var(--forest2); color: var(--ink); }
+.btn-next, .btn-generate { border: 0; background: var(--fill); color: var(--on-fill); }
+@media (hover: hover) {
+  .btn-next:hover, .btn-generate:hover { background: var(--fill-hover); }
 }
-.check-row input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
-  margin-top: 2px;
-  flex-shrink: 0;
-  accent-color: var(--gold);
-}
-.check-label {
-  font-size: 0.88rem;
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
-.check-label strong { color: var(--ink); font-weight: 600; }
-
-/* ── WIZARD FOOTER ─────────────────────────────────────────────── */
-.wizard-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1.5rem;
-}
-.btn-prev {
-  background: transparent;
-  border: 1px solid var(--rule);
-  color: var(--ink-soft);
-  padding: 0.65rem 1.35rem;
-  border-radius: 8px;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-prev:hover { border-color: var(--gold); color: var(--gold); }
-.btn-next {
-  background: var(--fill);
-  border: none;
-  color:var(--on-fill);
-  padding: 0.65rem 1.6rem;
-  border-radius: 8px;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-next:hover { background: var(--fill-hover); }
-.btn-generate {
-  background: var(--fill);
-  border: none;
-  color:var(--on-fill);
-  padding: 0.75rem 2.2rem;
-  border-radius: 8px;
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-generate:hover { background: #F3BD50; }
-.btn-generate:disabled { background: var(--border); cursor: not-allowed; }
-
-/* ── GENERATING STATE ──────────────────────────────────────────── */
-.generating-overlay {
-  display: none;
-  text-align: center;
-  padding: 3rem 2rem;
-  background: var(--forest2);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  margin-bottom: 1.25rem;
-}
+.btn-generate:disabled { opacity: .5; cursor: not-allowed; }
+.generating-overlay { display: none; margin-bottom: 16px; padding: 48px 24px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); text-align: center; }
 .generating-overlay.show { display: block; }
-.spinner {
-  width: 40px; height: 40px;
-  border: 3px solid var(--rule);
-  border-top-color: var(--gold);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  margin: 0 auto 1rem;
-}
+.spinner { width: 40px; height: 40px; margin: 0 auto 16px; border: 3px solid var(--rule); border-top-color: var(--fill); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── LINEUP OUTPUT ─────────────────────────────────────────────── */
-.lineup-output {
-  display: none;
-  background: var(--cream);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: 1.25rem;
-}
+/* The lineup */
+.lineup-output { display: none; margin-bottom: 16px; padding: 20px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); box-shadow: var(--shadow); }
 .lineup-output.show { display: block; }
-.lh-link { display: inline-block; font-size: 0.86rem; font-weight: 600; margin: 0.35rem 0 0.6rem; min-height: 24px; }
-a.btn-print { display: inline-flex; align-items: center; text-decoration: none; }
-.lineup-header {
-  background: var(--forest-deep);
-  padding: 1rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.lh-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1rem; }
+.lineup-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.lineup-header h3 { font-size: var(--dl-size-section); }
+.lineup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-print, .btn-pdf { display: inline-flex; align-items: center; justify-content: center; min-height: var(--dl-h-button-2); padding: 0 16px; border-radius: var(--dl-r-button); font-size: 1rem; font-weight: 600; text-decoration: none; }
+.btn-print { border: 1.5px solid var(--line-strong); background: var(--forest2); color: var(--ink); }
+@media (hover: hover) {
+  .btn-print:hover { border-color: var(--fill); background: var(--tint); color: var(--ink); text-decoration: none; }
 }
-.lineup-header h3 {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  letter-spacing: -0.015em;
-  font-weight: 600;
+.btn-pdf { border: 0; background: var(--fill); color: var(--on-fill); font-weight: 700; }
+@media (hover: hover) {
+  .btn-pdf:hover { background: var(--fill-hover); }
 }
-.lineup-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.btn-print, .btn-pdf {
-  padding: 0.45rem 0.95rem;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: var(--sans);
-  transition: all 0.15s;
-}
-.btn-print {
-  background: transparent;
-  border: 1px solid rgba(247,248,245,0.25);
-  color: var(--ink);
-}
-.btn-print:hover { background: rgba(247,248,245,0.08); border-color: var(--gold); color: var(--gold); }
-.btn-pdf { background: var(--fill); border: none; color:var(--on-fill); }
-.btn-pdf:hover { background: var(--fill-hover); }
-
-.lineup-table-wrap { overflow-x: auto; padding: 1.25rem; background: var(--cream); }
-.lineup-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-  background: var(--cream);
-}
-.lineup-table th {
-  background: var(--cream2);
-  padding: 0.6rem 0.75rem;
-  font-size:0.8125rem;
-  font-weight: 700;
-
-  
-  color: var(--cream-ink);
-  border: 1px solid #DDE3DE;
-  text-align: center;
-}
+.lineup-table-wrap { overflow-x: auto; }
+.lineup-table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.lineup-table th { padding: 10px 8px; background: var(--forest3); font-size: 14px; font-weight: 700; text-align: center; }
 .lineup-table th.player-col { text-align: left; }
-.lineup-table td {
-  padding: 0.5rem 0.65rem;
-  border: 1px solid #DDE3DE;
-  text-align: center;
-  vertical-align: middle;
-  color: var(--cream-ink);
-}
-.lineup-table td.player-name {
-  text-align: left;
-  font-weight: 600;
-  font-size: 0.88rem;
-  color: var(--cream-ink);
-  white-space: nowrap;
-}
-.lineup-table tr:nth-child(even) td { background: #FFFFFF; }
-
-/* Position badges */
-.pos-badge {
-  display: inline-block;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  font-size:0.8125rem;
-  font-weight: 700;
-  min-width: 36px;
-}
-.pos-P  { background: #102B20; color: white; }
-.pos-C  { background: #555; color: white; }
-.pos-SS, .pos-2B, .pos-1B, .pos-3B { background: white; border: 1.5px solid #333; color: #222; }
-.pos-LF, .pos-CF, .pos-RF, .pos-LC, .pos-RC { color: #555; font-weight: 600; }
-.pos-EH { color: #999;  font-weight: 400; }
-
-/* ── ERROR STATE ───────────────────────────────────────────────── */
-.error-box {
-  background: rgba(192,57,43,0.15);
-  border: 1px solid rgba(192,57,43,0.4);
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  font-size: 0.88rem;
-  color: var(--ink);
-  margin-bottom: 1rem;
-  display: none;
-}
+.lineup-table td { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: center; }
+.lineup-table td.player-name { text-align: left; font-weight: 600; white-space: nowrap; }
+.pos-badge { display: inline-block; min-width: 40px; padding: 5px 6px; border-radius: 6px; font-size: var(--dl-size-small); font-weight: 700; line-height: 1.2; }
+.pos-P { background: var(--dl-green); color: #fff; }
+.pos-C { background: var(--dl-gold); color: var(--dl-forest); }
+.pos-SS, .pos-2B, .pos-1B, .pos-3B { background: var(--forest3); color: var(--ink); }
+.pos-LF, .pos-CF, .pos-RF, .pos-LC, .pos-RC { color: var(--ink); font-weight: 600; }
+.pos-EH { color: var(--ink-soft); font-weight: 400; }
+.error-box { display: none; margin-bottom: 16px; padding: 14px 16px; border: 1.5px solid var(--danger); border-radius: 12px; background: var(--forest2); color: var(--ink); font-size: 1rem; }
 .error-box.show { display: block; }
-.error-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
-.lineup-notes { margin-top: 0.9rem; font-size: 0.86rem; line-height: 1.5; color: var(--cream-ink); }
-.lineup-notes ul { margin: 0; padding-left: 1.1rem; }
-.lineup-notes li { margin-bottom: 0.25rem; }
+.error-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lineup-notes { margin-top: 14px; font-size: 1rem; }
+.lineup-notes ul { padding-left: 20px; }
+.lineup-notes li { margin-bottom: 4px; }
 
-/* ── PRINT STYLES ──────────────────────────────────────────────── */
-@media print {
-  body * { visibility: hidden; }
-  .lineup-output, .lineup-output * { visibility: visible; }
-  .lineup-output { position: absolute; left: 0; top: 0; width: 100%; border: none; background: white !important; }
-  .lineup-output * { color: black !important; }
-  .lineup-header { background: white !important; border-bottom: 2px solid black !important; }
-  .lineup-actions { display: none; }
-  .nav, .page-hero, .wizard-wrap > *:not(.lineup-output) { display: none; }
-}
-.mode-switch { max-width: 1040px; margin: 1.5rem auto 0; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.mode-tab { display: block; border: 1.5px solid var(--rule); border-radius: 12px; padding: 1rem 1.15rem; text-decoration: none; color: var(--ink); background: var(--forest2); }
-.mode-tab:hover { border-color: var(--gold); text-decoration: none; color: var(--ink); }
-.mode-tab.active { border-color: var(--gold); background: rgba(232,173,56,0.1); }
-.mode-tab .mt-k { font-family: var(--mono); font-size:0.8125rem;  color: var(--gold); }
-.mode-tab .mt-t { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0.2rem 0; }
-.mode-tab .mt-d { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.45; }
-@media (max-width: 768px) { .mode-switch { grid-template-columns: 1fr; } .roster-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .roster-grid { grid-template-columns: 1fr; } .player-row { min-height: 48px; } .player-row input[type="text"] { min-width: 0; font-size: 16px; } .remove-btn { min-width: 36px; min-height: 36px; }
+@media (max-width: 768px) { .roster-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .mode-switch { gap: 8px; }
+  .mode-tab { padding: 12px; }
+  .mode-tab b { font-size: 1.125rem; }
+  .wizard-card { padding: 18px 16px; }
+  .step-bar { gap: 4px; }
+  .step-pip span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .roster-grid, .priority-cards { grid-template-columns: minmax(0, 1fr); }
+  .inning-assign { grid-template-columns: 1fr 1fr; }
+  .btn-next, .btn-generate { flex: 1; }
   /* The whole game on one phone screen: just the inning number, tighter cells */
-  .lineup-table-wrap { padding: 0.75rem 0.5rem; } .th-inn { display: none; }
-  .lineup-table th, .lineup-table td { padding: 0.45rem 0.2rem; } .lineup-table td.player-name { font-size: 0.82rem; padding-left: 0.4rem; max-width: 104px; overflow: hidden; text-overflow: ellipsis; }
-  .pos-badge { min-width: 30px; padding: 0.2rem 0.15rem; } }
-@media print { .mode-switch { display: none !important; } }
+  .lineup-output { padding: 14px 10px; }
+  .lineup-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .lineup-actions .btn-pdf { grid-column: 1 / -1; order: -1; }
+  .btn-print { padding: 0 8px; }
+  .th-inn { display: none; }
+  .lineup-table th, .lineup-table td { padding: 7px 1px; }
+  .lineup-table td.player-name { max-width: 104px; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; font-size: var(--dl-size-small); }
+  .pos-badge { min-width: 34px; padding: 5px 2px; font-size: 14px; }
+}
+@media print {
+  .nav, .page-hero, .mode-switch, .wizard-wrap > *:not(.lineup-output), .lineup-actions, #history-slot, #email-slot { display: none !important; }
+  .wizard-wrap { max-width: none; margin: 0; padding: 0; }
+  .lineup-output { display: block; border: 0; padding: 0; box-shadow: none; }
+  .lineup-output, .lineup-output * { background: #fff !important; color: #000 !important; }
+  .lineup-table th, .lineup-table td { border: 1px solid #999; }
+}
 </style>
 </head>
 <body class="paper">
@@ -597,24 +216,19 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
   <a href="about.html" class="mm-small">About</a>
 </div>
 
-<div class="page-hero">
+<div class="page-hero lu-hero">
   <div class="page-hero-inner">
-    <div class="eyebrow">Lineup Builder &middot; Free, no account</div>
-    <h1>Build Your <em>Lineup Matrix</em></h1>
-    <p>Answer 8 questions. Get a complete position-by-inning lineup, with pitching, catching, EH slots, and development priorities all handled. Runs in your browser. No account. Your roster is saved in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
+    <h1>Build your game-day lineup.</h1>
+    <p>Create a complete inning-by-inning lineup with positions, pitching, catching and playing time automatically organized.</p>
   </div>
 </div>
 
-<div class="mode-switch">
+<div class="mode-switch" role="group" aria-label="Kind of lineup">
   <a href="pods.html" class="mode-tab">
-    <div class="mt-k">Mode A &middot; Development</div>
-    <div class="mt-t">Pod Rotation</div>
-    <div class="mt-d">Rec and younger teams. Everybody plays everywhere over the season. You set who pitches and catches.</div>
+    <b>Development</b><span>Rotate positions and distribute playing time.</span>
   </a>
-  <a href="lineup.html" class="mode-tab active">
-    <div class="mt-k">Mode B &middot; Competitive</div>
-    <div class="mt-t">Compete Mode</div>
-    <div class="mt-d">All-Stars and travel. Tiers, a deeper pitching staff, and win / balanced / development priorities.</div>
+  <a href="lineup.html" class="mode-tab active" aria-current="page">
+    <b>Competitive</b><span>Balance player development and competitive priorities.</span>
   </a>
 </div>
 
@@ -625,26 +239,26 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
 
   <!-- FIRST USE: see a finished lineup before typing a roster -->
   <div class="lu-demo" id="lu-demo">
-    <div><b>New here? See it work first.</b><span>Load a sample team of 11 and get a full five-inning lineup in one tap. Your own saved roster is not touched.</span></div>
-    <button type="button" class="btn btn-primary btn-sm" onclick="tryDemoTeam()">Try a sample team</button>
+    <div><b>See it work first</b><span>One tap builds a full five-inning lineup for a sample team of 11. Your saved roster is not touched.</span></div>
+    <button type="button" class="btn btn-primary" onclick="tryDemoTeam()">Try a sample team</button>
   </div>
 
   <!-- STEP PROGRESS BAR -->
   <div class="step-bar" id="step-bar">
-    <div class="step-pip active" onclick="goToStep(1)">1<br>Roster</div>
-    <div class="step-pip" onclick="goToStep(2)">2<br>Format</div>
-    <div class="step-pip" onclick="goToStep(3)">3<br>Priority</div>
-    <div class="step-pip" onclick="goToStep(4)">4<br>Pitching</div>
-    <div class="step-pip" onclick="goToStep(5)">5<br>Catching</div>
-    <div class="step-pip" onclick="goToStep(6)">6<br>Rotation</div>
-    <div class="step-pip" onclick="goToStep(7)">7<br>EH Rules</div>
-    <div class="step-pip" onclick="goToStep(8)">8<br>Special</div>
+    <div class="step-pip active" onclick="goToStep(1)">1<span>Roster</span></div>
+    <div class="step-pip" onclick="goToStep(2)">2<span>Format</span></div>
+    <div class="step-pip" onclick="goToStep(3)">3<span>Priority</span></div>
+    <div class="step-pip" onclick="goToStep(4)">4<span>Pitching</span></div>
+    <div class="step-pip" onclick="goToStep(5)">5<span>Catching</span></div>
+    <div class="step-pip" onclick="goToStep(6)">6<span>Rotation</span></div>
+    <div class="step-pip" onclick="goToStep(7)">7<span>EH Rules</span></div>
+    <div class="step-pip" onclick="goToStep(8)">8<span>Special</span></div>
   </div>
 
   <!-- ── STEP 1: ROSTER ─────────────────────────────────────────── -->
   <div class="wizard-card" id="step-1">
     <h2>Step 1: Roster</h2>
-    <p class="step-desc">Enter each player's name and assign a tier. Tier 1 = strongest, Tier 2 = developing, Tier 3 = beginners.</p>
+    <p class="step-desc">Enter each player's name and assign a tier. Tier 1 = strongest, Tier 2 = developing, Tier 3 = beginners. Your roster stays in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
 
     <div class="field-group">
       <div class="field-label">Team Name</div>
@@ -652,7 +266,7 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
     </div>
 
     <div class="field-group">
-      <div class="field-label">Players <span id="player-count" style="font-weight:400;color:var(--text-light)">(0 added)</span></div>
+      <div class="field-label">Players <span id="player-count" style="font-weight:400;color:var(--ink-soft)">(0 added)</span></div>
       <div id="roster-import"></div>
       <a href="lineups.html" class="lh-link">Use a roster or lineup from a past game &rarr;</a>
       <div id="player-list" class="roster-grid"></div>
@@ -689,10 +303,10 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
       </div>
     </div>
 
-    <div class="field-group" style="background:var(--cream);border-radius:8px;padding:0.75rem 1rem">
-      <div class="field-label" style="margin-bottom:0.15rem">EH Slots per Inning</div>
-      <div style="font-size:1.25rem;font-weight:700;color:var(--forest)" id="eh-display">&ndash;</div>
-      <div style="font-size:0.8125rem;color:var(--text-light);margin-top:0.2rem">Roster size minus field positions. Updates automatically.</div>
+    <div class="field-group eh-box">
+      <div class="field-label">EH slots per inning</div>
+      <b id="eh-display">&ndash;</b>
+      <span class="field-hint">Roster size minus field positions. Updates automatically.</span>
     </div>
   </div>
 
@@ -703,17 +317,14 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
 
     <div class="priority-cards" id="priority-cards">
       <div class="priority-card active" onclick="selectPriority('win',this)">
-        <div class="pc-icon" style="font-family:var(--mono);font-size:0.8125rem;font-weight:500;color:var(--gold);">MODE 01</div>
         <div class="pc-name">Win Mode</div>
         <div class="pc-desc">Tier 1 stays at premium IF positions. Tier 2/3 rotate through OF and EH.</div>
       </div>
       <div class="priority-card" onclick="selectPriority('balanced',this)">
-        <div class="pc-icon" style="font-family:var(--mono);font-size:0.8125rem;font-weight:500;color:var(--gold);">MODE 02</div>
         <div class="pc-name">Balanced</div>
         <div class="pc-desc">Tier 1 gets IF priority but Tier 2 gets meaningful IF reps.</div>
       </div>
       <div class="priority-card" onclick="selectPriority('dev',this)">
-        <div class="pc-icon" style="font-family:var(--mono);font-size:0.8125rem;font-weight:500;color:var(--gold);">MODE 03</div>
         <div class="pc-name">Development</div>
         <div class="pc-desc">Everyone rotates through IF. 3B used as a development slot.</div>
       </div>
@@ -860,7 +471,7 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
   <!-- ── LINEUP OUTPUT ──────────────────────────────────────────── -->
   <div class="lineup-output" id="lineup-output">
     <div class="lineup-header">
-      <h3 id="lineup-title">Lineup Matrix</h3>
+      <h3 id="lineup-title">Your lineup</h3>
       <div class="lineup-actions">
         <button class="btn-print" onclick="window.print()">Print</button>
         <button class="btn-pdf" onclick="downloadPDF()">Download PDF</button>

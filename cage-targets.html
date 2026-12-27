@@ -65,7 +65,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
 .src-list { margin: 0.6rem 0 0 1.2rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.65; }
 .src-list li { margin-bottom: 0.5rem; }
 .src-list strong { color: var(--ink); }
-.model-flag { display: inline-block; font-family: var(--mono); font-size:0.8125rem;  color: var(--gold-light); border: 1px solid rgba(232,173,56,0.4); border-radius: 999px; padding: 0.25rem 0.7rem; margin-bottom: 0.9rem; }
+.model-flag { display: inline-block; font-family: var(--mono); font-size:0.8125rem;  color: var(--gold-light); border: 1px solid rgba(232,173,56,0.4); border-radius:10px; padding: 0.25rem 0.7rem; margin-bottom: 0.9rem; }
 .sight { position: fixed; inset: 0; z-index: 2000; background: #081610; display: none; color: #F7F8F5; }
 .sight.open { display: block; }
 .sight video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -88,7 +88,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
 #cv .sight-btns .btn { pointer-events: auto; }
 .sight [hidden] { display: none !important; }
 .cv-mini { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; z-index: 2; }
-.cv-mini button { pointer-events: auto; background: rgba(8,22,16,0.75); color: #F7F8F5; border: 1.5px solid rgba(247,248,245,0.5); border-radius: 999px; padding: 0.4rem 0.8rem; font-family: var(--sans); font-size:0.8125rem; font-weight: 600; }
+.cv-mini button { pointer-events: auto; background: rgba(8,22,16,0.75); color: #F7F8F5; border: 1.5px solid rgba(247,248,245,0.5); border-radius:10px; padding: 0.4rem 0.8rem; font-family: var(--sans); font-size:0.8125rem; font-weight: 600; }
 #cv.lining .sight-bot, #cv:not(.lining) .cv-mini { display: none; }
 #cv.lining .sight-top { padding-top: calc(env(safe-area-inset-top, 0px) + 48px); }
 .sight-zone.cv-small { font-size: 1.45rem; }
@@ -109,14 +109,14 @@ details.setup .field-grid { margin-top: 0.9rem; }
 .sight-pin.edge.u span { top: 26px; font-size: 0.85rem; }
 .sight-pin.edge.d span { top: auto; bottom: 26px; font-size: 0.85rem; }
 .sight-locked { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 0.55rem; }
-.sight-locked span { font-size:0.8125rem; font-weight: 700; color: #0B2018; background: #E8AD38; padding: 3px 9px; border-radius: 999px; }
+.sight-locked span { font-size:0.8125rem; font-weight: 700; color: #0B2018; background: #E8AD38; padding: 3px 9px; border-radius:10px; }
 .sight-h { display: flex; justify-content: center; gap: 1.2rem; margin-top: 0.45rem; font-size: 0.95rem; }
 .sight-h b { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: #F7F8F5; }
 .sight-h i { font-style: normal; font-size:0.8125rem;  color: rgba(247,248,245,0.7); }
 .sight-h b.ok { color: #F2C566; }
 .sight-pin span { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size:0.8125rem; font-weight: 700; background: rgba(8,22,16,0.8); padding: 2px 8px; border-radius: 6px; }
 .sight-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; -webkit-overflow-scrolling: touch; }
-.sight-chip { flex: 0 0 auto; border: 2px solid rgba(247,248,245,0.55); background: rgba(8,22,16,0.65); color: #F7F8F5; border-radius: 999px; padding: 0.5rem 0.9rem; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; }
+.sight-chip { flex: 0 0 auto; border: 2px solid rgba(247,248,245,0.55); background: rgba(8,22,16,0.65); color: #F7F8F5; border-radius:10px; padding: 0.5rem 0.9rem; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; }
 .sight-chip.cur { border-color: #F2C566; color: #F2C566; }
 .sight-chip.locked { background: #E8AD38; border-color: #E8AD38; color: #0B2018; }
 .sight .btn[disabled] { opacity: 0.4; }
@@ -133,7 +133,7 @@ details.setup .field-grid { margin-top: 0.9rem; }
 }
 </style>
 </head>
-<body>
+<body class="paper">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>

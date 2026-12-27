@@ -38,8 +38,15 @@ def colors(s):
 
 FONT_LINK = re.compile(r'\n?<link href="https://fonts\.googleapis\.com/css2[^>]*>|\n?<link rel="preconnect" href="https://fonts\.(?:googleapis|gstatic)\.com"[^>]*>')
 def fonts(s):
-    s = re.sub(r'''(\\?["'])?Playfair Display\1?(\s*,\s*(\\?["'])?Lora\3?)?\s*,\s*(Georgia\s*,\s*)?serif''', lambda m: (m.group(1) or '') + 'Barlow Semi Condensed' + (m.group(1) or '') + ',Inter,sans-serif', s)
-    s = re.sub(r'''(\\?["'])?JetBrains Mono\1?\s*,\s*(ui-monospace\s*,\s*)?monospace''', lambda m: (m.group(1) or '') + 'Inter' + (m.group(1) or '') + ',system-ui,sans-serif', s)
+    q = r"""(?:(?P<q>\\?["'])%s(?P=q)|%s)"""
+    lora = r"""(?:\s*,\s*(?:\\?["'])?Lora(?:\\?["'])?(?=\s*,))?"""
+    def swap(name, new, tail):
+        def f(m):
+            k = m.group('q') or ''
+            return k + new + k + tail
+        return f
+    s = re.sub((q % (('Playfair Display',) * 2)) + lora + r'\s*,\s*(?:Georgia\s*,\s*)?serif', swap('', 'Barlow Semi Condensed', ',Inter,sans-serif'), s)
+    s = re.sub((q % (('JetBrains Mono',) * 2)) + r'\s*,\s*(?:ui-monospace\s*,\s*)?monospace', swap('', 'Inter', ',system-ui,sans-serif'), s)
     return s
 
 def css(s):
@@ -49,6 +56,10 @@ def css(s):
     s = re.sub(r'font-style:\s*italic\s*;?', '', s)
     s = re.sub(r'font-size:\s*(0?\.\d+)rem', lambda m: 'font-size:0.8125rem' if float(m.group(1)) < 0.81 else m.group(0), s)
     s = re.sub(r'font-size:\s*(9|1[0-2])(\.\d+)?px', 'font-size:13px', s)
+    # one card shape: no colored side bars, no pills
+    s = re.sub(r'border-(?:left|top):\s*[2-6]px solid (?:var\(--(?:gold|fill|gold-light|gold-dark)\)|#E8AD38)\s*;?', '', s)
+    s = re.sub(r'border-radius:\s*(?:0 \d+px \d+px 0|4px 14px 14px 4px)', 'border-radius:12px', s)
+    s = re.sub(r'border-radius:\s*999px', 'border-radius:10px', s)
     # text on an action fill always uses the matching ink
     s = re.sub(r'(background:\s*var\(--fill\)[^}]*?[;\s{])color:\s*(?:var\(--(?:forest|bg|forest-deep|brand-forest)\)|#102B20)', r'\1color:var(--on-fill)', s)
     return s
@@ -58,7 +69,9 @@ def restyle(f, s):
     if f.endswith('.css') or f.endswith('.js'):
         return css(s)
     if f.endswith('.html'):
-        s = FONT_LINK.sub('', s)
+        # the shared head block (check_site.py --fix) loads the fonts, so drop any other font link
+        parts = re.split(r'(<!-- dl:head -->.*?<!-- /dl:head -->)', s, flags=re.S)
+        s = ''.join(x if x.startswith('<!-- dl:head') else FONT_LINK.sub('', x) for x in parts)
         s = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + css(m.group(2)) + m.group(3), s, flags=re.S)
         s = re.sub(r'<em style="[^"]*">', '<em>', s)
     # inline style attributes, in pages and in markup that scripts write
