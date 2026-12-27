@@ -287,8 +287,8 @@
 </footer>
 
 <script src="js/site.js?v=20261227p"></script>
-<script src="js/athlete-rules.js?v=20261227ew"></script>
-<script src="js/athlete-howto.js?v=20261227ew"></script>
+<script src="js/athlete-rules.js?v=20261227ey"></script>
+<script src="js/athlete-howto.js?v=20261227ex"></script>
 <script src="js/email-gate.js?v=20261227p" data-mode="actions"></script>
 <script>
 (function () {
@@ -305,12 +305,12 @@
     { k: 'compete', n: 'Compete', note: 'Race the clock, recover' }
   ];
   var SLOT = { prep: 'prep', land: 'prep', bal: 'prep', lat: 'prep',
-    hop: 'power', 'hop-s': 'power', stick: 'power', 'stick-s': 'power', lat2: 'power', 'lat-s': 'power', react: 'power', speed: 'power', nj: 'power',
+    hop: 'power', 'hop-s': 'power', stick: 'power', 'stick-s': 'power', lat2: 'power', 'lat-s': 'power', react: 'power', speed: 'power', sprint: 'power', nj: 'power',
     squat: 'strength', push: 'strength', pull: 'strength', hinge: 'strength', core: 'strength', carry: 'strength',
     play: 'compete', mobil: 'compete', 'rope-easy': 'compete' };
   var TYPE = { land: 'Landing', bal: 'Balance', lat: 'Footwork', hop: 'Elastic', 'hop-s': 'Low impact', stick: 'Jump', 'stick-s': 'Low impact', lat2: 'Lateral', 'lat-s': 'Low impact',
-    react: 'Rotational', speed: 'Speed', nj: 'No impact', squat: 'Squat', push: 'Push', pull: 'Pull', hinge: 'Hinge', core: 'Core', carry: 'Carry', play: 'Compete', mobil: 'Recovery', 'rope-easy': 'Conditioning', prep: 'Warm-up' };
-  var DOSE = { str: '2 x 8', pow: '2 x 5', hop: '2 x 10', hold: '2 x 20 sec', trip: '2-3 trips' };
+    react: 'Rotational', speed: 'Speed', sprint: 'Growth spurt', nj: 'No impact', squat: 'Squat', push: 'Push', pull: 'Pull', hinge: 'Hinge', core: 'Core', carry: 'Carry', play: 'Compete', mobil: 'Recovery', 'rope-easy': 'Conditioning', prep: 'Warm-up' };
+  var DOSE = { str: '2 x 8', pow: '2 x 5', hop: '2 x 10', hold: '2 x 20 sec', trip: '2-3 trips', sprint: '4 x 20 yd' };
   var GEAR = {}; R.GEAR.forEach(function (g) { GEAR[g.id] = g.label.split(' (')[0].replace('Box, step or sturdy bench', 'Box').replace('Cones or markers', 'Cones'); });
   var ORDER = ['fun', 'learn', 'train', 'compete'], AGES = { fun: '6-9', learn: '10-12', train: '13-15', compete: '16+' };
   var LEVELS = { 2: 'Next step', 3: 'Advanced' };

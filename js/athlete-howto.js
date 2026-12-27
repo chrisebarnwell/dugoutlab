@@ -52,6 +52,7 @@ window.DL_HOWTO = {
   'drop-ball': ['Partner stands 3 to 5 yards away holding a tennis ball at shoulder height.', 'Partner drops it. Sprint and catch it before the second bounce.', 'Move back a step when it gets easy.'],
   'mirror': ['Face a partner in athletic stance.', 'Leader shuffles left and right. Follower copies.', 'Switch the leader each round.'],
   'fall-start': ['Stand tall at a line, feet together.', 'Lean forward until you have to step, then sprint 10 yards.', 'Walk back. Full rest before the next one.'],
+  'sprint20': ['Mark a start and a finish 20 yards apart, with room to slow down after it.', 'Sprint all the way through the finish. Walk back and rest at least 90 seconds.', 'Every one fast. If they slow down a lot or a knee or heel hurts, stop there for the day.'],
   'wall-march': ['Hands on a wall, body leaning at an angle.', 'Drive one knee up, toe up, then switch. Slow, then faster.', 'Straight line from head to heel.'],
   'split-acc': ['One foot forward, one back, slight lean.', 'Push off and sprint 10 yards.', 'Push the ground back, do not reach forward.'],
   'xover-start': ['Lead-off stance, sideways to the run.', 'Turn the hips, cross over with the back leg, rip the arm, sprint 10 yards.', 'Same first step as stealing second.'],

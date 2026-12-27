@@ -7,9 +7,10 @@
 
    No rule goes in here without good evidence behind it, or a plain label saying it is our call (Dec 2026 evidence sweep).
    Kept on purpose:
-   - No throwing or pitching work. Ever. Pitching is logged as reported workload only. (Site choice.)
+   - No throwing or pitching work. Ever. Pitching is logged as reported workload only. (Site choice.) The one line about it: do not pitch or throw hard with arm pain.
    - An adult watches every loaded set. No barbell: this is a home plan. (Site choice.)
    - Growth spurt reported: jumps, landings and sprints stay at a steady dose, dumbbells stay at the same weight, the depth drop waits. (Thin evidence, our call.)
+   - Growth spurt reported, age 10 and up: 20-yard sprints two days a week, building toward 16. (Dose from a meta-analysis in boys. The build is our call.)
    - Reported discomfort changes only the moves that load the sore area. Knee or heel stops jumping. We never diagnose and never clear anyone to play. (Thin evidence, our call.)
    Age sets where an athlete starts. Practice opens the harder moves (see levelOf). */
 window.DL_RULES = (function () {
@@ -28,6 +29,9 @@ window.DL_RULES = (function () {
     parry2024: 'Parry et al. (2024). Growth, maturation and injury in youth athletes, a review of 30 studies. Br J Sports Med. Growth-related injuries were most common around the growth spurt. Mostly boys in soccer academies, and the studies were generally low quality.',
     johnson2023: 'Johnson et al. (2023). Can we reduce injury risk during the adolescent growth spurt? Ann Hum Biol. 77 boys in one soccer academy, no comparison group. High-risk players got lighter impact plus landing, balance and strength work, and were hurt less.',
     moran2017: 'Moran et al. (2017). Resistance training and maturity in boys, a meta-analysis of 19 studies. J Sports Sci. Strength gains during the growth spurt were as large as after it.',
+    moranSprint2017: 'Moran, Sandercock, Rumpf and Parry (2017). Variation in responses to sprint training in male youth athletes, a meta-analysis of 14 studies. Int J Sports Med 38(1):1-11. Boys got faster during the growth spurt (5 studies) and after it (7 studies). Before it there was no clear gain (2 studies). Suggested dose: twice a week, up to 16 sprints of about 20 meters, more than 90 seconds between them. Boys only, mostly soccer. Study quality was generally low.',
+    moranSprint2018: 'Moran et al. (2018). Maturation-related adaptations in running speed in response to sprint training in youth soccer players. J Sci Med Sport 21(5):538-542. 42 boys, 16 sprints of 20 meters once a week. Boys before the growth spurt got faster. The 7 who trained during it did not beat their comparison group.',
+    yang2014: 'Yang et al. (2014). Risk-prone pitching activities and injuries in youth baseball, findings from a national sample. Am J Sports Med. A survey of 754 pitchers ages 9 to 18. Often pitching with arm pain went with 7.5 times the odds of injury, often pitching with a tired arm with 7.9 times. A link from a survey, not proof of cause.',
     faig2014: 'Faigenbaum et al. (2014). Integrative neuromuscular training in 7-year-old children. J Athl Train 49(2). 40 second graders did squat jumps, 90-degree jumps and balance work twice a week for 8 weeks with trained instructors. No injuries reported.',
     drouzas2020: 'Drouzas et al. (2020). J Hum Kinet. 68 boys, average age about 10, did one-leg or two-leg jump training for 10 weeks and got faster and jumped farther. No injuries stated. The authors still advise young athletes to avoid depth jumps.',
     steib2017: 'Steib et al. (2017). Neuromuscular training dose in youth athletes, a meta-analysis of 16 trials. Front Physiol. Leg injuries were about 50 percent lower with 2 sessions a week and 60 percent lower with 3. Once a week was not a clear benefit. Sessions of 10 to 15 minutes worked about as well as longer ones. Mostly ages 12 to 18.',
@@ -117,7 +121,14 @@ window.DL_RULES = (function () {
     bodyweight: { src: ['aap2020', 'lloyd2014'], why: 'Learn the move first. Start with no load or a light one, and add weight when form holds. That is expert guidance at every age. It is not a rule that kids must wait for weights.' },
     dbUnlock: { src: ['aap2020', 'myer2009', 'ours'], why: function (spurt) { return 'Light dumbbells are in, with an adult watching every loaded set. ' + (spurt ? 'During the growth spurt, keep the weight where it is and add clean reps instead. That part is our call. ' : 'Pick a weight they can lift for 10 to 15 clean reps, then go up 5 to 10 percent when that gets easy. ') + 'Clear floor, shoes on: in emergency room data for ages 8 to 13, most weight-training injuries were accidents like a dropped weight.'; } },
     dbLocked: { src: ['ours'], why: 'Dumbbells wait for now. Under 13, an adult has to run the sessions. They also rest while an arm, a back or an unnamed spot is sore. Our caution, not a research finding.' },
-    spurt: { src: ['parry2024', 'johnson2023', 'moran2017', 'ours'], why: 'Growth spurt reported. Sore knees and heels are more common in this window. Landings, jumps and sprints stay in at a steady dose, and only the hardest drop jump waits. Dumbbells stay at the same weight. If knees or heels get sore, report it and the jumping stops. Holding steady is our call: it has barely been tested. Reported by you, not a diagnosis.' },
+    spurt: { src: ['parry2024', 'johnson2023', 'moran2017', 'ours'], why: 'Growth spurt reported. Sore knees and heels are more common in this window. Landings and jumps stay in at a steady dose, and only the hardest drop jump waits. Dumbbells stay at the same weight. If knees or heels get sore, report it and the jumping stops. Holding steady is our call: it has barely been tested. Reported by you, not a diagnosis.' },
+    sprint: { src: ['moranSprint2017', 'moranSprint2018', 'ours'], why: function (x) {
+      return 'Growth spurt sprints: ' + x.now + ' x 20 yards, ' + (x.days === 1 ? 'one day' : x.days + ' days') + ' a week, 90 seconds or more between. ' +
+        (x.now < x.cap ? 'The plan adds 2 after a good week, up to ' + x.cap + ' in the time you picked. ' : 'That is the most that fits the time you picked. ') +
+        (x.cap < 16 ? 'The research goes up to 16, which takes 30 minutes a day on 3 or more days. ' : '') +
+        (x.days === 1 ? 'The research used two days. Pick a third day or 20 minutes to get there. ' : 'Put a day between sprint days. ') +
+        (x.noJumpBlock ? 'With two days a week, the sprints take the place of the jump block. ' : '') +
+        'In boys, sprint training during the growth spurt made them faster across 5 studies. One small study by the same group saw no gain in this window with one day a week, and girls were not tested. Starting at 4 and adding 2 is our call.'; } },
     spurtUnsure: { src: ['parry2024'], why: 'Not sure about a growth spurt? Watch for a fast height jump, a new shoe size, or sore knees or heels. If you see those, answer "In one now" at the next check-in. Nothing changes until you do.' },
     warm: { src: ['rossler2018', 'steib2017', 'webster2018'], why: 'Every session opens with landing, balance and side-to-side work, for boys and girls. Full versions of 10 to 20 minutes, two or three times a week, cut injuries by about half in trials. Ours is shorter, so do not expect the whole effect. Got time? Run it twice.' },
     move: { src: ['lloyd2016phv', 'faig2014', 'drouzas2020'], why: 'The Power block is jumping, landing and quick feet: land, stick, bounce. Jump training has helped kids sprint and jump better before, during and after the growth spurt, and mixing it with strength is a good default.' },
@@ -127,10 +138,12 @@ window.DL_RULES = (function () {
     season: { src: ['steib2017', 'aap2024'], why: 'In season: keep going, short and easy to fit in. Two short sessions a week is a good target, since that is where trials saw fewer leg injuries. You choose the number, nothing is capped. Keep at least one full day off a week from organized sports.' },
     heavy: { src: ['aap2024', 'ours'], why: 'Five or more games and practices this week. Nothing is cut for you. If they look worn out, skip a session or pick an easy week. Keep at least one full day off a week.' },
     knee: { src: ['ours'], why: 'Knee or heel discomfort reported. No hopping, jumping or sprinting this week. The Power block becomes balance, step-downs and mobility, and squats and lunges hold at the easiest dose. The rest of the plan carries on. When it clears, come back in steps: landings, small hops, then full jumps. If it lasts two weeks, have a professional look.' },
-    arm: { src: ['ours'], why: 'Arm or shoulder discomfort reported. Overhead moves, hangs, throws and dumbbells come out. Push-ups and rows stay at the easiest dose, only if they do not hurt. The rest of the plan carries on. This plan has no throwing work by design. If it lasts two weeks, have a professional look.' },
+    arm: { src: ['yang2014', 'ours'], why: 'Arm or shoulder discomfort reported. Do not pitch or throw hard with arm pain. In a survey of 754 pitchers ages 9 to 18, the ones who often pitched with arm pain had 7.5 times the odds of injury. In this plan, overhead moves, hangs, throws and dumbbells come out. Push-ups and rows stay at the easiest dose, only if they do not hurt. The rest of the plan carries on. This plan has no throwing work by design. If it lasts two weeks, have a professional look.' },
     back: { src: ['ours'], why: 'Back discomfort reported. Twisting, throws, carries and weights come out. Planks, dead bugs and bird dogs stay at the easiest dose, only if they do not hurt. The rest of the plan carries on. If it lasts two weeks, have a professional look.' },
     other: { src: ['ours'], why: 'Something else reported. We cannot tell which moves load it, so everything holds at the easiest dose and dumbbells wait until it clears. If it is a knee, heel, arm, shoulder or back, pick that instead and only those moves change. We do not diagnose; if it lasts, have a professional look.' },
     progress: { src: ['aap2020', 'nsca2009', 'ours'], why: 'A good week moves the dose up: nearly every session done, two or more felt easy, none felt hard. Going up as it gets easy is the guidance. The exact trigger is ours.' },
+    sprintUp: { src: ['ours'], why: 'Two more sprints on each sprint day.' },
+    sprintOff: { src: ['moranSprint2017', 'ours'], why: 'Growth spurt sprints come out, since the growth spurt is no longer reported.' },
     hold: { src: ['ours'], why: 'Two sessions felt hard, so the dose stays put this week.' },
     easy: { src: ['ours'], why: 'Easy week, because you asked for one: fewer sets, same moves. Good after a run of games, poor sleep or a cold. Nobody has shown kids need one on a schedule.' },
     play: { src: ['aspen2019', 'mossman2022'], why: 'Play is in the plan on purpose. Losing interest is the top reason parents give when a kid quits a sport, and kids who get a say tend to be more motivated.' },
@@ -226,6 +239,8 @@ window.DL_RULES = (function () {
   L('speed', 'dropstep-start', 'Drop-step start, 10 yd', 'Open the hip, sprint the angle.', { dose: '4 reps', jump: 1 });
   L('speed', 'pro-agility', '5-10-5 pro agility', 'Low on the cut.', { dose: '3 reps', jump: 1, gear: 'cones', min: 'learn' });
   L('speed', 'home-first', 'Home-to-first finish', 'Run through the bag.', { dose: '3 reps', jump: 1 });
+  /* B. SPRINT: only in a reported growth spurt, age 10 and up. The count comes from sprintPlan. */
+  L('sprint', 'sprint20', '20-yard sprint', 'Fast as you can, every one.', { dose: 'sprint', run: 1, spurtOnly: 1 });
   /* knee or heel reported: no impact */
   L('nj', 'bal2', 'Single-leg RDL reach', 'Reach long, stay tall.', { dose: '2 x 5 each' });
   L('nj', 'stepdown-nj', 'Eccentric step-down', 'Three seconds down.', { dose: '2 x 5 each' });
@@ -291,8 +306,8 @@ window.DL_RULES = (function () {
 
   /* D. COMPETE: race the clock, or cross-train (multi-sport is part of the plan) */
   L('play', 'play-sport', 'Cross-train: any sport', 'Athlete picks.', { dose: 'rest of session' });
-  L('play', 'play-relay', 'Sprint ladder vs. clock', 'Faster than last time.', { dose: '3 x 20 yd, full rest', jump: 1 });
-  L('play', 'home-trial', 'Home-to-first time trial', 'Run through the bag.', { dose: '3 reps, full rest', jump: 1 });
+  L('play', 'play-relay', 'Sprint ladder vs. clock', 'Faster than last time.', { dose: '3 x 20 yd, full rest', jump: 1, dash: 1 });
+  L('play', 'home-trial', 'Home-to-first time trial', 'Run through the bag.', { dose: '3 reps, full rest', jump: 1, dash: 1 });
   L('mobil', 'mob-hip', 'Hip mobility', 'Slow and smooth.', { dose: '1 round' });
   L('mobil', 'mob-couch', 'Couch stretch + 90/90', 'Long exhale.', { dose: '1 round' });
   L('mobil', 'mob-ankle', 'Ankle + hip circuit', 'Knee past the toes, heel down.', { dose: '1 round' });
@@ -313,6 +328,8 @@ window.DL_RULES = (function () {
     if (m.min && !stageAtLeast(stage, m.min) && (m.ageOnly || !(f.level >= NEED[m.min]))) return false;
     if (m.max && STAGE_ORDER.indexOf(stage) > STAGE_ORDER.indexOf(m.max)) return false;
     if (m.gear && !has(g, m.gear)) return false;
+    if (m.spurtOnly && !f.sprints) return false;
+    if (m.dash && f.sprints) return false; /* sprint games wait, so the two sprint days are the sprint dose */
     if (m.load && !f.loadOK) return false;
     if ((m.jump || m.run) && f.noJump) return false;
     if (m.peak && f.spurt) return false;
@@ -345,6 +362,7 @@ window.DL_RULES = (function () {
       var base = { fun: 15, learn: 20, train: 25, compete: 30 }[stage] + 5 * Math.min(tier, DEFAULTS.maxTier) + (wk === 3 ? 5 : 0);
       return (wk === 4 ? 1 : 2) + ' x ' + base + ' sec' + (m.each ? ' each' : '');
     }
+    if (d === 'sprint') return (f.sprints || SPRINT.start) + ' x 20 yd';
     if (d === 'trip') return wk === 4 ? '2 trips' : '2-3 trips';
     return d;
   }
@@ -396,6 +414,19 @@ window.DL_RULES = (function () {
   }
 
   /* ---------- flags from the profile ---------- */
+  /* Sprint dose in a reported growth spurt. Research (Moran 2017, boys): twice a week, up to 16 x about 20 m, more than 90 s rest.
+     Ours: start at 4, add 2 after a good week, and fit it to the minutes picked. One sprint with its rest is about 1.6 minutes.
+     Every week keeps strength work, so two-day plans stop where a short strength block still fits. Two days of 10 minutes only fit one sprint day.
+     Starts at age 10, the youngest average age in the studies. Knee or heel soreness takes sprints out. */
+  var SPRINT = { start: 4, add: 2, max: 16, each: 1.6, minAge: 10 };
+  function sprintCap(days, minutes) { return minutes <= 10 ? 4 : minutes <= 20 ? (days === 2 ? 6 : 10) : days === 2 ? 12 : SPRINT.max; }
+  function sprintPlan(p, st) {
+    st = st || {}; var days = +p.days || 3, minutes = +p.minutes || 20;
+    if (p.spurt !== 'yes' || (+p.age || 0) < SPRINT.minAge || p.discomfort === 'knee') return null;
+    var cap = sprintCap(days, minutes), step = p.discomfort === 'other' ? 0 : Math.max(0, st.sprintStep || 0);
+    var full = Math.min(cap, SPRINT.start + SPRINT.add * step);
+    return { now: st.easy ? Math.max(2, Math.floor(full / 2)) : full, full: full, cap: cap, days: minutes <= 10 && days === 2 ? 1 : 2, noJumpBlock: days === 2 };
+  }
   function flagsFor(p, st) {
     var stage = stageOf(p.age), d = p.discomfort || 'none';
     var spurt = p.spurt === 'yes';
@@ -421,13 +452,14 @@ window.DL_RULES = (function () {
     st = st || {};
     var f = flagsFor(p, st), stage = f.stage, g = (p.gear || []).filter(function (id) { return gearAllowed(p, id); });
     var weekNo = st.weekNo || 1, wk = st.easy ? 4 : Math.min(weekNo, 3), tier = f.hold ? 0 : Math.min(st.tier == null ? DEFAULTS.tierFor[p.exp] || 0 : st.tier, DEFAULTS.maxTier);
-    var W = [], days = +p.days || 3, minutes = +p.minutes || 20;
+    var W = [], days = +p.days || 3, minutes = +p.minutes || 20, sp = sprintPlan(p, st);
+    f.sprints = sp ? sp.now : 0;
     var wl = p.workload || {}, heavy = ((+wl.games || 0) + (+wl.practices || 0)) >= 5;
     var inSeason = p.season === 'in' || p.season === 'tourney';
 
     W.push(why('stage', stage));
     if (heavy) W.push(why('heavy')); else if (inSeason) W.push(why('season'));
-    if (f.spurt) W.push(why('spurt')); else if (p.spurt === 'unsure') W.push(why('spurtUnsure'));
+    if (f.spurt) { W.push(why('spurt')); if (sp) W.push(why('sprint', sp)); } else if (p.spurt === 'unsure') W.push(why('spurtUnsure'));
     if (f.noJump) W.push(why('knee'));
     if (f.noOverhead) W.push(why('arm'));
     if (f.noBack) W.push(why('back'));
@@ -452,23 +484,31 @@ window.DL_RULES = (function () {
     else T = [['A', 'Power + Strength + Compete', ['warm', 'move', 'strength', 'play']], ['B', 'Power + Compete', ['warm', 'move', 'play']], ['C', 'Strength + Compete', ['warm', 'strength', 'play']]];
     if (stage === 'fun') T = T.map(function (t) { var b = t[2].slice(); if (b.indexOf('play') < 0) b.push('play'); return [t[0], t[1].indexOf('Compete') < 0 ? t[1] + ' + Compete' : t[1], b]; });
     var order = days === 2 ? [0, 1] : days === 3 ? [0, 1, T.length > 2 ? 2 : 0] : [0, 1, T.length > 2 ? 2 : 0, T.length > 2 ? 0 : 1];
-    var BLOCK_NAMES = { warm: 'Prep', move: 'Power', strength: 'Strength', play: 'Compete' };
-    var BLOCK_COLORS = { warm: '#6E8F74', move: '#C89B46', strength: '#3E5A43', play: '#7A9480' };
+    if (sp) {
+      /* Two sprint days with another day between them when there is one. Strength fills what the sprints leave. */
+      var left = minutes - (minutes <= 10 ? 3 : minutes <= 20 ? 4 : 5) - Math.ceil(sp.now * SPRINT.each);
+      var S = left >= 5 ? ['S', 'Sprint + Strength', ['warm', 'sprint', 'strength']] : ['S', 'Sprint', ['warm', 'sprint']];
+      T = T.concat([S]); var si = T.length - 1;
+      order = days === 2 ? (minutes <= 10 ? [si, 1] : [si, si]) : days === 3 ? [si, minutes <= 10 ? 1 : 0, si] : [si, minutes <= 10 ? 1 : 0, si, minutes <= 10 ? 0 : 2];
+    }
+    var BLOCK_NAMES = { warm: 'Prep', sprint: 'Sprint', move: 'Power', strength: 'Strength', play: 'Compete' };
+    var BLOCK_COLORS = { warm: '#6E8F74', sprint: '#C89B46', move: '#C89B46', strength: '#3E5A43', play: '#7A9480' };
 
     var sessions = order.map(function (ti, i) {
-      var t = T[ti], short = minutes <= 10, blocks = [];
+      var t = T[ti], isSprint = t[0] === 'S', short = minutes <= 10 || isSprint, blocks = [];
       var warmMin = minutes <= 10 ? 3 : minutes <= 20 ? 4 : 5, rest = minutes - warmMin, others = t[2].length - 1, each = Math.max(3, Math.round(rest / Math.max(1, others)));
+      var sprintMin = isSprint ? Math.min(rest, Math.ceil(sp.now * SPRINT.each)) : 0;
       t[2].forEach(function (b) {
         var rot = ((st.blockNo || 1) - 1) + i;
-        var items = b === 'warm' ? warmBlock(stage, g, f, wk, tier, rot) : b === 'move' ? moveBlock(stage, g, f, wk, tier, rot, minutes >= 30) : b === 'strength' ? strengthBlock(stage, g, f, wk, tier, rot, short) : playBlock(stage, g, f, wk, tier, rot);
-        blocks.push({ key: b, name: String.fromCharCode(65 + blocks.length) + '. ' + BLOCK_NAMES[b], color: BLOCK_COLORS[b], minutes: b === 'warm' ? warmMin : each, items: items });
+        var items = b === 'warm' ? warmBlock(stage, g, f, wk, tier, rot) : b === 'sprint' ? fill([['sprint']], g, f, stage, wk, tier, 0) : b === 'move' ? moveBlock(stage, g, f, wk, tier, rot, minutes >= 30 && !sp) : b === 'strength' ? strengthBlock(stage, g, f, wk, tier, rot, short) : playBlock(stage, g, f, wk, tier, rot);
+        blocks.push({ key: b, name: String.fromCharCode(65 + blocks.length) + '. ' + BLOCK_NAMES[b], color: BLOCK_COLORS[b], minutes: b === 'warm' ? warmMin : b === 'sprint' ? sprintMin : isSprint ? rest - sprintMin : each, items: items });
       });
       return { idx: i, tag: String(i + 1), name: t[1], minutes: minutes, blocks: blocks };
     });
 
     return {
       version: st.version || 1, stage: STAGES[stage], tier: tier, weekNo: weekNo, week: st.easy ? EASY_WEEK : WEEKS[weekNo - 1], easy: !!st.easy, blockNo: st.blockNo || 1,
-      days: days, minutes: minutes, spurt: f.spurt, hold: p.discomfort || 'none', gear: g, loadOK: f.loadOK,
+      days: days, minutes: minutes, spurt: f.spurt, sprint: sp, hold: p.discomfort || 'none', gear: g, loadOK: f.loadOK,
       sessions: sessions, why: W, cues: why('cues')
     };
   }
@@ -514,6 +554,14 @@ window.DL_RULES = (function () {
     if (week.feels.hard >= 2) { ns.easyStreak = 0; add('hold'); }
     ns.easy = easy; if (easy) add('easy');
 
+    /* growth spurt sprints: two more after a good week, never past what fits. Knee or heel, or the end of the spurt, starts the count over. */
+    var was = sprintPlan(p, st), can = sprintPlan(np, ns);
+    if (!can) { ns.sprintStep = 0; if (was && np.spurt !== 'yes') add('sprintOff'); }
+    else if (!was) { ns.sprintStep = 0; changes.push(why('sprint', sprintPlan(np, ns))); }
+    else if (!easy && np.discomfort !== 'other' && week.planned && rate >= 0.8 && week.feels.hard < 2 && can.full < can.cap) {
+      ns.sprintStep = (ns.sprintStep || 0) + 1; add('sprintUp', 'Sprints go from ' + can.full + ' to ' + sprintPlan(np, ns).full + ' on each sprint day. Good week, so two more. The build is our call.');
+    }
+
     /* the 4-week wave */
     if (ns.weekNo >= 4) { ns.weekNo = 1; ns.blockNo += 1; flags.push('New block. Week 1 again: learn it, easy end of every range.'); }
     else ns.weekNo += 1;
@@ -551,6 +599,7 @@ window.DL_RULES = (function () {
   function restFor(id, block, stage) {
     var sl = SLOT_OF[id] || '', teen = stage === 'train' || stage === 'compete';
     if (block === 'warm' || block === 'prep' || sl === 'mobil' || (sl === 'play' && !/relay|trial/.test(id))) return 0;
+    if (sl === 'sprint') return 90; /* more than 90 s between sprints: Moran et al. 2017 */
     if (sl === 'speed' || /relay|trial/.test(id)) return teen ? 60 : 45;
     if (sl === 'hop-s' || sl === 'stick-s' || sl === 'lat-s' || sl === 'nj' || sl === 'rope-easy') return 20;
     if (block === 'move' || block === 'power') return teen ? 45 : 30;
@@ -558,6 +607,6 @@ window.DL_RULES = (function () {
     return 60;
   }
 
-  return { LIB: LIB, TESTS: TESTS, restFor: restFor, testsFor: testsFor, SOURCES: SOURCES, STAGES: STAGES, GEAR: GEAR, OPTIONS: OPTIONS, RULES: RULES, WEEKS: WEEKS, levelOf: levelOf, DEFAULTS: DEFAULTS,
+  return { LIB: LIB, TESTS: TESTS, restFor: restFor, testsFor: testsFor, SOURCES: SOURCES, STAGES: STAGES, GEAR: GEAR, OPTIONS: OPTIONS, RULES: RULES, WEEKS: WEEKS, levelOf: levelOf, sprintPlan: sprintPlan, DEFAULTS: DEFAULTS,
     stageOf: stageOf, gearAllowed: gearAllowed, label: label, buildPlan: buildPlan, reviewWeek: reviewWeek, summarizeEntries: summarizeEntries, why: why };
 })();
