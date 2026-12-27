@@ -3,7 +3,8 @@
 // Rules:
 //  - Right pod covers 1B/2B/RF/CF, left pod covers 3B/SS/LF.
 //  - Pitcher and catcher step out of their pod for their turn.
-//  - The inning before a pitcher throws, they sit to get loose ("warm").
+//  - The inning before a pitcher throws, they sit to get loose ("warm"), unless
+//    that would leave a spot on the field empty.
 //  - Nobody sits back-to-back innings (warm counts as sitting).
 //  - New field spot each inning. Only P and C may repeat.
 //  - Sits spread as evenly as possible.
@@ -85,7 +86,8 @@ function tryBuild(names, pod, inn, P, C) {
     if (P[i]) { grid[P[i]][i] = 'P'; used[P[i]] = 1; }
     if (C[i] && !used[C[i]]) { grid[C[i]][i] = 'C'; used[C[i]] = 1; }
     var nextP = P[i + 1];
-    if (nextP && nextP !== P[i] && !used[nextP]) { grid[nextP][i] = 'warm'; used[nextP] = 1; sits[nextP]++; }
+    /* Getting loose means sitting, so it needs a spare: nine players have to fill nine spots. */
+    if (nextP && nextP !== P[i] && !used[nextP] && names.length - Object.keys(used).length > PODS.right.length + PODS.left.length) { grid[nextP][i] = 'warm'; used[nextP] = 1; sits[nextP]++; }
 
     ['right', 'left'].forEach(function (side) {
       var spots = PODS[side];
