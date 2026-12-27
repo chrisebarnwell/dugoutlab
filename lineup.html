@@ -14,16 +14,17 @@
 <meta property="og:url" content="https://dugoutlab.com/lineup">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
+<meta name="theme-color" content="#102B20">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
 /* ── WIZARD CHROME ─────────────────────────────────────────────── */
@@ -46,10 +47,10 @@
   flex: 1;
   padding: 0.6rem 0.4rem;
   text-align: center;
-  font-size: 0.65rem;
+  font-size:0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+
+  
   color: var(--ink-faint);
   background: var(--forest-deep);
   border-right: 1px solid var(--rule);
@@ -62,13 +63,13 @@
 .step-pip:last-child { border-right: none; }
 @media (max-width: 560px) {
   .step-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .step-pip { border-bottom: 1px solid var(--rule); min-height: 44px; font-size: 0.62rem; padding: 0.55rem 0.15rem; overflow-wrap: anywhere; }
+  .step-pip { border-bottom: 1px solid var(--rule); min-height: 44px; font-size:0.8125rem; padding: 0.55rem 0.15rem; overflow-wrap: anywhere; }
   .step-pip:nth-child(4n) { border-right: none; }
   .step-pip:nth-child(n+5) { border-bottom: none; }
 }
 .step-pip.active {
   background: var(--fill);
-  color: var(--forest);
+  color:var(--on-fill);
 }
 .step-pip.done {
   background: var(--forest3);
@@ -111,19 +112,19 @@
 .field-group { margin-bottom: 1.1rem; }
 .field-label {
   display: block;
-  font-size: 0.72rem;
+  font-size:0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+
+  
   color: var(--gold);
   margin-bottom: 0.45rem;
 }
 .field-hint {
-  font-size: 0.8rem;
+  font-size:0.8125rem;
   color: var(--ink-faint);
   margin-bottom: 0.45rem;
   display: block;
-  font-style: italic;
+  
 }
 input[type="text"], input[type="number"], select, textarea {
   width: 100%;
@@ -142,7 +143,7 @@ input[type="text"]::placeholder, input[type="number"]::placeholder, textarea::pl
 input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(200,134,46,0.15);
+  box-shadow: 0 0 0 2px rgba(232,173,56,0.15);
 }
 select option { background: var(--forest-deep); color: var(--ink); }
 .input-row {
@@ -177,7 +178,7 @@ select option { background: var(--forest-deep); color: var(--ink); }
 .toggle-btn.active {
   background: var(--fill);
   border-color: var(--gold);
-  color: var(--forest);
+  color:var(--on-fill);
 }
 .toggle-btn:hover:not(.active) {
   border-color: var(--gold);
@@ -216,7 +217,7 @@ select option { background: var(--forest-deep); color: var(--ink); }
 }
 .tier-select {
   width: 72px;
-  font-size: 0.75rem;
+  font-size:0.8125rem;
   padding: 0.25rem 0.4rem;
   border-radius: 5px;
   background: var(--forest2);
@@ -267,16 +268,16 @@ select option { background: var(--forest-deep); color: var(--ink); }
   padding: 0.55rem;
 }
 .inning-col-head {
-  font-size: 0.7rem;
+  font-size:0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+
+  
   color: var(--gold);
   text-align: center;
   margin-bottom: 0.45rem;
 }
 .inning-col select {
-  font-size: 0.78rem;
+  font-size:0.8125rem;
   padding: 0.3rem 0.4rem;
   background: var(--forest2);
   color: var(--ink);
@@ -301,7 +302,7 @@ select option { background: var(--forest-deep); color: var(--ink); }
 .priority-card:hover { border-color: var(--gold); }
 .priority-card.active {
   border-color: var(--gold);
-  background: rgba(200,134,46,0.08);
+  background: rgba(232,173,56,0.08);
 }
 .priority-card .pc-icon { margin-bottom: 0.4rem; }
 .priority-card .pc-name {
@@ -313,7 +314,7 @@ select option { background: var(--forest-deep); color: var(--ink); }
   letter-spacing: -0.01em;
 }
 .priority-card .pc-desc {
-  font-size: 0.78rem;
+  font-size:0.8125rem;
   color: var(--ink-soft);
   line-height: 1.45;
 }
@@ -384,7 +385,7 @@ select option { background: var(--forest-deep); color: var(--ink); }
 .btn-next {
   background: var(--fill);
   border: none;
-  color: var(--forest);
+  color:var(--on-fill);
   padding: 0.65rem 1.6rem;
   border-radius: 8px;
   font-family: var(--sans);
@@ -397,7 +398,7 @@ select option { background: var(--forest-deep); color: var(--ink); }
 .btn-generate {
   background: var(--fill);
   border: none;
-  color: var(--forest);
+  color:var(--on-fill);
   padding: 0.75rem 2.2rem;
   border-radius: 8px;
   font-family: var(--sans);
@@ -406,7 +407,7 @@ select option { background: var(--forest-deep); color: var(--ink); }
   cursor: pointer;
   transition: all 0.15s;
 }
-.btn-generate:hover { background: #a85f12; }
+.btn-generate:hover { background: #F3BD50; }
 .btn-generate:disabled { background: var(--border); cursor: not-allowed; }
 
 /* ── GENERATING STATE ──────────────────────────────────────────── */
@@ -470,11 +471,11 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
 }
 .btn-print {
   background: transparent;
-  border: 1px solid rgba(244,239,230,0.25);
+  border: 1px solid rgba(247,248,245,0.25);
   color: var(--ink);
 }
-.btn-print:hover { background: rgba(244,239,230,0.08); border-color: var(--gold); color: var(--gold); }
-.btn-pdf { background: var(--fill); border: none; color: var(--forest); }
+.btn-print:hover { background: rgba(247,248,245,0.08); border-color: var(--gold); color: var(--gold); }
+.btn-pdf { background: var(--fill); border: none; color:var(--on-fill); }
 .btn-pdf:hover { background: var(--fill-hover); }
 
 .lineup-table-wrap { overflow-x: auto; padding: 1.25rem; background: var(--cream); }
@@ -487,18 +488,18 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
 .lineup-table th {
   background: var(--cream2);
   padding: 0.6rem 0.75rem;
-  font-size: 0.72rem;
+  font-size:0.8125rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+
+  
   color: var(--cream-ink);
-  border: 1px solid #d8d0bf;
+  border: 1px solid #DDE3DE;
   text-align: center;
 }
 .lineup-table th.player-col { text-align: left; }
 .lineup-table td {
   padding: 0.5rem 0.65rem;
-  border: 1px solid #d8d0bf;
+  border: 1px solid #DDE3DE;
   text-align: center;
   vertical-align: middle;
   color: var(--cream-ink);
@@ -510,22 +511,22 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
   color: var(--cream-ink);
   white-space: nowrap;
 }
-.lineup-table tr:nth-child(even) td { background: #fbf8f1; }
+.lineup-table tr:nth-child(even) td { background: #FFFFFF; }
 
 /* Position badges */
 .pos-badge {
   display: inline-block;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.78rem;
+  font-size:0.8125rem;
   font-weight: 700;
   min-width: 36px;
 }
-.pos-P  { background: #1a3a2a; color: white; }
+.pos-P  { background: #102B20; color: white; }
 .pos-C  { background: #555; color: white; }
 .pos-SS, .pos-2B, .pos-1B, .pos-3B { background: white; border: 1.5px solid #333; color: #222; }
 .pos-LF, .pos-CF, .pos-RF, .pos-LC, .pos-RC { color: #555; font-weight: 600; }
-.pos-EH { color: #999; font-style: italic; font-weight: 400; }
+.pos-EH { color: #999;  font-weight: 400; }
 
 /* ── ERROR STATE ───────────────────────────────────────────────── */
 .error-box {
@@ -557,8 +558,8 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
 .mode-switch { max-width: 1040px; margin: 1.5rem auto 0; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .mode-tab { display: block; border: 1.5px solid var(--rule); border-radius: 12px; padding: 1rem 1.15rem; text-decoration: none; color: var(--ink); background: var(--forest2); }
 .mode-tab:hover { border-color: var(--gold); text-decoration: none; color: var(--ink); }
-.mode-tab.active { border-color: var(--gold); background: rgba(200,134,46,0.1); }
-.mode-tab .mt-k { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.mode-tab.active { border-color: var(--gold); background: rgba(232,173,56,0.1); }
+.mode-tab .mt-k { font-family: var(--mono); font-size:0.8125rem;  color: var(--gold); }
 .mode-tab .mt-t { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0.2rem 0; }
 .mode-tab .mt-d { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.45; }
 @media (max-width: 768px) { .mode-switch { grid-template-columns: 1fr; } .roster-grid { grid-template-columns: 1fr 1fr; } }
@@ -599,7 +600,7 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
 <div class="page-hero">
   <div class="page-hero-inner">
     <div class="eyebrow">Lineup Builder &middot; Free, no account</div>
-    <h1>Build Your <em style="color:var(--gold);font-style:italic">Lineup Matrix</em></h1>
+    <h1>Build Your <em>Lineup Matrix</em></h1>
     <p>Answer 8 questions. Get a complete position-by-inning lineup, with pitching, catching, EH slots, and development priorities all handled. Runs in your browser. No account. Your roster is saved in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
   </div>
 </div>
@@ -656,9 +657,9 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
       <a href="lineups.html" class="lh-link">Use a roster or lineup from a past game &rarr;</a>
       <div id="player-list" class="roster-grid"></div>
       <button class="add-player-btn" onclick="addPlayer()">+ Add Player</button>
-      <div id="roster-saved-note" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:0.75rem;padding:0.6rem 0.85rem;background:rgba(110,148,118,0.12);border:1px solid var(--rule);border-radius:8px;font-size:0.82rem;color:var(--ink-soft);">
+      <div id="roster-saved-note" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:0.75rem;padding:0.6rem 0.85rem;background:rgba(33,96,68,0.12);border:1px solid var(--rule);border-radius:8px;font-size:0.82rem;color:var(--ink-soft);">
         <span>&#10003; Roster saved in this browser. It will be here next time you open the builder.</span>
-        <button onclick="clearRoster()" style="background:none;border:1px solid var(--rule);color:var(--ink-soft);border-radius:6px;padding:4px 10px;font-size:0.78rem;cursor:pointer;white-space:nowrap;">Clear roster</button>
+        <button onclick="clearRoster()" style="background:none;border:1px solid var(--rule);color:var(--ink-soft);border-radius:6px;padding:4px 10px;font-size:0.8125rem;cursor:pointer;white-space:nowrap;">Clear roster</button>
       </div>
     </div>
   </div>
@@ -691,7 +692,7 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
     <div class="field-group" style="background:var(--cream);border-radius:8px;padding:0.75rem 1rem">
       <div class="field-label" style="margin-bottom:0.15rem">EH Slots per Inning</div>
       <div style="font-size:1.25rem;font-weight:700;color:var(--forest)" id="eh-display">&ndash;</div>
-      <div style="font-size:0.78rem;color:var(--text-light);margin-top:0.2rem">Roster size minus field positions. Updates automatically.</div>
+      <div style="font-size:0.8125rem;color:var(--text-light);margin-top:0.2rem">Roster size minus field positions. Updates automatically.</div>
     </div>
   </div>
 
@@ -702,17 +703,17 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
 
     <div class="priority-cards" id="priority-cards">
       <div class="priority-card active" onclick="selectPriority('win',this)">
-        <div class="pc-icon" style="font-family:var(--mono);font-size:0.72rem;font-weight:500;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase">MODE 01</div>
+        <div class="pc-icon" style="font-family:var(--mono);font-size:0.8125rem;font-weight:500;color:var(--gold);">MODE 01</div>
         <div class="pc-name">Win Mode</div>
         <div class="pc-desc">Tier 1 stays at premium IF positions. Tier 2/3 rotate through OF and EH.</div>
       </div>
       <div class="priority-card" onclick="selectPriority('balanced',this)">
-        <div class="pc-icon" style="font-family:var(--mono);font-size:0.72rem;font-weight:500;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase">MODE 02</div>
+        <div class="pc-icon" style="font-family:var(--mono);font-size:0.8125rem;font-weight:500;color:var(--gold);">MODE 02</div>
         <div class="pc-name">Balanced</div>
         <div class="pc-desc">Tier 1 gets IF priority but Tier 2 gets meaningful IF reps.</div>
       </div>
       <div class="priority-card" onclick="selectPriority('dev',this)">
-        <div class="pc-icon" style="font-family:var(--mono);font-size:0.72rem;font-weight:500;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase">MODE 03</div>
+        <div class="pc-icon" style="font-family:var(--mono);font-size:0.8125rem;font-weight:500;color:var(--gold);">MODE 03</div>
         <div class="pc-name">Development</div>
         <div class="pc-desc">Everyone rotates through IF. 3B used as a development slot.</div>
       </div>
@@ -820,7 +821,7 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
 
   <!-- ── STEP 8: SPECIAL RULES ──────────────────────────────────── -->
   <div class="wizard-card" id="step-8" style="display:none">
-    <h2>Step 8: Special Rules <span style="font-size:0.8rem;font-weight:400;color:var(--text-light)">(optional)</span></h2>
+    <h2>Step 8: Special Rules <span style="font-size:0.8125rem;font-weight:400;color:var(--text-light)">(optional)</span></h2>
     <p class="step-desc">Player-specific locks and inning-specific overrides.</p>
 
     <div class="field-group">
@@ -838,7 +839,7 @@ a.btn-print { display: inline-flex; align-items: center; text-decoration: none; 
     </div>
 
     <div class="field-group">
-      <div class="field-label">Additional Notes <span style="font-size:0.75rem;font-weight:400;color:var(--text-light)">(optional)</span></div>
+      <div class="field-label">Additional Notes <span style="font-size:0.8125rem;font-weight:400;color:var(--text-light)">(optional)</span></div>
       <textarea id="extra-notes" rows="3" placeholder="e.g. Start Tier 2 players at IF in inning 1 for development exposure..."></textarea>
     </div>
   </div>

@@ -14,16 +14,17 @@
 <meta property="og:url" content="https://dugoutlab.com/games">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
+<meta name="theme-color" content="#102B20">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
   .games-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
@@ -52,11 +53,11 @@
   }
   .game-eyebrow {
     font-family: var(--mono);
-    font-size: 0.7rem;
+    font-size:0.8125rem;
     font-weight: 500;
-    letter-spacing: 0.18em;
+    
     color: var(--gold);
-    text-transform: uppercase;
+
     margin-bottom: 0.4rem;
   }
   .game-title {
@@ -69,7 +70,7 @@
     margin-bottom: 0;
   }
   .game-title em {
-    font-style: italic;
+    
     color: var(--gold);
     font-weight: 500;
   }
@@ -80,8 +81,8 @@
   }
   .game-pill {
     font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
+    font-size:0.8125rem;
+    
     background: var(--forest-deep);
     border: 1px solid var(--rule);
     border-radius: 6px;
@@ -90,23 +91,23 @@
     white-space: nowrap;
   }
   .game-pill.warmup    { color: #7ad6a8; border-color: rgba(82,183,136,0.4); }
-  .game-pill.fielding  { color: var(--gold-light); border-color: rgba(200,134,46,0.45); }
+  .game-pill.fielding  { color: var(--gold-light); border-color: rgba(232,173,56,0.45); }
   .game-pill.throwing  { color: #9dc5e0; border-color: rgba(125,179,212,0.4); }
-  body.paper .game-pill.warmup { color: var(--ok); border-color: rgba(45,106,74,0.4); }
+  body.paper .game-pill.warmup { color: var(--ok); border-color: rgba(33,96,68,0.4); }
   body.paper .game-pill.throwing { color: #2b5f80; border-color: rgba(43,95,128,0.35); }
-  body.paper .game-pill.party { color: #8a5a12; }
-  .game-pill.party     { color: #e7b04f; border-color: rgba(231,176,79,0.45); background: rgba(231,176,79,0.08); }
+  body.paper .game-pill.party { color: #216044; }
+  .game-pill.party     { color: #E8AD38; border-color: rgba(232,173,56,0.45); background: rgba(232,173,56,0.08); }
   .game-section {
     border-top: 1px solid var(--rule);
     padding-top: 0.85rem;
   }
   .game-section-label {
     font-family: var(--mono);
-    font-size: 0.66rem;
+    font-size:0.8125rem;
     font-weight: 500;
-    letter-spacing: 0.16em;
+    
     color: var(--ink-faint);
-    text-transform: uppercase;
+
     margin-bottom: 0.4rem;
   }
   .game-section-body {
@@ -115,11 +116,11 @@
     line-height: 1.65;
   }
   .game-section-body strong { color: var(--ink); font-weight: 600; }
-  .game-section-body em { color: var(--gold-light); font-style: italic; }
+  .game-section-body em { color: var(--gold-light);  }
   .game-section ul { margin: 0; padding-left: 1.2rem; }
   .game-section li { margin-bottom: 0.35rem; }
   .game-why {
-    background: rgba(200,134,46,0.08);
+    background: rgba(232,173,56,0.08);
     border-left: 3px solid var(--gold);
     padding: 0.85rem 1rem;
     border-radius: 0 8px 8px 0;
@@ -160,7 +161,7 @@
   <div class="page-hero-inner">
     <div class="breadcrumb"><a href="tools.html">&larr; Tools</a></div>
     <div class="eyebrow">Real Practices &middot; Real Coaches</div>
-    <h1>The Games <em style="color:var(--gold);font-style:italic">Library</em></h1>
+    <h1>The Games <em>Library</em></h1>
     <p style="margin-top:0.7rem">These aren't textbook drills. These are games we actually ran with our 8 and 9-year-olds. We lean on them for a simple reason: small-sided, game-like play gives kids more touches, more decisions, and more fun than standing in line. Does it beat drills for learning? The research (mostly small soccer studies) finds about a draw on technique and a modest edge for games on decision-making. So we play first and drill when a brand-new skill needs it. The specific games are ours. Most of these land hardest at ages 6 to 10; older kids want the competition without the costume, so strip the theme and keep the constraint.</p>
     <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.8">Source: Bromilow et al. (2025), <em>Sports Medicine Open</em>. <a href="articles/drillers-vs-play.html">What the games vs drills research says &rarr;</a></p>
   </div>

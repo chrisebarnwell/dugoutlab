@@ -2269,9 +2269,9 @@ DRILLS.forEach(function(d) { DRILL_INDEX[d.id] = d; });
 // ── Category colors ────────────────────────────────────────────────
 var CAT_COLORS = {
   warmup:      '#52b788',
-  fielding:    '#2d6a4a',
-  hitting:     '#c8781a',
-  throwing:    '#1a3a2a',
+  fielding:    '#216044',
+  hitting:     '#E8AD38',
+  throwing:    '#102B20',
   'small-sided':'#1A5276',
   baserunning: '#6c3483',
   pitching:    '#a04000',

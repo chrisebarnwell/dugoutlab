@@ -14,16 +14,17 @@
 <meta property="og:url" content="https://dugoutlab.com/situation">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
+<meta name="theme-color" content="#102B20">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
   /* Page-specific accents, built on the editorial tokens */
@@ -38,8 +39,8 @@
   }
   .sit-tldr h2 {
     font-family: var(--sans);
-    font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    font-size:13px; font-weight: 700; 
+ color: var(--accent); margin-bottom: 12px;
   }
   .sit-tldr ul { margin: 0; padding-left: 18px; }
   .sit-tldr li {
@@ -49,8 +50,8 @@
   .sit-section { margin-bottom: 34px; }
   .sit-section > h2 {
     font-family: var(--sans);
-    font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent);
+    font-size:13px; font-weight: 700; 
+ color: var(--accent);
     margin-bottom: 14px;
     padding-bottom: 8px; border-bottom: 1px solid var(--cream-rule);
   }
@@ -59,7 +60,7 @@
     color: var(--cream-ink); margin-bottom: 14px;
   }
   .sit-scenario {
-    font-family: var(--display); font-size: 19px; font-style: italic;
+    font-family: var(--display); font-size: 19px; 
     line-height: 1.6; color: var(--cream-ink);
     border-left: 3px solid var(--cream-rule); padding-left: 18px;
   }
@@ -81,8 +82,8 @@
   .say-col.good { background: #e8efe8; border: 1px solid #cddccd; }
   .say-col.bad { background: #f6e9e4; border: 1px solid #e6d2c8; }
   .say-col h3 {
-    font-family: var(--sans); font-size: 11px; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px;
+    font-family: var(--sans); font-size:13px; font-weight: 700;
+     margin-bottom: 12px;
   }
   .say-col.good h3 { color: #1f4332; }
   .say-col.bad h3 { color: #8a3a1a; }
@@ -94,12 +95,12 @@
   .say-col.good li { color: #244a36; }
   .say-col.bad li { color: #7a3318; }
   .how-much {
-    background: #fbf2dc; border-left: 3px solid var(--accent);
+    background: #FBF1DA; border-left: 3px solid var(--accent);
     border-radius: 10px; padding: 16px 18px; margin-top: 14px;
   }
   .how-much h3 {
-    font-family: var(--sans); font-size: 11px; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase; color: #8a5a14; margin-bottom: 8px;
+    font-family: var(--sans); font-size:13px; font-weight: 700;
+     color: #8a5a14; margin-bottom: 8px;
   }
   .how-much p {
     font-family: var(--sans); font-size: 15px; line-height: 1.6; color: #5b4014; margin: 0;
@@ -109,11 +110,11 @@
     border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 30px;
   }
   .sit-bottom h2 {
-    font-family: var(--sans); font-size: 12px; font-weight: 700;
-    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    font-family: var(--sans); font-size:13px; font-weight: 700;
+     color: var(--accent); margin-bottom: 12px;
   }
   .sit-bottom p {
-    font-family: var(--display); font-size: 20px; font-style: italic;
+    font-family: var(--display); font-size: 20px; 
     line-height: 1.55; color: var(--ink); margin: 0;
   }
   .sit-related a {
@@ -124,9 +125,9 @@
   .sit-related a:hover { text-decoration: none; opacity: 0.85; }
   .sit-meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .sit-meta-pills .pill {
-    font-family: var(--sans); font-size: 11px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    background: rgba(244,239,230,0.08); color: var(--ink-soft);
+    font-family: var(--sans); font-size:13px; font-weight: 600;
+ 
+    background: rgba(247,248,245,0.08); color: var(--ink-soft);
     border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px;
   }
 </style>

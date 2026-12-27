@@ -115,8 +115,8 @@ renderDrills = function() {
     var col = CAT_COLORS[d.category] || '#888';
     var catLabel = CAT_LABELS[d.category] || d.category;
     var setupShort = (d.setup || '').substring(0, 110) + ((d.setup||'').length > 110 ? '...' : '');
-    var sportBadge = d.sport === 'baseball' ? '<span style="font-size:0.6rem;background:#e8f0ff;color:#1A5276;border-radius:3px;padding:1px 5px;margin-left:4px">Baseball</span>'
-                   : d.sport === 'softball' ? '<span style="font-size:0.6rem;background:#fff0e8;color:#8a4a0a;border-radius:3px;padding:1px 5px;margin-left:4px">Softball</span>'
+    var sportBadge = d.sport === 'baseball' ? '<span style="font-size:0.8125rem;background:#e8f0ff;color:#1A5276;border-radius:3px;padding:1px 5px;margin-left:4px">Baseball</span>'
+                   : d.sport === 'softball' ? '<span style="font-size:0.8125rem;background:#fff0e8;color:#8a4a0a;border-radius:3px;padding:1px 5px;margin-left:4px">Softball</span>'
                    : '';
     return '<div class="card card-link drill-card" onclick="showDrill(\'' + d.id + '\')">'
       + '<span class="drill-cat" style="background:' + col + '">' + catLabel + '</span>'

@@ -14,23 +14,24 @@
 <meta property="og:url" content="https://dugoutlab.com/pods">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
+<meta name="theme-color" content="#102B20">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
 .mode-switch { max-width: 1040px; margin: 1.5rem auto 0; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .mode-tab { display: block; border: 1.5px solid var(--rule); border-radius: 12px; padding: 1rem 1.15rem; text-decoration: none; color: var(--ink); background: var(--forest2); }
 .mode-tab:hover { border-color: var(--gold); text-decoration: none; color: var(--ink); }
-.mode-tab.active { border-color: var(--gold); background: rgba(200,134,46,0.1); }
-.mode-tab .mt-k { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.mode-tab.active { border-color: var(--gold); background: rgba(232,173,56,0.1); }
+.mode-tab .mt-k { font-family: var(--mono); font-size:0.8125rem;  color: var(--gold); }
 .mode-tab .mt-t { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0.2rem 0; }
 .mode-tab .mt-d { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.45; }
 .pb-wrap { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
@@ -50,21 +51,21 @@ textarea { width: 100%; min-height: 150px; }
 .x-btn { background: none; border: 1px solid var(--rule); color: var(--ink-faint); border-radius: 6px; width: 30px; height: 30px; }
 .add-btn { background: none; border: 1px dashed var(--rule); color: var(--gold); border-radius: 8px; padding: 0.45rem 0.9rem; font-weight: 600; font-size: 0.85rem; margin-top: 0.3rem; }
 .grid-2c { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-.flags { background: rgba(200,134,46,0.1); border: 1px solid rgba(200,134,46,0.35); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.86rem; color: var(--gold-light); margin-top: 1rem; }
+.flags { background: rgba(232,173,56,0.1); border: 1px solid rgba(232,173,56,0.35); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.86rem; color: var(--gold-light); margin-top: 1rem; }
 /* output card (prints black on white) */
 .lc { background: #fff; color: #111; border-radius: 10px; padding: 1.25rem; font-family: Helvetica, Arial, sans-serif; overflow-x: auto; }
-.lc h3 { font-size: 1.05rem; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
-.lc .sub { font-size: 0.78rem; color: #444; margin-bottom: 0.6rem; }
-.lc .plan { font-size: 0.8rem; margin-bottom: 0.15rem; }
+.lc h3 { font-size: 1.05rem;  margin-bottom: 0.2rem; }
+.lc .sub { font-size:0.8125rem; color: #444; margin-bottom: 0.6rem; }
+.lc .plan { font-size:0.8125rem; margin-bottom: 0.15rem; }
 .lc table { border-collapse: collapse; width: 100%; margin-top: 0.6rem; min-width: 520px; }
 .lc th, .lc td { border: 1px solid #999; padding: 5px 6px; text-align: center; font-size: 0.86rem; }
 .lc td.nm { text-align: left; font-weight: 700; white-space: nowrap; }
-.lc tr.podh td { background: #f1f1f1; text-align: left; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.08em; }
+.lc tr.podh td { background: #f1f1f1; text-align: left; font-weight: 700; font-size:0.8125rem;  }
 .lc td.pc { border: 2.5px solid #000; font-weight: 700; }
 .lc td.sit { color: #888; }
-.lc td.warm { color: #555; font-style: italic; }
+.lc td.warm { color: #555;  }
 .lc td.cap { min-width: 60px; }
-@media (max-width: 520px) { .lc { padding: 0.85rem 0.6rem; } .lc table { min-width: 0; } .lc th, .lc td { padding: 5px 2px; font-size: 0.78rem; } .lc td.nm { white-space: normal; overflow-wrap: anywhere; } .lc td.cap { min-width: 0; } }
+@media (max-width: 520px) { .lc { padding: 0.85rem 0.6rem; } .lc table { min-width: 0; } .lc th, .lc td { padding: 5px 2px; font-size:0.8125rem; } .lc td.nm { white-space: normal; overflow-wrap: anywhere; } .lc td.cap { min-width: 0; } }
 /* Pod explainer: right pod = sage, left pod = gold, P/C = plain ink ring */
 .podx { --pr: var(--sage); --pr-ink: var(--sage-ink); --pl: var(--fill); --pl-ink: var(--gold); }
 .podx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
@@ -76,11 +77,11 @@ textarea { width: 100%; min-height: 150px; }
 .fx-line { fill: none; stroke: var(--ink-faint); stroke-opacity: 0.45; stroke-width: 1.2; }
 .fx-split { stroke: var(--ink-faint); stroke-opacity: 0.4; stroke-width: 1; stroke-dasharray: 3 4; }
 .fx-p circle { stroke-width: 1.5; }
-.fx-p text { font-family: var(--mono); font-size: 10px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.fx-p text { font-family: var(--mono); font-size:13px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
 .fx-p.r circle { fill: var(--pr); fill-opacity: 0.30; stroke: var(--pr); }
 .fx-p.l circle { fill: var(--pl); fill-opacity: 0.24; stroke: var(--pl); }
 .fx-p.pc circle { fill: var(--bg); stroke: var(--ink-faint); }
-.fx-tag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; font-weight: 600; text-anchor: middle; }
+.fx-tag { font-family: var(--mono); font-size:13px;  font-weight: 600; text-anchor: middle; }
 .fx-tag.r { fill: var(--pr-ink); }
 .fx-tag.l { fill: var(--pl-ink); }
 .podx-key { border-left: 3px solid var(--rule); padding: 0.15rem 0 0.15rem 0.9rem; margin-bottom: 0.95rem; }
@@ -89,35 +90,35 @@ textarea { width: 100%; min-height: 150px; }
 .podx-key.l { border-left-color: var(--pl); }
 .podx-key.pc { border-left-color: var(--ink-faint); border-left-style: dashed; }
 .pk-name { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; }
-.pk-name span { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; color: var(--ink-faint); margin-left: 0.4rem; }
+.pk-name span { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: var(--ink-faint); margin-left: 0.4rem; }
 .podx-key p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5; margin: 0.15rem 0 0; }
 .podx-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; margin-bottom: 1.25rem; }
-.podx-k { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.45rem; }
+.podx-k { font-family: var(--mono); font-size:0.8125rem;  color: var(--gold); margin-bottom: 0.45rem; }
 .podx-rules ul { list-style: none; margin: 0; padding: 0; }
 .podx-rules li { font-size: 0.9rem; color: var(--ink-soft); padding: 0.42rem 0; border-bottom: 1px solid var(--rule); line-height: 1.4; }
 .podx-rules li:last-child { border-bottom: 0; }
 .podx-strip { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
-.ps-lbl { font-size: 0.8rem; font-weight: 600; width: 7.2rem; flex-shrink: 0; }
+.ps-lbl { font-size:0.8125rem; font-weight: 600; width: 7.2rem; flex-shrink: 0; }
 .ps-lbl.r { color: var(--pr-ink); }
 .ps-lbl.l { color: var(--pl-ink); }
-.ch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.7rem; height: 2rem; padding: 0 0.55rem; border-radius: 7px; font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--ink); border: 1.5px solid transparent; }
+.ch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.7rem; height: 2rem; padding: 0 0.55rem; border-radius: 7px; font-family: var(--mono); font-size:0.8125rem; font-weight: 600; color: var(--ink); border: 1.5px solid transparent; }
 .ch.r { background: color-mix(in srgb, var(--pr) 24%, transparent); border-color: color-mix(in srgb, var(--pr) 60%, transparent); }
 .ch.l { background: color-mix(in srgb, var(--pl) 18%, transparent); border-color: color-mix(in srgb, var(--pl) 55%, transparent); }
 .ch.pc { background: transparent; border-color: var(--ink-faint); }
-.ch.sit { background: transparent; border: 1.5px dashed var(--rule); color: var(--ink-faint); font-weight: 500; font-style: italic; }
+.ch.sit { background: transparent; border: 1.5px dashed var(--rule); color: var(--ink-faint); font-weight: 500;  }
 .ch.wide { min-width: 0; padding: 0 0.85rem; font-family: var(--sans); font-size: 0.82rem; }
 .podx-flip { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .podx-arrow { color: var(--ink-faint); }
 .podx-flip-t { font-size: 0.86rem; color: var(--ink-soft); margin-left: 0.4rem; }
 .podx-why { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; margin: 1rem 0 0; }
 .podx-why strong { color: var(--ink); }
-.podx-src { color: var(--ink-faint); font-style: italic; }
+.podx-src { color: var(--ink-faint);  }
 @media (max-width: 640px) {
   .podx-top, .podx-rules { grid-template-columns: 1fr; }
   .podx-field { max-width: 300px; margin: 0 auto; }
   .ps-lbl { width: 100%; }
   .podx-flip-t { margin-left: 0; width: 100%; }
-  .ch { min-width: 2.15rem; padding: 0 0.3rem; font-size: 0.72rem; }
+  .ch { min-width: 2.15rem; padding: 0 0.3rem; font-size:0.8125rem; }
   .podx-strip { gap: 0.25rem; }
   .pk-name span { display: block; margin-left: 0; }
 }
@@ -131,9 +132,9 @@ textarea { width: 100%; min-height: 150px; }
   html:has(body.print-podx), body.print-podx { background: #fff !important; color-scheme: light; }
   body.print-podx #out, body.print-podx #email-slot, body.print-podx .flags { display: none !important; }
   body.print-podx .pb-card.podx { display: block !important; background: #fff; border: 0; padding: 0; margin: 0; break-inside: avoid;
-    --bg: #fff; --ink: #14241b; --ink-soft: #3d4a41; --ink-faint: #5a655d; --rule: rgba(15,31,24,0.18); --gold: #8a5a12; --sage-ink: #4a6b50; color: #14241b; }
+    --bg: #fff; --ink: #17221C; --ink-soft: #45544B; --ink-faint: #526159; --rule: rgba(16,43,32,0.18); --gold: #216044; --sage-ink: #4a6b50; color: #17221C; }
   body.print-podx .podx-print-title { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; margin-bottom: 0.2rem; }
-  body.print-podx .podx-head h2 { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #5a655d; }
+  body.print-podx .podx-head h2 { font-family: var(--sans); font-size:0.8125rem; font-weight: 600;  color: #526159; }
   body.print-podx .podx-top { grid-template-columns: 260px 1fr; }
   body.print-podx .podx-rules { grid-template-columns: 1fr 1fr; }
 }
@@ -168,7 +169,7 @@ textarea { width: 100%; min-height: 150px; }
 <div class="page-hero">
   <div class="page-hero-inner">
     <div class="eyebrow">Lineup Builder &middot; Pod Rotation</div>
-    <h1>Two pods. <em style="color:var(--gold);font-style:italic">Every kid, every spot.</em></h1>
+    <h1>Two pods. <em>Every kid, every spot.</em></h1>
     <p>Split the field in two. Kids rotate inside their pod, sit once at most in a row, and switch sides next game. Runs in your browser. Your roster is saved in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
   </div>
 </div>
@@ -445,7 +446,7 @@ function renderPlans() {
     S[k].forEach(function (row, i) {
       h += '<div class="pb-row"><select onchange="setPlan(\'' + k + '\',' + i + ',\'name\',this.value)">' + opts(row.name) + '</select>'
         + '<input type="number" min="1" max="9" value="' + (row.innings || 1) + '" onchange="setPlan(\'' + k + '\',' + i + ',\'innings\',this.value)" title="Innings">'
-        + '<span style="font-size:0.8rem;color:var(--ink-faint)">inn</span>'
+        + '<span style="font-size:0.8125rem;color:var(--ink-faint)">inn</span>'
         + (k === 'p' ? '<input class="pb-in" type="text" style="width:90px" placeholder="Cap" value="' + esc(row.cap || '') + '" onchange="setPlan(\'p\',' + i + ',\'cap\',this.value)">' : '')
         + '<button class="x-btn" onclick="delPlan(\'' + k + '\',' + i + ')" aria-label="Remove">&#215;</button></div>';
     });

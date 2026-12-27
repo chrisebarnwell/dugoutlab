@@ -14,16 +14,17 @@
 <meta property="og:url" content="https://dugoutlab.com/pitch-tracker">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
+<meta name="theme-color" content="#102B20">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
 .dl-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.3rem; margin-bottom: 1rem; }
@@ -32,14 +33,14 @@
 .dl-swap { background: none; border: 0; padding: 0; color: var(--gold-light); font-weight: 600; text-decoration: underline; font-size: inherit; }
 .g-wrap { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .g-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.4rem 1.2rem; margin-bottom: 1rem; }
-.g-eb { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.g-eb { font-family: var(--mono); font-size:0.8125rem;  color: var(--gold); margin-bottom: 0.5rem; }
 .g-h { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--ink); line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 0.6rem; }
 .g-p { color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
 .g-note { color: var(--ink-faint); font-size: 0.85rem; line-height: 1.5; margin-top: 0.7rem; }
 .g-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .g-row .btn { flex: 1; justify-content: center; }
 .field { margin-bottom: 0.9rem; }
-.field label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 0.35rem; }
+.field label { display: block; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
 .field input, .field select { width: 100%; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.75rem 0.8rem; font-family: var(--sans); font-size: 1rem; }
 .field input:focus, .field select:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
 .err { color: var(--gold-light); font-size: 0.92rem; min-height: 1.2em; margin-top: 0.4rem; }
@@ -55,61 +56,61 @@
 .list li .acts { display: flex; gap: 0.4rem; flex: 0 0 auto; }
 .pill-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
 .hidden { display: none !important; }
-.badge { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-soft); margin-left: 0.3rem; vertical-align: 2px; }
+.badge { display: inline-block; font-size:0.8125rem; font-weight: 600;  padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-soft); margin-left: 0.3rem; vertical-align: 2px; }
 .badge.warn { border-color: var(--gold); color: var(--gold-light); }
 /* logging */
 .count { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
 .count .big { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 12px; padding: 0.8rem; text-align: center; }
 .count .big b { display: block; font-family: var(--serif); font-size: 3.2rem; line-height: 1; color: var(--gold); font-weight: 600; }
-.count .big i { font-style: normal; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+.count .big i { font-style: normal; font-size:0.8125rem;  color: var(--ink-faint); }
 .count .sb { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.35rem; }
 .tapgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .tap { border-radius: 16px; min-height: 150px; font-family: var(--serif); font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; letter-spacing: 0.02em; border: 2px solid var(--gold); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .tap.s { background: var(--fill); color: var(--on-fill); }
-.tap.b { background: transparent; color: var(--ink); border-color: rgba(244,239,230,0.45); }
+.tap.b { background: transparent; color: var(--ink); border-color: rgba(247,248,245,0.45); }
 .tap:active { transform: scale(0.97); }
 .tap:disabled { opacity: 0.35; }
-.tap small { display: block; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; opacity: 0.75; margin-top: 0.2rem; }
+.tap small { display: block; font-family: var(--sans); font-size:0.8125rem; font-weight: 600;  opacity: 0.75; margin-top: 0.2rem; }
 .trail { display: flex; flex-wrap: wrap; gap: 4px; min-height: 14px; margin: 0.8rem 0 0.2rem; }
 .trail span { width: 12px; height: 12px; border-radius: 50%; }
 .trail span.S { background: var(--fill); }
-.trail span.B { border: 2px solid rgba(244,239,230,0.55); }
+.trail span.B { border: 2px solid rgba(247,248,245,0.55); }
 .subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
 .subrow .btn { justify-content: center; }
 .warnbox { border-radius: 10px; padding: 0.75rem 0.9rem; font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.8rem; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink-soft); }
-.warnbox.on { border-color: var(--gold); background: rgba(200,134,46,0.12); color: var(--ink); }
+.warnbox.on { border-color: var(--gold); background: rgba(232,173,56,0.12); color: var(--ink); }
 .warnbox b { color: var(--gold-light); }
 .meter { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; margin-top: 0.45rem; }
 .meter span { display: block; height: 100%; background: var(--fill); border-radius: 4px; transition: width 0.2s; }
 .typerow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin-bottom: 0.8rem; }
 /* strike zone, catcher's view */
-.zcap { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; white-space: nowrap; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.4rem; }
+.zcap { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; white-space: nowrap; font-size:0.8125rem;  color: var(--ink-faint); margin-bottom: 0.4rem; }
 .zgrid { display: grid; gap: 5px; grid-template-columns: 0.62fr 1fr 1fr 1fr 0.62fr; grid-template-rows: 50px 74px 74px 74px 50px;
   grid-template-areas: "u u u u u" "l z1 z2 z3 r" "l z4 z5 z6 r" "l z7 z8 z9 r" "d d d d d"; touch-action: manipulation; }
-.zgrid > * { position: relative; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; -webkit-user-select: none; user-select: none; }
-.zc { border: 1.5px dashed rgba(244,239,230,0.35); background: transparent; color: var(--ink-soft); }
-.zc.in { border: 2px solid var(--gold); background: rgba(200,134,46,0.12); color: var(--ink); }
+.zgrid > * { position: relative; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size:0.8125rem; font-weight: 600; -webkit-user-select: none; user-select: none; }
+.zc { border: 1.5px dashed rgba(247,248,245,0.35); background: transparent; color: var(--ink-soft); }
+.zc.in { border: 2px solid var(--gold); background: rgba(232,173,56,0.12); color: var(--ink); }
 .zc:active { transform: scale(0.96); }
 .zc:disabled { opacity: 0.35; }
 .zc.flash { background: var(--fill); color: var(--on-fill); }
-.zc b { position: absolute; top: 4px; right: 6px; font-family: var(--mono); font-size: 0.72rem; color: var(--gold-light); font-weight: 500; }
+.zc b { position: absolute; top: 4px; right: 6px; font-family: var(--mono); font-size:0.8125rem; color: var(--gold-light); font-weight: 500; }
 .zc.flash b { color: var(--forest-deep); }
 .zc.side span { writing-mode: vertical-rl; transform: rotate(180deg); }
 .zlast { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; min-height: 2.6rem; margin-top: 0.6rem; font-size: 0.92rem; color: var(--ink-soft); }
 .zlast b { color: var(--ink); }
 .typepick .wz-opt { min-width: 64px; min-height: 40px; font-size: 0.95rem; }
-.heat .zc { border-style: solid; border-color: rgba(244,239,230,0.14); flex-direction: column; gap: 0.1rem; }
+.heat .zc { border-style: solid; border-color: rgba(247,248,245,0.14); flex-direction: column; gap: 0.1rem; }
 .heat .zc.in { border-color: var(--gold); }
 .heat .zc i { font-style: normal; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
 .heat .zc[style*='grid-area:l'] i, .heat .zc[style*='grid-area:r'] i { font-size: 0.95rem; }
-.heat .zc small { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+.heat .zc small { font-size:0.8125rem;  opacity: 0.8; }
 .heat.zgrid { grid-template-rows: 44px 62px 62px 62px 44px; }
 /* stats */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .tile { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 12px; padding: 0.9rem 0.7rem; text-align: center; }
 .tile b { display: block; font-family: var(--serif); font-size: 2.4rem; color: var(--gold); line-height: 1; font-weight: 600; }
-.tile i { display: block; font-style: normal; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-top: 0.35rem; }
-.tile span { display: block; font-size: 0.8rem; color: var(--ink-faint); margin-top: 0.2rem; }
+.tile i { display: block; font-style: normal; font-size:0.8125rem;  color: var(--ink-faint); margin-top: 0.35rem; }
+.tile span { display: block; font-size:0.8125rem; color: var(--ink-faint); margin-top: 0.2rem; }
 .tile.sm b { font-size: 1.6rem; }
 .chart { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 12px; padding: 0.6rem 0.4rem 0.3rem; margin-top: 0.8rem; }
 .chart svg { width: 100%; height: auto; display: block; }
@@ -119,7 +120,7 @@
 .sources { font-size: 0.85rem; color: var(--ink-faint); line-height: 1.55; }
 .sources li { margin: 0.2rem 0 0.2rem 1.1rem; }
 .btn-danger { background: transparent; color: var(--gold-light); border: 1.5px solid var(--gold-dark); }
-.btn-danger:hover { background: rgba(200,134,46,0.12); color: var(--gold-light); }
+.btn-danger:hover { background: rgba(232,173,56,0.12); color: var(--gold-light); }
 @media (max-width: 380px) { .count .big b { font-size: 2.6rem; } .tap { min-height: 132px; } }
 </style>
 </head>
@@ -332,9 +333,9 @@
       </div>
       <div class="chart" id="st-chart"></div>
       <div class="legend" id="st-legend">
-        <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#C8862E" stroke-width="2"/></svg>Home</span>
-        <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#C8862E"/></svg>Practice</span>
-        <span><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="#e2a85a"/></svg>Game</span>
+        <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#E8AD38" stroke-width="2"/></svg>Home</span>
+        <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#E8AD38"/></svg>Practice</span>
+        <span><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="#F2C566"/></svg>Game</span>
       </div>
       <div class="g-note" id="st-chartnote">Each dot is one session. Tap a dot for the details.</div>
     </div>
@@ -840,7 +841,7 @@
     $('st-heat').innerHTML = PT_CELLS.map(function (c) {
       var n = cnt[c[0]] || 0, share = n / tot, a = n ? 0.1 + 0.78 * (n / max) : 0, dark = a > 0.5;
       var label = c[2] && c[0] !== 'L' && c[0] !== 'R' ? '<small>' + c[2] + '</small>' : '';
-      return '<div class="zc' + (/[1-9]/.test(c[0]) ? ' in' : '') + '" style="grid-area:' + c[1] + ';background:rgba(200,134,46,' + a.toFixed(2) + ');color:' + (dark ? '#0a1610' : 'var(--ink)') + '" title="' + PT_ZONE[c[0]] + ': ' + n + ' of ' + tot + '">' +
+      return '<div class="zc' + (/[1-9]/.test(c[0]) ? ' in' : '') + '" style="grid-area:' + c[1] + ';background:rgba(232,173,56,' + a.toFixed(2) + ');color:' + (dark ? '#0B2018' : 'var(--ink)') + '" title="' + PT_ZONE[c[0]] + ': ' + n + ' of ' + tot + '">' +
         '<i>' + (n ? Math.round(100 * share) + '%' : '') + '</i>' + label + '</div>';
     }).join('');
     $('st-heatn').textContent = tot + ' tapped';
@@ -856,21 +857,21 @@
     function y(p) { return T + (100 - p) * (H - T - B) / 100; }
     var g = '';
     [0, 25, 50, 75, 100].forEach(function (p) {
-      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="rgba(244,239,230,' + (p === 0 ? 0.25 : 0.08) + ')" stroke-width="1"/>';
-      g += '<text x="' + (L - 6) + '" y="' + (y(p) + 4) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(244,239,230,0.5)">' + p + '%</text>';
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="rgba(247,248,245,' + (p === 0 ? 0.25 : 0.08) + ')" stroke-width="1"/>';
+      g += '<text x="' + (L - 6) + '" y="' + (y(p) + 4) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(247,248,245,0.5)">' + p + '%</text>';
     });
     var pts = ss.map(function (s, i) { return { x: x(i), y: y(100 * s.strikes / s.pitches), s: s }; });
     var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
-    g += '<path d="' + path + '" fill="none" stroke="#C8862E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    g += '<path d="' + path + '" fill="none" stroke="#E8AD38" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
     pts.forEach(function (p, i) {
       var t = p.s.tag, mk;
-      if (t === 'Home') mk = '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="#0a1610" stroke="#C8862E" stroke-width="2"/>';
-      else if (t === 'Game') mk = '<rect x="' + (p.x - 4.5) + '" y="' + (p.y - 4.5) + '" width="9" height="9" transform="rotate(45 ' + p.x + ' ' + p.y + ')" fill="#e2a85a" stroke="#0a1610" stroke-width="2"/>';
-      else mk = '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="#C8862E" stroke="#0a1610" stroke-width="2"/>';
+      if (t === 'Home') mk = '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="#0B2018" stroke="#E8AD38" stroke-width="2"/>';
+      else if (t === 'Game') mk = '<rect x="' + (p.x - 4.5) + '" y="' + (p.y - 4.5) + '" width="9" height="9" transform="rotate(45 ' + p.x + ' ' + p.y + ')" fill="#F2C566" stroke="#0B2018" stroke-width="2"/>';
+      else mk = '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="#E8AD38" stroke="#0B2018" stroke-width="2"/>';
       g += mk + '<circle cx="' + p.x + '" cy="' + p.y + '" r="14" fill="transparent" data-i="' + i + '" style="cursor:pointer"/>';
     });
-    g += '<text x="' + L + '" y="' + (H - 6) + '" font-family="Inter,sans-serif" font-size="10" fill="rgba(244,239,230,0.5)">' + nice(ss[0].date) + '</text>';
-    if (n > 1) g += '<text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(244,239,230,0.5)">' + nice(ss[n - 1].date) + '</text>';
+    g += '<text x="' + L + '" y="' + (H - 6) + '" font-family="Inter,sans-serif" font-size="10" fill="rgba(247,248,245,0.5)">' + nice(ss[0].date) + '</text>';
+    if (n > 1) g += '<text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(247,248,245,0.5)">' + nice(ss[n - 1].date) + '</text>';
     $('st-chart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Strike percent by session, oldest to newest">' + g + '</svg><div class="chart-tip" id="st-tip">Tap a dot for the details.</div>';
     function tip(i) { var s = ss[i]; $('st-tip').innerHTML = '<b style="color:var(--ink)">' + nice(s.date) + '</b> &middot; ' + tagLabel(s.tag) + ' &middot; ' + s.strikes + ' of ' + s.pitches + ' strikes (' + pct(s.strikes, s.pitches) + ')'; }
     each($('st-chart').querySelectorAll('[data-i]'), function (c) {

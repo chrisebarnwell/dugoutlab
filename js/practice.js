@@ -21,10 +21,10 @@
     a16:   { label: 'ages 16+',   lo: 16, hi: 18, core: [16, 17], arr: 7,  sta: 45, fix: 25, ssg: 18, clo: 5  }
   };
   var SLOTS = [
-    { key: 'arr', slot: 'warmup',      label: 'Arrival',              color: '#3a8a5e', n: 1 },
+    { key: 'arr', slot: 'warmup',      label: 'Arrival',              color: '#216044', n: 1 },
     { key: 'sta', slot: 'variable',    label: 'Skill stations',       color: '#5fa382', n: 2 },
-    { key: 'fix', slot: 'acquisition', label: 'One focused fix',      color: '#c8862e', n: 1 },
-    { key: 'ssg', slot: 'small-sided', label: 'Small-sided and live', color: '#3a8a5e', n: 1 },
+    { key: 'fix', slot: 'acquisition', label: 'One focused fix',      color: '#E8AD38', n: 1 },
+    { key: 'ssg', slot: 'small-sided', label: 'Small-sided and live', color: '#216044', n: 1 },
     { key: 'clo', slot: 'closing',     label: 'The closer',           color: '#7a9480', n: 1 }
   ];
   var SLOT_BY_KEY = {}; SLOTS.forEach(function (s) { SLOT_BY_KEY[s.key] = s; });

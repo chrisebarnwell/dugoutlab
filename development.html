@@ -14,16 +14,17 @@
 <meta property="og:url" content="https://dugoutlab.com/development">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
+<meta name="theme-color" content="#102B20">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
   [id]{scroll-margin-top:84px}
@@ -31,18 +32,18 @@
   .tr-crumb a{color:var(--ink-faint);text-decoration:none}
   .tr-crumb a:hover{color:var(--gold)}
   .tr-hero{padding:2.25rem 0 .5rem}
-  .tr-hero .eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  .tr-hero .eyebrow{color:var(--gold);font-size:0.8125rem;font-weight:600}
   .tr-hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:600;line-height:1.08;margin:.6rem 0 1rem;max-width:20ch;letter-spacing:-.015em;text-wrap:balance}
-  .tr-hero h1 em{color:var(--gold);font-style:italic}
+  .tr-hero h1 em{color:var(--gold);}
   .tr-hero p{color:var(--ink-soft);font-size:1.1rem;max-width:60ch}
   .tr-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.4rem}
-  .tr-pill{background:var(--forest3);border:1px solid var(--rule);color:var(--gold-light);font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:7px 13px;border-radius:20px}
+  .tr-pill{background:var(--forest3);border:1px solid var(--rule);color:var(--gold-light);font-size:0.8125rem;font-weight:600;padding:7px 13px;border-radius:20px}
   .tr-jump{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0 0}
   .tr-jump a{font-size:.85rem;font-weight:600;color:var(--ink-soft);background:var(--forest2);border:1px solid var(--rule);border-radius:20px;padding:6px 14px;text-decoration:none}
   .tr-jump a:hover{color:var(--gold);border-color:var(--gold)}
 
   .tr-section{padding:2.75rem 0 0}
-  .tr-label{color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:.5rem}
+  .tr-label{color:var(--gold);font-size:0.8125rem;font-weight:600;margin-bottom:.5rem}
   .tr-h2{font-family:var(--serif);font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:600;line-height:1.12;margin-bottom:.6rem;letter-spacing:-.01em;text-wrap:balance}
   .tr-lead{color:var(--ink-soft);font-size:1.05rem;max-width:62ch;margin-bottom:1.25rem}
   .tr-lead b,.tr-body b{color:var(--ink)}
@@ -54,7 +55,7 @@
   .tr-card.quiet::before{background:var(--ink-faint)}
   .tr-card h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:.5rem;line-height:1.2}
   .tr-card p{color:var(--ink-soft);font-size:1rem}
-  .tr-card .k{color:var(--gold);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:.5rem}
+  .tr-card .k{color:var(--gold);font-size:0.8125rem;font-weight:600;margin-bottom:.5rem}
   .tr-card.quiet .k{color:var(--ink-faint)}
   .tr-card .go{display:inline-block;margin-top:1rem;color:var(--gold);font-weight:600;font-size:1rem;text-decoration:none}
   .tr-card .go:hover{color:var(--gold-light)}
@@ -66,7 +67,7 @@
   .tr-start .big h3{font-size:1.9rem}
   .tr-start .btn{margin-top:1.25rem}
   .tr-mini{margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.25rem}
-  .tr-mini .k{color:var(--ink-faint);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:.2rem}
+  .tr-mini .k{color:var(--ink-faint);font-size:0.8125rem;font-weight:600;margin-bottom:.2rem}
   .tr-mini p{color:var(--ink-soft);font-size:1rem}
   .tr-mini b{color:var(--ink)}
 
@@ -75,15 +76,15 @@
   .tr-rule{background:var(--forest2);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:1.4rem;position:relative;overflow:hidden}
   .tr-rule::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fill)}
   .tr-rule .num{font-family:var(--serif);font-size:2rem;color:var(--gold);font-weight:700;line-height:1}
-  .tr-rule h4{color:var(--ink);font-size:.95rem;margin:.4rem 0 .5rem;text-transform:uppercase;letter-spacing:.06em}
+  .tr-rule h4{color:var(--ink);font-size:.95rem;margin:.4rem 0 .5rem;}
   .tr-rule p{color:var(--ink-soft);font-size:1rem}
 
   .tr-split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
   @media(max-width:760px){.tr-split{grid-template-columns:1fr}}
   .tr-split>div{border-radius:var(--radius-lg);padding:1.4rem;border:1px solid var(--rule)}
   .tr-split .research{background:var(--forest-deep)}
-  .tr-split .ours{background:rgba(200,134,46,0.10);border-color:var(--gold)}
-  .tr-split .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+  .tr-split .ours{background:rgba(232,173,56,0.10);border-color:var(--gold)}
+  .tr-split .k{font-size:0.8125rem;font-weight:700;margin-bottom:.5rem}
   .tr-split .research .k{color:var(--ink-faint)}
   .tr-split .ours .k{color:var(--gold)}
   .tr-split p{font-size:1rem;color:var(--ink-soft)}
@@ -95,30 +96,30 @@
   .stage:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.3);outline-color:var(--gold)}
   .stage.on{outline-color:var(--ink)}
   .stage .st-age{font-family:var(--serif);font-size:1.35rem;font-weight:700}
-  .stage .st-name{font-size:.74rem;letter-spacing:1px;text-transform:uppercase;margin-top:4px;opacity:.92}
+  .stage .st-name{font-size:0.8125rem;letter-spacing:1px;margin-top:4px;opacity:.92}
   .stage .st-focus{font-size:.9rem;margin-top:8px;opacity:.92;line-height:1.4}
   .detail{background:var(--forest2);border:1px solid var(--rule);border-left:5px solid var(--gold);border-radius:12px;padding:1.6rem;margin-top:1rem;display:none}
   .detail.active{display:block;animation:fade .25s ease}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .detail h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;display:inline}
-  .detail .agetag{display:inline-block;background:var(--forest3);border:1px solid var(--rule);color:var(--gold-light);font-size:.72rem;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:14px;margin-left:8px;vertical-align:middle}
+  .detail .agetag{display:inline-block;background:var(--forest3);border:1px solid var(--rule);color:var(--gold-light);font-size:0.8125rem;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:14px;margin-left:8px;vertical-align:middle}
   .detail .goal{font-size:1.05rem;color:var(--ink-soft);margin-top:.8rem}
   .detail .two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1rem}
   @media(max-width:720px){.detail .two{grid-template-columns:1fr}}
-  .blocklabel{color:var(--gold);font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:.3rem}
+  .blocklabel{color:var(--gold);font-size:0.8125rem;letter-spacing:1.5px;font-weight:700;margin-bottom:.3rem}
   .tr-list{list-style:none;margin:0;padding:0}
   .tr-list li{padding:5px 0 5px 18px;position:relative;font-size:1rem;color:var(--ink)}
   .tr-list li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--fill)}
   .tr-list.avoid li::before{background:var(--fill-hover);border-radius:0;transform:rotate(45deg)}
-  .tr-callout{background:rgba(200,134,46,0.10);border:1px solid var(--gold);border-radius:11px;padding:1.1rem 1.3rem;margin:1.25rem 0}
-  .tr-callout .k{color:var(--gold);font-weight:700;font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.35rem}
+  .tr-callout{background:rgba(232,173,56,0.10);border:1px solid var(--gold);border-radius:11px;padding:1.1rem 1.3rem;margin:1.25rem 0}
+  .tr-callout .k{color:var(--gold);font-weight:700;font-size:0.8125rem;letter-spacing:1.5px;margin-bottom:.35rem}
   .tr-callout p{color:var(--ink);font-size:1rem}
-  .tr-eyebrow{color:var(--gold);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:1.5rem 0 .5rem}
+  .tr-eyebrow{color:var(--gold);font-size:0.8125rem;letter-spacing:2px;font-weight:700;margin:1.5rem 0 .5rem}
 
   details.tr-sources{background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius-lg);margin-top:1.25rem}
   details.tr-sources summary{cursor:pointer;list-style:none;padding:1.1rem 1.5rem;font-weight:600;color:var(--gold);display:flex;justify-content:space-between;align-items:center;gap:1rem}
   details.tr-sources summary::-webkit-details-marker{display:none}
-  details.tr-sources summary .tog{font-size:.8rem;color:var(--ink-faint);font-weight:500}
+  details.tr-sources summary .tog{font-size:0.8125rem;color:var(--ink-faint);font-weight:500}
   details.tr-sources summary .tog .hide{display:none}
   details.tr-sources[open] summary .tog .hide{display:inline}
   details.tr-sources[open] summary .tog .show{display:none}
@@ -150,7 +151,7 @@
   .result.show{display:block;animation:fade .3s ease}
   .stage-banner{border-radius:14px 14px 0 0;padding:1.4rem 1.6rem;color:#fff}
   .stage-banner .sb-name{font-family:var(--serif);font-size:1.7rem;font-weight:600}
-  .stage-banner .sb-sub{font-size:.85rem;letter-spacing:1px;text-transform:uppercase;opacity:.9;margin-top:4px}
+  .stage-banner .sb-sub{font-size:.85rem;letter-spacing:1px;opacity:.9;margin-top:4px}
   .result-body{background:var(--forest2);border:1px solid var(--rule);border-top:none;border-radius:0 0 14px 14px;padding:1.6rem}
   .result-body .goal{font-size:1.05rem;color:var(--ink);margin-bottom:1rem}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
@@ -375,7 +376,7 @@
 <script>
 const STAGES = [
   {
-    age:"6 - 9", name:"FUNdamentals", color:"#7A9480", txt:"#10210f",
+    age:"6 - 9", name:"FUNdamentals", color:"#7A9480", txt:"#102B20",
     focus:"Fall in love with movement",
     goal:"Build body control. The priority is movement variety and play, not training load. The goal is a kid who loves to move and can control their own bodyweight.",
     build:["Animal walks, hopping, skipping, landing softly","Throwing, catching, kicking many ball sizes","Bodyweight squats, easy push-ups, plank as a game","Short sprints, tag, relays, obstacle courses","Light, playful med-ball or beanbag tosses"],
@@ -389,7 +390,7 @@ const STAGES = [
     avoid:["Heavy lifting for strength","Early single-sport specialization","Copying high-school or pro programs","Trading clean form for more reps or weight"]
   },
   {
-    age:"11 - 16", name:"Train to Train", color:"#C8892A", txt:"#10210f",
+    age:"11 - 16", name:"Train to Train", color:"#E8AD38", txt:"#102B20",
     focus:"Through the growth spurt",
     goal:"Strength and power develop fast here, but injury risk also rises around the growth spurt. Technique earned earlier now gets loaded, slowly, with form leading the way and a qualified coach watching.",
     build:["Continue bodyweight mastery, add light load when ready and supervised","Lower the high-impact jump volume during a growth spurt","Mobility and technique as a priority","Rotational med-ball power across light-to-moderate loads","For girls: ongoing ACL-prevention neuromuscular warm-ups"],

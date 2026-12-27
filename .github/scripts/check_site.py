@@ -104,6 +104,8 @@ BANNED = [
     ('emoji',                   '[\U0001F000-\U0001FAFF]'),
     ('AI note outside about.html', r'(?i)footer-disclosure|\bAI[ -]assist'),
     ('old breadcrumb label "Articles"', r'class="breadcrumb"><a href="[^"]*articles\.html">[^<]*Articles<'),
+    ('color from before the design system (run restyle.py)', r'(?i)#(?:0f1f18|c8862e|f4efe6|e2a85a|f7f3e9|0a1610|15291f)\b|200,\s*134,\s*46|244,\s*239,\s*230'),
+    ('font outside the two in css/tokens.css (run restyle.py)', r'(?i)playfair|fraunces|jetbrains|\bLora\b|barlow\+?\s?condensed'),
     ('email gate on page load', r'email-gate\.js"[^>]*data-mode="page"'),
 ]
 # rules that do not apply to specific files
@@ -134,12 +136,17 @@ def head_block(f, s):
         f'<meta property="og:url" content="{url}">',
         f'<meta property="og:image" content="{SITE}/assets/brand/og-default.png">',
         '<meta name="twitter:card" content="summary_large_image">',
-        '<meta name="theme-color" content="#0F1F18">',
+        '<meta name="theme-color" content="#102B20">',
         '<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">',
         '<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">',
         '<link rel="manifest" href="/site.webmanifest">',
-        '<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>']
+        # Page style: light unless this browser picked Dark, or picked Auto and the phone is in dark mode
+        '<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>',
+        '<link rel="preconnect" href="https://fonts.googleapis.com">',
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+        '<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">',
+        '<link rel="stylesheet" href="/css/tokens.css">']
     ld = None
     if art:
         ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': short, 'description': desc,
