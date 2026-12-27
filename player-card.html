@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Player Card | DugoutLab</title>
+<meta name="description" content="Write a one-page player card a parent can read out loud: what the kid does well, one thing you are building, the plan, and ten minutes at home. Print it or copy it as a text.">
+<!-- dl:head -->
+<link rel="canonical" href="https://dugoutlab.com/player-card">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DugoutLab">
+<meta property="og:title" content="Player Card">
+<meta property="og:description" content="Write a one-page player card a parent can read out loud: what the kid does well, one thing you are building, the plan, and ten minutes at home. Print it or copy it as a text.">
+<meta property="og:url" content="https://dugoutlab.com/player-card">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227p">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227p" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227p">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227p" sizes="32x32" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227p">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227p">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body class="paper">
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="game-day.html">Game Day</a></li>
+    <li><a href="training.html">Train</a></li>
+    <li><a href="articles.html">Learn</a></li>
+    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="practice.html">Practice</a>
+  <a href="game-day.html">Game Day</a>
+  <a href="training.html">Train</a>
+  <a href="articles.html">Learn</a>
+  <a href="parents.html">Parents</a>
+  <a href="tools.html" class="mm-small">All tools</a>
+  <a href="ages.html" class="mm-small">By age</a>
+  <a href="about.html" class="mm-small">About</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner bd-narrow">
+    <div class="breadcrumb"><a href="game-day.html">&#8592; Game Day</a></div>
+    <h1>One card. One kid. No surprises.</h1>
+    <p>What they do well, one thing you are building and how a parent can help. Written so it can be read out loud to the kid.</p>
+  </div>
+</div>
+<main class="bd-wrap" id="main">
+  <div class="card bd-card" id="pd-form">
+    <div class="field">
+      <label class="pd-lab" for="pd-name" style="margin-top:0">First name</label><input type="text" id="pd-name" maxlength="18" autocomplete="off" placeholder="Maya">
+      <label class="pd-lab" for="pd-w0">What they do well</label><p class="bd-fine" style="margin:0">Something you actually saw. Start with the best one.</p>
+      <input type="text" id="pd-w0" data-f="w0" maxlength="110" placeholder="Reads the ball off the bat before most kids move">
+      <input type="text" id="pd-w1" data-f="w1" maxlength="110" placeholder="One more (optional)" aria-label="A second thing they do well">
+      <div class="pd-pick" data-for="w"></div>
+      <label class="pd-lab" for="pd-b">What we are building</label><p class="bd-fine" style="margin:0">One skill. Name the skill, never the kid.</p>
+      <input type="text" id="pd-b" data-f="b" maxlength="90" placeholder="Catching fly balls on the run">
+      <div class="pd-pick" data-for="b"></div>
+      <label class="pd-lab" for="pd-p">Our plan at practice</label><textarea id="pd-p" data-f="p" rows="2" maxlength="180" placeholder="Five running catches at the start of every practice"></textarea>
+      <label class="pd-lab" for="pd-h">At home, ten minutes</label><p class="bd-fine" style="margin:0">No field, no special gear. Optional for the family.</p>
+      <textarea id="pd-h" data-f="h" rows="2" maxlength="180" placeholder="Toss a tennis ball up and catch it while walking. Ten each way."></textarea>
+      <div class="pd-pick" data-for="h"></div>
+      <label class="pd-lab" for="pd-c">We will look at it again</label><input type="date" id="pd-c" data-f="c">
+    </div>
+    <p class="hs-msg err" id="pd-check" role="status"></p>
+    <button type="button" class="btn btn-primary btn-full" id="pd-save">Save the card <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
+    <p class="hs-msg ok" id="pd-msg" role="status"></p>
+  </div>
+  <section id="pd-list"></section>
+  <section class="card bd-card bd-sec"><h2>Before you hand it over</h2>
+    <ul style="margin-left:20px"><li>Would you say it to the kid's face? If not, change it.</li><li>No other kids, no rankings, no numbers.</li><li>One thing to build. Two is a list.</li><li>Give every kid a card, not only the ones who struggle.</li></ul>
+    <p class="bd-fine">This is one coach's way of doing it, not a study.</p>
+  </section>
+</main>
+<div id="bd-print" aria-hidden="true"></div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Dugout<span>Lab</span></div>
+      <p>For the coach trying to get it right. No bad practices. Only experiments. Free tools and honest, evidence-checked coaching for volunteer coaches and parents.</p>
+      <div class="theme-switch" role="group" aria-label="Page style">
+        <span>Page style</span>
+        <button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="practice.html">Practice in a Pinch</a></li>
+        <li><a href="games.html">Games Library</a></li>
+        <li><a href="framework.html">Practice Framework</a></li>
+        <li><a href="progression.html">Season Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Game Day</h4>
+      <ul>
+        <li><a href="lineup.html">Lineup Builder</a></li>
+        <li><a href="pods.html">Pod Rotation</a></li>
+        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
+        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Train and Learn</h4>
+      <ul>
+        <li><a href="training.html">Train</a></li>
+        <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="parents.html">For parents</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>DugoutLab</h4>
+      <ul>
+        <li><a href="tools.html">All tools</a></li>
+        <li><a href="ages.html">By age</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 DugoutLab. Built for volunteer coaches.</span>
+    <span>Your job is to make them want to come back tomorrow.</span>
+  </div>
+</footer>
+
+<script src="js/site.js?v=20261227p"></script>
+<script src="js/board-kit.js?v=20261227p"></script>
+<script src="js/player-card.js?v=20261227p"></script>
+</body>
+</html>

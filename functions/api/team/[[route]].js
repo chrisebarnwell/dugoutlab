@@ -93,7 +93,7 @@ function pubRun(r) {
   return { id: r.id, coachId: r.coach_id, playerId: r.player_id, sessionId: r.session_id, date: r.date, type: r.type,
     runNumber: r.run_number, seconds: Math.round(r.seconds * 100) / 100, createdAt: r.created_at };
 }
-/* First names only. "Will 7", "7 Will", "Will #7", "Will B 7" (a last initial tells two Wills apart). */
+/* First names only. "Sam 7", "7 Sam", "Sam #7", "Sam B 7" (a last initial tells two Sams apart). */
 function nameOK(raw) {
   const parts = clean(raw, 40).replace(/[^A-Za-zÀ-ɏ' .-]/g, '').trim().split(' ').filter(Boolean);
   if (!parts.length) return '';

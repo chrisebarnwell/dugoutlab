@@ -206,7 +206,7 @@
 
   for (var a = 6; a <= 18; a++) $('su-age').insertAdjacentHTML('beforeend', '<option value="' + a + '"' + (a === 10 ? ' selected' : '') + '>' + a + 'U</option>');
 
-  /* "Will 7", "7 Will", "Will #7", "#7 Will", "Will, 7". First names only; a single last initial is kept. */
+  /* "Sam 7", "7 Sam", "Sam #7", "#7 Sam", "Sam, 7". First names only; a single last initial is kept. */
   function parseLines(text) {
     return String(text || '').split(/\r?\n/).map(function (l) {
       l = l.replace(/[,;\t]/g, ' ').replace(/\s+/g, ' ').trim(); if (!l) return null;
@@ -312,12 +312,12 @@
   }, { noTeam: true, noPaste: true, template: {
     file: 'dugoutlab-team-roster.csv',
     cols: ['First name', 'Jersey', 'Parent name', 'Parent email'],
-    rows: [['Example Will', '7', 'Jen Smith', 'jen@example.com'], ['Example Maya', '12', '', '']],
+    rows: [['Example Sam', '7', 'Jen Smith', 'jen@example.com'], ['Example Maya', '12', '', '']],
     note: 'Player first names only. Jersey and parent are optional.'
   } });
   $('bk-go').addEventListener('click', function () {
     var b = this, list = parseLines($('bk-text').value); $('bk-err').textContent = '';
-    if (!list.length) { $('bk-err').textContent = 'Add one player per line, like: Will 7'; return; }
+    if (!list.length) { $('bk-err').textContent = 'Add one player per line, like: Sam 7'; return; }
     b.disabled = true;
     list.forEach(function (p) { var c = upContacts[p.name.toLowerCase() + '#' + p.jersey]; if (c) { p.parent_name = c.parent_name || ''; p.parent_email = c.parent_email || ''; } });
     DLTeam.api('team/bulk', { team_id: team().id, players: list }).then(function (j) {

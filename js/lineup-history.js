@@ -5,7 +5,7 @@
 
    LineupHistory.save(rec)      -> Promise of the saved record. rec = {
        tool: 'compete' | 'pods', date: 'YYYY-MM-DD', team, opp, title, innings,
-       rows:    [{ name, bat (1-based, compete only), pod ('right'|'left', pods only), cells: ['P','SS','EH',...] }],
+       rows:    [{ name, bat (1-based, compete only), pod ('right'|'left', pods only), cells: ['P','SS','EH','sit','away',...] }],
        players: [{ name, tier?, pod? }]   the roster that built it
        config:  {...}                     what the tool needs to put the exact lineup back on screen }
    LineupHistory.list()         -> records on this phone, newest game first
@@ -18,7 +18,7 @@
 (function () {
   if (window.LineupHistory) return;
   var KEY = 'dl_lineups_v1', QUEUE = 'dl_lineups_queue', HAND = 'dl_lineup_handoff', MAX = 600;
-  var OFF = { EH: 1, sit: 1, warm: 1, '': 1 };
+  var OFF = { EH: 1, sit: 1, warm: 1, away: 1, '': 1 };
   var POS_ORDER = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'LC', 'CF', 'RC', 'RF'];
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -132,6 +132,7 @@
         if (!k) { k = kids[key.toLowerCase()] = { name: key, games: 0, innings: 0, off: 0, pos: {}, bat: {}, batGames: 0, batSum: 0, log: [] }; order.push(k); }
         k.games++;
         (row.cells || []).forEach(function (c) {
+          if (c === 'away') return; /* went home or came late: not a sit */
           k.innings++;
           if (OFF[c] || !c) { k.off++; return; }
           k.pos[c] = (k.pos[c] || 0) + 1; posSeen[c] = 1;

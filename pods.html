@@ -265,7 +265,7 @@ textarea { width: 100%; min-height: 150px; }
     <div class="grid-2c">
       <div>
         <input class="pb-in" id="team" type="text" placeholder="Team name" style="width:100%;margin-bottom:0.6rem">
-        <textarea id="names" placeholder="Adrian&#10;Colin&#10;Matty J"></textarea>
+        <textarea id="names" placeholder="Sam&#10;Maya&#10;Theo B"></textarea>
         <div class="pb-row" style="margin-top:0.6rem">
           <button class="btn btn-sm btn-forest" onclick="loadNames()">Load names</button>
           <button class="btn btn-sm btn-forest" onclick="resplit()">Auto-split pods</button>
@@ -377,7 +377,7 @@ textarea { width: 100%; min-height: 150px; }
   }, { template: {
     file: 'dugoutlab-pods-roster.csv',
     cols: ['Name', 'Pod'],
-    rows: [['Example Adrian', 'Right'], ['Example Colin', 'Left']],
+    rows: [['Example Sam', 'Right'], ['Example Maya', 'Left']],
     note: 'Pod is Right or Left. Leave it blank and we split the pods for you.'
   }, auto: {
     key: 'pods',

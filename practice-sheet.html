@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Practice Sheet | DugoutLab</title>
+<meta name="description" content="One page for youth baseball or softball practice: the schedule on the left, two scrimmage teams with a rotation on the right. Fold it, pocket it, and keep score inning by inning.">
+<!-- dl:head -->
+<link rel="canonical" href="https://dugoutlab.com/practice-sheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DugoutLab">
+<meta property="og:title" content="Practice Sheet">
+<meta property="og:description" content="One page for youth baseball or softball practice: the schedule on the left, two scrimmage teams with a rotation on the right. Fold it, pocket it, and keep score inning by inning.">
+<meta property="og:url" content="https://dugoutlab.com/practice-sheet">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227p">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227p" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227p">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227p" sizes="32x32" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227p">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227p">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body class="paper">
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="game-day.html">Game Day</a></li>
+    <li><a href="training.html">Train</a></li>
+    <li><a href="articles.html">Learn</a></li>
+    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="practice.html">Practice</a>
+  <a href="game-day.html">Game Day</a>
+  <a href="training.html">Train</a>
+  <a href="articles.html">Learn</a>
+  <a href="parents.html">Parents</a>
+  <a href="tools.html" class="mm-small">All tools</a>
+  <a href="ages.html" class="mm-small">By age</a>
+  <a href="about.html" class="mm-small">About</a>
+</div>
+
+<div class="page-hero" id="ps-hero">
+  <div class="page-hero-inner bd-narrow">
+    <div class="breadcrumb"><a href="practice.html">&#8592; Practice</a></div>
+    <h1>One page. Your whole practice.</h1>
+    <p>The schedule on the left, two scrimmage teams on the right. Fold it and put it in your pocket.</p>
+  </div>
+</div>
+
+<main class="bd-wrap" id="main">
+  <div id="setup">
+    <div class="lu-demo"><div><b>New here?</b><span>See a finished sheet with a made-up team.</span></div><button type="button" class="btn btn-secondary" id="ps-demo">Try a sample team</button></div>
+
+    <section class="card bd-card" aria-labelledby="h-kids">
+      <h2 id="h-kids">1. Who is here</h2>
+      <p class="bd-hint">First names, one per line. They stay on this phone.</p>
+      <div class="field">
+        <input type="text" id="ps-team" maxlength="40" placeholder="Team name (optional)" aria-label="Team name">
+        <textarea id="ps-names" rows="6" placeholder="Sam&#10;Maya&#10;Theo" aria-label="Player names, one per line"></textarea>
+      </div>
+      <div id="roster-import"></div>
+      <div id="ps-here" class="bd-here" hidden>
+        <p class="bd-label" id="ps-count"></p>
+        <div class="bd-chips" id="ps-chips" role="group" aria-label="Tap a name if they are out today"></div>
+        <p class="bd-fine">Tap a name if they are out today.</p>
+      </div>
+    </section>
+
+    <section class="card bd-card" aria-labelledby="h-teams">
+      <h2 id="h-teams">2. Two teams</h2>
+      <p class="bd-hint" id="ps-teamhint">Tap a name to send them to the other side.</p>
+      <div class="bd-two" id="ps-teams"></div>
+      <div class="bd-acts"><button type="button" class="btn btn-secondary" id="ps-mix">Mix the teams</button></div>
+      <details class="bd-set" id="ps-lv"><summary>Make the teams even</summary>
+        <p class="bd-hint">Tap a name to change the number. 3 is your strongest, 1 needs the most help. It never shows on the sheet.</p>
+        <div class="bd-chips" id="ps-levels"></div>
+      </details>
+    </section>
+
+    <section class="card bd-card" aria-labelledby="h-scr">
+      <h2 id="h-scr">3. The scrimmage</h2>
+      <div class="bd-line"><span class="bd-label" id="l-inn">Innings</span><div class="stepper" role="group" aria-labelledby="l-inn"><div class="ctl"><button type="button" data-inn="-1" aria-label="One less inning">&minus;</button><b id="ps-inn" aria-live="polite">4</b><button type="button" data-inn="1" aria-label="One more inning">+</button></div></div></div>
+      <div class="bd-line"><span class="bd-label">Who pitches</span><div class="segs" data-seg="pitch"><button type="button" data-v="kids">Kids</button><button type="button" data-v="coach">Coach</button></div></div>
+      <div class="bd-line"><span class="bd-label">Catcher</span><div class="segs" data-seg="catcher"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <p class="bd-fine" id="ps-ring"></p>
+    </section>
+
+    <section class="card bd-card" aria-labelledby="h-plan">
+      <h2 id="h-plan">4. The schedule</h2>
+      <div class="bd-line" style="margin-top:8px"><span class="bd-label">Start from</span><div class="segs" data-seg="len"><button type="button" data-v="60">60</button><button type="button" data-v="75">75</button><button type="button" data-v="90">90</button><button type="button" data-v="120">120</button></div></div>
+      <div class="bd-acts" id="ps-savedrow" hidden><button type="button" class="btn btn-secondary" id="ps-saved">Use my saved practice</button></div>
+      <ol class="bd-plan" id="ps-plan"></ol>
+      <div class="bd-acts"><button type="button" class="btn btn-secondary" id="ps-add">Add a block</button></div>
+      <div class="bd-line"><label class="bd-label" for="ps-start">Start time (optional)</label><div class="field"><input type="time" id="ps-start" style="min-height:48px;padding:8px 14px"></div></div>
+      <p class="bd-fine" id="ps-total"></p>
+    </section>
+
+    <p class="hs-msg err" id="ps-err" role="alert"></p>
+    <button type="button" class="btn btn-primary btn-full" id="ps-build">Make the sheet <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
+  </div>
+  <div id="live" hidden></div>
+</main>
+<div id="bd-print" aria-hidden="true"></div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Dugout<span>Lab</span></div>
+      <p>For the coach trying to get it right. No bad practices. Only experiments. Free tools and honest, evidence-checked coaching for volunteer coaches and parents.</p>
+      <div class="theme-switch" role="group" aria-label="Page style">
+        <span>Page style</span>
+        <button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="practice.html">Practice in a Pinch</a></li>
+        <li><a href="games.html">Games Library</a></li>
+        <li><a href="framework.html">Practice Framework</a></li>
+        <li><a href="progression.html">Season Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Game Day</h4>
+      <ul>
+        <li><a href="lineup.html">Lineup Builder</a></li>
+        <li><a href="pods.html">Pod Rotation</a></li>
+        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
+        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Train and Learn</h4>
+      <ul>
+        <li><a href="training.html">Train</a></li>
+        <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="parents.html">For parents</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>DugoutLab</h4>
+      <ul>
+        <li><a href="tools.html">All tools</a></li>
+        <li><a href="ages.html">By age</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 DugoutLab. Built for volunteer coaches.</span>
+    <span>Your job is to make them want to come back tomorrow.</span>
+  </div>
+</footer>
+
+<script src="js/site.js?v=20261227p"></script>
+<script src="js/roster-import.js?v=20261227p"></script>
+<script src="js/game-engine.js?v=20261227p"></script>
+<script src="js/board-kit.js?v=20261227p"></script>
+<script src="js/practice-sheet.js?v=20261227p"></script>
+</body>
+</html>

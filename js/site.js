@@ -139,8 +139,8 @@ var DL_SECTION = (function () {
   if (page.indexOf('.') < 0) page += '.html';
   if (path.indexOf('/articles/') >= 0) return { page: page, section: 'articles.html' };
   var MAP = {
-    'practice.html': ['practice.html', 'framework.html', 'games.html', 'progression.html', 'practice-example.html'],
-    'game-day.html': ['game-day.html', 'lineup.html', 'pods.html', 'pitch-tracker.html', 'pocket-card.html', 'field-layout.html',
+    'practice.html': ['practice.html', 'framework.html', 'games.html', 'progression.html', 'practice-example.html', 'practice-sheet.html', 'beat-the-clock.html'],
+    'game-day.html': ['game-day.html', 'game-board.html', 'player-card.html', 'lineup.html', 'pods.html', 'pitch-tracker.html', 'pocket-card.html', 'field-layout.html',
       'strike-zone.html', 'situations.html', 'situation.html', 'skipper.html', 'h2f.html', 'team.html', 'player.html'],
     'training.html': ['training.html', 'athlete.html', 'moves.html', 'stage-finder.html', 'development.html', 'cage-targets.html',
       'game.html', 'arena.html', 'launch-lab.html'],
