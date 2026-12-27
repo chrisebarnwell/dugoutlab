@@ -24,17 +24,21 @@ html[data-theme="dark"] .hm-art { --b-ink: #E9E4D6; --b-field: #18322A; --b-dirt
 .hm-last span { display: block; font-size: var(--dl-size-small); }
 .hm-last b { display: block; font: var(--dl-w-head) 1.1875rem/1.2 var(--dl-head); color: var(--ink); }
 
-/* Toolbox: a plain list, one line each */
-.hm-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--title); }
-.hm-tool { display: flex; align-items: center; gap: 18px; padding: 20px 2px; border-bottom: 1px solid var(--rule); color: var(--ink); }
-.hm-tool::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 auto; border: solid var(--icon); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+/* The three weekly tools. The first one is the main button of the page. */
+.hm-three { display: grid; gap: 10px; max-width: 480px; }
+.hm-t { display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 14px 18px; border: 1px solid var(--line-strong); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-decoration: none; }
+.hm-t .ic { flex: none; color: var(--icon); }
+.hm-t .tx { flex: 1; min-width: 0; }
+.hm-t b { display: block; font: var(--dl-w-head) 1.1875rem/1.2 var(--dl-head); letter-spacing: -.01em; }
+.hm-t .tx > span { display: block; margin-top: 3px; font-size: var(--dl-size-small); line-height: 1.35; color: var(--ink-soft); }
+.hm-t:not(.hm-t1)::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 5px 0 auto; border: solid var(--icon); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.hm-t1 { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
+.hm-t1 .ic, .hm-t1 .tx > span { color: inherit; }
+.hm-t1 > svg:last-child { flex: none; width: 22px; height: 22px; color: var(--arrow); }
 @media (hover: hover) {
-  .hm-tool:hover { color: var(--ink); background: var(--tint); text-decoration: none; }
+  .hm-t:hover { color: var(--ink); background: var(--tint); border-color: var(--fill); text-decoration: none; }
+  .hm-t1:hover { color: var(--on-fill); background: var(--fill); }
 }
-.hm-tool .ic { color: var(--icon); }
-.hm-tool .tx { min-width: 0; }
-.hm-tool b { display: block; font: var(--dl-w-head) 1.125rem/1.25 var(--dl-head); letter-spacing: -.01em; }
-.hm-tool .tx > span { display: block; margin-top: 3px; font-size: var(--dl-size-small); line-height: 1.4; color: var(--ink-soft); }
 
 /* Tonight's Practice: five bases on one thread */
 .hm-ton { padding: 26px; }
@@ -52,9 +56,6 @@ html[data-theme="dark"] .hm-art { --b-ink: #E9E4D6; --b-field: #18322A; --b-dirt
 .hm-ton li > b { font: 500 1rem/1.35 var(--dl-head); }
 .hm-ton li > em { font-size: var(--dl-size-small); font-weight: 500; font-variant-numeric: tabular-nums; }
 @media (min-width: 769px) { .hm-ton .btn-full { width: auto; } }
-
-.hm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: end; }
-.hm-pair .go { margin-top: 4px; }
 
 /* Coaching philosophy: the one dark forest moment */
 .hm-phil { margin-top: 44px; padding: 48px 0 36px; background: var(--dl-forest); color: var(--dl-on-forest-2); }
@@ -82,7 +83,7 @@ html[data-theme="dark"] .hm-art { --b-ink: #E9E4D6; --b-field: #18322A; --b-dirt
   .hm-words { padding: 32px var(--dl-gutter) 0; }
   .hm-hero h1 { font-size: 2.375rem; }
   .hm-sub { font-size: 1rem; }
-  .hm-hero .btn-lg { width: 100%; }
+  .hm-three { max-width: none; }
   .hm-arts { overflow: hidden; margin-top: 22px; }
   .hm-art { width: calc(100% + 60px); margin: 0 -30px -6px; }
   .art-t { font-size: 18.500px; }
@@ -93,17 +94,12 @@ html[data-theme="dark"] .hm-art { --b-ink: #E9E4D6; --b-field: #18322A; --b-dirt
   .returning .hm-sub, .returning .hm-arts { display: none; }
   .returning .hm-words { padding-bottom: 28px; }
   .returning .hm-hero h1 { margin-bottom: 16px; font-size: 1.875rem; }
-  .hm-tools { grid-template-columns: minmax(0, 1fr); }
-  .hm-tool { padding: 16px 2px; }
-  .hm-pair { display: block; }
   .hm-phil { padding: 44px 0 20px; }
   .hm-phil .hm-w { display: block; }
   .hm-phil ul { margin-top: 16px; }
   .hm-mail { grid-template-columns: minmax(0, 1fr); padding: 18px; margin-bottom: 28px; }
 }
 @media (max-width: 560px) {
-  .hm-tool b { font-size: 1.0625rem; }
-  .hm-tool .tx > span { font-size: .875rem; }
   .hm-ton { padding: 20px 18px 18px; }
   .hm-ton li { grid-template-columns: 42px minmax(0, 1fr) auto; padding: 11px 0 11px 26px; }
   .hm-ton li > span { display: none; }

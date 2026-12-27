@@ -137,17 +137,15 @@ var DL_SECTION = (function () {
   var path = window.location.pathname;
   var page = path.split('/').pop() || 'index.html';
   if (page.indexOf('.') < 0) page += '.html';
-  if (path.indexOf('/articles/') >= 0) return { page: page, section: 'articles.html' };
+  if (path.indexOf('/articles/') >= 0) return { page: page, section: 'tools.html' };
+  /* The three weekly tools light their own spot. Every other page lives under More. */
   var MAP = {
-    'practice.html': ['practice.html', 'framework.html', 'games.html', 'progression.html', 'practice-example.html'],
-    'game-day.html': ['game-day.html', 'lineup.html', 'pods.html', 'pitch-tracker.html', 'pocket-card.html', 'field-layout.html',
-      'strike-zone.html', 'situations.html', 'situation.html', 'skipper.html', 'h2f.html', 'team.html', 'player.html'],
-    'training.html': ['training.html', 'athlete.html', 'moves.html', 'stage-finder.html', 'development.html', 'cage-targets.html',
-      'game.html', 'arena.html', 'launch-lab.html'],
-    'articles.html': ['articles.html', 'how-kids-learn.html', 'stages.html', 'ages.html', 'about.html'],
-    'parents.html': ['parents.html', 'coach-dad.html', 'coach-dad-stay-loose.html']
+    '': ['index.html', '404.html'],
+    'practice.html': ['practice.html', 'practice-example.html'],
+    'lineup.html': ['lineup.html', 'pods.html', 'lineups.html'],
+    'drills.html': ['drills.html']
   };
-  var sec = '';
+  var sec = 'tools.html';
   Object.keys(MAP).forEach(function (k) { if (MAP[k].indexOf(page) >= 0) sec = k; });
   return { page: page, section: sec };
 })();
@@ -167,17 +165,17 @@ var DL_SECTION = (function () {
   var page = DL_SECTION.page;
   var I = {
     home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
-    gameday: '<path d="M12 3l8 8-8 8-8-8z"/><path d="M12 15.5v-3.2"/><circle cx="12" cy="10.6" r="0.9"/>',
-    train: '<circle cx="17.5" cy="5" r="2.2"/><path d="M5.5 11.5l3.5-3 4.5 1 4 1M13.5 9.5l-3.5 6M10 15.5l-5.5 3M10 15.5l4.5 1.5 1 4.5"/>',
     practice: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
-    learn: '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5C9.5 18 6.5 18 4 19z"/><path d="M12 6v13.5"/>'
+    lineup: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/>',
+    drills: '<path d="M4 19V14M10 19V9.5M16 19V5"/><path d="M3 19.5h18"/>',
+    more: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
   };
   var tabs = [
     ['index.html', 'Home', 'home', ''],
     ['practice.html', 'Practice', 'practice', 'practice.html'],
-    ['game-day.html', 'Game Day', 'gameday', 'game-day.html'],
-    ['training.html', 'Train', 'train', 'training.html'],
-    ['articles.html', 'Learn', 'learn', 'articles.html']
+    ['lineup.html', 'Lineups', 'lineup', 'lineup.html'],
+    ['drills.html', 'Drills', 'drills', 'drills.html'],
+    ['tools.html', 'More', 'more', 'tools.html']
   ];
   var nav = document.createElement('nav');
   nav.className = 'fieldbar';
@@ -305,7 +303,7 @@ var DL_SECTION = (function () {
   var bi = document.getElementById('acct-in'); if (bi) bi.addEventListener('click', openSignIn);
   // My Team roster and the run save queue, on every page for anyone signed in (js/team.js).
   if (s && !window.DLTeam && !document.querySelector('script[src*="js/team.js"]')) {
-    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261227p'; ts.defer = true; document.head.appendChild(ts);
+    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261227q'; ts.defer = true; document.head.appendChild(ts);
   }
 })();
 
