@@ -543,7 +543,7 @@
     });
   }
   var STEPS = [
-    { t: 'Who', r: function (p) { return q('First name or nickname', '<input type="text" class="in" id="w-nick" maxlength="24" placeholder="e.g. Brooklyn" value="' + esc(p.nickname) + '">', 'No last names. Just enough to tell kids apart.') + q('Age', opts('age', range(6, 18), p.age)) + q('Sport', opts('sport', R.OPTIONS.sport, p.sport)); },
+    { t: 'Who', r: function (p) { return q('First name or nickname', '<input type="text" class="in" id="w-nick" maxlength="24" placeholder="e.g. Sam" value="' + esc(p.nickname) + '">', 'No last names. Just enough to tell kids apart.') + q('Age', opts('age', range(6, 18), p.age)) + q('Sport', opts('sport', R.OPTIONS.sport, p.sport)); },
       read: function (p) { p.nickname = String($('w-nick').value || '').trim(); }, ok: function (p) { if (p.nickname.length < 2) return 'Add a first name or nickname'; if (!p.age) return 'Pick an age'; if (!p.sport) return 'Pick a sport'; } },
     { t: 'Position', r: function (p) { return q('Where do they play?', opts('positions', R.OPTIONS.position, p.positions, true), 'Tap all that apply. Young kids: "Everywhere" is the right answer.') + q('Training experience', opts('exp', R.OPTIONS.exp, p.exp), 'Any planned training, not just baseball or softball.'); },
       ok: function (p) { if (!p.positions.length) return 'Pick at least one spot'; if (!p.exp) return 'Pick one'; } },
