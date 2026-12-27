@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Design system | DugoutLab</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="The colors, type, buttons and parts every DugoutLab page is built from.">
+<!-- dl:head -->
+<link rel="canonical" href="https://dugoutlab.com/design">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DugoutLab">
+<meta property="og:title" content="Design system">
+<meta property="og:description" content="The colors, type, buttons and parts every DugoutLab page is built from.">
+<meta property="og:url" content="https://dugoutlab.com/design">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
+<style>
+.ds > h2 { margin: 44px 0 6px; scroll-margin-top: calc(var(--dl-header) + 16px); }
+.ds > h2:first-child { margin-top: 0; }
+.ds > h3 { margin: 28px 0 6px; font-size: var(--dl-size-tool); }
+.ds > p { max-width: 42em; margin-bottom: 12px; color: var(--ink-soft); font-size: 1rem; }
+.ds > p b { color: var(--ink); font-weight: 600; }
+.ds ul { list-style: none; }
+.ds small { font-size: 14px; color: var(--ink-soft); }
+.ds-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px 24px; }
+.ds-sw li { display: flex; gap: 14px; align-items: center; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+.ds-sw i { flex: none; width: 56px; height: 56px; border-radius: var(--dl-r-card); border: 1px solid var(--border); }
+.ds-sw b { display: block; font-size: 1rem; color: var(--ink); }
+.ds code, .ds-code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.ds-sw code { margin-left: 4px; font-size: 14px; font-weight: 400; }
+.ds-ty li + li { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.ds-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.ds-btns { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.ds-btns .go { align-self: center; }
+.ds-st { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+.ds-st .btn { width: 100%; margin-bottom: 10px; }
+.ds-in { display: grid; gap: 8px; }
+.ds-in label { font-weight: 600; }
+.ds-ic { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 8px; text-align: center; font-size: 13px; line-height: 1.25; color: var(--ink-soft); }
+.ds-ic .ic { display: block; margin: 0 auto 6px; color: var(--icon); }
+.ds-ra, .ds-sp { display: flex; flex-wrap: wrap; gap: 16px 24px; font-size: 14px; color: var(--ink-soft); }
+.ds-ra i { display: block; width: 64px; height: 64px; margin-bottom: 6px; border: 2px solid var(--fill); background: var(--tint); }
+.ds-ra b { margin-right: 5px; color: var(--ink); }
+.ds-sp { align-items: flex-end; }
+.ds-sp i { display: block; height: 28px; margin-bottom: 6px; border-radius: 3px; background: var(--fill); }
+.ds-bp li { display: flex; gap: 12px; padding: 8px 0; font-size: 1rem; color: var(--ink-soft); }
+.ds-bp li + li { border-top: 1px solid var(--rule); }
+.ds-bp b { flex: 0 0 104px; color: var(--ink); font-weight: 600; }
+.ds-code { max-height: 420px; overflow: auto; font-size: 13px; line-height: 1.5; white-space: pre; }
+@media (max-width: 640px) { .ds-two { grid-template-columns: minmax(0, 1fr); } .ds-st { grid-template-columns: 1fr 1fr; } }
+.ds-lg { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 120px; } .ds-lg img { max-width: 100%; }
+</style>
+</head>
+<body class="paper">
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
+    <ul class="nav-links">
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="game-day.html">Game Day</a></li>
+    <li><a href="training.html">Train</a></li>
+    <li><a href="articles.html">Learn</a></li>
+    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav><div class="mobile-menu" id="mobile-menu">
+  <a href="practice.html">Practice</a>
+  <a href="game-day.html">Game Day</a>
+  <a href="training.html">Train</a>
+  <a href="articles.html">Learn</a>
+  <a href="parents.html">Parents</a>
+  <a href="tools.html" class="mm-small">All tools</a>
+  <a href="ages.html" class="mm-small">By age</a>
+  <a href="about.html" class="mm-small">About</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <h1>Design system</h1>
+    <p>One set of colors, type and parts for all of DugoutLab. Every sample here is the real thing, loaded from the same file as every page.</p>
+    <div class="tl-jump"><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#parts">Parts</a><a href="#layout">Layout</a><a href="#code">Code</a></div>
+  </div>
+</div>
+<section class="section"><div class="container ds">
+
+<h2 id="logo">Logo</h2>
+<p>A diamond with a ball flight cut through it. On light, "Lab" is neon on a forest block with square corners, like the diamond. On forest or dark, the background is already green, so "Lab" is neon with no block. In one color, the letters are cut out of the block.</p>
+<div class="ds-two"><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/logo.svg" alt="DugoutLab logo on white" width="248" height="51"></div><div class="card ds-lg on-dark" style="border:0"><img src="/assets/brand/logo-white.svg" alt="DugoutLab logo on forest" width="240" height="51"></div><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/logo-black.svg" alt="DugoutLab logo in one color" width="248" height="51"></div><div class="card ds-lg" style="background:#fff"><img src="/assets/brand/icon-192.png" alt="App icon" width="72" height="72" style="border-radius:var(--dl-r-card)"><img src="/assets/brand/mark.svg" alt="The mark" width="64" height="64"><img src="/assets/brand/favicon.svg" alt="Browser tab icon" width="24" height="24"></div></div>
+
+<h2 id="color">Color</h2>
+<p>Warm white, one forest green and one muted gold do the work. Neon is a pinch of salt: the logo, the menu and the arrow on a main button. Nowhere else.</p>
+<ul class="card ds-sw"><li><i style="background:var(--dl-page)"></i><span><b>Warm white <code>#FAF8F4</code></b>Page background</span></li><li><i style="background:var(--dl-card)"></i><span><b>White <code>#FFFFFF</code></b>Cards and controls</span></li><li><i style="background:var(--dl-well)"></i><span><b>Well <code>#F3F0E8</code></b>Table heads, unfilled bars</span></li><li><i style="background:var(--dl-sand)"></i><span><b>Sand <code>#F1EDE3</code></b>Footer, the outfield in a drawing</span></li><li><i style="background:var(--dl-forest)"></i><span><b>Forest <code>#173D32</code></b>Logo, headings, main buttons, links, coaching philosophy</span></li><li><i style="background:var(--dl-forest-2)"></i><span><b>Forest card <code>#20493D</code></b>A card on forest</span></li><li><i style="background:var(--dl-gold)"></i><span><b>Gold <code>#C89B46</code></b>The play, the first activity. Text on it is dark</span></li><li><i style="background:var(--dl-gold-tint)"></i><span><b>Cue <code>#F6F1E4</code></b>A coaching cue</span></li><li><i style="background:var(--dl-neon)"></i><span><b>Neon <code>#B9FF2E</code></b>"Lab" in the logo, the menu, the button arrow. Always on or inside forest</span></li><li><i style="background:var(--dl-text)"></i><span><b>Graphite <code>#171A1D</code></b>Text</span></li><li><i style="background:var(--dl-text-2)"></i><span><b>Slate <code>#59616A</code></b>Supporting text</span></li><li><i style="background:var(--dl-line)"></i><span><b>Line <code>#E6E2D8</code></b>Card borders, dividers</span></li><li><i style="background:var(--dl-line-strong)"></i><span><b>Strong line <code>#7F8579</code></b>Borders of inputs and second buttons</span></li><li><i style="background:var(--dl-danger)"></i><span><b>Red <code>#A3372A</code></b>Errors, over time</span></li></ul>
+
+<h2 id="type">Type</h2>
+<p>Two free Google fonts. Plus Jakarta Sans 600 for headings, Inter 400 to 600 for everything else. Large headings are set slightly tight. No italics for style, no all caps.</p>
+<ul class="card ds-ty"><li><p style="font:var(--dl-w-head) var(--dl-size-hero)/1.04 var(--dl-head)">Hero</p><small>Plus Jakarta Sans 600, 38 px phone, 60 px desktop, line height 1.08</small></li><li><p style="font:var(--dl-w-head) var(--dl-size-title)/1.1 var(--dl-head)">Page title</p><small>Plus Jakarta Sans 600, 30 px phone, 40 px desktop, line height 1.16</small></li><li><p style="font:var(--dl-w-head) var(--dl-size-section)/1.1 var(--dl-head)">Section heading</p><small>Plus Jakarta Sans 600, 24 px phone, 30 px desktop, line height 1.16</small></li><li><p style="font:var(--dl-w-head) var(--dl-size-tool)/1.2 var(--dl-head)">Tool or card title</p><small>Plus Jakarta Sans 600, 17 px, line height 1.25</small></li><li><p style="font:400 var(--dl-size-body)/1.5 var(--dl-body)">Body text</p><small>Inter 400, 16 px, line height 1.55</small></li><li><p style="font:700 var(--dl-size-button)/1.2 var(--dl-body)">Button</p><small>Inter 600, 16 px, line height 1.2</small></li><li><p style="font:400 var(--dl-size-small)/1.4 var(--dl-body)">Supporting text</p><small>Inter 400, 15 px, line height 1.4</small></li><li><p style="font:600 var(--dl-size-label)/1.1 var(--dl-body)">Navigation label</p><small>Inter 500, 12 px, bottom bar only. Nothing else is under 13</small></li></ul>
+
+<h2 id="parts">Parts</h2>
+<h3>Buttons</h3>
+<p>Main button 54 px tall, second button 48 px. One main button per screen.</p>
+<div class="ds-two">
+  <div class="card ds-btns"><small>On light</small>
+    <button type="button" class="btn btn-primary">Build my practice</button><button type="button" class="btn btn-secondary">Edit practice</button><button type="button" class="btn btn-primary" disabled>Not ready yet</button><a class="go" href="#parts">Text link</a></div>
+  <div class="card on-dark ds-btns" style="border:0"><small>On forest</small>
+    <button type="button" class="btn btn-primary">Build a practice</button><button type="button" class="btn btn-secondary">Edit practice</button><button type="button" class="btn btn-primary" disabled>Not ready yet</button><a class="go" href="#parts">Text link</a></div>
+</div>
+<h3>States</h3>
+<div class="card ds-st">
+  <div><button type="button" class="btn btn-primary" tabindex="-1">Default</button><span>Default</span></div>
+  <div><button type="button" class="btn btn-primary" tabindex="-1" style="background:var(--fill-hover);transform:translateY(1px)">Pressed</button><span>Darker forest, down 1 px</span></div>
+  <div><button type="button" class="btn btn-primary" tabindex="-1" style="outline:3px solid var(--dl-gold);outline-offset:3px">Focus</button><span>Gold ring, keyboard only</span></div>
+  <div><button type="button" class="btn btn-primary" disabled>Disabled</button><span>Half strength</span></div>
+</div>
+<h3>Choices</h3>
+<p>48 px tall. Picked is solid forest, so it reads in the sun.</p>
+<div class="card"><div class="wz-opts-row" id="ds-ch" role="group" aria-label="Sample choice" style="flex-wrap:wrap"><button type="button" class="wz-opt">45 min</button><button type="button" class="wz-opt active">60 min</button><button type="button" class="wz-opt">75 min</button><button type="button" class="wz-opt">90 min</button></div></div>
+<h3>Inputs</h3>
+<div class="card ds-in"><label for="ds-i">Team name</label><input class="le-email" id="ds-i" type="text" placeholder="Hawks 9U"><small>48 px tall, 10 px corners, 16 px text so an iPhone does not zoom in.</small></div>
+<h3>Cards, rows, tags and cues</h3>
+<div class="ds-two">
+  <div class="card"><span class="tag">Field tested</span><b class="card-title" style="margin-top:8px">A card</b><p class="card-summary">White, 1 px border, 12 px corners, 20 px padding. No shadow.</p><div class="article-cue-box" style="margin:14px 0 0"><div class="cue-label">Say this</div><div class="cue-text">Beat the ball to the bag.</div></div></div>
+  <div class="rows"><a href="practice.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span class="tx"><b>Practice in a Pinch</b><span>Build tonight's practice.</span></span></a><a href="lineup.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M3.500 9.500h17M3.500 14.500h17M9.500 4.500v15M15 4.500v15"/></svg><span class="tx"><b>Lineup Builder</b><span>A fair game-day lineup.</span></span></a><a href="pitch-tracker.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M7 5.200c2.600 4 2.600 9.600 0 13.600M17 5.200c-2.600 4-2.600 9.600 0 13.600"/></svg><span class="tx"><b>Pitch Tracker</b><span>Count pitches and rest days.</span></span></a></div>
+</div>
+<p>Evidence labels: <b>Research supported</b>, <b>Field tested</b>, <b>Coaching experiment</b>. A label goes on only when it is true.</p>
+<h3>Icons</h3>
+<p>Line icons on a 24 px grid, 1.5 px line, forest on white and gold on forest.</p>
+<div class="card ds-ic"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span>Practice in a Pinch</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4h3l5 14h-13z"/><path d="M8.900 9h6.200M7.300 13.500h9.400M3.500 20.500h17"/></svg><span>Games Library</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="9" width="5" height="6" rx="1"/><rect x="9.500" y="6" width="7" height="12" rx="1"/><rect x="17.500" y="9" width="3" height="6" rx="1"/></svg><span>Practice Framework</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15.500" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4M8 14h2M14 14h2M8 17h2"/></svg><span>Season Plan</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 20.500 12 12 20.500 3.500 12z"/><path d="M8.800 12.200l2.300 2.200 4.200-4.400"/></svg><span>A real practice we ran</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M3.500 9.500h17M3.500 14.500h17M9.500 4.500v15M15 4.500v15"/></svg><span>Lineup Builder</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M7 5.200c2.600 4 2.600 9.600 0 13.600M17 5.200c-2.600 4-2.600 9.600 0 13.600"/></svg><span>Pitch Tracker</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="15" r="3"/><path d="M13 5.500h4.500V10M11 18.500H6.500V14"/></svg><span>Pod Rotation</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="2"/><path d="M12 8l4 4-4 4-4-4z"/></svg><span>Back Pocket Card</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 20.500 12 12 20.500 3.500 12z"/><path d="M12 20.500V12M9.800 12h4.400"/></svg><span>Insta Measure</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500M9.500 3h5M18 6.500l1.500 1.500"/></svg><span>Home-to-First Timer</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.200"/><path d="M3 19c.6-3.400 3-5 6-5s5.400 1.600 6 5M15.500 5.700a3.200 3.200 0 0 1 0 5.600M17.500 14.600c2 .7 3.200 2.200 3.500 4.400"/></svg><span>My Team</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500"/><path d="M4 4v4.500h4.500M12 8v4.500l3 1.800"/></svg><span>Lineup History</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20h4.500v-4.500h4.500V11H17V6.500h3.500"/></svg><span>Train: start here</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/></svg><span>Athlete Plan</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.500" cy="5" r="2.200"/><path d="M5.500 11.500l3.500-3 4.500 1 4 1M13.500 9.500l-3.500 6M10 15.500l-5.500 3M10 15.500l4.500 1.500 1 4.500"/></svg><span>Movement Library</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="2"/><path d="M4 20v-4.500a3 3 0 0 1 6 0V20"/><circle cx="16.500" cy="6" r="2.500"/><path d="M12.500 20v-6.500a4 4 0 0 1 8 0V20"/></svg><span>Stage Finder</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500C6.500 4.500 9.500 4.500 12 6c2.500-1.500 5.500-1.500 8-.5V19c-2.500-1-5.500-1-8 .5C9.500 18 6.500 18 4 19z"/><path d="M12 6v13.500"/></svg><span>The Development Guide</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.500"/><path d="M4 9.500h16M4 14.500h16"/></svg><span>The Hit Window</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.300"/><circle cx="12" cy="12" r=".7"/></svg><span>Call Your Shot</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500h17M4 17C7 8 12 5 17.500 8.500"/><circle cx="18.800" cy="9.500" r="1.700"/></svg><span>Launch Lab</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a7 7 0 0 1 14 0"/><path d="M5 15h14c1.500.2 2.500 1 3 2.500-4-.9-13-.9-17 0z"/><path d="M12 8v-.500"/></svg><span>Skipper</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h9l4 4v13H6z"/><path d="M15 3.500v4h4M9 12h7M9 15.500h7"/></svg><span>Field Notes</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11h-9L6.500 20v-3.500H4z"/><path d="M8 9.500h8M8 12.800h5"/></svg><span>Real situations</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500h6M10 20.500h4M8.500 14.500a5.800 5.800 0 1 1 7 0c-.6.500-.5 1-.5 3h-6c0-2 .1-2.500-.5-3z"/></svg><span>How Kids Actually Learn</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 20.500 12 12 20.500 3.500 12z"/><path d="M12 8v4.500M12 15.500v.100"/></svg><span>Coaching principles</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg><span>For parents</span></div></div>
+
+<h2 id="layout">Layout</h2>
+<h3>Corners</h3><div class="card ds-ra"><div><i style="border-radius:var(--dl-r-small)"></i><b>8</b><span>Small</span></div><div><i style="border-radius:var(--dl-r-input)"></i><b>10</b><span>Inputs</span></div><div><i style="border-radius:var(--dl-r-button)"></i><b>Full</b><span>Buttons</span></div><div><i style="border-radius:var(--dl-r-card)"></i><b>12</b><span>Cards</span></div></div>
+<h3>Space</h3><p>Steps of 4. Phone sides 20 px, card padding 16 to 20, sections 32 to 40 apart.</p><div class="card ds-sp"><div><i style="width:var(--dl-1)"></i><span>4 px</span></div><div><i style="width:var(--dl-2)"></i><span>8 px</span></div><div><i style="width:var(--dl-3)"></i><span>12 px</span></div><div><i style="width:var(--dl-4)"></i><span>16 px</span></div><div><i style="width:var(--dl-5)"></i><span>20 px</span></div><div><i style="width:var(--dl-6)"></i><span>24 px</span></div><div><i style="width:var(--dl-8)"></i><span>32 px</span></div><div><i style="width:var(--dl-10)"></i><span>40 px</span></div><div><i style="width:var(--dl-14)"></i><span>56 px</span></div></div>
+<h3>Navigation</h3><p>Phone: a 56 px header and five tabs at the bottom, clear of the home bar. From 769 px up: links in a 60 px header, no tabs.</p>
+<h3>Screen sizes</h3>
+<ul class="card ds-bp"><li><b>Up to 359</b>Side space drops to 16 px</li><li><b>360 to 560</b>One column</li><li><b>561 to 768</b>Two columns where it helps, tabs at the bottom</li><li><b>769 to 1000</b>Links in the header</li><li><b>Over 1000</b>Full layout, 1120 px at most</li></ul>
+<h3>Page style</h3><p>Light is the default. Auto follows the phone. Dark uses the same parts on forest. Try it in the footer.</p>
+
+<h2 id="code">Code</h2>
+<p>The whole look lives in one file, <a href="css/tokens.css?v=20261227n">css/tokens.css</a>. Change a value there and every page changes.</p>
+<p><button type="button" class="btn btn-secondary" id="ds-copy">Copy the tokens</button></p>
+<pre class="card ds-code" id="ds-code" tabindex="0">Loading the file.</pre>
+</div></section>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Dugout<span>Lab</span></div>
+      <p>For the coach trying to get it right. No bad practices. Only experiments. Free tools and honest, evidence-checked coaching for volunteer coaches and parents.</p>
+      <div class="theme-switch" role="group" aria-label="Page style">
+        <span>Page style</span>
+        <button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="practice.html">Practice in a Pinch</a></li>
+        <li><a href="games.html">Games Library</a></li>
+        <li><a href="framework.html">Practice Framework</a></li>
+        <li><a href="progression.html">Season Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Game Day</h4>
+      <ul>
+        <li><a href="lineup.html">Lineup Builder</a></li>
+        <li><a href="pods.html">Pod Rotation</a></li>
+        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
+        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Train and Learn</h4>
+      <ul>
+        <li><a href="training.html">Train</a></li>
+        <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="parents.html">For parents</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>DugoutLab</h4>
+      <ul>
+        <li><a href="tools.html">All tools</a></li>
+        <li><a href="ages.html">By age</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 DugoutLab. Built for volunteer coaches.</span>
+    <span>Your job is to make them want to come back tomorrow.</span>
+  </div>
+</footer>
+<script src="js/site.js?v=20261227n"></script>
+<script>
+(function () {
+  var pre = document.getElementById('ds-code'), btn = document.getElementById('ds-copy');
+  fetch('/css/tokens.css').then(function (r) { return r.text(); }).then(function (t) { pre.textContent = t; });
+  btn.addEventListener('click', function () {
+    navigator.clipboard.writeText(pre.textContent).then(function () { btn.textContent = 'Copied'; }, function () { btn.textContent = 'Select the text below to copy it'; });
+  });
+  document.getElementById('ds-ch').addEventListener('click', function (e) {
+    var b = e.target.closest('.wz-opt'); if (!b) return;
+    this.querySelectorAll('.wz-opt').forEach(function (x) { x.classList.toggle('active', x === b); });
+  });
+})();
+</script>
+</body>
+</html>

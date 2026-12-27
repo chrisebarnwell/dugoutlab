@@ -477,7 +477,7 @@
       var rows = j.rows || [];
       $('hist-card').classList.toggle('hidden', !rows.length);
       $('hist').innerHTML = rows.map(function (e) {
-        return '<li><div><b>' + esc(e.name) + '</b><br><span style="font-size:0.78rem">' + (e.type === 'battle' ? 'Team Battle' : 'Tournament') + ' · ' + (e.status === 'done' ? (e.winner ? esc(e.winner) + ' won' : 'Final') : 'Live') + ' · ' + new Date(e.updated).toLocaleDateString() + '</span></div><a href="?e=' + esc(e.id) + '">Open</a></li>';
+        return '<li><div><b>' + esc(e.name) + '</b><br><span style="font-size:0.8125rem">' + (e.type === 'battle' ? 'Team Battle' : 'Tournament') + ' · ' + (e.status === 'done' ? (e.winner ? esc(e.winner) + ' won' : 'Final') : 'Live') + ' · ' + new Date(e.updated).toLocaleDateString() + '</span></div><a href="?e=' + esc(e.id) + '">Open</a></li>';
       }).join('');
     }).catch(function () {});
   }
@@ -493,7 +493,7 @@
   all('[data-back]').forEach(function (b) { b.addEventListener('click', home); });
 
   /* ---------- stats ---------- */
-  var COL = { ld: '#C8862E', gb: '#7ad6a8', fb: '#9dc5e0', pu: '#b9b2a4' };
+  var COL = { ld: '#C89B46', gb: '#7ad6a8', fb: '#9dc5e0', pu: '#b9b2a4' };
   function sprayCard(z, total) {
     var cx = 160, cy = 204, R = 158, wedges = [['ll', -45, -30], ['lg', -30, -10], ['mid', -10, 10], ['rg', 10, 30], ['rl', 30, 45]];
     var hits = total - z.miss, max = 1;
@@ -501,13 +501,13 @@
     function pt(a, r) { var t = (a - 90) * Math.PI / 180; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; }
     var svg = '<svg viewBox="0 0 320 214" role="img" aria-label="Spray chart" style="max-width:420px;margin:0 auto">';
     wedges.forEach(function (w) {
-      var p1 = pt(w[1], R), p2 = pt(w[2], R), op = z[w[0]] ? 0.15 + 0.8 * z[w[0]] / max : 0.05, lp = pt((w[1] + w[2]) / 2, R * 0.66), share = pct(z[w[0]], hits);
-      svg += '<path d="M' + cx + ' ' + cy + ' L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z" fill="#C8862E" fill-opacity="' + op.toFixed(2) + '" stroke="#0a1610" stroke-width="2"/>';
-      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#f4efe6">' + share + '%</text>';
+      var p1 = pt(w[1], R), p2 = pt(w[2], R), op = z[w[0]] ? 0.15 + 0.8 * z[w[0]] / max : 0.05, lp = pt((w[1] + w[2]) / 2, R * (w[2] - w[1] < 18 ? 0.82 : 0.6)), share = pct(z[w[0]], hits);
+      svg += '<path d="M' + cx + ' ' + cy + ' L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z" fill="#C89B46" fill-opacity="' + op.toFixed(2) + '" stroke="#0F2C24" stroke-width="2"/>';
+      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="' + (w[2] - w[1] < 18 ? 13 : 16) + '" font-weight="700" fill="' + (op > 0.45 ? '#173D32' : '#FAF8F4') + '">' + share + '%</text>';
       var lq = pt((w[1] + w[2]) / 2, R + 13);
-      svg += '<text x="' + lq[0].toFixed(1) + '" y="' + lq[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="rgba(244,239,230,0.75)">' + ({ ll: 'L line', lg: 'L gap', mid: 'Middle', rg: 'R gap', rl: 'R line' })[w[0]] + '</text>';
+      svg += '<text x="' + lq[0].toFixed(1) + '" y="' + lq[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="rgba(250,248,244,0.75)">' + ({ ll: 'L line', lg: 'L gap', mid: 'Middle', rg: 'R gap', rl: 'R line' })[w[0]] + '</text>';
     });
-    svg += '<rect x="' + (cx - 6) + '" y="' + (cy - 6) + '" width="12" height="12" transform="rotate(45 ' + cx + ' ' + cy + ')" fill="#f4efe6"/></svg>';
+    svg += '<rect x="' + (cx - 6) + '" y="' + (cy - 6) + '" width="12" height="12" transform="rotate(45 ' + cx + ' ' + cy + ')" fill="#FAF8F4"/></svg>';
     return svg;
   }
   function trendSvg(rs) {
@@ -518,10 +518,10 @@
     function y(v) { return H - pad - v * (H - 2 * pad) / max; }
     var line = pts.map(function (r, i) { return x(i).toFixed(1) + ',' + y(r.score).toFixed(1); }).join(' ');
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Score trend">';
-    svg += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y(best).toFixed(1) + '" y2="' + y(best).toFixed(1) + '" stroke="rgba(244,239,230,0.25)" stroke-dasharray="4 4"/>';
-    svg += '<text x="' + (W - pad) + '" y="' + (y(best) - 4).toFixed(1) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="9" fill="rgba(244,239,230,0.55)">best ' + best + '</text>';
-    svg += '<polyline points="' + line + '" fill="none" stroke="#C8862E" stroke-width="2.5" stroke-linejoin="round"/>';
-    pts.forEach(function (r, i) { svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.score).toFixed(1) + '" r="' + (i === pts.length - 1 ? 5 : 3) + '" fill="' + (i === pts.length - 1 ? '#e2a85a' : '#C8862E') + '"/>'; });
+    svg += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y(best).toFixed(1) + '" y2="' + y(best).toFixed(1) + '" stroke="rgba(250,248,244,0.25)" stroke-dasharray="4 4"/>';
+    svg += '<text x="' + (W - pad) + '" y="' + (y(best) - 4).toFixed(1) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="9" fill="rgba(250,248,244,0.55)">best ' + best + '</text>';
+    svg += '<polyline points="' + line + '" fill="none" stroke="#C89B46" stroke-width="2.5" stroke-linejoin="round"/>';
+    pts.forEach(function (r, i) { svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.score).toFixed(1) + '" r="' + (i === pts.length - 1 ? 5 : 3) + '" fill="' + (i === pts.length - 1 ? '#DDB566' : '#C89B46') + '"/>'; });
     return svg + '</svg>';
   }
   function statsFor(h) {
@@ -554,14 +554,14 @@
         '<div class="tile"><b>' + avg + '</b><i>Career avg</i></div>' +
         '<div class="tile"><b>' + bestStreak + '</b><i>Best streak</i></div>' +
         '<div class="tile"><b>' + total + '</b><i>Swings logged</i></div></div>';
-      h2 += '<div class="viz"><h3>Spray chart</h3><p class="k">Where hits landed. Most: ' + ZN[topZone] + '. Missed the targets ' + pct(z.miss, total) + '% of swings.</p>' + sprayCard(z, total) + '</div>';
-      h2 += '<div class="viz"><h3>Score trend</h3><p class="k">Last ' + Math.min(20, rs.length) + ' rounds, oldest to newest.</p>' + trendSvg(rs) + '</div>';
+      h2 += '<div class="viz on-dark"><h3>Spray chart</h3><p class="k">Where hits landed. Most: ' + ZN[topZone] + '. Missed the targets ' + pct(z.miss, total) + '% of swings.</p>' + sprayCard(z, total) + '</div>';
+      h2 += '<div class="viz on-dark"><h3>Score trend</h3><p class="k">Last ' + Math.min(20, rs.length) + ' rounds, oldest to newest.</p>' + trendSvg(rs) + '</div>';
       if (mixN) {
-        h2 += '<div class="viz"><h3>Contact mix</h3><p class="k">' + mixN + ' hits tagged. Line drives: ' + pct(mix.ld, mixN) + '%.</p><div class="mix">' + ['ld', 'gb', 'fb', 'pu'].map(function (k) { var p = pct(mix[k], mixN); return p ? '<span style="width:' + p + '%;background:' + COL[k] + '">' + (p >= 9 ? p + '%' : '') + '</span>' : ''; }).join('') + '</div><div class="legend">' + ['ld', 'gb', 'fb', 'pu'].map(function (k) { return '<span><i style="background:' + COL[k] + '"></i>' + CN[k] + ' ' + mix[k] + '</span>'; }).join('') + '</div></div>';
+        h2 += '<div class="viz on-dark"><h3>Contact mix</h3><p class="k">' + mixN + ' hits tagged. Line drives: ' + pct(mix.ld, mixN) + '%.</p><div class="mix">' + ['ld', 'gb', 'fb', 'pu'].map(function (k) { var p = pct(mix[k], mixN); return p ? '<span style="width:' + p + '%;background:' + COL[k] + '">' + (p >= 9 ? p + '%' : '') + '</span>' : ''; }).join('') + '</div><div class="legend">' + ['ld', 'gb', 'fb', 'pu'].map(function (k) { return '<span><i style="background:' + COL[k] + '"></i>' + CN[k] + ' ' + mix[k] + '</span>'; }).join('') + '</div></div>';
       }
       var sk = Object.keys(src), smax = 1;
       sk.forEach(function (k) { smax = Math.max(smax, src[k].sum / src[k].n); });
-      h2 += '<div class="viz"><h3>By pitch type</h3><p class="k">Average round score.</p><table class="srcs">' + sk.map(function (k) { var a = Math.round(src[k].sum / src[k].n); return '<tr><td>' + ({ tee: 'Tee', toss: 'Toss', machine: 'Machine', live: 'Live', unset: 'Not tagged' }[k] || k) + '</td><td class="bar"><span style="width:' + Math.round(100 * a / smax) + '%"></span></td><td class="v">' + a + ' · ' + src[k].n + 'x</td></tr>'; }).join('') + '</table></div>';
+      h2 += '<div class="viz on-dark"><h3>By pitch type</h3><p class="k">Average round score.</p><table class="srcs">' + sk.map(function (k) { var a = Math.round(src[k].sum / src[k].n); return '<tr><td>' + ({ tee: 'Tee', toss: 'Toss', machine: 'Machine', live: 'Live', unset: 'Not tagged' }[k] || k) + '</td><td class="bar"><span style="width:' + Math.round(100 * a / smax) + '%"></span></td><td class="v">' + a + ' · ' + src[k].n + 'x</td></tr>'; }).join('') + '</table></div>';
       h2 += '<p class="a-note">Most called shots hit in one round: ' + mostCalled + '. Stats count rounds from Call Your Shot. Team Battle and Tournament box scores live with each game.</p>';
       $('st-body').innerHTML = h2;
     }).catch(function (e) { $('st-body').innerHTML = '<p class="a-p">' + esc(e.message) + '</p>'; });

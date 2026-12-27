@@ -12,118 +12,111 @@
 <meta property="og:title" content="Pitch Tracker">
 <meta property="og:description" content="Tap strike or ball. Count pitches, see strike percent over time, and get a heads-up when your pitcher nears the Pitch Smart daily max. Parents free. Coaches track the whole team.">
 <meta property="og:url" content="https://dugoutlab.com/pitch-tracker">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
-.dl-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.3rem; margin-bottom: 1rem; }
-.dl-tabs button { background: transparent; border: 0; border-radius: 7px; padding: 0.7rem 0.5rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
-.dl-tabs button.on { background: var(--fill); color: var(--on-fill); }
-.dl-swap { background: none; border: 0; padding: 0; color: var(--gold-light); font-weight: 600; text-decoration: underline; font-size: inherit; }
-.g-wrap { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
-.g-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.4rem 1.2rem; margin-bottom: 1rem; }
-.g-eb { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
-.g-h { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--ink); line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 0.6rem; }
+.dl-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1rem; grid-auto-columns: 1fr; }
+.dl-swap { background: none; border: 0; min-height: 44px; padding: 0 4px; color: var(--gold-light); font-weight: 600; text-decoration: underline; font-size: inherit; }
+.g-wrap { max-width: 640px; margin: 0 auto; padding: 24px 0 64px; }
+.g-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 1.4rem 1.2rem; margin-bottom: 1rem; }
 .g-p { color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
 .g-note { color: var(--ink-faint); font-size: 0.85rem; line-height: 1.5; margin-top: 0.7rem; }
 .g-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .g-row .btn { flex: 1; justify-content: center; }
 .field { margin-bottom: 0.9rem; }
-.field label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 0.35rem; }
-.field input, .field select { width: 100%; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.75rem 0.8rem; font-family: var(--sans); font-size: 1rem; }
-.field input:focus, .field select:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+.field label { display: block; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
+.field input, .field select { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: var(--dl-r-input); padding: 0.75rem 0.8rem; font-family: var(--sans); font-size: 1rem; min-height: 48px; }
 .err { color: var(--gold-light); font-size: 0.92rem; min-height: 1.2em; margin-top: 0.4rem; }
 .chk { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.45; margin: 0.2rem 0 0.4rem; cursor: pointer; }
-.chk input { width: 22px; height: 22px; flex: 0 0 22px; accent-color: var(--gold); margin-top: 1px; }
+.chk input { width: 22px; height: 22px; flex: 0 0 22px; accent-color:var(--fill); margin-top: 1px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--ink-faint); }
 .topbar b { color: var(--ink); }
-.topbar button { background: none; border: 1px solid var(--rule); color: var(--ink-soft); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.82rem; font-family: var(--sans); white-space: nowrap; }
 .list { list-style: none; display: grid; gap: 0.45rem; }
-.list li { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.75rem 0.9rem; font-size: 0.95rem; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+.list li { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.75rem 0.9rem; font-size: 0.95rem; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
 .list li b { color: var(--ink); font-family: var(--serif); font-size: 1.1rem; }
 .list li .sub { display: block; font-size: 0.82rem; color: var(--ink-faint); margin-top: 0.15rem; }
 .list li .acts { display: flex; gap: 0.4rem; flex: 0 0 auto; }
 .pill-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
 .hidden { display: none !important; }
-.badge { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-soft); margin-left: 0.3rem; vertical-align: 2px; }
-.badge.warn { border-color: var(--gold); color: var(--gold-light); }
+.badge { display: inline-block; font-size:0.8125rem; font-weight: 600;  padding: 0.15rem 0.5rem; border-radius:var(--dl-r-input); border: 1px solid var(--rule); color: var(--ink-soft); margin-left: 0.3rem; vertical-align: 2px; }
+.badge.warn { border-color: var(--fill); color: var(--gold-light); }
 /* logging */
 .count { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.6rem; margin-bottom: 0.8rem; }
-.count .big { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 12px; padding: 0.8rem; text-align: center; }
+.count .big { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 0.8rem; text-align: center; }
 .count .big b { display: block; font-family: var(--serif); font-size: 3.2rem; line-height: 1; color: var(--gold); font-weight: 600; }
-.count .big i { font-style: normal; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+.count .big i { font-style: normal; font-size:0.8125rem;  color: var(--ink-faint); }
 .count .sb { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.35rem; }
 .tapgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-.tap { border-radius: 16px; min-height: 150px; font-family: var(--serif); font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 700; letter-spacing: 0.02em; border: 2px solid var(--gold); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.tap { border-radius: var(--dl-r-card); min-height: 150px; font-family: var(--serif); font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: var(--dl-w-bold); border: 1px solid var(--fill); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .tap.s { background: var(--fill); color: var(--on-fill); }
-.tap.b { background: transparent; color: var(--ink); border-color: rgba(244,239,230,0.45); }
+.tap.b { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .tap:active { transform: scale(0.97); }
 .tap:disabled { opacity: 0.35; }
-.tap small { display: block; font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; opacity: 0.75; margin-top: 0.2rem; }
+.tap small { display: block; font-family: var(--sans); font-size:0.8125rem; font-weight: 600;  opacity: 0.75; margin-top: 0.2rem; }
 .trail { display: flex; flex-wrap: wrap; gap: 4px; min-height: 14px; margin: 0.8rem 0 0.2rem; }
 .trail span { width: 12px; height: 12px; border-radius: 50%; }
 .trail span.S { background: var(--fill); }
-.trail span.B { border: 2px solid rgba(244,239,230,0.55); }
+.trail span.B { border: 2px solid var(--line-strong); }
 .subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
 .subrow .btn { justify-content: center; }
-.warnbox { border-radius: 10px; padding: 0.75rem 0.9rem; font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.8rem; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink-soft); }
-.warnbox.on { border-color: var(--gold); background: rgba(200,134,46,0.12); color: var(--ink); }
+.warnbox { border-radius: var(--dl-r-input); padding: 0.75rem 0.9rem; font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.8rem; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink-soft); }
+.warnbox.on { border-color: var(--cue-line); background: var(--cue-bg); color: var(--ink); }
 .warnbox b { color: var(--gold-light); }
-.meter { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; margin-top: 0.45rem; }
+.meter { height: 8px; background: var(--rule); border-radius: 99px; overflow: hidden; margin-top: 0.45rem; }
 .meter span { display: block; height: 100%; background: var(--fill); border-radius: 4px; transition: width 0.2s; }
 .typerow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin-bottom: 0.8rem; }
 /* strike zone, catcher's view */
-.zcap { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; white-space: nowrap; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.4rem; }
+.zcap { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; white-space: nowrap; font-size:0.8125rem;  color: var(--ink-faint); margin-bottom: 0.4rem; }
 .zgrid { display: grid; gap: 5px; grid-template-columns: 0.62fr 1fr 1fr 1fr 0.62fr; grid-template-rows: 50px 74px 74px 74px 50px;
   grid-template-areas: "u u u u u" "l z1 z2 z3 r" "l z4 z5 z6 r" "l z7 z8 z9 r" "d d d d d"; touch-action: manipulation; }
-.zgrid > * { position: relative; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; -webkit-user-select: none; user-select: none; }
-.zc { border: 1.5px dashed rgba(244,239,230,0.35); background: transparent; color: var(--ink-soft); }
-.zc.in { border: 2px solid var(--gold); background: rgba(200,134,46,0.12); color: var(--ink); }
+.zgrid > * { position: relative; border-radius: var(--dl-r-input); display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size:0.8125rem; font-weight: 600; -webkit-user-select: none; user-select: none; }
+.zc { border: 1px dashed var(--line-strong); background: transparent; color: var(--ink-soft); }
+.zc.in { border: 1.5px solid var(--line-strong); background: var(--forest2); color: var(--ink); }
 .zc:active { transform: scale(0.96); }
 .zc:disabled { opacity: 0.35; }
-.zc.flash { background: var(--fill); color: var(--on-fill); }
-.zc b { position: absolute; top: 4px; right: 6px; font-family: var(--mono); font-size: 0.72rem; color: var(--gold-light); font-weight: 500; }
-.zc.flash b { color: var(--forest-deep); }
+.zc.flash { background: var(--select-bg); color: var(--select-ink); }
+.zc b { position: absolute; top: 4px; right: 6px; font-family: var(--mono); font-size:0.8125rem; color: var(--gold-light); font-weight: 500; }
+.zc.flash b { color: inherit; }
 .zc.side span { writing-mode: vertical-rl; transform: rotate(180deg); }
 .zlast { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; min-height: 2.6rem; margin-top: 0.6rem; font-size: 0.92rem; color: var(--ink-soft); }
 .zlast b { color: var(--ink); }
 .typepick .wz-opt { min-width: 64px; min-height: 40px; font-size: 0.95rem; }
-.heat .zc { border-style: solid; border-color: rgba(244,239,230,0.14); flex-direction: column; gap: 0.1rem; }
-.heat .zc.in { border-color: var(--gold); }
+.heat .zc { border-style: solid; border-color: var(--rule); flex-direction: column; gap: 0.1rem; }
+.heat .zc.in { border-color: var(--choice); }
 .heat .zc i { font-style: normal; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
 .heat .zc[style*='grid-area:l'] i, .heat .zc[style*='grid-area:r'] i { font-size: 0.95rem; }
-.heat .zc small { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+.heat .zc small { font-size:0.8125rem;  opacity: 0.8; }
 .heat.zgrid { grid-template-rows: 44px 62px 62px 62px 44px; }
 /* stats */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-.tile { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 12px; padding: 0.9rem 0.7rem; text-align: center; }
+.tile { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 0.9rem 0.7rem; text-align: center; }
 .tile b { display: block; font-family: var(--serif); font-size: 2.4rem; color: var(--gold); line-height: 1; font-weight: 600; }
-.tile i { display: block; font-style: normal; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-top: 0.35rem; }
-.tile span { display: block; font-size: 0.8rem; color: var(--ink-faint); margin-top: 0.2rem; }
+.tile i { display: block; font-style: normal; font-size:0.8125rem;  color: var(--ink-faint); margin-top: 0.35rem; }
+.tile span { display: block; font-size:0.8125rem; color: var(--ink-faint); margin-top: 0.2rem; }
 .tile.sm b { font-size: 1.6rem; }
-.chart { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 12px; padding: 0.6rem 0.4rem 0.3rem; margin-top: 0.8rem; }
+.chart { background: var(--dl-forest); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 0.6rem 0.4rem 0.3rem; margin-top: 0.8rem; }
 .chart svg { width: 100%; height: auto; display: block; }
 .chart-tip { font-size: 0.9rem; color: var(--ink-soft); min-height: 1.4em; margin: 0.5rem 0.4rem 0.2rem; }
 .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-soft); margin: 0.6rem 0.2rem 0; }
 .legend svg { vertical-align: -2px; margin-right: 4px; }
 .sources { font-size: 0.85rem; color: var(--ink-faint); line-height: 1.55; }
 .sources li { margin: 0.2rem 0 0.2rem 1.1rem; }
-.btn-danger { background: transparent; color: var(--gold-light); border: 1.5px solid var(--gold-dark); }
-.btn-danger:hover { background: rgba(200,134,46,0.12); color: var(--gold-light); }
-@media (max-width: 380px) { .count .big b { font-size: 2.6rem; } .tap { min-height: 132px; } }
+@media (max-width: 380px) { .count .big b { font-size: 2.6rem; } .tap { min-height: 132px; border: 1px solid var(--fill); } }
 </style>
 </head>
-<body>
+<body class="paper">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
@@ -198,7 +191,7 @@
       </div>
     </div>
 
-    <div class="g-card hidden" id="ts-card" style="border-color:var(--gold)">
+    <div class="g-card hidden" id="ts-card">
       <div class="g-eb">Coaching a team?</div>
       <div class="g-h" style="font-size:1.3rem">Track every pitcher on your team.</div>
       <ul class="sources" style="color:var(--ink-soft);font-size:0.95rem;margin-bottom:0.9rem">
@@ -214,7 +207,7 @@
       <div class="err" id="ts-err"></div>
       <button type="button" class="btn btn-primary btn-lg btn-full" id="ts-go">Start my team</button>
       <div class="g-note" id="ts-note"></div>
-      <button type="button" class="btn btn-sm" id="ts-hide" style="background:none;color:var(--ink-faint);margin-top:0.4rem;padding-left:0">Not now</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="ts-hide" style="margin-top:0.6rem">Not now</button>
     </div>
 
     <div class="g-card hidden" id="coach-card">
@@ -330,11 +323,11 @@
         <div class="tile sm"><b id="st-sess">0</b><i>Sessions</i></div>
         <div class="tile sm"><b id="st-pitches">0</b><i>Pitches</i></div>
       </div>
-      <div class="chart" id="st-chart"></div>
+      <div class="chart on-dark" id="st-chart"></div>
       <div class="legend" id="st-legend">
-        <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#C8862E" stroke-width="2"/></svg>Home</span>
-        <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#C8862E"/></svg>Practice</span>
-        <span><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="#e2a85a"/></svg>Game</span>
+        <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#C89B46" stroke-width="2"/></svg>Home</span>
+        <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#C89B46"/></svg>Practice</span>
+        <span><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="#DDB566"/></svg>Game</span>
       </div>
       <div class="g-note" id="st-chartnote">Each dot is one session. Tap a dot for the details.</div>
     </div>
@@ -604,7 +597,7 @@
       if (st.coach) drawTeams();
       var resume = loadLive();
       if (resume && kidById(resume.kid.id) && resume.seq.length) {
-        $('kid-list').insertAdjacentHTML('afterbegin', '<li style="border-color:var(--gold)"><div><b>Unsaved session</b><span class="sub">' + esc(resume.kid.nickname) + ' &middot; ' + resume.seq.length + ' pitches</span></div><div class="acts"><button type="button" class="btn btn-primary btn-sm" id="resume-go">Finish it</button></div></li>');
+        $('kid-list').insertAdjacentHTML('afterbegin', '<li><div><b>Unsaved session</b><span class="sub">' + esc(resume.kid.nickname) + ' &middot; ' + resume.seq.length + ' pitches</span></div><div class="acts"><button type="button" class="btn btn-primary btn-sm" id="resume-go">Finish it</button></div></li>');
         $('kids-card').classList.remove('hidden');
         $('resume-go').addEventListener('click', function () { live = resume; live.kid = kidById(resume.kid.id); drawLog(); show('s-log'); });
       }
@@ -840,7 +833,7 @@
     $('st-heat').innerHTML = PT_CELLS.map(function (c) {
       var n = cnt[c[0]] || 0, share = n / tot, a = n ? 0.1 + 0.78 * (n / max) : 0, dark = a > 0.5;
       var label = c[2] && c[0] !== 'L' && c[0] !== 'R' ? '<small>' + c[2] + '</small>' : '';
-      return '<div class="zc' + (/[1-9]/.test(c[0]) ? ' in' : '') + '" style="grid-area:' + c[1] + ';background:rgba(200,134,46,' + a.toFixed(2) + ');color:' + (dark ? '#0a1610' : 'var(--ink)') + '" title="' + PT_ZONE[c[0]] + ': ' + n + ' of ' + tot + '">' +
+      return '<div class="zc' + (/[1-9]/.test(c[0]) ? ' in' : '') + '" style="grid-area:' + c[1] + ';background:rgba(200,155,70,' + a.toFixed(2) + ');color:' + (dark ? '#0F2C24' : 'var(--ink)') + '" title="' + PT_ZONE[c[0]] + ': ' + n + ' of ' + tot + '">' +
         '<i>' + (n ? Math.round(100 * share) + '%' : '') + '</i>' + label + '</div>';
     }).join('');
     $('st-heatn').textContent = tot + ' tapped';
@@ -856,21 +849,21 @@
     function y(p) { return T + (100 - p) * (H - T - B) / 100; }
     var g = '';
     [0, 25, 50, 75, 100].forEach(function (p) {
-      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="rgba(244,239,230,' + (p === 0 ? 0.25 : 0.08) + ')" stroke-width="1"/>';
-      g += '<text x="' + (L - 6) + '" y="' + (y(p) + 4) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(244,239,230,0.5)">' + p + '%</text>';
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="rgba(250,248,244,' + (p === 0 ? 0.25 : 0.08) + ')" stroke-width="1"/>';
+      g += '<text x="' + (L - 6) + '" y="' + (y(p) + 4) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(250,248,244,0.5)">' + p + '%</text>';
     });
     var pts = ss.map(function (s, i) { return { x: x(i), y: y(100 * s.strikes / s.pitches), s: s }; });
     var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
-    g += '<path d="' + path + '" fill="none" stroke="#C8862E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    g += '<path d="' + path + '" fill="none" stroke="#C89B46" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
     pts.forEach(function (p, i) {
       var t = p.s.tag, mk;
-      if (t === 'Home') mk = '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="#0a1610" stroke="#C8862E" stroke-width="2"/>';
-      else if (t === 'Game') mk = '<rect x="' + (p.x - 4.5) + '" y="' + (p.y - 4.5) + '" width="9" height="9" transform="rotate(45 ' + p.x + ' ' + p.y + ')" fill="#e2a85a" stroke="#0a1610" stroke-width="2"/>';
-      else mk = '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="#C8862E" stroke="#0a1610" stroke-width="2"/>';
+      if (t === 'Home') mk = '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="#0F2C24" stroke="#C89B46" stroke-width="2"/>';
+      else if (t === 'Game') mk = '<rect x="' + (p.x - 4.5) + '" y="' + (p.y - 4.5) + '" width="9" height="9" transform="rotate(45 ' + p.x + ' ' + p.y + ')" fill="#DDB566" stroke="#0F2C24" stroke-width="2"/>';
+      else mk = '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="#C89B46" stroke="#0F2C24" stroke-width="2"/>';
       g += mk + '<circle cx="' + p.x + '" cy="' + p.y + '" r="14" fill="transparent" data-i="' + i + '" style="cursor:pointer"/>';
     });
-    g += '<text x="' + L + '" y="' + (H - 6) + '" font-family="Inter,sans-serif" font-size="10" fill="rgba(244,239,230,0.5)">' + nice(ss[0].date) + '</text>';
-    if (n > 1) g += '<text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(244,239,230,0.5)">' + nice(ss[n - 1].date) + '</text>';
+    g += '<text x="' + L + '" y="' + (H - 6) + '" font-family="Inter,sans-serif" font-size="10" fill="rgba(250,248,244,0.5)">' + nice(ss[0].date) + '</text>';
+    if (n > 1) g += '<text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(250,248,244,0.5)">' + nice(ss[n - 1].date) + '</text>';
     $('st-chart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Strike percent by session, oldest to newest">' + g + '</svg><div class="chart-tip" id="st-tip">Tap a dot for the details.</div>';
     function tip(i) { var s = ss[i]; $('st-tip').innerHTML = '<b style="color:var(--ink)">' + nice(s.date) + '</b> &middot; ' + tagLabel(s.tag) + ' &middot; ' + s.strikes + ' of ' + s.pitches + ' strikes (' + pct(s.strikes, s.pitches) + ')'; }
     each($('st-chart').querySelectorAll('[data-i]'), function (c) {
@@ -895,6 +888,6 @@
   if (st.token) home(); else show('s-signin');
 })();
 </script>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261227n"></script>
 </body>
 </html>

@@ -151,13 +151,12 @@
   function css() {
     if (document.getElementById('lh-css')) return;
     var s = document.createElement('style'); s.id = 'lh-css';
-    s.textContent = '.lh-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end;margin-top:1rem;padding:.9rem 1rem;border:1px solid var(--rule);border-radius:10px;background:var(--forest2)}'
+    s.textContent = '.lh-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end;margin-top:1rem;padding:.9rem 1rem;border:1px solid var(--rule);border-radius:var(--dl-r-input);background:var(--forest2)}'
       + '.lh-bar .lh-h{flex:1 1 100%;font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink)}'
       + '.lh-bar .lh-s{flex:1 1 100%;font-size:.84rem;color:var(--ink-soft);margin-top:-.25rem}'
-      + '.lh-bar label{display:flex;flex-direction:column;gap:.2rem;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}'
-      + '.lh-bar input{min-height:44px;border:1px solid var(--rule);background:var(--forest-deep);color:var(--ink);border-radius:8px;padding:.5rem .7rem;font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0}'
+      + '.lh-bar label{display:flex;flex-direction:column;gap:.2rem;font-size:0.8125rem;font-weight:600;color:var(--ink-faint)}'
+      + '.lh-bar input{min-height:44px;border:1px solid var(--rule);background:var(--forest-deep);color:var(--ink);border-radius:var(--dl-r-input);padding:.5rem .7rem;font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0}'
       + '.lh-bar .lh-opp{flex:1 1 160px}.lh-bar .lh-opp input{width:100%}'
-      + '.lh-bar button{min-height:44px;padding:.55rem 1.2rem;border:none;border-radius:8px;background:var(--fill);color:var(--on-fill);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer}'
       + '.lh-bar button:disabled{opacity:.55;cursor:default}'
       + '.lh-msg{flex:1 1 100%;font-size:.88rem;color:var(--ink-soft);min-height:1.2em}.lh-msg a{font-weight:600}'
       + '@media print{.lh-bar{display:none!important}}';

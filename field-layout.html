@@ -12,88 +12,86 @@
 <meta property="og:title" content="Insta Measure: Base and Mound Distances by League">
 <meta property="og:description" content="Pick your league. Lock your phone on the back point of home plate and aim at every base and the mound. Base and pitching distances for youth baseball and softball, 7U to high school.">
 <meta property="og:url" content="https://dugoutlab.com/field-layout">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
 .tool-wrap { max-width: 860px; margin: 0 auto; }
-.tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
-.tool-step { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.55rem; }
-.tool-h { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 0.9rem; line-height: 1.2; }
+.tool-card { background: var(--forest2); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 1.6rem 1.5rem; margin-bottom: 1.25rem; }
+.tool-step { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: var(--gold); margin-bottom: 0.55rem; }
 .tool-note { font-size: 0.85rem; color: var(--ink-faint); line-height: 1.55; margin-top: 0.7rem; }
-.field label { display: block; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 0.35rem; }
-.field select, .field input { width: 100%; background: var(--forest-deep); border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: 0.7rem 0.75rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
-.field select:focus, .field input:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+.field label { display: block; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
+.field select, .field input { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); color: var(--ink); border-radius: var(--dl-r-input); padding: 0.7rem 0.75rem; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
 .custom-row[hidden] { display: none; }
 .custom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.8rem; }
 .dist-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.2rem; }
-.dist { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem 1rem; }
-.dist i { display: block; font-style: normal; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.35rem; }
+.dist { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.9rem 1rem; }
+.dist i { display: block; font-style: normal; font-size:0.8125rem; font-weight: 600;  color: var(--ink-faint); margin-bottom: 0.35rem; }
 .dist b { font-family: var(--serif); font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 600; color: var(--gold); line-height: 1; }
-.viz { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 8px 6px; margin-top: 1rem; }
+.viz { background: var(--dl-forest); border: 1px solid var(--rule); border-radius: var(--dl-r-card); padding: 10px 8px 6px; margin-top: 1rem; }
 .viz svg { width: 100%; height: auto; display: block; max-width: 440px; margin: 0 auto; }
 .tape { list-style: none; display: grid; gap: 0.4rem; margin-top: 1rem; }
-.tape li { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 0.95rem; color: var(--ink-soft); padding: 0.55rem 0.75rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 8px; }
+.tape li { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 0.95rem; color: var(--ink-soft); padding: 0.55rem 0.75rem; background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); }
 .tape li b { font-family: var(--mono); font-size: 0.9rem; color: var(--ink); white-space: nowrap; }
-.tape li.key { border-color: var(--gold); }
+.tape li.key { border-color: transparent; background: var(--cue-bg); color: var(--ink); }
 .built-list { margin: 0 0 0 1.2rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.7; }
 .src-list { margin: 0.6rem 0 0 1.2rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.65; }
 .src-list li { margin-bottom: 0.5rem; }
 .src-list strong { color: var(--ink); }
 .lock-list { list-style: none; display: grid; gap: 0.45rem; margin-top: 1rem; }
-.lock-list li { background: var(--forest-deep); border: 1px solid var(--gold); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.45; }
+.lock-list li { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.6rem 0.8rem; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.45; }
 .lock-list li b { color: var(--ink); display: block; }
 details.setup { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
-details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 
-.sight { position: fixed; inset: 0; z-index: 2000; background: #050b08; display: none; color: #f4efe6; }
+.sight { position: fixed; inset: 0; z-index: 2000; background: #0A1D17; display: none; color: #FAF8F4; }
 .sight.open { display: block; }
 .sight [hidden] { display: none !important; }
 .sight video, .sight canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sight video { object-fit: cover; }
 .sight canvas { pointer-events: none; }
-.sight-top { position: absolute; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 36px; background: linear-gradient(rgba(5,11,8,0.92), rgba(5,11,8,0)); text-align: center; pointer-events: none; }
-.sight-eb { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; color: #e2a85a; margin-bottom: 0.3rem; }
-.sight-zone { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; line-height: 1.05; }
-.sight-zone.is-hit { color: #e2a85a; }
+.sight-top { position: absolute; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px 36px; background: linear-gradient(rgba(10,29,23,0.92), rgba(10,29,23,0)); text-align: center; pointer-events: none; }
+.sight-eb { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: #DDB566; margin-bottom: 0.3rem; }
+.sight-zone { font-family: var(--serif); font-size: 1.9rem; font-weight: var(--dl-w-bold); line-height: 1.05; }
+.sight-zone.is-hit { color: #DDB566; }
 .sight-sub { font-size: 1.05rem; font-weight: 600; margin-top: 0.4rem; }
-.sight-sub2 { font-size: 0.95rem; color: rgba(244,239,230,0.88); margin-top: 0.25rem; }
+.sight-sub2 { font-size: 0.95rem; color: rgba(250,248,244,0.88); margin-top: 0.25rem; }
 .sight-x { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
-.sight-x::before, .sight-x::after { content: ""; position: absolute; background: #f4efe6; box-shadow: 0 0 0 1px rgba(0,0,0,0.6); }
+.sight-x::before, .sight-x::after { content: ""; position: absolute; background: #FAF8F4; box-shadow: 0 0 0 1px rgba(0,0,0,0.6); }
 .sight-x::before { left: -1px; top: -26px; width: 2px; height: 52px; }
 .sight-x::after { top: -1px; left: -26px; height: 2px; width: 52px; }
-.sight-x i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid #f4efe6; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,0.6); }
-.sight-x.is-hit::before, .sight-x.is-hit::after { background: #C8862E; }
-.sight-x.is-hit i { border-color: #C8862E; border-width: 4px; left: -12px; top: -12px; width: 24px; height: 24px; }
+.sight-x i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid #FAF8F4; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,0.6); }
+.sight-x.is-hit::before, .sight-x.is-hit::after { background: #C89B46; }
+.sight-x.is-hit i { border-color: #C89B46; border-width: 4px; left: -12px; top: -12px; width: 24px; height: 24px; }
 .sight-ar { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 20px solid transparent; filter: drop-shadow(0 0 3px #000); pointer-events: none; }
-.sight-ar.l { margin: -20px 0 0 -110px; border-right-color: #e2a85a; border-left-width: 0; }
-.sight-ar.r { margin: -20px 0 0 90px; border-left-color: #e2a85a; border-right-width: 0; }
-.sight-bot { position: absolute; bottom: 0; left: 0; right: 0; padding: 36px 16px calc(env(safe-area-inset-bottom, 0px) + 18px); background: linear-gradient(rgba(5,11,8,0), rgba(5,11,8,0.92)); text-align: center; }
-.sight-warn { font-size: 0.9rem; color: #e2a85a; min-height: 1.3em; margin-bottom: 0.5rem; }
+.sight-ar.l { margin: -20px 0 0 -110px; border-right-color: #DDB566; border-left-width: 0; }
+.sight-ar.r { margin: -20px 0 0 90px; border-left-color: #DDB566; border-right-width: 0; }
+.sight-bot { position: absolute; bottom: 0; left: 0; right: 0; padding: 36px 16px calc(env(safe-area-inset-bottom, 0px) + 18px); background: linear-gradient(rgba(10,29,23,0), rgba(10,29,23,0.92)); text-align: center; }
+.sight-warn { font-size: 0.9rem; color: #DDB566; min-height: 1.3em; margin-bottom: 0.5rem; }
 .sight-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 2px 2px 12px; }
-.sight-chip { border: 2px solid rgba(244,239,230,0.55); background: rgba(5,11,8,0.65); color: #f4efe6; border-radius: 999px; padding: 0.45rem 0.85rem; font-family: var(--sans); font-size: 0.88rem; font-weight: 600; }
-.sight-chip.cur { border-color: #e2a85a; color: #e2a85a; }
-.sight-chip.locked { background: #C8862E; border-color: #C8862E; color: #0a1610; }
+.sight-chip { border: 1px solid rgba(255,255,255,.6); background: rgba(23,26,29,.72); color: #fff; border-radius: var(--dl-r-button); padding: 8px 16px; font-family: var(--sans); font-size: 0.88rem; font-weight: 600; min-height: 44px; }
+.sight-chip.cur { border-color: #F3F0E8; background: #F3F0E8; color: var(--dl-forest); }
+.sight-chip.locked { background: #F3F0E8; border-color: #F3F0E8; color: var(--dl-forest); }
 .sight-btns { display: flex; gap: 10px; justify-content: center; }
 .sight .btn[disabled] { opacity: 0.4; }
 .lock-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1rem 0 0.4rem; }
-.lock-steps div { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: 10px; padding: 0.7rem 0.6rem; text-align: center; }
-.lock-steps b { display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--gold); letter-spacing: 0.14em; margin-bottom: 0.3rem; }
+.lock-steps div { background: var(--forest-deep); border: 1px solid var(--rule); border-radius: var(--dl-r-input); padding: 0.7rem 0.6rem; text-align: center; }
+.lock-steps b { display: block; font-family: var(--mono); font-size:0.8125rem; color: var(--gold);  margin-bottom: 0.3rem; }
 .lock-steps span { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.35; display: block; }
 @media (max-width: 768px) { .tool-card { padding: 1.3rem 1.1rem; } }
 </style>
 </head>
-<body>
+<body class="paper">
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
@@ -147,7 +145,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
         <div class="dist"><i>Bases</i><b id="d-bases">60 ft</b></div>
         <div class="dist"><i id="d-mound-l">Mound</i><b id="d-mound">46 ft</b></div>
       </div>
-      <div class="viz" id="diamond"></div>
+      <div class="viz on-dark" id="diamond"></div>
       <ul class="tape" id="tape"></ul>
       <div class="tool-note">Every distance runs from the back point of home plate. No tape? A big step is about 3 ft.</div>
     </div>
@@ -179,7 +177,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
     </div>
 
     <!-- PLAY -->
-    <div class="tool-card" style="border-color:var(--gold)">
+    <div class="tool-card">
       <div class="tool-step">Field is up</div>
       <div class="tool-h">Now play.</div>
       <p style="color:var(--ink-soft);margin-bottom:1rem;line-height:1.6">Bases down, kids running. Small-sided games teach the skill for you.</p>
@@ -187,7 +185,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
     </div>
 
     <details class="setup" style="border-top:none;margin-top:0.5rem">
-      <summary style="font-size:0.8rem;color:var(--ink-faint)">Guidelines &amp; sources</summary>
+      <summary>Guidelines &amp; sources</summary>
       <ul class="src-list" style="margin-top:0.8rem">
         <li><strong>Little League International, Field Specifications.</strong> Minors and Majors baseball 60 ft bases and 46 ft pitching. Intermediate 50/70 uses 70 ft bases and 50 ft pitching as its local option. Junior and up 90 ft and 60 ft 6 in. Softball 60 ft bases at every level, 35 ft Minors, 40 ft Majors, 43 ft Junior and Senior. Tee Ball 60 ft, with 50 ft as a local option.</li>
         <li><strong>NFHS high school rules.</strong> Baseball 90 ft and 60 ft 6 in. Fastpitch softball 60 ft and 43 ft.</li>
@@ -202,7 +200,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
   </div>
 </section>
 
-<div class="sight" id="sight">
+<div class="sight on-dark" id="sight">
   <video id="sight-video" playsinline muted autoplay></video>
   <canvas id="sight-canvas"></canvas>
   <div class="sight-top">
@@ -327,22 +325,22 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
     function Y(y) { return (hy - y * sc).toFixed(1); }
     var s = L.b / SQ2, b2y = L.b * SQ2, mt = 'font-family="Inter,sans-serif" font-weight="700"';
     var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Top view of the diamond with distances">';
-    h += '<path d="M' + X(0) + ',' + Y(0) + ' L' + X(-s * 1.55) + ',' + Y(s * 1.55) + ' M' + X(0) + ',' + Y(0) + ' L' + X(s * 1.55) + ',' + Y(s * 1.55) + '" stroke="#f4efe6" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>';
-    h += '<path d="M' + X(0) + ',' + Y(0) + ' L' + X(s) + ',' + Y(s) + ' L' + X(0) + ',' + Y(b2y) + ' L' + X(-s) + ',' + Y(s) + ' Z" fill="rgba(110,148,118,0.18)" stroke="#f4efe6" stroke-width="2"/>';
-    h += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(b2y) + '" stroke="#C8862E" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 4"/>';
-    h += '<line x1="' + X(-s) + '" y1="' + Y(s) + '" x2="' + X(s) + '" y2="' + Y(s) + '" stroke="#C8862E" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 4"/>';
+    h += '<path d="M' + X(0) + ',' + Y(0) + ' L' + X(-s * 1.55) + ',' + Y(s * 1.55) + ' M' + X(0) + ',' + Y(0) + ' L' + X(s * 1.55) + ',' + Y(s * 1.55) + '" stroke="#FAF8F4" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>';
+    h += '<path d="M' + X(0) + ',' + Y(0) + ' L' + X(s) + ',' + Y(s) + ' L' + X(0) + ',' + Y(b2y) + ' L' + X(-s) + ',' + Y(s) + ' Z" fill="rgba(23,61,50,0.18)" stroke="#FAF8F4" stroke-width="2"/>';
+    h += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(b2y) + '" stroke="#C89B46" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 4"/>';
+    h += '<line x1="' + X(-s) + '" y1="' + Y(s) + '" x2="' + X(s) + '" y2="' + Y(s) + '" stroke="#C89B46" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="3 4"/>';
     [[s, s], [0, b2y], [-s, s]].forEach(function (p) {
-      h += '<rect x="' + (X(p[0]) - 6) + '" y="' + (Y(p[1]) - 6) + '" width="12" height="12" fill="#f4efe6" transform="rotate(45 ' + X(p[0]) + ' ' + Y(p[1]) + ')"/>';
+      h += '<rect x="' + (X(p[0]) - 6) + '" y="' + (Y(p[1]) - 6) + '" width="12" height="12" fill="#FAF8F4" transform="rotate(45 ' + X(p[0]) + ' ' + Y(p[1]) + ')"/>';
     });
-    h += '<path d="M' + (hx - 7) + ',' + (hy - 6) + ' h14 v6 l-7,7 l-7,-7 Z" fill="#f4efe6"/>';
-    if (L.m > 0) h += '<circle cx="' + X(0) + '" cy="' + Y(L.m) + '" r="' + (L.sp === 'sb' ? Math.max(5, 8 * sc) : 7).toFixed(1) + '" fill="' + (L.sp === 'sb' ? 'none' : '#C8862E') + '" stroke="#C8862E" stroke-width="2"/>';
-    h += '<text x="' + (+X(s / 2) + 14) + '" y="' + (+Y(s / 2) + 14) + '" ' + mt + ' font-size="13" fill="#f4efe6">' + ftin(L.b) + '</text>';
-    h += '<text x="' + (+X(-s / 2) - 14) + '" y="' + (+Y(-s / 2 * -1) + 14) + '" text-anchor="end" ' + mt + ' font-size="13" fill="#f4efe6">' + ftin(L.b) + '</text>';
-    h += '<text x="' + X(0) + '" y="' + (+Y(b2y) - 14) + '" text-anchor="middle" ' + mt + ' font-size="11" fill="#e2a85a">2nd: ' + ftin(L.b * SQ2) + ' from home</text>';
-    if (L.m > 0) h += '<text x="' + (+X(0) + 14) + '" y="' + (+Y(L.m) + 4) + '" ' + mt + ' font-size="11" fill="#e2a85a">' + ftin(L.m) + '</text>';
-    h += '<text x="' + (+X(s) + 12) + '" y="' + (+Y(s) + 4) + '" ' + mt + ' font-size="11" fill="#f4efe6" fill-opacity="0.7">1st</text>';
-    h += '<text x="' + (+X(-s) - 12) + '" y="' + (+Y(s) + 4) + '" text-anchor="end" ' + mt + ' font-size="11" fill="#f4efe6" fill-opacity="0.7">3rd</text>';
-    h += '<text x="' + hx + '" y="' + (hy + 26) + '" text-anchor="middle" ' + mt + ' font-size="11" fill="#f4efe6" fill-opacity="0.7">Home</text>';
+    h += '<path d="M' + (hx - 7) + ',' + (hy - 6) + ' h14 v6 l-7,7 l-7,-7 Z" fill="#FAF8F4"/>';
+    if (L.m > 0) h += '<circle cx="' + X(0) + '" cy="' + Y(L.m) + '" r="' + (L.sp === 'sb' ? Math.max(5, 8 * sc) : 7).toFixed(1) + '" fill="' + (L.sp === 'sb' ? 'none' : '#C89B46') + '" stroke="#C89B46" stroke-width="2"/>';
+    h += '<text x="' + (+X(s / 2) + 14) + '" y="' + (+Y(s / 2) + 14) + '" ' + mt + ' font-size="13" fill="#FAF8F4">' + ftin(L.b) + '</text>';
+    h += '<text x="' + (+X(-s / 2) - 14) + '" y="' + (+Y(-s / 2 * -1) + 14) + '" text-anchor="end" ' + mt + ' font-size="13" fill="#FAF8F4">' + ftin(L.b) + '</text>';
+    h += '<text x="' + X(0) + '" y="' + (+Y(b2y) - 14) + '" text-anchor="middle" ' + mt + ' font-size="11" fill="#DDB566">2nd: ' + ftin(L.b * SQ2) + ' from home</text>';
+    if (L.m > 0) h += '<text x="' + (+X(0) + 14) + '" y="' + (+Y(L.m) + 4) + '" ' + mt + ' font-size="11" fill="#DDB566">' + ftin(L.m) + '</text>';
+    h += '<text x="' + (+X(s) + 12) + '" y="' + (+Y(s) + 4) + '" ' + mt + ' font-size="11" fill="#FAF8F4" fill-opacity="0.7">1st</text>';
+    h += '<text x="' + (+X(-s) - 12) + '" y="' + (+Y(s) + 4) + '" text-anchor="end" ' + mt + ' font-size="11" fill="#FAF8F4" fill-opacity="0.7">3rd</text>';
+    h += '<text x="' + hx + '" y="' + (hy + 26) + '" text-anchor="middle" ' + mt + ' font-size="11" fill="#FAF8F4" fill-opacity="0.7">Home</text>';
     return h + '</svg>';
   }
 
@@ -464,21 +462,21 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
 
     if (S.P0) {
       var c = S2(S.P0);
-      if (c) { g.beginPath(); g.arc(c[0], c[1], 9, 0, Math.PI * 2); g.fillStyle = '#d9332a'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#f4efe6'; g.stroke(); }
+      if (c) { g.beginPath(); g.arc(c[0], c[1], 9, 0, Math.PI * 2); g.fillStyle = '#d9332a'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#FAF8F4'; g.stroke(); }
     }
     if (S.step === 'line' && S.P0) {
       var d = lineAim();
-      if (d) stroke2(seg(S.P0, [S.P0[0] + d[0] * 130, S.P0[1] + d[1] * 130], 60), 3, '#C8862E', [10, 8]);
+      if (d) stroke2(seg(S.P0, [S.P0[0] + d[0] * 130, S.P0[1] + d[1] * 130], 60), 3, '#C89B46', [10, 8]);
       return;
     }
     if (S.step !== 'aim') return;
 
     var s = L.b / SQ2, b2 = [0, L.b * SQ2];
-    [[[0, 0], [s, s]], [[s, s], b2], [b2, [-s, s]], [[-s, s], [0, 0]]].forEach(function (l) { stroke2(fseg(l[0], l[1], 40), 3, '#f4efe6'); });
-    stroke2(fseg([s, s], [s * 1.6, s * 1.6], 30), 2, 'rgba(244,239,230,0.7)', [8, 8]);
-    stroke2(fseg([-s, s], [-s * 1.6, s * 1.6], 30), 2, 'rgba(244,239,230,0.7)', [8, 8]);
+    [[[0, 0], [s, s]], [[s, s], b2], [b2, [-s, s]], [[-s, s], [0, 0]]].forEach(function (l) { stroke2(fseg(l[0], l[1], 40), 3, '#FAF8F4'); });
+    stroke2(fseg([s, s], [s * 1.6, s * 1.6], 30), 2, 'rgba(250,248,244,0.7)', [8, 8]);
+    stroke2(fseg([-s, s], [-s * 1.6, s * 1.6], 30), 2, 'rgba(250,248,244,0.7)', [8, 8]);
     var cur = ptOf(S.cur);
-    if (cur) stroke2(fseg([0, 0], [cur.x, cur.y], 40), 2, '#C8862E', [4, 6]);
+    if (cur) stroke2(fseg([0, 0], [cur.x, cur.y], 40), 2, '#C89B46', [4, 6]);
     if (L.m > 0) {
       var r = L.sp === 'sb' ? 8 : 5, ring = [];
       for (var a = 0; a <= 48; a++) ring.push(toEarth(r * Math.cos(a / 48 * 2 * Math.PI), L.m + r * Math.sin(a / 48 * 2 * Math.PI)));
@@ -488,12 +486,12 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
       var c = S2(toEarth(p.x, p.y)); if (!c) return;
       var isCur = S.cur === p.id, done = S.placed[p.id], rad = isCur ? 14 : 10;
       g.beginPath(); g.arc(c[0], c[1], rad, 0, Math.PI * 2);
-      g.fillStyle = done ? 'rgba(200,134,46,0.9)' : (isCur ? 'rgba(200,134,46,0.35)' : 'rgba(244,239,230,0.25)');
-      g.fill(); g.lineWidth = isCur ? 4 : 3; g.strokeStyle = isCur || done ? '#C8862E' : '#f4efe6'; g.stroke();
+      g.fillStyle = done ? 'rgba(200,155,70,0.9)' : (isCur ? 'rgba(200,155,70,0.35)' : 'rgba(250,248,244,0.25)');
+      g.fill(); g.lineWidth = isCur ? 4 : 3; g.strokeStyle = isCur || done ? '#C89B46' : '#FAF8F4'; g.stroke();
       g.font = '700 13px Inter, sans-serif'; g.textAlign = 'center';
       var lab = p.chip + ' ' + ftin(p.d), tw = g.measureText(lab).width + 14, below = p.id === 'mnd', ty = below ? c[1] + rad + 6 : c[1] - rad - 26;
-      g.fillStyle = 'rgba(5,11,8,0.82)'; g.fillRect(c[0] - tw / 2, ty, tw, 20);
-      g.fillStyle = '#f4efe6'; g.fillText(lab, c[0], ty + 15);
+      g.fillStyle = 'rgba(10,29,23,0.82)'; g.fillRect(c[0] - tw / 2, ty, tw, 20);
+      g.fillStyle = '#FAF8F4'; g.fillText(lab, c[0], ty + 15);
     });
   }
 
@@ -589,7 +587,7 @@ details.setup summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; c
   render();
 })();
 </script>
-<script src="js/email-gate.js" data-mode="actions"></script>
-<script src="js/site.js"></script>
+<script src="js/email-gate.js?v=20261227n" data-mode="actions"></script>
+<script src="js/site.js?v=20261227n"></script>
 </body>
 </html>

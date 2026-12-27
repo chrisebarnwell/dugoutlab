@@ -239,22 +239,23 @@ var DL_SECTION = (function () {
   }
   var css = document.createElement('style');
   css.textContent =
-    '.acct-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0.9rem 0 0.2rem;margin-top:0.4rem;border-top:1px solid var(--rule)}' +
-    '.acct-row small{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-faint)}' +
-    '.acct-row b{display:block;color:var(--ink);font-family:var(--sans);font-size:0.95rem;margin-top:2px}' +
-    '.mobile-menu .acct-row a.acct-team{display:inline-block;padding:0.3rem 0 0;border:0;font-family:var(--sans);font-size:0.88rem;font-weight:600;color:var(--gold)}' +
-    '.acct-btn{font:inherit;font-weight:700;font-size:0.9rem;border-radius:999px;padding:0.55rem 1.1rem;cursor:pointer;border:1px solid var(--gold);background:var(--fill);color:var(--on-fill)}' +
-    '.acct-btn.ghost{background:none;color:var(--ink-soft);border-color:var(--rule)}' +
-    '.nav-acct{font:inherit;font-size:0.85rem;font-weight:600;color:var(--ink-soft);background:none;border:1px solid var(--rule);border-radius:999px;padding:0.35rem 0.9rem;margin-left:0.5rem;cursor:pointer}' +
-    '.acct-bg{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.6);display:flex;align-items:flex-end;justify-content:center}' +
-    '.acct-sh{width:100%;max-width:480px;background:var(--forest2,#1a3024);border-top:1px solid var(--rule);border-radius:22px 22px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));color:var(--ink)}' +
-    '.acct-sh h3{font-family:var(--serif);font-size:1.4rem;margin:6px 0 4px}' +
-    '.acct-sh p{color:var(--ink-soft);font-size:0.9rem;line-height:1.5}' +
-    '.acct-sh input[type=email],.acct-sh input[type=text]{width:100%;margin-top:12px;padding:13px;border-radius:12px;border:1.5px solid var(--rule);background:var(--forest-deep);color:var(--ink);font:inherit;font-size:1rem;box-sizing:border-box}' +
-    '.acct-sh label{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:0.85rem;color:var(--ink-soft)}' +
-    '.acct-sh .go{width:100%;margin-top:16px;padding:15px;border-radius:12px;border:0;background:var(--fill);color:var(--on-fill);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}' +
-    '.acct-sh .err{color:var(--gold-light);font-size:0.85rem;margin-top:8px;min-height:1em}' +
-    '.acct-sh .x{background:none;border:0;color:var(--ink-faint);font:inherit;text-decoration:underline;margin-top:12px;width:100%;cursor:pointer}';
+    '.acct-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 0}' +
+    '.acct-row small{font-size:14px;color:var(--ink-soft)}' +
+    '.acct-row b{display:block;color:var(--ink);font-size:1rem}' +
+    '.mobile-menu .acct-row a.acct-team{display:inline-flex;min-height:44px;border:0;font:600 1rem/1 var(--dl-body);color:var(--gold)}' +
+    '.acct-btn{min-height:48px;font-weight:700;font-size:1rem;border-radius:var(--dl-r-button);padding:0 20px;border:1.5px solid var(--fill);background:var(--fill);color:var(--on-fill)}' +
+    '.acct-btn.ghost{background:none;color:var(--ink);border-color:var(--line-strong)}' +
+    '.acct-bg{position:fixed;inset:0;z-index:10000;background:var(--dl-dim);display:flex;align-items:flex-end;justify-content:center}' +
+    '.acct-sh{width:100%;max-width:480px;background:var(--forest2);border-radius:var(--dl-r-card) var(--dl-r-card) 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));color:var(--ink)}' +
+    '@media (min-width:769px){.acct-bg{align-items:center}.acct-sh{border-radius:var(--dl-r-card)}}' +
+    '.acct-sh h3{font-size:1.625rem;margin-bottom:6px}' +
+    '.acct-sh p{color:var(--ink-soft);font-size:1rem}' +
+    '.acct-sh input[type=email],.acct-sh input[type=text]{width:100%;min-height:52px;margin-top:12px;padding:0 14px;border-radius:var(--dl-r-input);border:1.5px solid var(--line-strong);background:var(--forest2);color:var(--ink);font:400 1rem var(--dl-body)}' +
+    '.acct-sh label{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--ink-soft)}' +
+    '.acct-sh label input{width:22px;height:22px;flex:none;accent-color:var(--fill)}' +
+    '.acct-sh .go{width:100%;justify-content:center;margin-top:14px;min-height:54px;border-radius:var(--dl-r-button);border:0;background:var(--fill);color:var(--on-fill);font-size:var(--dl-size-button)}' +
+    '.acct-sh .err{color:var(--danger);font-size:15px;margin-top:8px;min-height:1em}' +
+    '.acct-sh .x{background:none;border:0;color:var(--ink-soft);min-height:44px;width:100%}';
   document.head.appendChild(css);
 
   function openSignIn() {
@@ -263,12 +264,12 @@ var DL_SECTION = (function () {
     function draw(msg) {
       var le = ''; try { le = localStorage.getItem('dl_last_email') || ''; } catch (e) {}
       var em = bg.querySelector('#acct-e'); if (em) le = em.value;
-      bg.innerHTML = '<div class="acct-sh" role="dialog" aria-label="Sign in"><small style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold)">DugoutLab account</small>' +
+      bg.innerHTML = '<div class="acct-sh" role="dialog" aria-label="Sign in">' +
         '<h3>' + (mode === 'in' ? 'Sign in' : 'Create your account') + '</h3><p>One account for every tool. Your plans and data back up to it. Email only, no password.</p>' +
         '<input type="email" id="acct-e" placeholder="you@email.com" autocomplete="email" inputmode="email" maxlength="120" value="' + esc(le) + '">' +
         (mode === 'up' ? '<input type="text" id="acct-n" placeholder="Your first name" maxlength="40"><label><input type="checkbox" id="acct-a"> <span>I am the parent or legal guardian, or an adult coach, and I am 18 or older.</span></label>' : '') +
         '<div class="err" id="acct-err">' + esc(msg || '') + '</div><button type="button" class="go" id="acct-go">' + (mode === 'in' ? 'Sign in' : 'Sign up') + '</button>' +
-        '<button type="button" class="x" id="acct-sw">' + (mode === 'in' ? 'New here? Sign up' : 'Have an account? Sign in') + '</button><button type="button" class="x" id="acct-x" style="margin-top:4px">Not now</button></div>';
+        '<button type="button" class="x" id="acct-sw">' + (mode === 'in' ? 'New here? Sign up' : 'Have an account? Sign in') + '</button><button type="button" class="x" id="acct-x">Not now</button></div>';
       bg.querySelector('#acct-x').onclick = function () { bg.remove(); };
       bg.querySelector('#acct-sw').onclick = function () { mode = mode === 'in' ? 'up' : 'in'; draw(); };
       bg.querySelector('#acct-go').onclick = function () {
@@ -303,8 +304,8 @@ var DL_SECTION = (function () {
   document.querySelectorAll('#acct-out, .nav-acct').forEach(function (b) { b.addEventListener('click', function () { s ? signOut() : openSignIn(); }); });
   var bi = document.getElementById('acct-in'); if (bi) bi.addEventListener('click', openSignIn);
   // My Team roster and the run save queue, on every page for anyone signed in (js/team.js).
-  if (s && !window.DLTeam && !document.querySelector('script[src$="js/team.js"]')) {
-    var ts = document.createElement('script'); ts.src = '/js/team.js'; ts.defer = true; document.head.appendChild(ts);
+  if (s && !window.DLTeam && !document.querySelector('script[src*="js/team.js"]')) {
+    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261227n'; ts.defer = true; document.head.appendChild(ts);
   }
 })();
 
@@ -321,16 +322,20 @@ var DL_SECTION = (function () {
   document.body.insertBefore(a, document.body.firstChild);
 })();
 
-// ── Page style: Auto (follow the phone), Light, or Dark ────────────
-// Reading and form pages use the paper surface; this lets anyone pick.
+// ── Page style: Light (the default), Dark, or Auto (follow the phone) ─
+// The shared head block sets the same thing before first paint.
 (function () {
-  function current() { try { return localStorage.getItem('dl_theme') || 'auto'; } catch (e) { return 'auto'; } }
+  var sys = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function current() { try { return localStorage.getItem('dl_theme') || 'light'; } catch (e) { return 'light'; } }
   function apply(v) {
-    try { if (v === 'auto') localStorage.removeItem('dl_theme'); else localStorage.setItem('dl_theme', v); } catch (e) {}
-    if (v === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', v);
+    var dark = v === 'dark' || (v === 'auto' && sys && sys.matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === v ? 'true' : 'false'); });
   }
-  document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-theme-set')); }); });
+  document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+    b.addEventListener('click', function () { var v = b.getAttribute('data-theme-set'); try { localStorage.setItem('dl_theme', v); } catch (e) {} apply(v); });
+  });
+  if (sys && sys.addEventListener) sys.addEventListener('change', function () { apply(current()); });
   apply(current());
 })();
 

@@ -12,108 +12,78 @@
 <meta property="og:title" content="Real Situation">
 <meta property="og:description" content="A real coaching situation with a full plan: scenario, your role, solutions, drills, and exactly what to say.">
 <meta property="og:url" content="https://dugoutlab.com/situation">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
   /* Page-specific accents, built on the editorial tokens */
   .sit-wrap { max-width: 760px; margin: 0 auto; }
   .sit-tldr {
     background: var(--cream-card);
     border: 1px solid var(--cream-rule);
-    border-left: 4px solid var(--accent);
-    border-radius: var(--radius-lg);
+    border-radius: var(--dl-r-card);
     padding: 22px 24px;
     margin-bottom: 34px;
   }
-  .sit-tldr h2 {
-    font-family: var(--sans);
-    font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-  }
+  .sit-tldr h2 { margin-bottom: 12px; }
   .sit-tldr ul { margin: 0; padding-left: 18px; }
   .sit-tldr li {
     font-family: var(--sans); font-size: 15.5px; line-height: 1.55;
     color: var(--cream-ink); margin-bottom: 8px;
   }
   .sit-section { margin-bottom: 34px; }
-  .sit-section > h2 {
-    font-family: var(--sans);
-    font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 14px;
-    padding-bottom: 8px; border-bottom: 1px solid var(--cream-rule);
-  }
-  .sit-section p {
-    font-family: var(--sans); font-size: 16.5px; line-height: 1.7;
-    color: var(--cream-ink); margin-bottom: 14px;
-  }
-  .sit-scenario {
-    font-family: var(--display); font-size: 19px; font-style: italic;
-    line-height: 1.6; color: var(--cream-ink);
-    border-left: 3px solid var(--cream-rule); padding-left: 18px;
-  }
+  .sit-section > h2 { margin-bottom: 10px; }
+  .sit-section p { font-family: var(--sans); font-size: 1rem; line-height: 1.65; color: var(--cream-ink); margin-bottom: 14px; }
+  .sit-scenario { font-family: var(--display); font-size: 1.125rem; line-height: 1.6; color: var(--cream-ink); }
   .sit-block {
     background: var(--cream-card); border: 1px solid var(--cream-rule);
-    border-radius: 12px; padding: 16px 18px; margin-bottom: 12px;
+    border-radius: var(--dl-r-card); padding: 16px 18px; margin-bottom: 12px;
   }
-  .sit-block h3 {
-    font-family: var(--display); font-size: 18px; font-weight: 600;
-    color: var(--cream-ink); margin-bottom: 6px; letter-spacing: var(--tracking);
-  }
+  .sit-block h3 { font-family: var(--display); font-size: var(--dl-size-tool); font-weight: 600; color: var(--cream-ink); margin-bottom: 6px; }
   .sit-block p {
     font-family: var(--sans); font-size: 15px; line-height: 1.6;
     color: var(--cream-ink-soft); margin: 0;
   }
   .say-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 640px) { .say-grid { grid-template-columns: 1fr; } }
-  .say-col { border-radius: 12px; padding: 16px 18px; }
-  .say-col.good { background: #e8efe8; border: 1px solid #cddccd; }
-  .say-col.bad { background: #f6e9e4; border: 1px solid #e6d2c8; }
-  .say-col h3 {
-    font-family: var(--sans); font-size: 11px; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px;
-  }
-  .say-col.good h3 { color: #1f4332; }
-  .say-col.bad h3 { color: #8a3a1a; }
+  .say-col { border-radius: var(--dl-r-card); padding: 16px 18px; }
+  .say-col.good { background: var(--tint); border: 1px solid var(--rule); }
+  .say-col.bad { background: transparent; border: 1px solid var(--rule); }
+  .say-col h3 { font-family: var(--dl-head); font-size: var(--dl-size-tool); font-weight: 600; margin-bottom: 12px; }
+  .say-col.good h3 { color: var(--ok); }
+  .say-col.bad h3 { color: var(--danger); }
   .say-col ul { margin: 0; padding-left: 16px; }
   .say-col li {
     font-family: var(--sans); font-size: 14px; line-height: 1.5;
     margin-bottom: 9px;
   }
-  .say-col.good li { color: #244a36; }
-  .say-col.bad li { color: #7a3318; }
+  .say-col.good li, .say-col.bad li { color: var(--ink); }
   .how-much {
-    background: #fbf2dc; border-left: 3px solid var(--accent);
-    border-radius: 10px; padding: 16px 18px; margin-top: 14px;
+    background: var(--cue-bg); border: 1px solid var(--cue-line);
+    border-radius: var(--dl-r-input); padding: 16px 18px; margin-top: 14px;
   }
-  .how-much h3 {
-    font-family: var(--sans); font-size: 11px; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase; color: #8a5a14; margin-bottom: 8px;
-  }
+  .how-much h3 { font-family: var(--dl-head); font-size: var(--dl-size-tool); font-weight: 600; color: var(--cue-ink); margin-bottom: 8px; }
   .how-much p {
-    font-family: var(--sans); font-size: 15px; line-height: 1.6; color: #5b4014; margin: 0;
+    font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--cue-ink); margin: 0;
   }
   .sit-bottom {
-    background: var(--bg); color: var(--ink);
-    border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 30px;
+    background: var(--forest2); border: 1px solid var(--rule); color: var(--ink);
+    border-radius: var(--dl-r-card); padding: 26px 28px; margin-bottom: 30px;
   }
-  .sit-bottom h2 {
-    font-family: var(--sans); font-size: 12px; font-weight: 700;
-    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-  }
+  .sit-bottom h2 { margin-bottom: 12px; }
   .sit-bottom p {
-    font-family: var(--display); font-size: 20px; font-style: italic;
+    font-family: var(--display); font-size: 20px; 
     line-height: 1.55; color: var(--ink); margin: 0;
   }
   .sit-related a {
@@ -123,19 +93,9 @@
   }
   .sit-related a:hover { text-decoration: none; opacity: 0.85; }
   .sit-meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .sit-meta-pills .pill {
-    font-family: var(--sans); font-size: 11px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    background: rgba(244,239,230,0.08); color: var(--ink-soft);
-    border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px;
-  }
 </style>
 </head>
 <body class="paper">
-
-<div class="disclaimer-strip">
-  <span class="icon">&#9888;</span>Educational resource only.<a href="about.html">Disclaimer</a>
-</div>
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
@@ -160,10 +120,11 @@
   <a href="ages.html" class="mm-small">By age</a>
   <a href="about.html" class="mm-small">About</a>
 </div>
+<p class="page-note">Educational resource only. <a href="about.html">Disclaimer</a></p>
 
 <div class="page-hero">
   <div class="page-hero-inner">
-    <div class="breadcrumb"><a href="index.html">DugoutLab</a> &nbsp;&middot;&nbsp; <a href="situations.html">Real Situations</a> &nbsp;&middot;&nbsp; <span id="bc-title">Loading</span></div>
+    <div class="breadcrumb"><a href="situations.html">&#8592; Real Situations</a><span id="bc-title" hidden></span></div>
     <div class="eyebrow" id="sit-cat">Real Situation</div>
     <h1 id="sit-title">Loading…</h1>
     <div class="sit-meta-pills" id="sit-pills"></div>
@@ -229,9 +190,9 @@
   </div>
 </footer>
 
-<script src="js/email-gate.js" data-mode="actions"></script>
-<script src="js/site.js"></script>
-<script src="js/scenarios.js"></script>
+<script src="js/email-gate.js?v=20261227n" data-mode="actions"></script>
+<script src="js/site.js?v=20261227n"></script>
+<script src="js/scenarios.js?v=20261227n"></script>
 <script>
 (function () {
   function esc(str) {

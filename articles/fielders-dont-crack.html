@@ -12,29 +12,30 @@
 <meta property="og:title" content="The Fielders Don&#x27;t Crack">
 <meta property="og:description" content="I pulled every play from two MLB seasons to see whether aggressive teams make defenses crack. They don&#x27;t. But something else leaks.">
 <meta property="og:url" content="https://dugoutlab.com/articles/fielders-dont-crack">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Fielders Don't Crack", "description": "I pulled every play from two MLB seasons to see whether aggressive teams make defenses crack. They don't. But something else leaks.", "url": "https://dugoutlab.com/articles/fielders-dont-crack", "image": "https://dugoutlab.com/assets/brand/og-default.png", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "DugoutLab", "url": "https://dugoutlab.com/", "logo": {"@type": "ImageObject", "url": "https://dugoutlab.com/assets/brand/apple-touch-icon.png"}}}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Fielders Don't Crack", "description": "I pulled every play from two MLB seasons to see whether aggressive teams make defenses crack. They don't. But something else leaks.", "url": "https://dugoutlab.com/articles/fielders-dont-crack", "image": "https://dugoutlab.com/assets/brand/og-default.png?v=20261227n", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "DugoutLab", "url": "https://dugoutlab.com/", "logo": {"@type": "ImageObject", "url": "https://dugoutlab.com/assets/brand/apple-touch-icon.png"}}}</script>
+<!-- /dl:head -->
+<link rel="stylesheet" href="/css/main.css?v=20261227n">
 <style>
-  .bars{margin:1.5rem 0 2rem;padding:1.25rem;border:1px solid rgba(0,0,0,0.12);border-radius:8px}
-  .bars-title{font-family:'JetBrains Mono',monospace;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:1rem;opacity:0.75}
-  .bar-row{display:grid;grid-template-columns:7.5rem 1fr 2.5rem;align-items:center;gap:0.6rem;margin:0.45rem 0;font-size:0.9rem}
-  .bar-track{height:14px;background:rgba(0,0,0,0.06);border-radius:3px;overflow:hidden}
-  .bar-fill{height:100%;background:#C8862E}
+  .bars{margin:1.5rem 0 2rem;padding:1.25rem;border:1px solid rgba(0,0,0,0.12);border-radius:var(--dl-r-input)}
+  .bars-title{font-family:'Inter',system-ui,sans-serif;font-size:0.8125rem;margin-bottom:1rem;opacity:0.75}
+  .bar-row{display:grid;grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) auto;align-items:center;gap:0.6rem;margin:0.45rem 0;font-size:0.9rem}
+  .bar-track{height:14px;background:rgba(0,0,0,0.06);border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;background:#C89B46}
   .bar-fill.muted{background:#7d8a83}
-  .bar-val{font-family:'JetBrains Mono',monospace;font-size:0.85rem;text-align:right}
-  .bars-note{font-size:0.8rem;opacity:0.7;margin-top:0.75rem}
+  .bar-val{font-family:'Inter',system-ui,sans-serif;font-size:0.85rem;text-align:right}
+  .bars-note{font-size:0.8125rem;opacity:0.7;margin-top:0.75rem}
 </style>
 </head>
 <body class="paper">
@@ -68,8 +69,8 @@
     <div class="breadcrumb"><a href="/articles.html">&#8592; Field Notes</a></div>
     <div class="eyebrow">The Pressure Series &middot; Part 3 of 3</div>
     <h1>The Fielders Don&#39;t Crack</h1>
-    <p style="margin-top:0.5rem;font-size:0.95rem;color:rgba(255,255,255,0.65);font-style:italic">I went looking for hidden pressure in every play of two seasons. Here is what leaked, and what didn&#39;t.</p>
-    <p style="margin-top:0.5rem;font-size:0.85rem;color:rgba(255,255,255,0.5)">6 min read</p>
+    <p class="page-lede">I went looking for hidden pressure in every play of two seasons. Here is what leaked, and what didn&#39;t.</p>
+    <p class="page-time">6 min read</p>
   </div>
 </div>
 
@@ -185,7 +186,7 @@
     <li><strong>Beilock, S. L., and Carr, T. H. (2001).</strong> Choking under pressure. The lab finding that pressure pulls skilled performers&#39; attention onto mechanics. Motivated the test; the test did not find it in fielders.</li>
   </ul>
 
-  <p style="font-size:0.9rem;color:var(--ink-soft)"><em>Note on certainty: this is a coach&#39;s analysis, not peer-reviewed research. Aggression is measured by steal attempts because effort itself is not recorded. The throw-error effect is partly mechanical, since more attempts mean more throws. Two seasons is a decent sample for this question, but these are correlations within matchups, not a controlled experiment. The 10U claim is a hypothesis.</em></p>
+  <p style="font-size:0.9rem;color:var(--ink-soft)">Note on certainty: this is a coach&#39;s analysis, not peer-reviewed research. Aggression is measured by steal attempts because effort itself is not recorded. The throw-error effect is partly mechanical, since more attempts mean more throws. Two seasons is a decent sample for this question, but these are correlations within matchups, not a controlled experiment. The 10U claim is a hypothesis.</p>
 
 </div>
 
@@ -241,6 +242,6 @@
     <span>Your job is to make them want to come back tomorrow.</span>
   </div>
 </footer>
-<script src="/js/site.js"></script>
+<script src="/js/site.js?v=20261227n"></script>
 </body>
 </html>

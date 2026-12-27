@@ -9,7 +9,7 @@
   var R = window.DL_RULES;
   var KEY_PREFS = 'dl_tc_prefs', KEY_SAVED = 'dl_circuits_v1';
   var STAGE_KEYS = ['fun', 'learn', 'train', 'compete'];
-  var COLORS = { prep: '#6E8F74', circuit: '#C8862E', water: '#7DB3D4', compete: '#3E5A43', cool: '#7A9480' };
+  var COLORS = { prep: '#6E8F74', circuit: '#C89B46', water: '#7DB3D4', compete: '#3E5A43', cool: '#7A9480' };
 
   function $(id) { return document.getElementById(id); }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
@@ -183,10 +183,10 @@
     ].map(function (t) { return '<div class="tc-stat"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('');
     $('bar').innerHTML = p.blocks.map(function (b) {
       var nm = { prep: 'Prep', circuit: 'Stations', water: 'Water', compete: 'Compete', cool: 'Cool' }[b.key];
-      return '<div class="seg" style="flex:' + b.minutes + ' 1 0;background:' + COLORS[b.key] + '"><b>' + b.minutes + '</b><span>' + nm + '</span></div>';
+      return '<div class="seg" style="flex:' + b.minutes + ' 1 0"><b>' + b.minutes + '</b><span>' + nm + '</span></div>';
     }).join('');
     $('map').innerHTML = mapSvg(p);
-    $('setup').textContent = groupText(p) + '. Each group starts at a different station.' + (p.adults === 1 ? ' You stand at the gold one.' : ' Adults stand at the gold ones.');
+    $('setup').textContent = groupText(p) + '. Each group starts at a different station.' + (p.adults === 1 ? ' You stand at the filled circle.' : ' Adults stand at the filled circles.');
     $('blocks').innerHTML = p.blocks.map(function (b) { return blockHtml(b, p); }).join('');
     var used = [];
     $('rules').innerHTML = p.why.map(function (w) {
@@ -195,7 +195,7 @@
     }).join('');
     $('sources').innerHTML = used.map(function (k) { return '<li>' + esc(R.SOURCES[k]) + '</li>'; }).join('');
     $('cards').innerHTML = cardsHtml(p);
-    $('save').disabled = !!currentId; $('save').textContent = currentId ? 'Saved' : 'Save';
+    $('save').disabled = !!currentId; $('save').querySelector('span').textContent = currentId ? 'Saved' : 'Save';
   }
   function build(quiet) {
     plan = R.buildCircuit(opts());
@@ -301,7 +301,7 @@
     $('run-up').textContent = nx ? 'Up next: ' + nx.name + (nx.kind === 'together' ? '' : ' (' + clock(nx.sec) + ')') : 'Last step. Bring it in.';
     $('run-go').textContent = running ? 'Pause' : left < st.sec && left > 0 ? 'Resume' : at === 0 && left === st.sec ? 'Start' : 'Start';
     $('run-prev').disabled = at === 0;
-    $('run-next').textContent = nx ? 'Next →' : 'Done';
+    $('run-next').textContent = nx ? 'Next' : 'Done';
     dlg.setAttribute('data-kind', st.kind);
   }
   function stop() { running = false; if (tick) { clearInterval(tick); tick = null; } }
