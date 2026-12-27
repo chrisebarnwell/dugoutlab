@@ -170,7 +170,7 @@
         '<textarea class="ri-paste" placeholder="Paste a column of names here. One per line, or First and Last columns from GameChanger or TeamSnap."></textarea>' +
         '<div class="ri-row" style="margin-top:0.5rem;display:none" data-ri="paste-row"><button type="button" class="ri-btn" data-ri="use">Use these names</button></div>' +
         '<div class="ri-msg"></div>' +
-        (opts.template ? '<div class="ri-fine">Fastest: fill in our template (' + opts.template.cols.join(', ') + ') and upload it. ' + (opts.template.note ? opts.template.note + ' ' : '') + 'Example rows are skipped.</div>' : '') +
+        (opts.template ? '<div class="ri-fine">Fastest: fill in our template (' + (opts.template.colsHtml || opts.template.cols.join(', ')) + ') and upload it. ' + (opts.template.note ? opts.template.note + ' ' : '') + 'Example rows are skipped.</div>' : '') +
         '<div class="ri-fine">Also works with GameChanger and TeamSnap exports, or any sheet with a name column. Parsed on your device. Nothing is uploaded.</div></div>';
       var input = el.querySelector('input[type=file]'), ta = el.querySelector('.ri-paste'), msg = el.querySelector('.ri-msg'), prow = el.querySelector('[data-ri=paste-row]');
       /* My Team (team.html): the coach's saved roster, one tap. Read from this phone, so it works offline. */

@@ -371,16 +371,22 @@ textarea { width: 100%; min-height: 150px; }
 
 <script src="js/roster-import.js?v=20261227t"></script>
 <script>
+  var TPL = {
+    file: 'dugoutlab-pods-roster.csv',
+    colsHtml: 'Name<span class="pods-on">, Pod</span>',
+    note: '<span class="pods-on">Pod is Right or Left. Leave it blank and we split the pods for you.</span>'
+  };
+  /* The Pod column is only in the template while the pod system is on */
+  function tplFor(on) {
+    TPL.cols = on ? ['Name', 'Pod'] : ['Name'];
+    TPL.rows = on ? [['Example Sam', 'Right'], ['Example Maya', 'Left']] : [['Example Sam'], ['Example Maya']];
+  }
+  tplFor(false);
   RosterImport.mount(document.getElementById('roster-import'), function (names, recs) {
     recs.forEach(function (r) { if (r.pod) S.pods[r.name] = r.pod; });
     document.getElementById('names').value = names.join('\n');
     loadNames();
-  }, { template: {
-    file: 'dugoutlab-pods-roster.csv',
-    cols: ['Name', 'Pod'],
-    rows: [['Example Sam', 'Right'], ['Example Maya', 'Left']],
-    note: 'Pod is only for the pod system: Right or Left. Leave it blank and we split the pods for you.'
-  }, auto: {
+  }, { template: TPL, auto: {
     key: 'pods',
     isEmpty: function () { return !S.names.length; },
     onTeamName: function (n) { var el = document.getElementById('team'); if (!el.value.trim()) { el.value = n; S.team = n; save(); } }
@@ -414,6 +420,7 @@ function setPods(on) {
   if (LAST) { LAST = null; document.getElementById('out').innerHTML = ''; document.getElementById('email-slot').style.display = 'none'; document.getElementById('from-note').hidden = true; }
 }
 function showPods() {
+  tplFor(S.on);
   document.getElementById('pb').classList.toggle('pods', S.on);
   document.getElementById('podSw').setAttribute('aria-checked', S.on ? 'true' : 'false');
 }
