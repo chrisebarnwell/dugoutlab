@@ -8,15 +8,15 @@ a field drawn the way a scorebook draws it. See every part live on `/design`.
 
 `--dl-neon` (#B9FF2E) appears only here:
 
-1. **The logo.** The word "Lab" is neon, on light and on dark. The one-color
-   logo has none.
+1. **The logo.** On light, "Lab" is neon on a forest block with square corners,
+   like the diamond. On dark there is no block, because the page is already green.
+   In one color, the letters are cut out of the block.
 2. **The menu.** The middle line of the menu button, held in a forest edge, and
    the small diamond beside the page you are on.
 3. **The arrow on a main button**, on light pages.
 
-The menu and the arrow sit on forest or inside a forest edge. The logo is the one
-exception, chosen on December 27: neon on warm white is 1.1:1, so "Lab" is faint
-there. Never use plain neon on light for anything a coach has to read. If a page looks like a neon design, there is too much.
+It always sits on forest or inside a forest edge. Alone on cream it is 1.1:1 and
+nobody can see it. If a page looks like a neon design, there is too much.
 
 ## Where things live
 
@@ -70,7 +70,7 @@ cream in Dark (gold beside the neon in the header fights). `--on-fill` is the te
 | Dark forest on gold | 5.9 |
 | Second text on forest | 8.7 |
 | Neon on forest | 9.9 |
-| Neon on page | 1.1, the logo only |
+| Neon on page | 1.1, so never alone |
 | Control border on page | 3.6 |
 
 ## Why light is the default (evidence vs. judgment)
