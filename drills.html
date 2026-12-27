@@ -50,7 +50,7 @@
 <header class="page-hero">
   <div class="page-hero-inner">
     <h1>Drill Library</h1>
-    <p>T-ball to high school. Every drill comes in three levels, so you can split the team and run one thing.</p>
+    <p id="dr-lead">T-ball to high school. Every drill comes in three levels, so you can split the team and run one thing.</p>
   </div>
 </header>
 
@@ -60,17 +60,33 @@
     <button type="button" class="btn btn-sm btn-outline" id="dr-mine-clear">Clear</button>
     <a class="btn btn-secondary btn-sm" id="dr-mine-go" href="practice.html">Build the practice</a>
   </div>
+  <fieldset class="dr-q dr-who"><legend>Who are you coaching?</legend><div class="dr-segs" id="q-who"></div></fieldset>
   <div class="dr-top3">
-    <div><fieldset class="dr-q"><legend>Who are you coaching?</legend><div class="dr-opts grid" id="q-age"></div></fieldset>
+    <div><fieldset class="dr-q"><legend id="q-age-l">How old are they?</legend><div class="dr-opts grid" id="q-age"></div></fieldset>
     <div class="dr-segs" id="q-sport" role="group" aria-label="Sport"></div></div>
     <div><fieldset class="dr-q"><legend>What do they need?</legend><div class="dr-opts grid" id="q-skill"></div></fieldset>
     <div class="dr-segs" id="q-lv" role="group" aria-label="Level to show"></div></div>
   </div>
   <h2 class="dr-count" id="count" aria-live="polite"></h2>
+  <p class="dr-tip" id="tip" hidden></p>
   <ul class="dr-list" id="list"></ul>
   <div class="dr-empty" id="empty" hidden></div>
 
-  <section class="dr-foot">
+  <section class="dr-foot" id="foot-one" hidden>
+    <p>Want it as a weekly plan that changes as they get stronger? <a href="athlete.html">Build an Athlete Plan</a>.</p>
+    <details><summary>Do jumps and sprints really make kids faster?</summary>
+      <p>Usually, a little. A 2023 review pooled six studies of jump training and sprint speed. The gains were small to medium, before the growth spurt and after it. The studies were mostly boys, and the authors rate the evidence as low certainty. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10086091/">Read the review</a>.</p>
+      <p>In one small study, nine boys ages 9 to 12 did jumps and bounds once a week for eight weeks and ran 50 meters faster. Their first 10 meters did not clearly change. That is one reason sprints stay on this list. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6836236/">Read the study</a>.</p>
+      <p>Nobody has tested this exact list of drills. The sets and distances are our starting points.</p>
+    </details>
+    <details><summary>How many jumps is enough?</summary>
+      <p>An older review of children ages 5 to 14 suggests starting with 50 to 60 jumps a session, twice a week, and adding slowly for 8 to 10 weeks. The studies behind it were rated low quality. <a href="https://digitalcommons.usu.edu/sped_facpub/639">Read the summary</a>.</p>
+    </details>
+    <details><summary>Why there is no throwing instruction</summary>
+      <p>On purpose. The throwing and pitching drills here are games and targets. For how to move the arm, see a qualified coach in person.</p>
+    </details>
+  </section>
+  <section class="dr-foot" id="foot-team">
     <h2 class="dr-count">Your field, by the book</h2>
     <dl class="dr-nums" id="nums"></dl>
     <details><summary>Where the numbers come from</summary>
@@ -94,7 +110,7 @@
   <div class="dr-top"><span id="d-cat"></span><button type="button" class="x-btn" id="d-close" aria-label="Close this drill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dr-in"><div id="d-in"></div>
     <div class="dk-row"><button type="button" class="btn btn-outline" id="d-share">Send to a coach</button></div>
-    <div class="dr-act"><button type="button" class="btn btn-primary btn-full" id="d-add">Add to my practice</button></div>
+    <div class="dr-act" id="d-act"><button type="button" class="btn btn-primary btn-full" id="d-add">Add to my practice</button></div>
   </div>
 </dialog>
 
@@ -144,6 +160,7 @@
 <script src="js/crew.js?v=20261227t"></script>
 <script src="js/drill-kit.js?v=20261227t"></script>
 <script src="js/drills-levels.js?v=20261227u"></script>
+<script src="js/drills-solo.js?v=20261227v"></script>
 <script src="js/site.js?v=20261227t"></script>
 <script src="js/drill-view.js?v=20261227t"></script>
 <script src="js/drill-library.js?v=20261227u"></script>

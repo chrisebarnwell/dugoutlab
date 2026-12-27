@@ -67,6 +67,11 @@
 .dr-opts { display: flex; flex-wrap: wrap; gap: 6px; }
 .dr-opts button { min-height: 48px; min-width: 52px; padding: 6px 14px; border: 1px solid var(--choice); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font: 500 1rem/1.1 var(--dl-body); cursor: pointer; }
 .dr-opts button[aria-pressed="true"] { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); font-weight: 600; }
+.dr-who .dr-segs { grid-auto-columns: minmax(0, 1fr); margin-bottom: 0; max-width: 480px; }
+.dr-who .dr-segs button { min-height: 48px; font-size: 1rem; }
+.dr-tip { margin: -4px 0 12px; color: var(--ink-soft); font-size: var(--dl-size-small); }
+#q-skill.dr-opts.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dr-foot[hidden], .dr-act[hidden] { display: none; }
 .dr-opts.grid { display: grid; gap: 5px; }
 #q-age.dr-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #q-age button:last-child { grid-column: span 2; }

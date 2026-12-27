@@ -66,7 +66,7 @@ written setup, fix it or cut it.
 - Nothing a coach taps is under 44px, and main controls are 48px or more.
 - Plus Jakarta Sans 600 for headings. Inter 400 to 600 for the rest.
   No third font, no italics for style, no all caps.
-- Text on gold is always dark. Gold is never text on white.
+- Text on gold is always dark. Gold is never a line of text, on white or on green.
 - Cards: white, 1px border, 12px corners, no shadow. Main buttons are full round.
 - Smallest text is 13px, 12px in the bottom bar. Body is 16px. Inputs are 16px or more, so an iPhone
   does not zoom in.
