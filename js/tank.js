@@ -148,7 +148,13 @@ window.DL_TANK = (function () {
   M('bound-stick', 'Lateral bound and stick', 'big', 'move', 'train', '2 x 4 each', 1, 'Push far. Land quiet.', 'Stand on one leg. Hug the ball to the chest.', 'Push sideways to the other foot and stick it for 2 seconds.', 'Knee diving in on landing. Fix: shorter bound.', 'Side step and stick.', 'Two bounds, stick the second.', { jump: 1 });
   M('jump-stick', 'Squat jump and stick', 'big', 'move', 'train', '3 x 4', 0, 'Land quiet.', 'Feet under the hips. Hug the ball to the chest.', 'Small dip, jump, and land in the same spot. Freeze until the water settles.', 'Loud landing. Fix: jump lower.', 'Drop squat and freeze.', 'Quarter turn in the air.', { jump: 1 });
 
-  var BY = {}; LIB.forEach(function (m) { BY[m.id] = m; if (window.DL_HOWTO) window.DL_HOWTO[m.id] = m.how; });
+  var BY = {}; LIB.forEach(function (m) {
+    BY[m.id] = m;
+    /* pages that show a fault and a fix on their own lines get them that way */
+    var w = m.how[2].split(/\.? Fix: /);
+    if (window.DL_WATCH) window.DL_WATCH[m.id] = [w[0], w[1].charAt(0).toUpperCase() + w[1].slice(1)];
+    if (window.DL_HOWTO) window.DL_HOWTO[m.id] = window.DL_WATCH ? m.how.slice(0, 2) : m.how;
+  });
 
   /* ---------- doses ----------
      str: 1 or 2 sets of 10 to 15 to start (nsca2009), 3 sets for teens. fast: NSCA power range, 1 to 3 sets of 3 to 6.
@@ -279,6 +285,84 @@ window.DL_TANK = (function () {
     };
   }
 
+  /* ---------- plug into Team Circuit ----------
+     Same idea as the plan: with tanks, tank moves take the place of the regular moves at the stations they cover. Without, no water at all.
+     Each tank lives at one station, so three tanks fill at most three stations. The landing station is always a regular one.
+     A station's move has to fit every age in the group. */
+  var STATION = { rotate: [['hit', 'turn'], ['big', 'cyl', 'small']], legs: [['legs'], ['cyl', 'big']], trunk: [['brace'], ['small', 'big', 'cyl']], carry: [['carry'], ['cyl', 'big']],
+    pull: [['hinge'], ['cyl']], lateral: [['move'], ['big', 'cyl']], push: [['upper'], ['cyl']] };
+  var FIRST = ['rotate', 'legs', 'trunk', 'pull', 'carry', 'lateral', 'push'];
+  var SOLO = { 'tt-tank-tee': 1, 'tt-heavy-light': 1, 'tt-load-sprint': 1 }; /* need a bat, a tee, both balls or a lane of their own */
+  /* The shared fill. One tank, kids of different sizes: it is set for the smallest player, so every pair can finish the set. Our call.
+     The station and its printed card never say who it was set for. */
+  function groupFill(t, o) { var g = load().group || {}; return suggest(g.lb, t, g.level || 0, o[t]); }
+  function groupText(t, o) {
+    var f = groupFill(t, o), n = TANKS[t].name;
+    return f ? n + ', ' + lbs(f) + ', ' + water(f) + '. One fill for the group.' : n + '. Fill it so everyone can do 10 to 15 good reps.';
+  }
+  if (R && R.buildCircuit && !R.buildCircuit.tank) {
+    var baseC = R.buildCircuit;
+    R.buildCircuit = function (q) {
+      q = q || {}; var k, plain = {}; for (k in q) plain[k] = q[k];
+      plain.gear = (q.gear || []).filter(function (g) { return g !== 'waterbag'; });
+      var o = own(), have = ORDER.filter(function (t) { return o[t]; });
+      if (!isOn() || !have.length) return baseC(plain);
+      var wet = {}; for (k in plain) wet[k] = plain[k]; wet.gear = plain.gear.concat('waterbag');
+      var c = baseC(wet), stages = STAGES.filter(function (s) { return (q.stages || []).indexOf(s) >= 0; }); if (!stages.length) stages = ['learn'];
+      var mix = +q.mix || 0, used = {}, ids = {};
+      /* three stations: no turn station by default. Hitters get one on every other mix, in the push spot */
+      if (!c.stations.some(function (s) { return s.key === 'rotate'; }) && (mix % 2 === 0 || !(o.cyl || o.big))) c.stations.forEach(function (s) { if (s.key === 'push') s.key = 'rotate'; });
+      function options(cats, t) { return LIB.filter(function (m) { return cats.indexOf(m.cat) >= 0 && m.tanks.indexOf(t) >= 0 && fits(m, stages[0]) && !m.jump && !SOLO[m.id] && !ids[m.id] && !(m.gear && plain.gear.indexOf(m.gear) < 0); }).sort(function (a, b) { return STAGES.indexOf(b.min) - STAGES.indexOf(a.min); }); }
+      function put(s, m, t) {
+        used[t] = 1; ids[m.id] = 1;
+        var ds = stages.map(function (st) { var d = dose(m, st); if (c.rounds >= 2) d = d.replace(/^\d+ x /, '1 x ').replace(/^\d+ trips?/, '1 trip'); return { stage: st, ages: AGES[st], dose: d }; });
+        var same = ds.every(function (d) { return d.dose === ds[0].dose; });
+        s.id = m.id; s.name = m.name; s.cue = m.cue; s.each = !!m.each; s.gear = 'waterbag'; s.gearLabel = TANKS[t].name; s.tank = t; s.alt = null; s.demo = '';
+        s.doses = same ? [{ stage: 'all', ages: 'Everyone', dose: ds[0].dose }] : ds;
+        s.bag = groupText(t, o); s.harder = m.harder;
+        if (m.cat === 'hit') { s.label = 'Hitting turn'; s.short = 'Hit'; } else if (s.key === 'rotate') { s.label = 'Rotate and react'; s.short = 'Rotate'; }
+      }
+      FIRST.forEach(function (key) {
+        var s = c.stations.filter(function (x) { return x.key === key; })[0]; if (!s) return;
+        var map = STATION[key], cats = key === 'rotate' ? [map[0][mix % 2], map[0][(mix + 1) % 2]] : map[0];
+        for (var i = 0; i < map[1].length; i++) {
+          var t = map[1][i]; if (!o[t] || used[t]) continue;
+          for (var j = 0; j < cats.length; j++) {
+            var l = options([cats[j]], t);
+            if (l.length) { put(s, l[Math.floor(key === 'rotate' ? mix / 2 + 2 : mix) % l.length], t); return; }
+          }
+        }
+      });
+      /* a station the regular builder gave a plain water bag, with no tank left for it: take the regular circuit's move for that spot */
+      if (c.stations.some(function (s) { return s.gear === 'waterbag' && !s.tank; })) {
+        var dry = baseC(plain).stations, taken = c.stations.map(function (s) { return s.id; });
+        c.stations = c.stations.map(function (s) {
+          if (s.gear !== 'waterbag' || s.tank) return s;
+          var d = dry.filter(function (x) { return x.key === s.key; })[0] || dry.filter(function (x) { return taken.indexOf(x.id) < 0; })[0]; if (!d) return s;
+          taken.push(d.id); d.n = s.n; d.coach = s.coach; return d;
+        });
+      }
+      if (!c.stations.some(function (s) { return s.tank; })) return baseC(plain);
+      if (!c.stations.some(function (s) { return s.coach; })) c.stations[0].coach = true;
+      c.tank = true;
+      c.why = c.why.filter(function (w) { return w.rule !== 'bodyweight' && w.rule !== 'teamNoLoad'; });
+      c.why.splice(1, 0, { rule: 'teamTank', text: 'Tidal Tank stations are in because you have them, and they take the place of the regular move at that station. Each tank gets one fill for the whole group, set for the smallest player, because nobody can pour between turns. That is our call. The guide is a load each player can lift for 10 to 15 good reps. Bigger players do the harder version. Add 5 to 10 percent when 15 is easy for everyone.', sources: ['nsca2009', 'ours'] });
+      return c;
+    };
+    R.buildCircuit.tank = true;
+  }
+
+  /* ---------- the regular move that stands in for a tank move when the box is off ---------- */
+  var STAND = { hit: ['react'], turn: ['react'], legs: ['squat'], hinge: ['hinge'], upper: ['push'], carry: ['carry'], brace: ['core'], move: ['lat2', 'lat'] };
+  function regular(id, taken) {
+    var m = BY[id]; if (!m || !R) return null;
+    function look(slots) { return R.LIB.filter(function (x) { return slots.indexOf(x.slot) >= 0 && !x.gear && !x.load && !x.min && taken.indexOf(x.id) < 0; }); }
+    var free = look(STAND[m.cat]);
+    if (!free.length) free = look(/^(hit|turn|move)$/.test(m.cat) ? ['lat2', 'stick', 'speed', 'hop'] : ['core', 'squat', 'push', 'pull', 'hinge']);
+    if (!free.length) return null;
+    return free[LIB.indexOf(m) % free.length].id;
+  }
+
   /* ---------- the switch, the same one on every Train page ---------- */
   function paint() { var on = isOn(); Array.prototype.forEach.call(document.querySelectorAll('[data-tank-only]'), function (e) { e.hidden = !on; }); Array.prototype.forEach.call(document.querySelectorAll('input[data-tank-switch]'), function (e) { e.checked = on; }); }
   function wire(fn) {
@@ -289,5 +373,5 @@ window.DL_TANK = (function () {
 
   return { TANKS: TANKS, ORDER: ORDER, LEVELS: LEVELS, CATS: CATS, STAGES: STAGES, AGES: AGES, LIB: LIB, BY: BY, FOCUS: FOCUS, dose: dose, stageOf: stageOf, fits: fits,
     readWeight: readWeight, suggest: suggest, up: up, down: down, levelOf: levelOf, water: water, lbs: lbs, cap: cap,
-    load: load, store: store, isOn: isOn, setOn: setOn, planHas: planHas, own: own, pickTank: pickTank, player: player, fillOf: fillOf, fillText: fillText, build: build, wire: wire };
+    load: load, store: store, isOn: isOn, setOn: setOn, planHas: planHas, own: own, pickTank: pickTank, player: player, fillOf: fillOf, fillText: fillText, groupFill: groupFill, regular: regular, build: build, wire: wire };
 })();

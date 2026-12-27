@@ -347,6 +347,20 @@
   function has(id) { return BLOCKS.some(function (b) { return W.items[b.k].some(function (x) { return x.id === id; }); }); }
   function toast(t) { var e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function () { e.classList.remove('on'); }, 1400); }
 
+  /* Box off: each tank card in the open workout becomes the regular move that covers it. Box on: it comes back. Saved copies keep the tanks. */
+  function swapTanks() {
+    var on = TK.isOn(), n = 0, taken = []; BLOCKS.forEach(function (b) { W.items[b.k].forEach(function (x) { taken.push(x.id); }); });
+    BLOCKS.forEach(function (b) {
+      W.items[b.k] = W.items[b.k].map(function (x) {
+        if (on) { if (x.tank) { n++; return x.tank; } return x; }
+        if (!TK.BY[x.id]) return x;
+        var id = TK.regular(x.id, taken); if (!id) { n++; return null; }
+        taken.push(id); n++; return { id: id, dose: BY[id].dose, tank: x };
+      }).filter(Boolean);
+    });
+    return n;
+  }
+
   /* ---------- filters ---------- */
   function chips(el, list, cur, fn) {
     el.innerHTML = list.map(function (c) { return '<button type="button" data-v="' + c[0] + '"' + (String(c[0]) === String(cur) ? ' class="on"' : '') + '>' + c[1] + '</button>'; }).join('');
@@ -386,10 +400,11 @@
 
   /* ---------- how to do it ---------- */
   function howTo(id) {
-    var m = BY[id], h = (window.DL_HOWTO || {})[id] || [], rs = rest(id), bg = document.createElement('div');
+    var m = BY[id], h = (window.DL_HOWTO || {})[id] || [], w = (window.DL_WATCH || {})[id] || [], rs = rest(id), bg = document.createElement('div');
     bg.className = 'hw-bg';
     bg.innerHTML = '<div class="hw" role="dialog" aria-label="How to do ' + esc(m.name) + '"><div class="hw-top"><span class="ml-eb">How to do it</span><button type="button" class="hw-x" aria-label="Close">&times;</button></div><h3>' + esc(m.name) + '</h3><div class="ds">' + esc(m.dose) + (rs ? ' &middot; ' + rs : '') + '</div>' +
-      '<ol>' + ['Set up', 'Do it', 'Watch for'].map(function (t, i) { return h[i] ? '<li><b>' + t + '</b><span>' + esc(h[i]) + '</span></li>' : ''; }).join('') + '</ol>' +
+      '<ol>' + ['Set up', 'Do it', 'Watch for'].map(function (t, i) { return h[i] ? '<li><b>' + t + '</b><span>' + esc(h[i]) + '</span></li>' : ''; }).join('') +
+      (w[0] ? '<li><b>Common fault</b><span>' + esc(w[0]) + '</span></li>' : '') + (w[1] ? '<li><b>Fix</b><span>' + esc(w[1]) + '</span></li>' : '') + '</ol>' +
       '<p class="hw-cue">&ldquo;' + esc(m.cue) + '&rdquo;</p><div class="tg">' + m.tags.map(function (t) { return '<i class="tag">' + esc(t) + '</i>'; }).join('') + '</div>' +
       '<button type="button" class="btn btn-primary btn-full hw-add" style="margin-top:16px">' + (has(id) ? 'In your workout' : '+ Add to workout') + '</button></div>';
     function close() { bg.remove(); }
@@ -500,7 +515,7 @@
   });
   function drawSaved() {
     var l = saved(); $('w-saved').innerHTML = l.length ? '<div class="ml-lbl" style="margin-top:0">Saved workouts</div>' + l.map(function (w) { var n = 0; BLOCKS.forEach(function (b) { n += (w.items[b.k] || []).length; }); return '<div class="row"><button type="button" class="open" data-o="' + w.id + '">' + esc(w.name) + ' <span style="color:var(--ink-faint);font-weight:500">&middot; ' + n + '</span></button><button type="button" class="del" data-d="' + w.id + '">Delete</button></div>'; }).join('') : '';
-    each($('w-saved').querySelectorAll('[data-o]'), function (b) { b.addEventListener('click', function () { var w = saved().filter(function (x) { return x.id === b.getAttribute('data-o'); })[0]; if (w) { W = JSON.parse(JSON.stringify(w)); BLOCKS.forEach(function (bk) { W.items[bk.k] = (W.items[bk.k] || []).filter(function (x) { return BY[x.id]; }); }); changed(); toast('Opened ' + w.name); } }); });
+    each($('w-saved').querySelectorAll('[data-o]'), function (b) { b.addEventListener('click', function () { var w = saved().filter(function (x) { return x.id === b.getAttribute('data-o'); })[0]; if (w) { W = JSON.parse(JSON.stringify(w)); BLOCKS.forEach(function (bk) { W.items[bk.k] = (W.items[bk.k] || []).filter(function (x) { return BY[x.id]; }); }); swapTanks(); changed(); toast('Opened ' + w.name); } }); });
     each($('w-saved').querySelectorAll('[data-d]'), function (b) { b.addEventListener('click', function () { store(saved().filter(function (x) { return x.id !== b.getAttribute('data-d'); })); drawSaved(); }); });
   }
 
@@ -572,7 +587,8 @@
   var hm = location.hash.match(/w=([^&]*)/);
   if (hm) { W = decode(hm[1]); var nm = location.hash.match(/n=([^&]*)/); if (nm) W.name = decodeURIComponent(nm[1]).slice(0, 40); history.replaceState(null, '', location.pathname); }
   else { try { var d = JSON.parse(localStorage.getItem(KEY + '_draft') || 'null'); if (d && d.items) { W = d; BLOCKS.forEach(function (b) { W.items[b.k] = (W.items[b.k] || []).filter(function (x) { return BY[x.id]; }); }); } } catch (e) {} }
-  TK.wire(function (on) { if (!on && F.block === 'tank') F.block = 'all'; drawFilters(); drawLib(); });
+  TK.wire(function (on) { if (!on && F.block === 'tank') F.block = 'all'; var n = swapTanks(); drawFilters(); changed(); if (n) toast(on ? 'Tank moves are back in' : 'Tank moves swapped for regular ones'); });
+  swapTanks();
   drawFilters(); drawLib(); drawBuilder();
   if (hm && window.innerWidth <= 900) document.body.classList.add('tray-open');
 })();
