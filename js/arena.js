@@ -493,7 +493,7 @@
   all('[data-back]').forEach(function (b) { b.addEventListener('click', home); });
 
   /* ---------- stats ---------- */
-  var COL = { ld: '#E8AD38', gb: '#7ad6a8', fb: '#9dc5e0', pu: '#b9b2a4' };
+  var COL = { ld: '#B9FF2E', gb: '#7CC4F5', fb: '#9dc5e0', pu: '#b9b2a4' };
   function sprayCard(z, total) {
     var cx = 160, cy = 204, R = 158, wedges = [['ll', -45, -30], ['lg', -30, -10], ['mid', -10, 10], ['rg', 10, 30], ['rl', 30, 45]];
     var hits = total - z.miss, max = 1;
@@ -502,12 +502,12 @@
     var svg = '<svg viewBox="0 0 320 214" role="img" aria-label="Spray chart" style="max-width:420px;margin:0 auto">';
     wedges.forEach(function (w) {
       var p1 = pt(w[1], R), p2 = pt(w[2], R), op = z[w[0]] ? 0.15 + 0.8 * z[w[0]] / max : 0.05, lp = pt((w[1] + w[2]) / 2, R * 0.66), share = pct(z[w[0]], hits);
-      svg += '<path d="M' + cx + ' ' + cy + ' L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z" fill="#E8AD38" fill-opacity="' + op.toFixed(2) + '" stroke="#0B2018" stroke-width="2"/>';
-      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#F7F8F5">' + share + '%</text>';
+      svg += '<path d="M' + cx + ' ' + cy + ' L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z" fill="#B9FF2E" fill-opacity="' + op.toFixed(2) + '" stroke="#0F1113" stroke-width="2"/>';
+      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" font-family="Geist, sans-serif" font-size="16" font-weight="700" fill="#F3F5F6">' + share + '%</text>';
       var lq = pt((w[1] + w[2]) / 2, R + 13);
-      svg += '<text x="' + lq[0].toFixed(1) + '" y="' + lq[1].toFixed(1) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="rgba(247,248,245,0.75)">' + ({ ll: 'L line', lg: 'L gap', mid: 'Middle', rg: 'R gap', rl: 'R line' })[w[0]] + '</text>';
+      svg += '<text x="' + lq[0].toFixed(1) + '" y="' + lq[1].toFixed(1) + '" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" font-weight="600" fill="rgba(243,245,246,0.75)">' + ({ ll: 'L line', lg: 'L gap', mid: 'Middle', rg: 'R gap', rl: 'R line' })[w[0]] + '</text>';
     });
-    svg += '<rect x="' + (cx - 6) + '" y="' + (cy - 6) + '" width="12" height="12" transform="rotate(45 ' + cx + ' ' + cy + ')" fill="#F7F8F5"/></svg>';
+    svg += '<rect x="' + (cx - 6) + '" y="' + (cy - 6) + '" width="12" height="12" transform="rotate(45 ' + cx + ' ' + cy + ')" fill="#F3F5F6"/></svg>';
     return svg;
   }
   function trendSvg(rs) {
@@ -518,10 +518,10 @@
     function y(v) { return H - pad - v * (H - 2 * pad) / max; }
     var line = pts.map(function (r, i) { return x(i).toFixed(1) + ',' + y(r.score).toFixed(1); }).join(' ');
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Score trend">';
-    svg += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y(best).toFixed(1) + '" y2="' + y(best).toFixed(1) + '" stroke="rgba(247,248,245,0.25)" stroke-dasharray="4 4"/>';
-    svg += '<text x="' + (W - pad) + '" y="' + (y(best) - 4).toFixed(1) + '" text-anchor="end" font-family="Inter, sans-serif" font-size="9" fill="rgba(247,248,245,0.55)">best ' + best + '</text>';
-    svg += '<polyline points="' + line + '" fill="none" stroke="#E8AD38" stroke-width="2.5" stroke-linejoin="round"/>';
-    pts.forEach(function (r, i) { svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.score).toFixed(1) + '" r="' + (i === pts.length - 1 ? 5 : 3) + '" fill="' + (i === pts.length - 1 ? '#F2C566' : '#E8AD38') + '"/>'; });
+    svg += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y(best).toFixed(1) + '" y2="' + y(best).toFixed(1) + '" stroke="rgba(243,245,246,0.25)" stroke-dasharray="4 4"/>';
+    svg += '<text x="' + (W - pad) + '" y="' + (y(best) - 4).toFixed(1) + '" text-anchor="end" font-family="Geist, sans-serif" font-size="9" fill="rgba(243,245,246,0.55)">best ' + best + '</text>';
+    svg += '<polyline points="' + line + '" fill="none" stroke="#B9FF2E" stroke-width="2.5" stroke-linejoin="round"/>';
+    pts.forEach(function (r, i) { svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.score).toFixed(1) + '" r="' + (i === pts.length - 1 ? 5 : 3) + '" fill="' + (i === pts.length - 1 ? '#CBFF63' : '#B9FF2E') + '"/>'; });
     return svg + '</svg>';
   }
   function statsFor(h) {

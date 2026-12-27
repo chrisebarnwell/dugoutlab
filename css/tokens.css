@@ -7,50 +7,52 @@
 
 :root {
   /* ── Color ─────────────────────────────────────────────────────── */
-  --dl-forest:       #102B20;  /* brand: header, footer, hero, coaching philosophy */
-  --dl-forest-2:     #17382A;  /* a card on forest */
-  --dl-green:        #216044;  /* the action green: main buttons, links, icons */
-  --dl-green-press:  #184A34;  /* the same, pressed or hovered */
-  --dl-green-tint:   #E8F0EB;  /* quiet highlight behind the current tab or a selected row */
-  --dl-gold:         #E8AD38;  /* accent: the main button on forest, a coaching cue, a highlight */
-  --dl-gold-press:   #F3BD50;
-  --dl-gold-tint:    #FBF1DA;  /* a coaching cue on white */
-  --dl-page:         #F7F8F5;  /* page background */
-  --dl-card:         #FFFFFF;  /* cards and controls */
-  --dl-well:         #EEF2EE;  /* a well inside a card: table heads, unfilled bars */
-  --dl-text:         #17221C;  /* 15.4:1 on the page */
-  --dl-text-2:       #526159;  /* 6.1:1 on the page */
-  --dl-line:         #DDE3DE;  /* card borders and dividers */
-  --dl-line-strong:  #7C8B82;  /* borders of inputs and choices: 3.4:1, so they show in sunlight */
+  --dl-page:         #F3F5F6;  /* mineral: page background */
+  --dl-card:         #FFFFFF;  /* cards, header, controls */
+  --dl-well:         #EDF0F2;  /* a well inside a card: table heads, tracks, unfilled bars */
+  --dl-line:         #DFE4E7;  /* card borders and dividers */
+  --dl-line-strong:  #828B92;  /* borders of inputs and choices: 3.2:1 on the page, 3.5:1 on white, so they show in sunlight */
+  --dl-text:         #171A1D;  /* graphite. 16.0:1 on the page */
+  --dl-text-2:       #59616A;  /* slate. 5.7:1 on the page */
+  --dl-graphite:     #171A1D;  /* main buttons, footer, field diagrams, dialogs of the game tools */
+  --dl-graphite-2:   #23272B;  /* a card on graphite */
+  --dl-action:       #171A1D;  /* main buttons, links, icons on light */
+  --dl-action-press: #000000;
+  --dl-tint:         #EDF0F2;  /* hover, quiet highlight */
+  --dl-pop:          #B9FF2E;  /* neon. Marks what is live. Always a fill with graphite on it (14.5:1), never text or a thin line on white (1.2:1) */
+  --dl-pop-press:    #CBFF63;
+  --dl-cue:          #EDF0F2;  /* a coaching cue */
+  --dl-band:         #173D32;  /* the coaching philosophy band, and nothing else */
   --dl-danger:       #A3372A;
-  --dl-on-forest:    #FFFFFF;
-  --dl-on-forest-2:  #C9D8CE;  /* 10.2:1 on forest */
+  --dl-on-dark:      #FFFFFF;
+  --dl-on-dark-2:    #C2C9CE;  /* 10.4:1 on graphite */
 
-  /* ── Type: two families ────────────────────────────────────────── */
-  --dl-head: "Barlow Semi Condensed", "Arial Narrow", Inter, system-ui, sans-serif;   /* 600 and 700 */
-  --dl-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;                 /* 400 to 700 */
-  --dl-w-head: 700; --dl-w-card: 600; --dl-w-bold: 700;   /* heading, card title, emphasis */
-  --dl-size-hero:    clamp(2.375rem, 1.5rem + 3.6vw, 3.75rem);  /* 38 on a phone, 60 on a desktop */
-  --dl-size-title:   clamp(1.9375rem, 1.7rem + 1vw, 2.5rem);    /* 31 to 40, page title */
-  --dl-size-section: clamp(1.5625rem, 1.45rem + .5vw, 1.875rem);/* 25 to 30, section heading */
-  --dl-size-tool:    1.1875rem;                                 /* 19, tool and card title */
-  --dl-size-body:    1.0625rem;                                 /* 17 */
-  --dl-size-button:  1.0625rem;                                 /* 17 */
+  /* ── Type: one family ──────────────────────────────────────────── */
+  --dl-head: Geist, Inter, system-ui, sans-serif;
+  --dl-body: Geist, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dl-w-head: 560; --dl-w-card: 560; --dl-w-bold: 600;   /* heading, card title, emphasis. Body is 400 */
+  --dl-track: -.035em;                                     /* page and section headings */
+  --dl-size-hero:    clamp(2.375rem, 1.45rem + 3.7vw, 3.75rem); /* 38 on a phone, 60 on a desktop */
+  --dl-size-title:   clamp(1.875rem, 1.65rem + 1vw, 2.5rem);    /* 30 to 40, page title */
+  --dl-size-section: clamp(1.5rem, 1.4rem + .45vw, 1.875rem);   /* 24 to 30, section heading */
+  --dl-size-tool:    1.0625rem;                                 /* 17, tool and card title */
+  --dl-size-body:    1rem;                                      /* 16 */
+  --dl-size-button:  1rem;                                      /* 16 */
   --dl-size-small:   .9375rem;                                  /* 15, supporting text */
-  --dl-size-label:   .8125rem;                                  /* 13, navigation labels and the smallest text we use */
-  --dl-lead-head: 1.1;
-  --dl-lead-body: 1.5;
+  --dl-size-label:   .75rem;                                    /* 12, bottom bar labels only */
+  --dl-lead-head: 1.16;
+  --dl-lead-body: 1.55;
 
   /* ── Shape ─────────────────────────────────────────────────────── */
-  --dl-r-button: 12px;
-  --dl-r-input:  10px;
-  --dl-r-card:   16px;
+  --dl-r-button: 8px;
+  --dl-r-input:  8px;
+  --dl-r-card:   10px;
   --dl-r-small:  8px;
   --dl-h-button:   54px;  /* main button */
   --dl-h-button-2: 48px;  /* second button, choices, inputs */
   --dl-tap:        48px;  /* nothing a coach taps is smaller */
-  --dl-shadow: 0 1px 2px rgba(16,43,32,.05);
-  --dl-shadow-over: 0 12px 40px rgba(16,43,32,.22);  /* only for things that float over the page */
+  --dl-shadow: none;
+  --dl-shadow-over: 0 12px 40px rgba(23,26,29,.22);  /* only for things that float over the page */
 
   /* ── Space: steps of 4 ─────────────────────────────────────────── */
   --dl-1: 4px; --dl-2: 8px; --dl-3: 12px; --dl-4: 16px; --dl-5: 20px; --dl-6: 24px; --dl-8: 32px; --dl-10: 40px; --dl-14: 56px;
@@ -58,8 +60,11 @@
   --dl-width: 1120px;      /* page */
   --dl-width-tool: 760px;  /* one-column tools and reading */
   --dl-header: 60px;
-  --dl-tabbar: 66px;
+  --dl-tabbar: 62px;
   /* Breakpoints, written out in media queries: 560 (small phone layouts end), 768 (header links replace the tab bar), 1000 (two columns). */
+
+  /* ── Logo: css/main.css paints it. One file for light, one for dark ── */
+  --logo: url("/assets/brand/logo.svg"); --logo-dark: url("/assets/brand/logo-white.svg"); --logo-r: 449.8/100; --logo-h: 34px;
 }
 @media (max-width: 768px) { :root { --dl-header: 56px; } }
 @media (max-width: 359px) { :root { --dl-gutter: 16px; } }
@@ -68,56 +73,59 @@
    SURFACES
    Components never use the colors above directly. They use the names
    below, which change with the surface they sit on. That is how one
-   button works on white, on forest and in Dark.
-     light   body.paper          the default for pages
-     forest  .on-dark and bands  header, footer, hero, dialogs of the game tools
-     dark    Page style: Dark    the same names, set for night
+   button works on white, on graphite and in Dark.
+     light     body.paper          the default for pages
+     graphite  .on-dark and bands  footer, field diagrams, dialogs of the game tools
+     dark      Page style: Dark    the same names, set for night
    ════════════════════════════════════════════════════════════════════ */
 
-/* Forest, and Dark */
+/* Graphite, and Dark */
 :root, .on-dark,
-body.paper .nav, body.paper .mobile-menu, body.paper .footer, body.paper .hero, body.paper .on-dark, .surface-paper .on-dark,
+body.paper .footer, body.paper .hero, body.paper .on-dark, .surface-paper .on-dark,
 html[data-theme="dark"] body.paper, html[data-theme="dark"] .surface-paper {
-  --bg: var(--dl-forest);
-  --forest: var(--dl-forest);
-  --forest2: var(--dl-forest-2);        /* card */
-  --forest3: #1D4232;                   /* raised, table head */
-  --forest-deep: #0B2018;               /* well */
-  --input-bg: #0B2018;                     /* input */
-  --ink: #FFFFFF; --ink-soft: var(--dl-on-forest-2); --ink-mid: #B4C6BB; --ink-faint: #A9BCB1;
-  --text: #FFFFFF; --text-mid: var(--dl-on-forest-2); --text-light: #A9BCB1;
-  --rule: rgba(255,255,255,.16); --border: rgba(255,255,255,.22); --border2: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.5);
-  --gold: var(--dl-gold); --gold-light: #F2C566; --gold-dark: var(--dl-gold);
-  --fill: var(--dl-gold); --fill-hover: var(--dl-gold-press); --on-fill: var(--dl-forest);
-  --select-bg: var(--dl-gold); --select-ink: var(--dl-forest);
-  --tint: rgba(232,173,56,.14); --cue-bg: rgba(232,173,56,.14); --cue-line: rgba(232,173,56,.5); --cue-ink: #FFFFFF;
-  --ok: #8FD3AE; --danger: #F2A79C; --sage-ink: #A9D4B5; --icon: var(--dl-gold);
+  --bg: var(--dl-graphite);
+  --forest: var(--dl-graphite);
+  --forest2: var(--dl-graphite-2);      /* card */
+  --forest3: #2C3136;                   /* raised, table head */
+  --forest-deep: #0F1113;               /* well */
+  --input-bg: #0F1113;                  /* input */
+  --ink: #FFFFFF; --ink-soft: var(--dl-on-dark-2); --ink-mid: #B4BCC2; --ink-faint: #A3ADB4;
+  --text: #FFFFFF; --text-mid: var(--dl-on-dark-2); --text-light: #A3ADB4;
+  --rule: rgba(255,255,255,.14); --border: rgba(255,255,255,.22); --border2: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.5);
+  --gold: var(--dl-pop); --gold-light: var(--dl-pop-press); --gold-dark: var(--dl-pop);
+  --fill: var(--dl-pop); --fill-hover: var(--dl-pop-press); --on-fill: var(--dl-graphite);
+  --select-bg: var(--dl-pop); --select-ink: var(--dl-graphite);
+  --tint: rgba(255,255,255,.08); --cue-bg: rgba(255,255,255,.08); --cue-line: rgba(255,255,255,.22); --cue-ink: #FFFFFF;
+  --ok: #8FD3AE; --danger: #F2A79C; --sage-ink: #C9CFD3; --icon: #FFFFFF;
+  --bar: var(--dl-graphite-2); --logo-now: var(--logo-dark);
   --shadow: none; --shadow-lg: 0 12px 40px rgba(0,0,0,.45);
   color-scheme: dark;
 }
+html[data-theme="dark"] body.paper { --bg: #121416; --forest2: #1D2124; --forest3: #282D31; --bar: #1D2124; }
 /* Light */
 body.paper, .surface-paper {
   --bg: var(--dl-page);
-  --forest: var(--dl-forest);
+  --forest: var(--dl-graphite);
   --forest2: var(--dl-card);
   --forest3: var(--dl-well);
   --forest-deep: var(--dl-well);
   --input-bg: var(--dl-card);
   --ink: var(--dl-text); --ink-soft: var(--dl-text-2); --ink-mid: var(--dl-text-2); --ink-faint: var(--dl-text-2);
   --text: var(--dl-text); --text-mid: var(--dl-text-2); --text-light: var(--dl-text-2);
-  --rule: var(--dl-line); --border: #C6D0C9; --border2: var(--dl-line); --line-strong: var(--dl-line-strong);
-  --gold: var(--dl-green); --gold-light: var(--dl-green); --gold-dark: var(--dl-green);   /* accent text is green on white */
-  --fill: var(--dl-green); --fill-hover: var(--dl-green-press); --on-fill: #FFFFFF;
-  --select-bg: var(--dl-forest); --select-ink: #FFFFFF;
-  --tint: var(--dl-green-tint); --cue-bg: var(--dl-gold-tint); --cue-line: #EBCB82; --cue-ink: var(--dl-text);
-  --ok: var(--dl-green); --danger: var(--dl-danger); --sage-ink: var(--dl-green); --icon: var(--dl-green);
+  --rule: var(--dl-line); --border: #C6CDD2; --border2: var(--dl-line); --line-strong: var(--dl-line-strong);
+  --gold: var(--dl-action); --gold-light: var(--dl-action); --gold-dark: var(--dl-action);   /* accent text is graphite on white */
+  --fill: var(--dl-action); --fill-hover: var(--dl-action-press); --on-fill: #FFFFFF;
+  --select-bg: var(--dl-pop); --select-ink: var(--dl-graphite);
+  --tint: var(--dl-tint); --cue-bg: var(--dl-cue); --cue-line: var(--dl-line); --cue-ink: var(--dl-text);
+  --ok: #1F6B4A; --danger: var(--dl-danger); --sage-ink: var(--dl-text-2); --icon: var(--dl-action);
+  --bar: var(--dl-card); --logo-now: var(--logo);
   --shadow: var(--dl-shadow); --shadow-lg: var(--dl-shadow-over);
   color-scheme: light;
 }
 
 /* Older names still used inside the tools. They point at the system, so there is one of everything. */
 :root {
-  --brand-forest: var(--dl-forest); --brand-cream: var(--dl-page); --sage: #6F8F74;
+  --brand-forest: var(--dl-graphite); --brand-cream: var(--dl-page); --sage: #6F8F74;
   --sans: var(--dl-body); --serif: var(--dl-head); --mono: var(--dl-body); --display: var(--dl-head); --body: var(--dl-body);
   --radius: 12px; --radius-lg: var(--dl-r-card);
 }

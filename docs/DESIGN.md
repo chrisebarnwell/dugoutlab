@@ -1,18 +1,23 @@
 # DugoutLab design system
 
-One idea: **a serious coaching tool a volunteer can use with one hand.** Light
-pages, one forest green, one gold, two fonts. See every part live on `/design`.
+One idea: **a sports science instrument a volunteer can use with one hand.**
+White, mineral and graphite do the work. One neon marks what is live. One font.
+See every part on `/design`.
 
 ## Where things live
 
 | File | What it holds |
 | --- | --- |
 | `css/tokens.css` | Every color, size, radius, height and space (`--dl-*`), and the three surfaces |
+| `assets/brand/` | Logo, mark, icons. `logo.svg` on light, `logo-white.svg` on graphite and in Dark |
 | `css/main.css` | Shared parts: header, footer, buttons, cards, rows, choices, inputs, dialogs, reading pages, tab bar, print |
 | `css/home.css`, `css/practice.css`, `css/team.css` | One page each |
 | `design.html` | The style page (not linked, not indexed) |
 | `.github/scripts/restyle.py` | Moves an older page or branch onto the system |
 | `.github/scripts/check_site.py` | Keeps nav, footer and head the same, and blocks old colors and fonts |
+
+Each stylesheet ends with a block called "The Sports Science look". It sits on
+top of the base rules above it, so change that block first.
 
 ## Surfaces
 
@@ -22,39 +27,51 @@ Parts never use a color directly. They use names like `--bg`, `--ink`, `--fill`,
 | Surface | Used for | How |
 | --- | --- | --- |
 | Light | Every page | `<body class="paper">` |
-| Forest | Header, footer, hero, coaching philosophy, field diagrams, camera views | `.on-dark` |
+| Graphite | Footer, field diagrams, camera views, dialogs of the game tools | `.on-dark` |
 | Dark | Page style: Dark, or Auto on a phone in dark mode | `html[data-theme="dark"]`, set before first paint |
 
 Light is the default. The footer switch stores `dl_theme`.
 
-`--fill` is the action color of the surface: green on light, gold on forest and
-in Dark. `--on-fill` is the text on it. `--select-bg` is a picked choice.
+`--fill` is the action color of the surface: graphite on light, neon on graphite
+and in Dark. `--on-fill` is the text on it. `--select-bg` is a picked choice, and
+it is always neon. Older names (`--gold`, `--forest`) still work inside the tools
+and point at the system.
 
 ## Rules
 
+- **Neon means live.** The ball in flight, the choice you made, the running
+  clock, the arrow on the main button, the current tab. If it is not live, it is
+  not neon.
+- Neon is a fill with graphite on it. Never text or a thin line on white.
+- Forest green is the coaching philosophy band and nothing else.
 - One main button per screen. 54px tall. Second button 48px.
 - Nothing a coach taps is under 44px, and main controls are 48px or more.
-- Barlow Semi Condensed 600 and 700 for headings. Inter 400 to 700 for the rest.
-  No third font, no italics for style, no all caps, no added letter spacing.
-- Text on gold is always dark. Gold is never text on white.
-- Cards: white, 1px border, 16px corners. No gradients, no colored side bars.
-- Smallest text is 13px. Body is 17px. Inputs are 16px or more, so an iPhone
-  does not zoom in.
+- Geist only: 400 to read, 500 for labels, 560 to 600 for headings and buttons.
+  No italics for style, no all caps. Times and counts use even-width numbers.
+- Cards: white, 1px border, 10px corners, no shadow. No card inside a card.
+- Smallest text is 13px, except the 12px labels in the bottom bar. Body is 16px.
+  Inputs are 16px or more, so an iPhone does not zoom in.
 - Diagrams drawn for a dark field get `.on-dark` on their box.
 - Evidence labels (Research supported, Field tested, Coaching experiment) go on
   only when they are true.
+
+## Before launch
+
+- Remove `js/logo-switch.js` and its line in `.github/scripts/check_site.py`,
+  then run `check_site.py --fix`. It is there only to compare two logos.
+- Delete the logo that was not picked from `assets/brand/`.
 
 ## Contrast (WCAG 2.2 AA asks for 4.5 for text, 3 for large text and controls)
 
 | Pair | Ratio |
 | --- | --- |
-| Text on page | 15.4 |
-| Second text on page | 6.1 |
-| Green on page | 7.0 |
-| White on green | 7.4 |
-| Forest on gold | 7.5 |
-| Second text on forest | 10.2 |
-| Control border on page | 3.4 |
+| Graphite on page | 16.0 |
+| Slate on page | 5.7 |
+| White on graphite | 17.5 |
+| Graphite on neon | 14.5 |
+| Neon on forest | 9.9 |
+| Second text on graphite | 10.4 |
+| Control border on page | 3.2 |
 
 ## Why light is the default (evidence vs. judgment)
 

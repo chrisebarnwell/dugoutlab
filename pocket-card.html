@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dugoutlab.com/pocket-card">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#102B20">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
@@ -22,21 +22,20 @@
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/directions.js"></script>
-<link rel="stylesheet" href="/css/directions.css">
+<script src="/js/logo-switch.js"></script>
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
   .pc-wrap { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
-  .pc-steps { list-style: none; border-top: 1px solid rgba(232,173,56,0.4); margin: 0 0 1.5rem; }
-  .pc-steps li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; padding: 0.8rem 0; border-bottom: 1px solid rgba(232,173,56,0.4); }
+  .pc-steps { list-style: none; border-top: 1px solid rgba(185,255,46,0.4); margin: 0 0 1.5rem; }
+  .pc-steps li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; padding: 0.8rem 0; border-bottom: 1px solid rgba(185,255,46,0.4); }
   .pc-steps b { font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: var(--gold); }
   .pc-steps span { color: var(--ink); line-height: 1.5; }
-  .pc-tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(232,173,56,0.4); margin-bottom: 1.25rem; }
+  .pc-tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(185,255,46,0.4); margin-bottom: 1.25rem; }
   .pc-tabs button { min-height: 52px; background: transparent; border: 0; color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
-  .pc-tabs button + button { border-left: 1px solid rgba(232,173,56,0.4); }
+  .pc-tabs button + button { border-left: 1px solid rgba(185,255,46,0.4); }
   .pc-tabs button.on { background: var(--select-bg); color: var(--select-ink); }
   .pc-panel[hidden] { display: none; }
   .pc-field { margin-bottom: 1.1rem; }
@@ -54,8 +53,8 @@
   .pc-mini-btns button { min-height: 40px; padding: 0 0.9rem; background: transparent; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; }
   .pc-prefix { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.35rem;  }
   .pc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0; }
-  .pc-team { border-top: 1px solid rgba(232,173,56,0.4); margin: 0.5rem 0 1rem; }
-  .pc-team-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid rgba(232,173,56,0.4); }
+  .pc-team { border-top: 1px solid rgba(185,255,46,0.4); margin: 0.5rem 0 1rem; }
+  .pc-team-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid rgba(185,255,46,0.4); }
   .pc-team-row b { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; flex: 1; }
   .pc-team-row button { min-height: 40px; padding: 0 0.8rem; background: transparent; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink-soft); font-size: 0.82rem; font-weight: 600; }
   .pc-empty { color: var(--ink-soft); font-size: 0.92rem; padding: 0.75rem 0; }
@@ -322,7 +321,7 @@
   function topSVG(spot, opts) {
     opts = opts || {};
     var g = '';
-    g += '<path d="M100 160 L1 61 A140 140 0 0 1 199 61 Z" fill="#f1f4ef" stroke="#555" stroke-width="1.4"/>';
+    g += '<path d="M100 160 L1 61 A140 140 0 0 1 199 61 Z" fill="#F3F5F6" stroke="#555" stroke-width="1.4"/>';
     g += '<path d="M146.7 113.3 A66 66 0 0 0 53.3 113.3" fill="none" stroke="#9a9a9a" stroke-width="0.9"/>';
     g += '<path d="M100 160 L129.7 130.3 L100 100.6 L70.3 130.3 Z" fill="#fff" stroke="#777" stroke-width="0.9"/>';
     [[129.7,130.3],[100,100.6],[70.3,130.3]].forEach(function (b) { g += '<rect x="' + (b[0]-2.2) + '" y="' + (b[1]-2.2) + '" width="4.4" height="4.4" fill="#fff" stroke="#555" stroke-width="0.8" transform="rotate(45 ' + b[0] + ' ' + b[1] + ')"/>'; });
@@ -348,7 +347,7 @@
   function sideSVG(strokes, opts) {
     opts = opts || {};
     var g = '';
-    g += '<rect x="0" y="86" width="300" height="14" fill="#f1f4ef"/>';
+    g += '<rect x="0" y="86" width="300" height="14" fill="#F3F5F6"/>';
     g += '<path d="M4 86 H296" stroke="#555" stroke-width="1.2"/>';
     g += figure(12, 17) + figure(96, 15) + figure(206, 15);
     g += '<rect x="282" y="70" width="5" height="16" fill="#e6e6e6" stroke="#555" stroke-width="1"/>';

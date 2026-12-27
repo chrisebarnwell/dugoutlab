@@ -28,13 +28,24 @@ RGB = {
     '5,11,8': '8,22,16', '5,12,8': '8,22,16', '26,58,42': '16,43,32', '45,106,74': '33,96,68', '110,148,118': '33,96,68',
 }
 
+# Forest and gold to graphite and neon (the Sports Science look, December 27)
+HEX2 = {'102b20':'171A1D','17382a':'23272B','1d4232':'2C3136','0b2018':'0F1113','081610':'0B0C0E','216044':'171A1D','184a34':'000000','e8ad38':'B9FF2E','f3bd50':'CBFF63','f2c566':'CBFF63',
+'e8f0eb':'EDF0F2','fbf1da':'F3F5F6','7fa792':'A3ADB4','cfe0d6':'E5E8EA','6fa98a':'8A9299','b9d3c5':'C9CFD3','c9d8ce':'C2C9CE','f7f8f5':'F3F5F6','eef2ee':'EDF0F2','dde3de':'DFE4E7','17221c':'171A1D','526159':'59616A','45544b':'4A5157','55685d':'59616A',
+'5fa382':'8A9299','74b894':'B4BCC2','4a9d6e':'6B747B','7a9480':'A3ADB4','5c7a62':'6B747B','3e5a43':'3A4046','6e8f74':'8A9299','6e9476':'8A9299','4a6b50':'4A5157','a9cdb2':'C9CFD3','3e6b4e':'4A5157','a9d4b5':'C9CFD3','f1f4ef':'F3F5F6','8d9690':'8A9299','8a9a90':'A3ADB4','f2d592':'CBFF63','ebcb82':'DFE4E7','52b788':'8A9299'}
+RGB2 = {'247,248,245':'243,245,246','232,173,56':'185,255,46','244,185,66':'185,255,46','8,22,16':'11,12,14','16,43,32':'23,26,29','16,26,51':'23,26,29','11,32,24':'15,17,19','33,96,68':'23,26,29','242,197,102':'203,255,99','82,183,136':'138,146,153'}
+NAMES = [('--dl-forest-2','--dl-graphite-2'),('--dl-forest','--dl-graphite'),('--dl-on-forest','--dl-on-dark'),('--dl-green-press','--dl-action-press'),('--dl-green-tint','--dl-tint'),('--dl-green','--dl-action'),('--dl-gold-press','--dl-pop-press'),('--dl-gold-tint','--dl-cue'),('--dl-gold','--dl-pop')]
+
 def colors(s):
     s = re.sub(r'#([0-9a-fA-F]{6})(?![0-9a-fA-F])', lambda m: '#' + HEX[m.group(1).lower()].upper() if m.group(1).lower() in HEX else m.group(0), s)
     s = re.sub(r'(%23)([0-9a-fA-F]{6})(?![0-9a-fA-F])', lambda m: '%23' + HEX[m.group(2).lower()].upper() if m.group(2).lower() in HEX else m.group(0), s)
     def rgb(m):
         k = re.sub(r'\s', '', m.group(2))
         return m.group(1) + (RGB[k] if k in RGB else m.group(2))
-    return re.sub(r'(rgba?\()(\s*\d+\s*,\s*\d+\s*,\s*\d+)', rgb, s)
+    s = re.sub(r'(rgba?\()(\s*\d+\s*,\s*\d+\s*,\s*\d+)', rgb, s)
+    for a, b in NAMES:
+        s = re.sub(re.escape(a) + r'(?![\w-])', b, s)
+    s = re.sub(r'(#|%23)([0-9a-fA-F]{6})(?![0-9a-fA-F])', lambda m: m.group(1) + HEX2.get(m.group(2).lower(), m.group(2)), s)
+    return re.sub(r'(rgba?\()(\s*\d+\s*,\s*\d+\s*,\s*\d+)', lambda m: m.group(1) + RGB2.get(re.sub(r'\s', '', m.group(2)), m.group(2)), s)
 
 FONT_LINK = re.compile(r'\n?<link href="https://fonts\.googleapis\.com/css2[^>]*>|\n?<link rel="preconnect" href="https://fonts\.(?:googleapis|gstatic)\.com"[^>]*>')
 def fonts(s):
@@ -45,8 +56,9 @@ def fonts(s):
             k = m.group('q') or ''
             return k + new + k + tail
         return f
-    s = re.sub((q % (('Playfair Display',) * 2)) + lora + r'\s*,\s*(?:Georgia\s*,\s*)?serif', swap('', 'Barlow Semi Condensed', ',Inter,sans-serif'), s)
-    s = re.sub((q % (('JetBrains Mono',) * 2)) + r'\s*,\s*(?:ui-monospace\s*,\s*)?monospace', swap('', 'Inter', ',system-ui,sans-serif'), s)
+    s = re.sub((q % (('Playfair Display',) * 2)) + lora + r'\s*,\s*(?:Georgia\s*,\s*)?serif', swap('', 'Geist', ',sans-serif'), s)
+    s = re.sub((q % (('JetBrains Mono',) * 2)) + r'\s*,\s*(?:ui-monospace\s*,\s*)?monospace', swap('', 'Geist', ',system-ui,sans-serif'), s)
+    s = re.sub(r"(\\?[\"']?)Barlow Semi Condensed\1\s*,\s*Inter", 'Geist', s)
     return s
 
 def css(s):
@@ -57,11 +69,11 @@ def css(s):
     s = re.sub(r'font-size:\s*(0?\.\d+)rem', lambda m: 'font-size:0.8125rem' if float(m.group(1)) < 0.81 else m.group(0), s)
     s = re.sub(r'font-size:\s*(9|1[0-2])(\.\d+)?px', 'font-size:13px', s)
     # one card shape: no colored side bars, no pills
-    s = re.sub(r'border-(?:left|top):\s*[2-6]px solid (?:var\(--(?:gold|fill|gold-light|gold-dark)\)|#E8AD38)\s*;?', '', s)
+    s = re.sub(r'border-(?:left|top):\s*[2-6]px solid (?:var\(--(?:gold|fill|gold-light|gold-dark)\)|#B9FF2E)\s*;?', '', s)
     s = re.sub(r'border-radius:\s*(?:0 \d+px \d+px 0|4px 14px 14px 4px)', 'border-radius:12px', s)
     s = re.sub(r'border-radius:\s*999px', 'border-radius:10px', s)
     # text on an action fill always uses the matching ink
-    s = re.sub(r'(background:\s*var\(--fill\)[^}]*?[;\s{])color:\s*(?:var\(--(?:forest|bg|forest-deep|brand-forest)\)|#102B20)', r'\1color:var(--on-fill)', s)
+    s = re.sub(r'(background:\s*var\(--fill\)[^}]*?[;\s{])color:\s*(?:var\(--(?:forest|bg|forest-deep|brand-forest)\)|#171A1D)', r'\1color:var(--on-fill)', s)
     return s
 
 def restyle(f, s):

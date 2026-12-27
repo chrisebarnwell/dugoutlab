@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dugoutlab.com/lineup">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#102B20">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
@@ -22,21 +22,20 @@
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/directions.js"></script>
-<link rel="stylesheet" href="/css/directions.css">
+<script src="/js/logo-switch.js"></script>
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
 /* ── Lineup Builder. Shared parts come from css/main.css. ─────────── */
 .wizard-wrap { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 24px auto 40px; padding: 0 var(--dl-gutter); }
-.mode-switch { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 18px auto 0; padding: 0 var(--dl-gutter); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mode-switch { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 18px auto 0; padding: 0 var(--dl-gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .mode-tab { display: block; padding: 14px 16px; border: 1.5px solid var(--line-strong); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-decoration: none; }
 @media (hover: hover) {
   .mode-tab:hover { border-color: var(--fill); color: var(--ink); text-decoration: none; }
 }
-.mode-tab b { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: var(--dl-w-head) 1.25rem/1.2 var(--dl-head); }
+.mode-tab b { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: var(--dl-w-head) 1.0625rem/1.2 var(--dl-head); }
 .mode-tab b::after { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid var(--line-strong); border-radius: 50%; }
 .mode-tab span { display: block; margin-top: 4px; font-size: var(--dl-size-small); line-height: 1.35; color: var(--ink-soft); }
 .mode-tab.active { border-color: var(--fill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--fill); }
@@ -150,8 +149,8 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
 .lineup-table td { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: center; }
 .lineup-table td.player-name { text-align: left; font-weight: 600; white-space: nowrap; }
 .pos-badge { display: inline-block; min-width: 40px; padding: 5px 6px; border-radius: 6px; font-size: var(--dl-size-small); font-weight: var(--dl-w-bold); line-height: 1.2; }
-.pos-P { background: var(--dl-green); color: #fff; }
-.pos-C { background: var(--dl-gold); color: var(--dl-forest); }
+.pos-P { background: var(--dl-action); color: #fff; }
+.pos-C { background: var(--dl-pop); color: var(--dl-graphite); }
 .pos-SS, .pos-2B, .pos-1B, .pos-3B { background: var(--forest3); color: var(--ink); }
 .pos-LF, .pos-CF, .pos-RF, .pos-LC, .pos-RC { color: var(--ink); font-weight: 600; }
 .pos-EH { color: var(--ink-soft); font-weight: 400; }
@@ -273,7 +272,7 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
       <a href="lineups.html" class="lh-link">Use a roster or lineup from a past game &rarr;</a>
       <div id="player-list" class="roster-grid"></div>
       <button class="add-player-btn" onclick="addPlayer()">+ Add Player</button>
-      <div id="roster-saved-note" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:0.75rem;padding:0.6rem 0.85rem;background:rgba(33,96,68,0.12);border:1px solid var(--rule);border-radius:8px;font-size:0.82rem;color:var(--ink-soft);">
+      <div id="roster-saved-note" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:0.75rem;padding:0.6rem 0.85rem;background:rgba(23,26,29,0.12);border:1px solid var(--rule);border-radius:8px;font-size:0.82rem;color:var(--ink-soft);">
         <span>&#10003; Roster saved in this browser. It will be here next time you open the builder.</span>
         <button onclick="clearRoster()" style="background:none;border:1px solid var(--rule);color:var(--ink-soft);border-radius:6px;padding:4px 10px;font-size:0.8125rem;cursor:pointer;white-space:nowrap;">Clear roster</button>
       </div>

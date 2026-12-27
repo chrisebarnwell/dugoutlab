@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dugoutlab.com/coach-dad-stay-loose">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#102B20">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
@@ -22,10 +22,9 @@
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/directions.js"></script>
-<link rel="stylesheet" href="/css/directions.css">
+<script src="/js/logo-switch.js"></script>
 <!-- /dl:head -->
 <!--
   COACH DAD PROJECT | STAY LOOSE | THE GAME NOBODY SEES
@@ -37,9 +36,9 @@
 <style>
   body, body.paper {
     /* DugoutLab palette, pulled from the repo css/main.css */
-    --field:#102B20; --field-2:#0B2018; --chalk:#FFFFFF; --paper:#F7F8F5;
-    --clay:#E8AD38; --amber:#E8AD38; --amber-d:#E8AD38; --ink:#102B20; --ink-2:#526159;
-    --seam:#3e6b4e; --line:#DDE3DE;
+    --field:#171A1D; --field-2:#0F1113; --chalk:#FFFFFF; --paper:#F3F5F6;
+    --clay:#B9FF2E; --amber:#B9FF2E; --amber-d:#B9FF2E; --ink:#171A1D; --ink-2:#59616A;
+    --seam:#4A5157; --line:#DFE4E7;
     --display:var(--dl-head);
     --body:var(--dl-body);
     --mono:var(--dl-body);
@@ -54,10 +53,10 @@
   .board h1{font-family:var(--display);font-weight:var(--dl-w-bold);line-height:0.92;font-size:clamp(38px,9vw,70px);margin:0 0 2px;}
   .board .sub{font-family:var(--display);font-weight:600;opacity:0.85;font-size:clamp(14px,3.4vw,19px);margin:0 0 18px;}
 
-  .score{display:grid;grid-template-columns:auto repeat(6,1fr) auto;gap:5px;background:var(--field-2);border:2px solid rgba(232,173,56,0.35);border-radius:6px;padding:9px;}
+  .score{display:grid;grid-template-columns:auto repeat(6,1fr) auto;gap:5px;background:var(--field-2);border:2px solid rgba(185,255,46,0.35);border-radius:6px;padding:9px;}
   .score .cell{text-align:center;padding:7px 3px;border-radius:4px;background:rgba(255,255,255,0.03);}
   .score button.cell{border:0;cursor:pointer;color:inherit;font:inherit;}
-  .score button.cell:hover{background:rgba(232,173,56,0.10);}
+  .score button.cell:hover{background:rgba(185,255,46,0.10);}
   .score button.cell:focus-visible{outline:2px solid var(--amber);}
   .score .label{font-family:var(--mono);font-size:13px;opacity:0.6;display:block;}
   .score .bulb{font-family:var(--display);font-weight:var(--dl-w-bold);font-size:clamp(18px,4.6vw,26px);color:rgba(255,255,255,0.72);transition:color .5s,text-shadow .5s;}
@@ -76,9 +75,9 @@
   .joke{margin-top:10px;font-family:var(--mono);font-size:13px;opacity:0.82;text-align:center;}
   .joke b{color:var(--amber);font-weight:400;}
 
-  main{--clay:var(--dl-green);--seam:var(--dl-green);--ink:var(--dl-text);background:var(--paper);color:var(--ink);}
+  main{--clay:var(--dl-action);--seam:var(--dl-action);--ink:var(--dl-text);background:var(--paper);color:var(--ink);}
   main .finalbox{--ink:#fff;}
-  html[data-theme="dark"] main{--paper:var(--dl-forest);--chalk:var(--dl-forest-2);--ink:#fff;--ink-2:var(--dl-on-forest-2);--clay:var(--dl-gold);--seam:var(--dl-gold);--line:rgba(255,255,255,.16);}
+  html[data-theme="dark"] main{--paper:var(--dl-graphite);--chalk:var(--dl-graphite-2);--ink:#fff;--ink-2:var(--dl-on-forest-2);--clay:var(--dl-pop);--seam:var(--dl-pop);--line:rgba(255,255,255,.16);}
   html[data-theme="dark"] .block.breath .blockh{color:var(--clay);}
   #player{padding:26px 0 10px;min-height:50vh;}
   .lessonmeta{font-family:var(--mono);font-size:13px;color:var(--clay);margin:0 0 6px;}
@@ -115,8 +114,8 @@
 
   .wizardnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);}
   .btn{font-family:var(--display);font-weight:var(--dl-w-bold);font-size:15px;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:11px 20px;}
-  .btn.primary{background:var(--dl-green);color:#fff;}
-  .btn.primary.done{background:var(--amber);color:var(--dl-forest);}
+  .btn.primary{background:var(--dl-action);color:#fff;}
+  .btn.primary.done{background:var(--amber);color:var(--dl-graphite);}
   .btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line);}
   .btn:focus-visible{outline:3px solid var(--clay);outline-offset:2px;}
   .btn.pushright{margin-left:auto;}

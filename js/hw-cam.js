@@ -174,7 +174,7 @@
     '.hwc-bar button{background:transparent;border:1.5px solid var(--rule);color:var(--ink-soft);border-radius:10px;padding:0.45rem 0.9rem;font-family:var(--sans);font-size:0.85rem;font-weight:600;min-height:40px}' +
     '.hwc-bar button.go{background:var(--fill);color:var(--on-fill);border-color:var(--gold)}' +
     '.hwc-bar .st{font-size:0.8125rem;color:var(--ink-faint);margin-left:auto;font-family:var(--mono);}' +
-    '.hwc-bar .st.live{color:#7ad6a8}' +
+    '.hwc-bar .st.live{color:#7CC4F5}' +
     '.hwc-view{position:relative;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--rule);touch-action:none}' +
     '.hwc-view video{display:block;width:100%;height:auto}' +
     '.hwc-view canvas{position:absolute;inset:0;width:100%;height:100%}' +
@@ -286,20 +286,20 @@
         var z = it[0], b = it[1]; if (!b) return;
         var hot = trail && Date.now() - trailT < 1200 && trail.zone === z;
         ctx.lineWidth = hot ? 4 : 2;
-        ctx.strokeStyle = z === 'hitter' ? 'rgba(247,248,245,0.45)' : (hot ? '#F2C566' : 'rgba(232,173,56,0.9)');
+        ctx.strokeStyle = z === 'hitter' ? 'rgba(243,245,246,0.45)' : (hot ? '#CBFF63' : 'rgba(185,255,46,0.9)');
         ctx.setLineDash(z === 'hitter' ? [6, 5] : []);
-        ctx.fillStyle = hot ? 'rgba(232,173,56,0.35)' : (z === 'hitter' ? 'rgba(0,0,0,0.25)' : 'rgba(232,173,56,0.10)');
+        ctx.fillStyle = hot ? 'rgba(185,255,46,0.35)' : (z === 'hitter' ? 'rgba(0,0,0,0.25)' : 'rgba(185,255,46,0.10)');
         ctx.fillRect(b[0] * W, b[1] * H, b[2] * W, b[3] * H); ctx.strokeRect(b[0] * W, b[1] * H, b[2] * W, b[3] * H);
         ctx.setLineDash([]);
-        ctx.fillStyle = '#F7F8F5'; ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = '#F3F5F6'; ctx.font = '600 11px Geist, sans-serif';
         ctx.fillText(z === 'hitter' ? 'HITTER' : ZN[z], b[0] * W + 5, b[1] * H + 14);
-        if (setup) { ctx.fillStyle = '#E8AD38'; ctx.fillRect((b[0] + b[2]) * W - 9, (b[1] + b[3]) * H - 9, 12, 12); }
+        if (setup) { ctx.fillStyle = '#B9FF2E'; ctx.fillRect((b[0] + b[2]) * W - 9, (b[1] + b[3]) * H - 9, 12, 12); }
       });
       if (trail && Date.now() - trailT < 1600) {
-        ctx.strokeStyle = '#F7F8F5'; ctx.lineWidth = 3; ctx.beginPath();
+        ctx.strokeStyle = '#F3F5F6'; ctx.lineWidth = 3; ctx.beginPath();
         trail.path.forEach(function (p, i) { if (i) ctx.lineTo(p.x * W, p.y * H); else ctx.moveTo(p.x * W, p.y * H); });
         ctx.stroke();
-        ctx.fillStyle = '#F2C566'; ctx.beginPath(); ctx.arc(trail.impact.x * W, trail.impact.y * H, 8, 0, 7); ctx.fill();
+        ctx.fillStyle = '#CBFF63'; ctx.beginPath(); ctx.arc(trail.impact.x * W, trail.impact.y * H, 8, 0, 7); ctx.fill();
       }
     }
 

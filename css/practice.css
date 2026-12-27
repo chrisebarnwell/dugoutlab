@@ -44,8 +44,8 @@
 .pp-out-h h2 { font-size: var(--dl-size-title); outline: none; }
 .pp-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; color: var(--ink-soft); font-size: 1rem; }
 .pp-line { display: flex; gap: 3px; height: 30px; margin-top: 14px; }
-.pp-line i { display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 6px; background: var(--dl-green); color: #fff; font-size: 14px; font-weight: var(--dl-w-bold); }
-.pp-line i:nth-child(even) { background: #CFE0D6; color: var(--dl-forest); }
+.pp-line i { display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 6px; background: var(--dl-action); color: #fff; font-size: 14px; font-weight: var(--dl-w-bold); }
+.pp-line i:nth-child(even) { background: #E5E8EA; color: var(--dl-graphite); }
 .pp-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
 .pp-actions button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 60px; padding: 6px 2px; border: 1px solid var(--border); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font-size: var(--dl-size-small); font-weight: 600; line-height: 1.1; }
 .pp-actions button .ic { width: 22px; height: 22px; color: var(--icon); }
@@ -103,7 +103,7 @@
 /* ── Field timer ────────────────────────────────────────────────────── */
 .pp-dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--forest2); color: var(--ink); box-shadow: var(--shadow-lg); }
 .pp-dialog:not([open]) { display: none; }
-.pp-dialog::backdrop { background: rgba(11,32,24,.7); }
+.pp-dialog::backdrop { background: rgba(15,17,19,.7); }
 .pp-runmode[open] { display: flex; flex-direction: column; padding: 12px 20px 20px; }
 .run-top { display: flex; align-items: center; justify-content: space-between; }
 .run-step { font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
@@ -111,7 +111,7 @@
 .run-line { display: flex; gap: 3px; height: 8px; }
 .run-line i { border-radius: 3px; background: var(--border); }
 .run-line i.done { background: var(--ok); }
-.run-line i.now { background: var(--dl-gold); }
+.run-line i.now { background: var(--dl-pop); }
 .run-main { flex: 1; display: flex; flex-direction: column; padding-top: 18px; }
 .run-slot { font-size: 1rem; font-weight: 600; color: var(--gold); }
 .run-name { font-size: clamp(1.875rem, 8vw, 2.375rem); line-height: 1.08; }
@@ -161,6 +161,37 @@
 }
 @media (max-width: 359px) { .pp-opt { font-size: 1rem; } .pp-opts { gap: 6px; } .pp-block { grid-template-columns: 52px minmax(0, 1fr); padding-inline: 12px; } }
 @media (max-height: 700px) { .run-clock { font-size: 6rem; } .run-main { padding-top: 8px; } .run-cue { margin-top: 10px; padding: 10px 14px; font-size: 1.1875rem; } .run-ctrl .btn { min-height: 60px; } }
+
+
+/* ── The Sports Science look: numbers line up, choices sit in one track, the live thing is neon ── */
+.pp-q legend { font-size: 1.125rem; letter-spacing: -.01em; }
+.pp-opt { border-width: 1px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pp-opt.active { font-weight: 600; background: var(--select-bg); color: var(--select-ink); border-color: var(--dl-graphite); }
+.pp-opts:not(#q-kids) { gap: 0; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--forest3); }
+.pp-opts:not(#q-kids) .pp-opt { min-height: 52px; border-color: transparent; border-radius: 7px; background: none; }
+.pp-opts:not(#q-kids) .pp-opt + .pp-opt:not(.active) { border-radius: 0; box-shadow: -1px 0 0 var(--border); }
+.pp-opts:not(#q-kids) .pp-opt.active { background: var(--select-bg); border-color: var(--dl-graphite); }
+.pp-opts:not(#q-kids) .pp-opt.active + .pp-opt { box-shadow: none; }
+.pp-line { height: 28px; gap: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--forest2); }
+.pp-line i, .pp-line i:nth-child(n) { border-left: 1px solid var(--border); border-radius: 0; background: none; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pp-line i:first-child { border-left: 0; background: var(--dl-pop); color: var(--dl-graphite); }
+.pp-block { padding-top: 20px; }
+.pp-time b { font-size: 1.125rem; font-weight: 500; }
+.pp-name { font-size: 1.1875rem; line-height: 1.25; }
+.pp-slot, .pp-who, .pp-swap { font-weight: 500; }
+.pp-cue, .run-cue { font-weight: 500; border-radius: 8px; }
+.pp-actions button { font-weight: 500; font-size: 14px; }
+.pp-dialog::backdrop { background: rgba(23,26,29,.55); }
+.run-name { font-size: clamp(1.75rem, 7.4vw, 2.25rem); line-height: 1.14; }
+.run-line { height: 8px; }
+.run-line i { border-radius: 2px; }
+.run-line i.done { background: var(--ink); }
+.run-line i.now { background: var(--dl-pop); box-shadow: inset 0 0 0 1px var(--dl-graphite); }
+.run-clock { margin-bottom: 0; padding: 26px 0 22px; border-radius: 12px 12px 0 0; background: var(--dl-pop); color: var(--dl-graphite); font-weight: 500; letter-spacing: -.045em; font-size: clamp(5.5rem, 30vw, 8.5rem); }
+.run-clock.over { background: var(--dl-danger); color: #fff; }
+.run-bar { height: 10px; border-radius: 0 0 12px 12px; background: #8ABE25; }
+.run-bar i { border-radius: 0; background: var(--dl-graphite); }
+.run-cue, .run-go { font-size: 1.25rem; }
 
 @media print {
   .pp-hero, .pp-form, .pp-actions, .pp-swap, .pp-how, .pp-note, .pp-saved, .pp-more, .pp-resume, .pp-runbar, .pp-link, .pp-dialog { display: none !important; }
