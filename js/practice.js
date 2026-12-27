@@ -117,7 +117,7 @@
     if (slot === 'closing') { if (!(state.age === 'a16' ? CLOSERS_TEEN : CLOSERS)[d.id]) return false; }
     else if (d.practiceSlot !== slot || d.id === 'ss-water-balloon') return false;
     if (d.sport !== 'both' && d.sport !== state.sport) return false;
-    if (LEADS[d.id] && (state.sport === 'softball' || BASE[state.age].hi < 10)) return false;
+    if (state.kids && LEADS[d.id] && (state.sport === 'softball' || BASE[state.age].hi < 10)) return false;
     if (d.category === 'throwing' || d.category === 'pitching') return false; /* no arm programs in a pinch plan */
     if (tier === 0) return d.ageMin <= b.core[0] && d.ageMax >= b.core[1];
     if (tier === 1) return !(d.ageMax < b.lo || d.ageMin > b.hi);

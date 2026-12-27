@@ -32,7 +32,7 @@
       why: 'Bare hands give fast feedback: stiff hands and the ball pops out, soft two-handed catches stick. And one catch ends the inning, so every kid goes after the ball.',
       watchFor: 'Two kids going for the same ball. Have them call it.',
       progressions: 'Hit them higher, or side to side.', regression: 'Toss underhand instead of hitting.' },
-    { id: 'rp-hat-tag', name: 'Hat Tag', slotLabel: 'Closer', category: 'warmup', duration: 10, minPlayers: 4, equipment: 'Hats, cones to mark the area',
+    { id: 'rp-hat-tag', name: 'Hat Tag', slotLabel: 'Closer', category: 'warmup', duration: 10, minPlayers: 4, equipment: 'Hats, cones',
       setup: 'Tuck hats into belts, like a flag. Mark a play area.',
       execution: 'Free-for-all. Grab other hats, protect yours. Last one with a hat wins. Two rounds.',
       cue: '"Protect yours, go get theirs."',
