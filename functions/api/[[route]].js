@@ -500,7 +500,7 @@ export async function onRequest(ctx) {
         const kids = (await db.prepare('SELECT * FROM pitch_kids WHERE account_id = ? ORDER BY team_id, created').bind(me.id).all()).results;
         const teams = coach ? (await db.prepare('SELECT id, name, age FROM pitch_teams WHERE account_id = ? ORDER BY created').bind(me.id).all()).results : [];
         const since = new Date(now - 6 * 86400000).toISOString().slice(0, 10);
-        const recent = (await db.prepare('SELECT kid_id, date, SUM(pitches) AS pitches FROM pitch_sessions WHERE account_id = ? AND date >= ? GROUP BY kid_id, date').bind(me.id, since).all()).results;
+        const recent = (await db.prepare('SELECT kid_id, date, SUM(pitches) AS pitches, SUM(CASE WHEN tag = 'Game' THEN pitches ELSE 0 END) AS games FROM pitch_sessions WHERE account_id = ? AND date >= ? GROUP BY kid_id, date').bind(me.id, since).all()).results;
         const sc = await db.prepare('SELECT COUNT(*) AS n FROM pitch_sessions WHERE account_id = ?').bind(me.id).first();
         return json({
           account: pubAcct(me), coach, gate: pitchGateOn(env), sessions: sc.n,

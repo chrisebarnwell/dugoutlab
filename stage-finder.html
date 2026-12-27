@@ -279,7 +279,7 @@ const STAGES={
     avoid:["Max-effort lifting","Specializing in one sport this early","Copying high-school or pro programs","Trading good form for more reps"]},
   train:{name:"Train to Train",color:"#C89B46",sub:"Through the growth spurt",
     goal:"Strength and power start to take off. Sore knees and heels are also most common around the growth spurt. Keep adding load in small steps, with form leading and an adult watching.",
-    build:["Add load in small steps, about 5 to 10 percent, when it gets easy","Landing and balance work through the growth spurt, with fewer big jumps (our caution)","Clean technique as a priority","Rotational med-ball power, light to moderate","A landing and balance warm-up, boys and girls, two or three times a week"],
+    build:["Add load in small steps, about 5 to 10 percent, when it gets easy","Landings, balance and steady jumping through the growth spurt (our call)","Clean technique as a priority","Rotational med-ball power, light to moderate","A landing and balance warm-up, boys and girls, two or three times a week"],
     avoid:["1-rep max testing without a qualified strength coach, and ego lifting","Pushing through knee or heel pain","Adult bodybuilding or powerlifting splits","Ignoring sore knees or heels"]},
   compete:{name:"Train to Compete",color:"#3E5A43",sub:"Building the real engine",
     goal:"Time for real, progressive strength and power. No study pins down the right age to specialize. The AAP (2016) suggests about 15 or 16 for most sports, ideally while still playing a second one.",
@@ -315,10 +315,10 @@ function render(){
   let spurtBox='';
   if(selSpurt==='yes'){
     spurtBox=`<div class="tr-callout"><div class="k">Because they are in a growth spurt</div>
-      <p>Sore knees and heels are most common in this stretch. Ease off big jumps, keep landing and balance work, and never push through knee or heel pain. Keep strength work going: boys in studies gained strength during the spurt as well as after it. Easing off the jumps is our caution, not a tested rule. If pain shows up, see a professional before continuing.</p></div>`;
+      <p>Sore knees and heels are most common in this stretch. Keep landings, jumps and sprints in at a steady amount, just do not add more right now. Never push through knee or heel pain. Keep strength work going: boys in studies gained strength during the spurt as well as after it. Holding jumps steady is our call, not a tested rule. If pain shows up, see a professional before continuing.</p></div>`;
   } else if(selSpurt==='unsure'){
     spurtBox=`<div class="tr-callout"><div class="k">Not sure about the growth spurt?</div>
-      <p>Watch for a recent fast height jump, sudden shoe-size changes, or aching knees or heels. If you see those, treat it like a growth spurt and ease off big jumps. If something hurts, check with a professional.</p></div>`;
+      <p>Watch for a recent fast height jump, sudden shoe-size changes, or aching knees or heels. If you see those, treat it like a growth spurt and hold jumps steady. If something hurts, check with a professional.</p></div>`;
   }
   res.innerHTML=`
     <div class="stage-banner on-dark">

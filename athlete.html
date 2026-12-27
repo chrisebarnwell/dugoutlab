@@ -421,10 +421,10 @@
 <div class="sheet-bg hidden" id="sheet"><div class="sheet" id="sheet-body"></div></div>
 
 <script src="js/site.js?v=20261227p"></script>
-<script src="js/athlete-rules.js?v=20261227ev"></script>
+<script src="js/athlete-rules.js?v=20261227ew"></script>
 <script src="js/athlete-parse.js?v=20261227p"></script>
 <script src="js/athlete-demos.js?v=20261227p"></script>
-<script src="js/athlete-howto.js?v=20261227ev"></script>
+<script src="js/athlete-howto.js?v=20261227ew"></script>
 <script>
 (function () {
   'use strict';
@@ -503,7 +503,7 @@
       '<div class="meta"><span>' + ICON.clock + '10 to 30 min</span><span>' + ICON.moves + 'Good form first</span><span>' + ICON.mark + 'No throwing work</span></div>' +
       '<button type="button" class="btn btn-primary btn-full" id="go-new">Build a plan ' + ICON.arrow + '</button>' +
       (S.account ? '' : '<button type="button" class="btn btn-secondary btn-full" id="go-back" style="margin-top:10px">Already have a plan? Sign in</button>') + '</div>' +
-      '<div class="card"><p class="muted">Growth spurts and sore spots are things you report. The plan listens and holds. It never diagnoses and never clears anyone to play. Saved on this phone first; sign in later to back it up. First names or nicknames only.</p></div>' +
+      '<div class="card"><p class="muted">Growth spurts and sore spots are things you report. The plan listens and adjusts. It never diagnoses and never clears anyone to play. Saved on this phone first; sign in later to back it up. First names or nicknames only.</p></div>' +
       foot();
     $('go-new').addEventListener('click', function () { editingId = null; startWizard(null); });
     if ($('go-back')) $('go-back').addEventListener('click', function () { signin(function () { list().length ? go('today') : startScreen(); }); });
@@ -549,14 +549,14 @@
       ok: function (p) { if (!p.positions.length) return 'Pick at least one spot'; if (!p.exp) return 'Pick one'; } },
     { t: 'Season', r: function (p) { return q('Where is the season?', opts('season', R.OPTIONS.season, p.season), 'Training in season is worth keeping. You pick the size in a minute, and nothing is capped.') + q('What matters most right now?', opts('goal', R.OPTIONS.goal, p.goal)); },
       ok: function (p) { if (!p.season) return 'Pick a season'; if (!p.goal) return 'Pick a goal'; } },
-    { t: 'Growth', r: function (p) { return q('Growth spurt?', opts('spurt', R.OPTIONS.spurt, p.spurt), 'Signs: a fast height jump, a new shoe size, new clumsiness, sore knees or heels. You report it; it is not a diagnosis. It turns the jumping down and parks the dumbbells. Strength keeps going.'); },
+    { t: 'Growth', r: function (p) { return q('Growth spurt?', opts('spurt', R.OPTIONS.spurt, p.spurt), 'Signs: a fast height jump, a new shoe size, new clumsiness, sore knees or heels. You report it; it is not a diagnosis. Jumps, sprints and dumbbell weight hold steady. Strength keeps going.'); },
       ok: function (p) { if (!p.spurt) return 'Pick one'; } },
     { t: 'Workload', r: function (p) { return q('Team practices a week', opts('practices', range(0, 5, '5+'), p.workload.practices)) + q('Games a week', opts('games', range(0, 5, '5+'), p.workload.games)) + q('Another sport right now?', opts('otherSport', [[true, 'Yes'], [false, 'No']], p.workload.otherSport), 'Good. It counts as real work.') + q('Pitches or catches regularly?', opts('throws', [[true, 'Yes'], [false, 'No']], p.workload.throws), 'Logged as workload only. No throwing work in this plan.'); },
       ok: function (p) { var w = p.workload; if (w.practices == null || w.games == null || w.otherSport == null || w.throws == null) return 'Answer all four'; } },
     { t: 'Time', r: function (p) { var on = p.season === 'in' || p.season === 'tourney'; if (on && !p.days) p.days = 2; return q('Days a week', opts('days', R.OPTIONS.days, p.days), on ? 'In season we suggest 2, and it is your call. Pick the number you will actually do.' : 'Pick the number you will actually do. Two real days beat four imaginary ones.') + q('Minutes a session', opts('minutes', R.OPTIONS.minutes, p.minutes)) + q('Who runs the sessions?', opts('who', R.OPTIONS.who, p.who)); },
       ok: function (p) { if (!p.days) return 'Pick days'; if (!p.minutes) return 'Pick minutes'; if (!p.who) return 'Pick who runs it'; } },
-    { t: 'Gear', r: function (p) { return q('What do you actually have?', opts('gear', R.GEAR.map(function (x) { var lk = !R.gearAllowed(p, x.id); return [x.id, x.label + (lk ? ' (locked)' : ''), lk]; }), p.gear, true), 'Tap all that apply, or none. Bodyweight, a step and a wall work. Light dumbbells need an adult watching, so under 13 a parent or coach has to run the sessions. They wait during a growth spurt. No barbell here: that is for a qualified coach, not a home plan.'); } },
-    { t: 'Right now', r: function (p) { return q('Anything sore or bothering them?', opts('discomfort', R.OPTIONS.discomfort, p.discomfort), 'Reported, not diagnosed. The plan holds that part until it clears.'); },
+    { t: 'Gear', r: function (p) { return q('What do you actually have?', opts('gear', R.GEAR.map(function (x) { var lk = !R.gearAllowed(p, x.id); return [x.id, x.label + (lk ? ' (locked)' : ''), lk]; }), p.gear, true), 'Tap all that apply, or none. Bodyweight, a step and a wall work. Light dumbbells need an adult watching, so under 13 a parent or coach has to run the sessions. During a growth spurt, keep the weight steady. No barbell here: that is for a qualified coach, not a home plan.'); } },
+    { t: 'Right now', r: function (p) { return q('Anything sore or bothering them?', opts('discomfort', R.OPTIONS.discomfort, p.discomfort), 'Reported, not diagnosed. The plan changes only the moves that load that spot.'); },
       ok: function (p) { if (!p.discomfort) return 'Pick one'; } }
   ];
   function blank() { return { nickname: '', age: null, sport: null, positions: [], exp: null, season: null, goal: null, spurt: null, workload: { practices: null, games: null, otherSport: null, throws: null }, days: null, minutes: null, gear: [], discomfort: null, who: null }; }
