@@ -8,7 +8,7 @@
      dl_pp_picks        [ drillId ]                   drills the coach added from the Drill Library
    Every activity comes from js/drills-data.js, and every one there has a published source, shown and linked in the plan.
    Drills for one player only (side: 'one') never land in a plan.
-   Plans saved before December 27, 2026 can hold drills we wrote ourselves. Those are gone. Opening such a plan
+   Plans saved before December 27, 2026 can hold drills we wrote ourselves, and a drill can leave the library later. Opening such a plan
    puts a published drill in each empty spot and says so.
    A saved practice: { id, title, created, len, sport, age, kids?, helpers?, blocks: [{ key, min, ids: [] }], reflection }
    Share links carry the plan in ?p= so an assistant coach sees the same practice: 60.b.a79.k12.h1~arr:5:id~...
@@ -365,7 +365,7 @@
     return plan.length > 0;
   }
   var swappedIn = 0;
-  function sayOld() { if (swappedIn) toast((swappedIn === 1 ? 'One activity here was ours. It is now a published drill.' : swappedIn + ' activities here were ours. They are now published drills.')); }
+  function sayOld() { if (swappedIn) toast(swappedIn === 1 ? 'One activity here left the library. A published drill took its place.' : swappedIn + ' activities here left the library. Published drills took their place.'); }
   function saved() { return load(KEY_SAVED, []); }
   function savePlan() {
     var list = saved(), sp = snapshot();
