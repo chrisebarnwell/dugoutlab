@@ -200,6 +200,40 @@ html[data-dir="a"] .footer-links a:hover, html[data-dir="b"] .footer-links a:hov
   html[data-dir="a"] .art-a { width: calc(100% + 40px); margin: 0 -20px; }
 }
 
+/* ── A with a pop: Columbia blue or neon green ──────────────────────
+   Graphite does the work, forest keeps the philosophy band, and one bright color
+   marks what is live. It is always a fill with graphite on it, never small text on white. */
+.a-ball, .a-dia { display: none; }
+html[data-look="blue"] { --pop: #6CBDF2; --pop-2: #8CCDF7; }
+html[data-look="neon"] { --pop: #B9FF2E; --pop-2: #CBFF63; }
+html:is([data-look="blue"], [data-look="neon"]) {
+  --dl-green: #171A1D; --dl-green-press: #000; --dl-gold: var(--pop); --dl-gold-press: var(--pop-2); --a-gold: var(--pop);
+}
+html[data-look="blue"] { --logo: url("/assets/brand/directions/a-blue-header.svg"); }
+html[data-look="neon"] { --logo: url("/assets/brand/directions/a-neon-header.svg"); }
+html:is([data-look="blue"], [data-look="neon"]) .nav-logo::before, html:is([data-look="blue"], [data-look="neon"]) .footer-brand .logo::before { background: var(--logo) left center / contain no-repeat; -webkit-mask: none; mask: none; }
+/* Hero: the infield lights up and the ball leaves it */
+html:is([data-look="blue"], [data-look="neon"]) :is(.a-ball, .a-dia) { display: block; }
+html:is([data-look="blue"], [data-look="neon"]) .a-dia { fill: var(--pop); }
+html:is([data-look="blue"], [data-look="neon"]) .a-ball { fill: var(--pop); stroke: #171A1D; stroke-width: 1.8; }
+html:is([data-look="blue"], [data-look="neon"]) .a-fl { stroke: #171A1D; stroke-width: 1.8; stroke-dasharray: 6 6; }
+/* Main button: the arrow sits on the pop */
+html:is([data-look="blue"], [data-look="neon"]) .btn-primary > svg:last-child:not(.ic) { width: 30px; height: 30px; margin: -4px -8px -4px 4px; padding: 6px; border-radius: 7px; background: var(--pop); color: #171A1D; stroke-width: 2; }
+html:is([data-look="blue"], [data-look="neon"]) .btn-primary > svg.ic { color: var(--pop); }
+/* What is on now */
+html:is([data-look="blue"], [data-look="neon"]) .pp-opt.active { background: var(--pop); color: #171A1D; border-color: #171A1D; box-shadow: inset 0 0 0 .5px #171A1D; }
+html:is([data-look="blue"], [data-look="neon"]) :is(.hm-tl > i:nth-child(1), .pp-line i:first-child) { background: var(--pop); color: #171A1D; }
+html:is([data-look="blue"], [data-look="neon"]) .hm-tl { height: 10px; }
+html:is([data-look="blue"], [data-look="neon"]) .tag-gold::before { width: 8px; height: 8px; outline: 1px solid #171A1D; outline-offset: -1px; }
+html:is([data-look="blue"], [data-look="neon"]) .run-clock { margin-bottom: 0; padding: 26px 0 22px; border-radius: 12px 12px 0 0; background: var(--pop); }
+html:is([data-look="blue"], [data-look="neon"]) .run-clock.over { background: var(--dl-danger); color: #fff; }
+html:is([data-look="blue"], [data-look="neon"]) .run-bar { height: 10px; border-radius: 0 0 12px 12px; background: color-mix(in srgb, var(--pop) 72%, #171A1D); }
+html:is([data-look="blue"], [data-look="neon"]) .run-bar i { border-radius: 0; background: #171A1D; }
+html:is([data-look="blue"], [data-look="neon"]) .run-line { height: 8px; }
+html:is([data-look="blue"], [data-look="neon"]) .run-line i.now { background: var(--pop); box-shadow: inset 0 0 0 1px #171A1D; }
+@media (max-width: 768px) { html:is([data-look="blue"], [data-look="neon"]) .fieldbar a.on::before { width: 32px; height: 4px; margin-left: -16px; background: var(--pop); } }
+html:is([data-look="blue"], [data-look="neon"]) .nav-links a.active { box-shadow: inset 0 -4px 0 var(--pop); }
+
 /* ════ B. MODERN HERITAGE ═══════════════════════════════════════════ */
 html[data-dir="b"] {
   --dl-head: "Plus Jakarta Sans", Inter, system-ui, sans-serif; --dl-track: -.025em;
@@ -284,10 +318,15 @@ html[data-dir="c"] .hm-phil + .hm-sec { margin-top: 40px; }
 .dir-bar button, .dir-bar a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; padding: 0 6px; border: 0; background: none; color: #D5DADD; font: inherit; white-space: nowrap; text-decoration: none; }
 .dir-bar a { flex: none; padding: 0 10px; border-left: 1px solid #4A5157; text-decoration: underline; text-underline-offset: 3px; }
 .dir-bar button[aria-pressed="true"] { color: #fff; box-shadow: inset 0 -3px 0 #fff; }
-.dir-bar button b { display: none; }
 .dir-bar :focus-visible { outline-color: #fff; outline-offset: -4px; }
-@media (min-width: 769px) { .dir-bar { justify-content: center; } .dir-bar button { flex: none; padding: 0 18px; } .dir-bar button b { display: inline; } }
+@media (min-width: 769px) { .dir-bar { justify-content: center; } .dir-bar button { flex: none; padding: 0 18px; } }
 html[data-dir]:not(.dir-bare) .nav { top: 46px; }
 html[data-dir]:not(.dir-bare) { scroll-padding-top: calc(var(--dl-header) + 62px); }
 @media print { .dir-bar { display: none; } }
 @media (max-width: 560px) { html[data-dir="c"] .hm-tool .tx > b, html[data-dir="c"] .hm-big .tx > b, html[data-dir="c"] .hm-tool:not(.hm-big) .tx > b { font-size: 1rem; letter-spacing: -.025em; } }
+html:is([data-look="blue"], [data-look="neon"]) .art-a .art-t { fill: #171A1D; }
+html:is([data-look="blue"], [data-look="neon"]) { --a-dim: #59616A; }
+/* Blue sits better on graphite than on forest, so its philosophy band is graphite */
+html[data-look="blue"] .hm-phil { background-color: #171A1D; color: #C9D0D5; }
+/* Selected steps, tabs and choices in every tool take the pop too */
+html:is([data-look="blue"], [data-look="neon"]) body.paper { --select-bg: var(--pop); --select-ink: #171A1D; }

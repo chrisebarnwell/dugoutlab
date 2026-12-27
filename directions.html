@@ -42,7 +42,8 @@
 .dx-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}
 .dx-go .btn{padding-inline:4px}
 .dx{display:none;margin-top:32px;padding-top:28px;border-top:1px solid var(--rule)}
-html[data-dir=a] .dx[data-d=a],html[data-dir=b] .dx[data-d=b],html[data-dir=c] .dx[data-d=c]{display:block}
+html[data-look=blue] .dx[data-d=blue],html[data-look=neon] .dx[data-d=neon],html[data-look=gold] .dx[data-d=gold],html[data-look=b] .dx[data-d=b],html[data-look=c] .dx[data-d=c]{display:block}
+.lp{display:block;width:auto!important;border-radius:0;max-width:100%}.dx-all.two{grid-template-columns:repeat(2,minmax(0,1fr))}.dx-all.two button{display:flex;align-items:center;gap:10px;padding:0 10px 0 0;text-align:left}.dx-all.two img{width:52px;aspect-ratio:1;border:0;border-right:1px solid #E5E8EA}.dx-all.two span{padding:0}.dx-all+.dx-all{margin-top:-12px}
 .dx h2{font-size:var(--dl-size-section)}.dx-sub{color:var(--ink-soft)}
 .dx h3{margin:28px 0 12px;font-size:1.0625rem}.dx>p+p{margin-top:12px}.dx-logos+p{margin-top:18px}
 .dx-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
@@ -88,17 +89,67 @@ html[data-dir=a] .dx[data-d=a],html[data-dir=b] .dx[data-d=b],html[data-dir=c] .
 
 
 <main class="dx-w" id="main">
-<h1>Three looks for DugoutLab</h1>
-<p>Same words, same tools, same pages. Tap a look here or in the bar at the top, then open any page and keep switching.</p>
-<div class="dx-all" role="group" aria-label="Choose a look">
- <button type="button" data-look="a"><img src="/assets/brand/directions/a-phone.webp" width="390" height="700" alt=""><span>A. Precision</span></button>
+<h1>Pick the pop</h1>
+<p>Precision in three colors. Same words, same tools. Tap a look here or in the bar at the top, then open any page and keep switching.</p>
+<div class="dx-all" role="group" aria-label="Precision in three colors">
+ <button type="button" data-look="blue"><img src="/assets/brand/directions/a-blue-phone.webp" width="390" height="700" alt=""><span>Columbia blue</span></button>
+ <button type="button" data-look="neon"><img src="/assets/brand/directions/a-neon-phone.webp" width="390" height="700" alt=""><span>Neon green</span></button>
+ <button type="button" data-look="gold"><img src="/assets/brand/directions/a-phone.webp" width="390" height="700" alt=""><span>Gold, as before</span></button>
+</div>
+<div class="dx-all two" role="group" aria-label="The other two looks">
  <button type="button" data-look="b"><img src="/assets/brand/directions/b-phone.webp" width="390" height="700" alt=""><span>B. Heritage</span></button>
  <button type="button" data-look="c"><img src="/assets/brand/directions/c-phone.webp" width="390" height="700" alt=""><span>C. Science</span></button>
 </div>
 <div class="dx-go"><a class="btn btn-primary" href="index.html">Home</a><a class="btn btn-outline" href="practice.html">Practice</a><a class="btn btn-outline" href="tools.html">All tools</a></div>
-<div class="dx-pick"><h2>My pick: A, Precision</h2><p>It has the only logo here that is both the initials and a ballpark, and it holds up from a browser tab to a hat. The page around it is the quietest, so the mark and the practice plan do the talking, and graphite on white gives the most contrast in the sun.</p></div>
-<section class="dx" id="look-a" data-d="a" aria-labelledby="h-a">
- <h2 id="h-a">A. Precision</h2><p class="dx-sub">White, graphite and hairlines. A drafted infield.</p>
+<div class="dx-pick"><h2>My pick: Columbia blue</h2><p>It has the jump, and it already belongs to baseball. Neon is louder, but it looks more like a fitness app, and it is harder to print and stitch. Either way the bright color only marks what is live: the infield, your choice, the clock.</p></div>
+<section class="dx" id="look-blue" data-d="blue" aria-labelledby="h-blue">
+ <h2 id="h-blue">A. Precision, Columbia blue</h2><p class="dx-sub">White and graphite, with one bright blue.</p>
+ <h3>Logo: DL monogram</h3>
+ <div class="dx-logos">
+  <figure class="w2"><div style="background:#fff"><img class="lp" src="/assets/brand/directions/a-blue-symbol.svg" style="height:132px" alt=""></div><figcaption>Symbol</figcaption></figure>
+  <figure class="w2"><div style="background:#fff"><img class="lp" src="/assets/brand/directions/a-blue-lockup.svg" style="height:46px" alt=""></div><figcaption>Horizontal</figcaption></figure>
+  <figure><div style="background:#fff"><i class="lg" style="--u:url(/assets/brand/directions/a-lockup.svg);height:28px;aspect-ratio:505.5/100;color:#000;"></i></div><figcaption>Black</figcaption></figure>
+  <figure><div style="background:#000"><i class="lg" style="--u:url(/assets/brand/directions/a-lockup.svg);height:28px;aspect-ratio:505.5/100;color:#fff;"></i></div><figcaption>White</figcaption></figure>
+  <figure><div style="background:#6CBDF2"><i class="lg" style="--u:url(/assets/brand/directions/a-lockup.svg);height:28px;aspect-ratio:505.5/100;color:#171A1D;"></i></div><figcaption>On the bright color</figcaption></figure>
+  <figure><div style="background:#171A1D"><img class="lp" src="/assets/brand/directions/a-blue-lockup-dark.svg" style="height:28px" alt=""></div><figcaption>On graphite</figcaption></figure>
+  <figure><div class="ap" style="background:#fff"><img class="lp" src="/assets/brand/directions/a-blue-app.svg" style="height:68px;border-radius:16px" alt=""></div><figcaption>App icon</figcaption></figure>
+  <figure><div class="fv" style="background:#fff"><img class="lp" src="/assets/brand/directions/a-blue-favicon.svg" style="height:48px" alt=""><img class="lp" src="/assets/brand/directions/a-blue-favicon.svg" style="height:32px" alt=""><img class="lp" src="/assets/brand/directions/a-blue-favicon.svg" style="height:16px" alt=""></div><figcaption>Browser tab: 48, 32, 16 pixels</figcaption></figure>
+  <figure class="w2"><div class="mh" style="background:#fff"><img class="lp" src="/assets/brand/directions/a-blue-header.svg" style="height:30px" alt=""><b></b></div><figcaption>Phone header</figcaption></figure>
+  <figure class="w2"><img src="/assets/brand/directions/a-blue-hat.webp" width="900" height="705" alt="Graphite hat, Columbia blue and white thread, computer drawing" loading="lazy"><figcaption>Graphite hat, Columbia blue and white thread. A drawing, not a photo.</figcaption></figure>
+ </div>
+ <p><b>The idea.</b> One shape, read two ways. The outside is a D. The bright channel is an L. Seen from above it is a ballpark: the L is the two foul lines, the curve is the outfield fence, and the clipped corner is home plate.</p>
+ <p><b>Straight talk.</b> The most natural in baseball, and the kindest of the brights. Neon jumps harder. Blue fights with forest green, so the dark band on the home page is graphite here.</p>
+ <h3>Colors</h3><ul class="dx-pal"><li><i style="background:#FFFFFF"></i><b>White</b><span>#FFFFFF</span></li><li><i style="background:#F6F7F8"></i><b>Mineral</b><span>#F6F7F8</span></li><li><i style="background:#E5E8EA"></i><b>Mist</b><span>#E5E8EA</span></li><li><i style="background:#59616A"></i><b>Slate</b><span>#59616A</span></li><li><i style="background:#171A1D"></i><b>Graphite</b><span>#171A1D</span></li><li><i style="background:#6CBDF2"></i><b>Columbia blue</b><span>#6CBDF2</span></li></ul>
+ <h3>Type</h3><div class="dx-type"><p class="t1">For the coach trying to get it right.</p><p class="t2">Real coaching situations</p><p class="t3">Lineup Builder</p><p class="t4">Free practice plans, game-day tools and real-world advice.</p><p class="t5">0:00 &nbsp; 0:10 &nbsp; 0:20 &nbsp; 0:35 &nbsp; 0:50</p><p class="dx-cap">Manrope for headings, Inter for reading</p></div>
+ <h3>Buttons and a card</h3><div class="dx-btn"><span class="btn btn-primary">Build a practice <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span><span class="btn btn-outline">Edit practice</span></div>
+ <div class="rows"><a href="practice.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span class="tx"><b>Practice in a Pinch</b><span>Tonight's plan in three taps.</span></span></a></div>
+ <h3>On a computer</h3><img class="dx-desk" src="/assets/brand/directions/a-blue-desktop.webp" width="1280" height="960" alt="Desktop home page in the Precision, Columbia blue look: hero and coaching toolbox" loading="lazy">
+</section>
+<section class="dx" id="look-neon" data-d="neon" aria-labelledby="h-neon">
+ <h2 id="h-neon">A. Precision, neon green</h2><p class="dx-sub">White and graphite, with one loud green.</p>
+ <h3>Logo: DL monogram</h3>
+ <div class="dx-logos">
+  <figure class="w2"><div style="background:#fff"><img class="lp" src="/assets/brand/directions/a-neon-symbol.svg" style="height:132px" alt=""></div><figcaption>Symbol</figcaption></figure>
+  <figure class="w2"><div style="background:#fff"><img class="lp" src="/assets/brand/directions/a-neon-lockup.svg" style="height:46px" alt=""></div><figcaption>Horizontal</figcaption></figure>
+  <figure><div style="background:#fff"><i class="lg" style="--u:url(/assets/brand/directions/a-lockup.svg);height:28px;aspect-ratio:505.5/100;color:#000;"></i></div><figcaption>Black</figcaption></figure>
+  <figure><div style="background:#000"><i class="lg" style="--u:url(/assets/brand/directions/a-lockup.svg);height:28px;aspect-ratio:505.5/100;color:#fff;"></i></div><figcaption>White</figcaption></figure>
+  <figure><div style="background:#B9FF2E"><i class="lg" style="--u:url(/assets/brand/directions/a-lockup.svg);height:28px;aspect-ratio:505.5/100;color:#171A1D;"></i></div><figcaption>On the bright color</figcaption></figure>
+  <figure><div style="background:#171A1D"><img class="lp" src="/assets/brand/directions/a-neon-lockup-dark.svg" style="height:28px" alt=""></div><figcaption>On graphite</figcaption></figure>
+  <figure><div class="ap" style="background:#fff"><img class="lp" src="/assets/brand/directions/a-neon-app.svg" style="height:68px;border-radius:16px" alt=""></div><figcaption>App icon</figcaption></figure>
+  <figure><div class="fv" style="background:#fff"><img class="lp" src="/assets/brand/directions/a-neon-favicon.svg" style="height:48px" alt=""><img class="lp" src="/assets/brand/directions/a-neon-favicon.svg" style="height:32px" alt=""><img class="lp" src="/assets/brand/directions/a-neon-favicon.svg" style="height:16px" alt=""></div><figcaption>Browser tab: 48, 32, 16 pixels</figcaption></figure>
+  <figure class="w2"><div class="mh" style="background:#fff"><img class="lp" src="/assets/brand/directions/a-neon-header.svg" style="height:30px" alt=""><b></b></div><figcaption>Phone header</figcaption></figure>
+  <figure class="w2"><img src="/assets/brand/directions/a-neon-hat.webp" width="900" height="705" alt="Graphite hat, neon and white thread, computer drawing" loading="lazy"><figcaption>Graphite hat, neon and white thread. A drawing, not a photo.</figcaption></figure>
+ </div>
+ <p><b>The idea.</b> One shape, read two ways. The outside is a D. The bright channel is an L. Seen from above it is a ballpark: the L is the two foul lines, the curve is the outfield fence, and the clipped corner is home plate.</p>
+ <p><b>Straight talk.</b> The biggest jump of the two. It leans toward a fitness app, and neon is hard to match in print and thread. It sits well next to forest, so the dark band stays forest.</p>
+ <h3>Colors</h3><ul class="dx-pal"><li><i style="background:#FFFFFF"></i><b>White</b><span>#FFFFFF</span></li><li><i style="background:#F6F7F8"></i><b>Mineral</b><span>#F6F7F8</span></li><li><i style="background:#E5E8EA"></i><b>Mist</b><span>#E5E8EA</span></li><li><i style="background:#59616A"></i><b>Slate</b><span>#59616A</span></li><li><i style="background:#171A1D"></i><b>Graphite</b><span>#171A1D</span></li><li><i style="background:#173D32"></i><b>Forest</b><span>#173D32</span></li><li><i style="background:#B9FF2E"></i><b>Neon green</b><span>#B9FF2E</span></li></ul>
+ <h3>Type</h3><div class="dx-type"><p class="t1">For the coach trying to get it right.</p><p class="t2">Real coaching situations</p><p class="t3">Lineup Builder</p><p class="t4">Free practice plans, game-day tools and real-world advice.</p><p class="t5">0:00 &nbsp; 0:10 &nbsp; 0:20 &nbsp; 0:35 &nbsp; 0:50</p><p class="dx-cap">Manrope for headings, Inter for reading</p></div>
+ <h3>Buttons and a card</h3><div class="dx-btn"><span class="btn btn-primary">Build a practice <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span><span class="btn btn-outline">Edit practice</span></div>
+ <div class="rows"><a href="practice.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span class="tx"><b>Practice in a Pinch</b><span>Tonight's plan in three taps.</span></span></a></div>
+ <h3>On a computer</h3><img class="dx-desk" src="/assets/brand/directions/a-neon-desktop.webp" width="1280" height="960" alt="Desktop home page in the Precision, neon green look: hero and coaching toolbox" loading="lazy">
+</section>
+<section class="dx" id="look-gold" data-d="gold" aria-labelledby="h-gold">
+ <h2 id="h-gold">A. Precision, gold</h2><p class="dx-sub">White, graphite and hairlines. A drafted infield.</p>
  <h3>Logo: DL monogram</h3>
  <div class="dx-logos">
   <figure class="w2"><div style="background:#fff"><i class="lg" style="--u:url(/assets/brand/directions/a-symbol.svg);height:132px;aspect-ratio:1;color:#171A1D;"></i></div><figcaption>Symbol</figcaption></figure>
@@ -118,7 +169,7 @@ html[data-dir=a] .dx[data-d=a],html[data-dir=b] .dx[data-d=b],html[data-dir=c] .
  <h3>Type</h3><div class="dx-type"><p class="t1">For the coach trying to get it right.</p><p class="t2">Real coaching situations</p><p class="t3">Lineup Builder</p><p class="t4">Free practice plans, game-day tools and real-world advice.</p><p class="t5">0:00 &nbsp; 0:10 &nbsp; 0:20 &nbsp; 0:35 &nbsp; 0:50</p><p class="dx-cap">Manrope for headings, Inter for reading</p></div>
  <h3>Buttons and a card</h3><div class="dx-btn"><span class="btn btn-primary">Build a practice <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span><span class="btn btn-outline">Edit practice</span></div>
  <div class="rows"><a href="practice.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span class="tx"><b>Practice in a Pinch</b><span>Tonight's plan in three taps.</span></span></a></div>
- <h3>On a computer</h3><img class="dx-desk" src="/assets/brand/directions/a-desktop.webp" width="1280" height="960" alt="Desktop home page in the Precision look: hero and coaching toolbox" loading="lazy">
+ <h3>On a computer</h3><img class="dx-desk" src="/assets/brand/directions/a-desktop.webp" width="1280" height="960" alt="Desktop home page in the Precision, gold look: hero and coaching toolbox" loading="lazy">
 </section>
 <section class="dx" id="look-b" data-d="b" aria-labelledby="h-b">
  <h2 id="h-b">B. Modern Heritage</h2><p class="dx-sub">Warm white, forest and a scorebook field.</p>
@@ -167,6 +218,7 @@ html[data-dir=a] .dx[data-d=a],html[data-dir=b] .dx[data-d=b],html[data-dir=c] .
  <h3>On a computer</h3><img class="dx-desk" src="/assets/brand/directions/c-desktop.webp" width="1280" height="960" alt="Desktop home page in the Sports Science look: hero and coaching toolbox" loading="lazy">
 </section>
 <div class="dx-foot"><h2 style="font-size:1.1875rem">Before you choose</h2><ul>
+<li>Neon and bright blue look different on every screen. Judge them on your own phone, outside if you can.</li>
 <li>The marks were drawn for DugoutLab, but nobody has done a trademark search. Do that before you print anything.</li>
 <li>The hats are computer drawings. A stitcher may ask for wider gaps.</li>
 <li>These previews are light only. The dark page style gets built for the look you pick.</li>
@@ -228,10 +280,10 @@ html[data-dir=a] .dx[data-d=a],html[data-dir=b] .dx[data-d=b],html[data-dir=c] .
 <script src="js/site.js"></script>
 <script>
 (function () {
-  var bs = document.querySelectorAll('[data-look]');
-  function sync() { var d = document.documentElement.getAttribute('data-dir'); bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-look') === d)); }); }
+  var bs = document.querySelectorAll('button[data-look]');
+  function sync() { var d = document.documentElement.getAttribute('data-look'); bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-look') === d)); }); }
   bs.forEach(function (b) { b.addEventListener('click', function () { var t = document.querySelector('#dir-bar button[value="' + b.getAttribute('data-look') + '"]'); if (t) t.click(); }); });
-  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-dir'] }); sync();
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-look'] }); sync();
 })();
 </script>
 </body>
