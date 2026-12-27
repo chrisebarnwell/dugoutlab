@@ -2,12 +2,160 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=games.html">
-<link rel="canonical" href="games.html">
-<meta name="robots" content="noindex">
-<title>the Games Library | DugoutLab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Baseball and Softball Drills by Age, in Three Levels | DugoutLab</title>
+<meta name="description" content="Youth baseball and softball drills from T-ball to high school. Every drill has a field picture, one thing to say, and a beginner, intermediate and advanced version, so you can split the team.">
+<!-- dl:head -->
+<link rel="canonical" href="https://dugoutlab.com/drills">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DugoutLab">
+<meta property="og:title" content="Baseball and Softball Drills by Age, in Three Levels">
+<meta property="og:description" content="Youth baseball and softball drills from T-ball to high school. Every drill has a field picture, one thing to say, and a beginner, intermediate and advanced version, so you can split the team.">
+<meta property="og:url" content="https://dugoutlab.com/drills">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227p">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227p" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227p">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227p" sizes="32x32" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227p">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227p">
+<link rel="stylesheet" href="css/drills.css?v=20261227p">
 </head>
-<body>
-<p>This page moved. <a href="games.html">Go to the Games Library</a>.</p>
+<body class="paper">
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="game-day.html">Game Day</a></li>
+    <li><a href="training.html">Train</a></li>
+    <li><a href="articles.html">Learn</a></li>
+    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="practice.html">Practice</a>
+  <a href="game-day.html">Game Day</a>
+  <a href="training.html">Train</a>
+  <a href="articles.html">Learn</a>
+  <a href="parents.html">Parents</a>
+  <a href="tools.html" class="mm-small">All tools</a>
+  <a href="ages.html" class="mm-small">By age</a>
+  <a href="about.html" class="mm-small">About</a>
+</div>
+
+<header class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="tools.html">&larr; Tools</a></div>
+    <h1>Drill Library</h1>
+    <p>T-ball to high school. Every drill comes in three levels, so you can split the team and run one thing.</p>
+  </div>
+</header>
+
+<main class="dr-wrap" id="main">
+  <div class="pp-mine" id="dr-mine" hidden>
+    <div><b id="dr-mine-n">1 drill picked</b><button type="button" class="pp-link" id="dr-mine-clear">Clear</button></div>
+    <a class="btn btn-secondary btn-sm" id="dr-mine-go" href="practice.html">Build the practice</a>
+  </div>
+  <fieldset class="dr-q"><legend>Who are you coaching?</legend><div class="dr-opts" id="q-age"></div></fieldset>
+  <fieldset class="dr-q"><legend>Sport</legend><div class="dr-opts" id="q-sport"></div></fieldset>
+  <fieldset class="dr-q"><legend>What do they need?</legend><div class="dr-opts" id="q-skill"></div></fieldset>
+  <fieldset class="dr-q" id="lv-row"><legend>Show me</legend><div class="dr-opts" id="q-lv"></div></fieldset>
+  <h2 class="dr-count" id="count" aria-live="polite"></h2>
+  <ul class="dr-list" id="list"></ul>
+  <div class="dr-empty" id="empty" hidden></div>
+
+  <section class="dr-foot">
+    <h2 class="dr-count">Your field, by the book</h2>
+    <dl class="dr-nums" id="nums"></dl>
+    <details><summary>Where the numbers come from</summary>
+      <p>Base and pitching distances and the rules on leaving a base come from Little League: <a href="https://www.littleleague.org/league-officials/field-specifications">field specifications</a>, <a href="https://www.littleleague.org/play-little-league/softball/divisions/">softball divisions</a> and <a href="https://www.littleleague.org/university/articles/you-make-the-call-is-a-runner-out-for-leaving-the-base-early/">when a softball runner can leave</a>. High school baseball needs a double first base or an 18-inch first base starting in 2027, per the <a href="https://nfhs.org/sports/baseball/rules">NFHS</a>. Your league may do it differently. Your league wins.</p>
+      <p>The distances inside each drill are our starting points. If most kids are missing, move closer. If nobody is missing, back up.</p>
+    </details>
+    <details><summary>Why there is no throwing instruction</summary>
+      <p>On purpose. The throwing and pitching drills here are games and targets. For how to move the arm, see a qualified coach in person.</p>
+    </details>
+    <details><summary>Do these drills have science behind them?</summary>
+      <p>They are designed by coaches, not tested in a lab. The ideas they lean on, like small groups, short turns and one cue at a time, and where the evidence for those ideas is thin, are on <a href="how-kids-learn.html">How Kids Actually Learn</a>.</p>
+    </details>
+  </section>
+</main>
+
+<dialog class="dr-dlg" id="dlg" aria-labelledby="d-name">
+  <div class="dr-top"><span id="d-cat"></span><button type="button" class="x-btn" id="d-close" aria-label="Close this drill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dr-in"><div id="d-in"></div>
+    <div class="dk-row"><button type="button" class="btn btn-outline" id="d-share">Send to a coach</button></div>
+    <div class="dr-act"><button type="button" class="btn btn-primary btn-full" id="d-add">Add to my practice</button></div>
+  </div>
+</dialog>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Dugout<span>Lab</span></div>
+      <p>For the coach trying to get it right. No bad practices. Only experiments. Free tools and honest, evidence-checked coaching for volunteer coaches and parents.</p>
+      <div class="theme-switch" role="group" aria-label="Page style">
+        <span>Page style</span>
+        <button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="practice.html">Practice in a Pinch</a></li>
+        <li><a href="games.html">Games Library</a></li>
+        <li><a href="framework.html">Practice Framework</a></li>
+        <li><a href="progression.html">Season Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Game Day</h4>
+      <ul>
+        <li><a href="lineup.html">Lineup Builder</a></li>
+        <li><a href="pods.html">Pod Rotation</a></li>
+        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
+        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Train and Learn</h4>
+      <ul>
+        <li><a href="training.html">Train</a></li>
+        <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="parents.html">For parents</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>DugoutLab</h4>
+      <ul>
+        <li><a href="tools.html">All tools</a></li>
+        <li><a href="ages.html">By age</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 DugoutLab. Built for volunteer coaches.</span>
+    <span>Your job is to make them want to come back tomorrow.</span>
+  </div>
+</footer>
+
+<script src="js/drills-data.js?v=20261227p"></script>
+<script src="js/crew.js?v=20261227p"></script>
+<script src="js/drill-kit.js?v=20261227p"></script>
+<script src="js/drills-levels.js?v=20261227p"></script>
+<script src="js/site.js?v=20261227p"></script>
+<script src="js/drill-view.js?v=20261227p"></script>
+<script src="js/drill-library.js?v=20261227p"></script>
 </body>
 </html>
