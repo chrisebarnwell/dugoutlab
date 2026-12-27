@@ -36,7 +36,7 @@
     return h === 'P' ? 'pairs' : h === 'T' ? 'groups of ' + n : h === 'G' || h === 'S' ? 'two teams' : h === 'A' ? 'everyone at once' : h === 'F' ? 'up to ' + n + ' per feeder' : d.minPlayers + ' or more players';
   }
   function draw() {
-    opts('q-age', K.BANDS.map(function (b) { return [b.k, b.short || b.label]; }), 'age');
+    opts('q-age', K.BANDS.map(function (b) { return [b.k, b.label]; }), 'age');
     opts('q-skill', skills, 'skill'); opts('q-sport', [['baseball', 'Baseball'], ['softball', 'Softball']], 'sport');
     opts('q-lv', [['', 'All']].concat(K.LEVELS), 'lv'); $('q-lv').hidden = st.skill === 'games';
     $('nums').innerHTML = K.numbers(st.age, st.sport).map(function (n) { return '<div><dt>' + n[0] + '</dt><dd>' + n[1] + '</dd></div>'; }).join('');

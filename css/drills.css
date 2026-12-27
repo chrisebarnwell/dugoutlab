@@ -70,7 +70,8 @@
 .dr-opts button { min-height: 48px; min-width: 52px; padding: 6px 14px; border: 1px solid var(--choice); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font: 500 1rem/1.1 var(--dl-body); cursor: pointer; }
 .dr-opts button[aria-pressed="true"] { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); font-weight: 600; }
 .dr-opts.grid { display: grid; gap: 5px; }
-#q-age.dr-opts { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+#q-age.dr-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#q-age button:last-child { grid-column: span 2; }
 #q-skill.dr-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .dr-opts.grid button { min-width: 0; padding: 4px 2px; font-size: var(--dl-size-small); }
 .dr-segs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, auto); gap: 2px; padding: 3px; margin-bottom: 14px; border: 1px solid var(--choice); border-radius: var(--dl-r-button); background: var(--forest2); }
@@ -124,9 +125,9 @@
 .pp-mine { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 10px 10px 10px 16px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); }
 .pp-mine[hidden] { display: none; }
 .pp-mine b { display: block; } .pp-mine span { font-size: var(--dl-size-small); color: var(--ink-soft); }
-#q-age.pp-opts { gap: 4px; } #q-age .pp-opt { font-size: 1rem; }
+#q-age.pp-opts { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); } #q-age .pp-opt { min-height: 50px; }
 #q-focus.pp-opts { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; } #q-focus .pp-opt { font-size: var(--dl-size-small); }
-@media (max-width: 380px) { #q-age .pp-opt { font-size: 14px; } #q-focus .pp-opt { font-size: 14px; } }
+@media (max-width: 380px) { #q-focus .pp-opt { font-size: 14px; } }
 .pp-how .dr-steps li { font-size: 1rem; } .pp-lvd > summary { color: var(--gold); }
 .pp-how .dk-l p { margin: 0; color: var(--ink); } .pp-how .dk-l .dk-names { color: var(--gold); }
 .pp-paper { display: none; }

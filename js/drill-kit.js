@@ -21,7 +21,7 @@
     { k: 'a910',  label: '9-10',        years: '9-10',  lo: 9,  hi: 10, core: [10, 10], old: 'a1012', near: 20, roll: 40, throw: 45, relay: 60,  toss: 15, base: 60, bb: 46,   sb: 35 },
     { k: 'a1112', label: '11-12',       years: '11-12', lo: 11, hi: 12, core: [12, 12], old: 'a1012', near: 20, roll: 50, throw: 60, relay: 80,  toss: 15, base: 60, bb: 46,   sb: 40 },
     { k: 'a1314', label: '13-14',       years: '13-14', lo: 13, hi: 14, core: [14, 14], old: 'a1315', near: 25, roll: 70, throw: 75, relay: 100, toss: 18, base: 90, bb: 60.5, sb: 43 },
-    { k: 'hs',    label: 'High school', short: 'HS', years: '15-18', lo: 15, hi: 18, core: [16, 17], old: 'a16',   near: 30, roll: 90, throw: 90, relay: 130, toss: 20, base: 90, bb: 60.5, sb: 43 }
+    { k: 'hs',    label: 'High school', years: '15-18', lo: 15, hi: 18, core: [16, 17], old: 'a16',   near: 30, roll: 90, throw: 90, relay: 130, toss: 20, base: 90, bb: 60.5, sb: 43 }
   ];
   var IX = {}; BANDS.forEach(function (b, i) { b.i = i; IX[b.k] = b; });
   var FROM_OLD = { a46: 'a56', a79: 'a78', a1012: 'a1112', a1315: 'a1314', a16: 'hs' };
@@ -80,7 +80,7 @@
     out.run = out.run.map(f);
     out.lv = { b: f(out.lv.b), i: f(out.lv.i), a: f(out.lv.a) };
     out.execution = out.run.join(' '); out.regression = out.lv.b; out.progressions = out.lv.a;
-    out.watchFor = out.miss + ' ' + out.fix; out.fitted = b.k;
+    out.watchFor = out.miss + ' ' + out.fix; out.fitted = b.k; out.minPlayers = out.n;
     return out;
   }
   /* The strip of real numbers for this team */

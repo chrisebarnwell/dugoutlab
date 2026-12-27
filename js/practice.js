@@ -144,8 +144,8 @@
   function takeOut(list, f) { var q = list.filter(f); return q.length ? q : list; }
   /* Can tonight's crew run it? groups > 1 means it is one of several stations going at once. */
   function teens() { return BASE[state.age].lo >= 13; }
-  function crewOk(d, groups) { return !crew || (groups > 1 ? Crew.stationOk(d, crew.kids, groups) : Crew.groupsFor(d, crew.kids, crew.adults, teens()) > 0); }
-  function enough(d, groups) { return !crew || d.minPlayers <= Math.floor(crew.kids / (groups || 1)); }
+  function crewOk(d, groups) { d = K.fit(d, state.age, state.sport); return !crew || (groups > 1 ? Crew.stationOk(d, crew.kids, groups) : Crew.groupsFor(d, crew.kids, crew.adults, teens()) > 0); }
+  function enough(d, groups) { d = K.fit(d, state.age, state.sport); return !crew || d.minPlayers <= Math.floor(crew.kids / (groups || 1)); }
   /* opt: { mins: minutes each activity gets, avoid: id to skip, bat: one pick must be hitting, favs: { left: n },
             groups: stations going at once, keep: activities already in this block } */
   function choose(slot, n, opt) {
@@ -499,7 +499,7 @@
         return '<p class="run-grp"><b>Group ' + (i + 1) + ': ' + esc(ds[di].name) + '</b>' + (ds[di].cue ? 'Say: ' + esc(K.fit(ds[di], state.age, state.sport).cue) : '') + '</p>';
       }).join('');
     } else {
-      var who = crew ? whoLine(st.d, 1) : '';
+      var who = crew ? whoLine(K.fit(st.d, state.age, state.sport), 1) : '';
       $('run-cue').innerHTML = st.d.cue ? '<span>Say</span> ' + esc(st.d.cue) : '';
       $('run-cue').hidden = !st.d.cue;
       $('run-who').hidden = !who; $('run-who').innerHTML = who ? '<p>' + esc(who) + '</p>' : '';
