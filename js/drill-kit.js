@@ -41,7 +41,7 @@
   function link(d, words) { return '<a href="' + esc(d.src.url) + '" target="_blank" rel="noopener">' + words + '</a>'; }
   function source(d) {
     var s = d.src, page = s.page ? (/^\d/.test(s.page) ? ', page ' + s.page : ', ' + s.page) : '';
-    return '<div class="dk-src"><b>From ' + esc(s.pub) + '</b><p>' + link(d, esc(s.title)) + esc(page) + (s.by ? '. By ' + esc(s.by) : '') + '.</p>' +
+    return '<div class="dk-src"><b>From ' + esc(s.pub) + '</b><p>' + link(d, esc(s.title + page)) + '</p>' + (s.by ? '<p>By ' + esc(s.by) + '.</p>' : '') +
       '<p>' + (d.ages ? 'Ages in the source: ' + esc(d.ages) + '.' : 'The source gives no age. Showing it here is our call.') + (d.ours ? ' The source does not name this drill, so the name is ours.' : '') + '</p></div>';
   }
   /* The strip of real numbers for this team */
