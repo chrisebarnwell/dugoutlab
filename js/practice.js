@@ -41,7 +41,7 @@
   /* Which block a drill can fill. A closer is a short, fun contest: "End on a compete", Practice Framework. */
   function suits(d, key) {
     var c = d.category;
-    if (key === 'arr') return c === 'warmup' || (c === 'speed' && (d.side === 'team' || (K.band(state.age).i >= 4 && d.who === 1))); /* older teams arrive to sprint and footwork drills */
+    if (key === 'arr') return c === 'warmup' || (c === 'speed' && (d.side === 'team' || (d.arrive && K.band(state.age).i >= 4))); /* older teams arrive to sprint and footwork drills */
     if (key === 'ssg') return c === 'game' && d.duration >= 10;
     if (key === 'clo') return !!d.closer && d.duration <= 12;
     return c !== 'warmup' && c !== 'game' && c !== 'speed';
