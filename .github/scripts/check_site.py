@@ -111,7 +111,7 @@ BANNED = [
     ('own main button (use class="btn btn-primary" or "btn btn-secondary")', r'(?m)^\s*\.(?:cta|go|primary|big|main)(?:-?btn)?\s*\{[^}]*background'),
     ('old gold border', r'border[^;{}]*rgba\(200,\s*155,\s*70'),
     ('old backdrop (use --dl-dim)', r'rgba\(15,\s*44,\s*36,\s*\.\d+\)'),
-    ('email gate on page load', r'email-gate\.js"[^>]*data-mode="page"'),
+    ('email gate on page load', r'email-gate\.js[^>]*data-mode="page"'),
 ]
 # rules that do not apply to specific files
 EXEMPT = {'AI note outside about.html': {'about.html'}}
@@ -120,6 +120,8 @@ FOOTER_RE = re.compile(r'<footer class="footer">.*?</footer>', re.S)
 # Shared <head> block: canonical URL, social cards, icons, the Page style switch, structured data.
 # Generated from each page's own <title> and description, so a new page only needs those two.
 SITE = 'https://dugoutlab.com'
+# Bump V when icons, the share image or css/tokens.css change, so phones do not keep a saved old copy
+V = '?v=20261227n'
 HEAD_RE = re.compile(r'\n?<!-- dl:head -->.*?<!-- /dl:head -->', re.S)
 def head_block(f, s):
     import html as H, json
@@ -139,23 +141,23 @@ def head_block(f, s):
         f'<meta property="og:title" content="{esc(short)}">',
         f'<meta property="og:description" content="{esc(desc)}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:image" content="{SITE}/assets/brand/og-default.png">',
+        f'<meta property="og:image" content="{SITE}/assets/brand/og-default.png{V}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="theme-color" content="#FAF8F4">',
-        '<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">',
-        '<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">',
-        '<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">',
+        f'<link rel="icon" href="/assets/brand/favicon.svg{V}" type="image/svg+xml">',
+        f'<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png{V}">',
+        f'<link rel="icon" href="/assets/brand/icon-32.png{V}" sizes="32x32" type="image/png">',
         '<link rel="manifest" href="/site.webmanifest">',
         # Page style: light unless this browser picked Dark, or picked Auto and the phone is in dark mode
         '<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">',
-        '<link rel="stylesheet" href="/css/tokens.css">']
+        f'<link rel="stylesheet" href="/css/tokens.css{V}">']
     ld = None
     if art:
         ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': short, 'description': desc,
-              'url': url, 'image': SITE + '/assets/brand/og-default.png', 'inLanguage': 'en',
+              'url': url, 'image': SITE + '/assets/brand/og-default.png' + V, 'inLanguage': 'en',
               'publisher': {'@type': 'Organization', 'name': 'DugoutLab', 'url': SITE + '/',
                             'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/brand/apple-touch-icon.png'}}}
     elif f == 'index.html':

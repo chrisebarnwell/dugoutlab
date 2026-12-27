@@ -304,8 +304,8 @@ var DL_SECTION = (function () {
   document.querySelectorAll('#acct-out, .nav-acct').forEach(function (b) { b.addEventListener('click', function () { s ? signOut() : openSignIn(); }); });
   var bi = document.getElementById('acct-in'); if (bi) bi.addEventListener('click', openSignIn);
   // My Team roster and the run save queue, on every page for anyone signed in (js/team.js).
-  if (s && !window.DLTeam && !document.querySelector('script[src$="js/team.js"]')) {
-    var ts = document.createElement('script'); ts.src = '/js/team.js'; ts.defer = true; document.head.appendChild(ts);
+  if (s && !window.DLTeam && !document.querySelector('script[src*="js/team.js"]')) {
+    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261227n'; ts.defer = true; document.head.appendChild(ts);
   }
 })();
 

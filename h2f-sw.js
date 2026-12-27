@@ -1,12 +1,12 @@
 /* DugoutLab: offline copy of the Home-to-First Timer, and nothing else.
    Network first for these few files, so the site never serves a stale page when the phone has signal.
    Every other request passes straight through untouched. Saves are queued by js/team.js, not here. */
-var CACHE = 'dl-h2f-v1';
-var FILES = ['/h2f', '/h2f.html', '/css/main.css', '/css/team.css', '/js/team.js', '/js/site.js'];
+var CACHE = 'dl-h2f-v2';
+var FILES = ['/h2f', '/h2f.html', '/css/tokens.css', '/css/main.css', '/css/team.css', '/js/team.js', '/js/site.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); }));
+    return Promise.all(FILES.map(function (f) { return c.add(new Request(f, { cache: 'reload' })).catch(function () {}); }));
   }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
