@@ -12,78 +12,74 @@
 <meta property="og:title" content="Stage Finder">
 <meta property="og:description" content="Two quick questions. See what good, safe training looks like for a youth baseball or softball player at their stage, ages 6 to 18, and what to avoid.">
 <meta property="og:url" content="https://dugoutlab.com/stage-finder">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227n">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1F18">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227n" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227n">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227n" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem("dl_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<!-- /dl:head -->
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227n">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227n">
 <style>
   [id]{scroll-margin-top:84px}
   .tr-crumb{padding-top:1.5rem;font-size:.85rem}
   .tr-crumb a{color:var(--ink-faint);text-decoration:none}
   .tr-crumb a:hover{color:var(--gold)}
   .tr-hero{padding:2.25rem 0 .5rem}
-  .tr-hero .eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  .tr-hero .eyebrow{color:var(--gold);font-size:0.8125rem;font-weight:600}
   .tr-hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:600;line-height:1.08;margin:.6rem 0 1rem;max-width:20ch;letter-spacing:-.015em;text-wrap:balance}
-  .tr-hero h1 em{color:var(--gold);font-style:italic}
   .tr-hero p{color:var(--ink-soft);font-size:1.1rem;max-width:60ch}
   .tr-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.4rem}
-  .tr-pill{background:var(--forest3);border:1px solid var(--rule);color:var(--gold-light);font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:7px 13px;border-radius:20px}
   .tr-jump{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0 0}
-  .tr-jump a{font-size:.85rem;font-weight:600;color:var(--ink-soft);background:var(--forest2);border:1px solid var(--rule);border-radius:20px;padding:6px 14px;text-decoration:none}
-  .tr-jump a:hover{color:var(--gold);border-color:var(--gold)}
+  .tr-jump a{font-size:.85rem;font-weight:600;color:var(--ink-soft);background:var(--forest2);border:1px solid var(--rule);border-radius:99px;padding:6px 14px;text-decoration:none}
+  .tr-jump a:hover{color:var(--gold);border-color: var(--fill)}
 
   .tr-section{padding:2.75rem 0 0}
-  .tr-label{color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:.5rem}
+  .tr-label{color:var(--gold);font-size:0.8125rem;font-weight:600;margin-bottom:.5rem}
   .tr-h2{font-family:var(--serif);font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:600;line-height:1.12;margin-bottom:.6rem;letter-spacing:-.01em;text-wrap:balance}
   .tr-lead{color:var(--ink-soft);font-size:1.05rem;max-width:62ch;margin-bottom:1.25rem}
   .tr-lead b,.tr-body b{color:var(--ink)}
   .tr-body{font-size:1rem;color:var(--ink-soft);max-width:68ch}
   .tr-body p+p{margin-top:.8rem}
 
-  .tr-card{background:var(--forest2);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:1.75rem;position:relative;overflow:hidden;color:var(--ink)}
-  .tr-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fill)}
-  .tr-card.quiet::before{background:var(--ink-faint)}
+  .tr-card{background:var(--forest2);border:1px solid var(--rule);border-radius:var(--dl-r-card);padding:1.75rem;position:relative;overflow:hidden;color:var(--ink)}
   .tr-card h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:.5rem;line-height:1.2}
   .tr-card p{color:var(--ink-soft);font-size:1rem}
-  .tr-card .k{color:var(--gold);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:.5rem}
+  .tr-card .k{color:var(--gold);font-size:0.8125rem;font-weight:600;margin-bottom:.5rem}
   .tr-card.quiet .k{color:var(--ink-faint)}
   .tr-card .go{display:inline-block;margin-top:1rem;color:var(--gold);font-weight:600;font-size:1rem;text-decoration:none}
   .tr-card .go:hover{color:var(--gold-light)}
   a.tr-card{display:block;text-decoration:none;transition:transform .15s,border-color .15s}
-  a.tr-card:hover{transform:translateY(-3px);border-color:var(--gold);text-decoration:none}
+  a.tr-card:hover{border-color: var(--fill);text-decoration:none}
   .tr-start{display:grid;grid-template-columns:1.4fr 1fr;gap:1.25rem;margin-top:1.25rem}
   @media(max-width:760px){.tr-start{grid-template-columns:1fr}}
   .tr-start .big{padding:2rem}
   .tr-start .big h3{font-size:1.9rem}
   .tr-start .btn{margin-top:1.25rem}
-  .tr-mini{margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.25rem}
-  .tr-mini .k{color:var(--ink-faint);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:.2rem}
+  .tr-mini{margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--dl-r-card);padding:1rem 1.25rem}
+  .tr-mini .k{color:var(--ink-faint);font-size:0.8125rem;font-weight:600;margin-bottom:.2rem}
   .tr-mini p{color:var(--ink-soft);font-size:1rem}
   .tr-mini b{color:var(--ink)}
 
   .tr-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem}
   @media(max-width:820px){.tr-grid3{grid-template-columns:1fr}}
-  .tr-rule{background:var(--forest2);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:1.4rem;position:relative;overflow:hidden}
-  .tr-rule::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fill)}
-  .tr-rule .num{font-family:var(--serif);font-size:2rem;color:var(--gold);font-weight:700;line-height:1}
-  .tr-rule h4{color:var(--ink);font-size:.95rem;margin:.4rem 0 .5rem;text-transform:uppercase;letter-spacing:.06em}
+  .tr-rule{background:var(--forest2);border:1px solid var(--rule);border-radius:var(--dl-r-card);padding:1.4rem;position:relative;overflow:hidden}
+  .tr-rule .num{font-family:var(--serif);font-size:2rem;color:var(--gold);font-weight:var(--dl-w-bold);line-height:1}
+  .tr-rule h4{color:var(--ink);font-size:.95rem;margin:.4rem 0 .5rem;}
   .tr-rule p{color:var(--ink-soft);font-size:1rem}
 
   .tr-split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem}
   @media(max-width:760px){.tr-split{grid-template-columns:1fr}}
-  .tr-split>div{border-radius:var(--radius-lg);padding:1.4rem;border:1px solid var(--rule)}
+  .tr-split>div{border-radius:var(--dl-r-card);padding:1.4rem;border:1px solid var(--rule)}
   .tr-split .research{background:var(--forest-deep)}
-  .tr-split .ours{background:rgba(200,134,46,0.10);border-color:var(--gold)}
-  .tr-split .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+  .tr-split .ours { background: var(--forest3); border-color: var(--rule); }
+  .tr-split .k{font-size:0.8125rem;font-weight:var(--dl-w-bold);margin-bottom:.5rem}
   .tr-split .research .k{color:var(--ink-faint)}
   .tr-split .ours .k{color:var(--gold)}
   .tr-split p{font-size:1rem;color:var(--ink-soft)}
@@ -91,38 +87,36 @@
 
   .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:1rem}
   @media(max-width:900px){.stages{grid-template-columns:repeat(2,1fr)}}
-  .stage{border-radius:11px;padding:16px;cursor:pointer;transition:transform .15s,box-shadow .15s,outline-color .15s;border:none;outline:2px solid transparent;text-align:left;font:inherit}
-  .stage:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.3);outline-color:var(--gold)}
-  .stage.on{outline-color:var(--ink)}
-  .stage .st-age{font-family:var(--serif);font-size:1.35rem;font-weight:700}
-  .stage .st-name{font-size:.74rem;letter-spacing:1px;text-transform:uppercase;margin-top:4px;opacity:.92}
+  .stage { border-radius:var(--dl-r-card); padding:14px 16px; cursor:pointer; border: 1px solid var(--choice); background:var(--forest2); color:var(--ink); text-align:left; font:inherit; }
+  .stage:hover{border-color:var(--fill);background:var(--tint)}
+  .stage.on{border-color:var(--select-bg);background:var(--select-bg);color:var(--select-ink)}
+  .stage .st-age{font-family:var(--serif);font-size:1.35rem;font-weight:var(--dl-w-bold)}
+  .stage .st-name{font-size:0.8125rem;margin-top:4px;opacity:.92}
   .stage .st-focus{font-size:.9rem;margin-top:8px;opacity:.92;line-height:1.4}
-  .detail{background:var(--forest2);border:1px solid var(--rule);border-left:5px solid var(--gold);border-radius:12px;padding:1.6rem;margin-top:1rem;display:none}
+  .detail{background:var(--forest2);border:1px solid var(--rule);border-radius:var(--dl-r-card);padding:1.6rem;margin-top:1rem;display:none}
   .detail.active{display:block;animation:fade .25s ease}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .detail h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;display:inline}
-  .detail .agetag{display:inline-block;background:var(--forest3);border:1px solid var(--rule);color:var(--gold-light);font-size:.72rem;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:14px;margin-left:8px;vertical-align:middle}
+  .detail .agetag { display:inline-block; background:var(--forest3); border:1px solid var(--rule); color:var(--gold-light); font-size:0.8125rem; font-weight:var(--dl-w-bold); padding:4px 10px; border-radius: 99px; margin-left:8px; vertical-align:middle; }
   .detail .goal{font-size:1.05rem;color:var(--ink-soft);margin-top:.8rem}
   .detail .two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1rem}
   @media(max-width:720px){.detail .two{grid-template-columns:1fr}}
-  .blocklabel{color:var(--gold);font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:.3rem}
+  .blocklabel{color:var(--gold);font-size:0.8125rem;font-weight:var(--dl-w-bold);margin-bottom:.3rem}
   .tr-list{list-style:none;margin:0;padding:0}
   .tr-list li{padding:5px 0 5px 18px;position:relative;font-size:1rem;color:var(--ink)}
   .tr-list li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--fill)}
   .tr-list.avoid li::before{background:var(--fill-hover);border-radius:0;transform:rotate(45deg)}
-  .tr-callout{background:rgba(200,134,46,0.10);border:1px solid var(--gold);border-radius:11px;padding:1.1rem 1.3rem;margin:1.25rem 0}
-  .tr-callout .k{color:var(--gold);font-weight:700;font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.35rem}
+  .tr-callout { background: var(--forest3); border: 1px solid var(--rule); border-radius:var(--dl-r-input); padding:1.1rem 1.3rem; margin:1.25rem 0; }
+  .tr-callout .k{color:var(--gold);font-weight:var(--dl-w-bold);font-size:0.8125rem;margin-bottom:.35rem}
   .tr-callout p{color:var(--ink);font-size:1rem}
-  .tr-eyebrow{color:var(--gold);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:1.5rem 0 .5rem}
+  .tr-eyebrow{color:var(--gold);font-size:0.8125rem;font-weight:var(--dl-w-bold);margin:1.5rem 0 .5rem}
 
-  details.tr-sources{background:var(--forest-deep);border:1px solid var(--rule);border-radius:var(--radius-lg);margin-top:1.25rem}
-  details.tr-sources summary{cursor:pointer;list-style:none;padding:1.1rem 1.5rem;font-weight:600;color:var(--gold);display:flex;justify-content:space-between;align-items:center;gap:1rem}
-  details.tr-sources summary::-webkit-details-marker{display:none}
-  details.tr-sources summary .tog{font-size:.8rem;color:var(--ink-faint);font-weight:500}
+  details.tr-sources { background: none; border:1px solid var(--rule); border-radius:var(--dl-r-card); margin-top:1.25rem; padding: 4px 16px; }
+  details.tr-sources summary .tog{font-size:0.8125rem;color:var(--ink-faint);font-weight:500}
   details.tr-sources summary .tog .hide{display:none}
   details.tr-sources[open] summary .tog .hide{display:inline}
   details.tr-sources[open] summary .tog .show{display:none}
-  details.tr-sources .inner{padding:0 1.5rem 1.4rem}
+  details.tr-sources .inner { padding: 0 0 1.2rem; }
   .src{list-style:none;margin:0;padding:0}
   .src li{padding:8px 0 8px 18px;position:relative;font-size:1rem;color:var(--ink-soft);line-height:1.5;border-top:1px solid var(--rule)}
   .src li:first-child{border-top:none}
@@ -132,7 +126,7 @@
   .src .what{display:block;color:var(--ink-soft);margin-top:2px}
   .src .ours{color:var(--gold-light);font-weight:600}
 
-  .tr-note{border:1px dashed var(--rule);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:2rem 0 3rem}
+  .tr-note{border:1px dashed var(--rule);border-radius:var(--dl-r-card);padding:1.25rem 1.5rem;margin:2rem 0 3rem}
   .tr-note p{color:var(--ink-faint);font-size:1rem}
   .tr-note b{color:var(--ink-soft)}
   .tr-note a{color:var(--gold)}
@@ -142,16 +136,15 @@
   .q label{display:block;font-weight:600;color:var(--ink);font-size:1.05rem;margin-bottom:.6rem}
   .q label span{font-weight:400;color:var(--ink-soft);font-size:1rem}
   .opts{display:flex;gap:10px;flex-wrap:wrap}
-  .opt{border:1.5px solid var(--rule);background:var(--forest3);color:var(--ink);border-radius:10px;padding:11px 16px;font:inherit;font-size:1rem;cursor:pointer;transition:.15s}
-  .opt:hover{border-color:var(--gold)}
-  .opt.sel{background:var(--fill);color:var(--on-fill);border-color:var(--gold);font-weight:600}
+  
+  .opt:hover{border-color: var(--fill)}
   .q .hint{color:var(--ink-faint);font-size:1rem;margin-top:.6rem}
   .result{margin-top:1.4rem;display:none}
   .result.show{display:block;animation:fade .3s ease}
-  .stage-banner{border-radius:14px 14px 0 0;padding:1.4rem 1.6rem;color:#fff}
+  .stage-banner{border-radius:var(--dl-r-card) var(--dl-r-card) 0 0;padding:1.4rem 1.6rem;color:#fff}
   .stage-banner .sb-name{font-family:var(--serif);font-size:1.7rem;font-weight:600}
-  .stage-banner .sb-sub{font-size:.85rem;letter-spacing:1px;text-transform:uppercase;opacity:.9;margin-top:4px}
-  .result-body{background:var(--forest2);border:1px solid var(--rule);border-top:none;border-radius:0 0 14px 14px;padding:1.6rem}
+  .stage-banner .sb-sub{font-size:.85rem;opacity:.9;margin-top:4px}
+  .result-body{background:var(--forest2);border:1px solid var(--rule);border-top:none;border-radius:0 0 var(--dl-r-card) var(--dl-r-card);padding:1.6rem}
   .result-body .goal{font-size:1.05rem;color:var(--ink);margin-bottom:1rem}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
   @media(max-width:680px){.two{grid-template-columns:1fr}}
@@ -273,7 +266,7 @@
   </div>
 </footer>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261227n"></script>
 <script>
 const STAGES={
   fun:{name:"FUNdamentals",color:"#7A9480",sub:"The play and movement years",
@@ -284,7 +277,7 @@ const STAGES={
     goal:"A productive stretch for learning how to move: no growth spurt yet, and years of practice ahead. Skills can be learned at any age, and the research does not support fixed windows that open and close (Ford et al., 2011). Master bodyweight strength and clean movement now and everything later is easier.",
     build:["Master bodyweight: squats, push-ups, rows, planks","Jumps and landings that are soft and silent","Sprint mechanics, footwork and agility games","Light rotational med-ball work as a skill","Controlled carries (sandbag, suitcase) as the one loaded move"],
     avoid:["Heavy lifting for strength","Specializing in one sport this early","Copying high-school or pro programs","Trading good form for more reps"]},
-  train:{name:"Train to Train",color:"#C8892A",sub:"Through the growth spurt",
+  train:{name:"Train to Train",color:"#C89B46",sub:"Through the growth spurt",
     goal:"Strength and power start to take off, but injury risk also rises around the growth spurt. Add light load slowly, with form leading and a qualified coach watching, and protect the joints.",
     build:["Keep mastering bodyweight, add light load when ready and supervised","Keep jumping volume lower during a growth spurt","Mobility and clean technique as a priority","Rotational med-ball power, light to moderate","For girls: regular ACL-prevention warm-ups"],
     avoid:["1-rep max testing without a qualified strength coach, and ego lifting","Pushing through knee or heel pain","Adult bodybuilding or powerlifting splits","Training hard through a growth spurt"]},
@@ -328,7 +321,7 @@ function render(){
       <p>Watch for a recent fast height jump, sudden shoe-size changes, new clumsiness, or aching knees or heels. If you see those, treat it like a growth spurt: lower the impact, prioritize mobility, and check with a professional. When in doubt, train lighter.</p></div>`;
   }
   res.innerHTML=`
-    <div class="stage-banner" style="background:${s.color}">
+    <div class="stage-banner on-dark">
       <div class="sb-name">${s.name}</div>
       <div class="sb-sub">${s.sub}</div>
     </div>
