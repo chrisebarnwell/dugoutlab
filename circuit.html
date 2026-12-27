@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Team Circuit: Youth Strength and Speed Stations for a Group | DugoutLab</title>
+<meta name="description" content="A station circuit for a group of youth baseball or softball athletes. Six questions: how many kids, what ages, how long, how many adults, stations, gear. Bodyweight first, sourced doses, a rotation timer, and printable station cards.">
+<!-- dl:head -->
+<link rel="canonical" href="https://dugoutlab.com/circuit">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DugoutLab">
+<meta property="og:title" content="Team Circuit: Youth Strength and Speed Stations for a Group">
+<meta property="og:description" content="A station circuit for a group of youth baseball or softball athletes. Six questions: how many kids, what ages, how long, how many adults, stations, gear. Bodyweight first, sourced doses, a rotation timer, and printable station cards.">
+<meta property="og:url" content="https://dugoutlab.com/circuit">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227p">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261227p" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227p">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261227p" sizes="32x32" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css?v=20261227p">
+<!-- /dl:head -->
+<link rel="stylesheet" href="css/main.css?v=20261227p">
+<link rel="stylesheet" href="css/practice.css?v=20261227p">
+<link rel="stylesheet" href="css/circuit.css?v=20261227p">
+</head>
+<body class="paper">
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Dugout<span>Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="game-day.html">Game Day</a></li>
+    <li><a href="training.html">Train</a></li>
+    <li><a href="articles.html">Learn</a></li>
+    <li><a href="parents.html" class="nav-aside">Parents</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="practice.html">Practice</a>
+  <a href="game-day.html">Game Day</a>
+  <a href="training.html">Train</a>
+  <a href="articles.html">Learn</a>
+  <a href="parents.html">Parents</a>
+  <a href="tools.html" class="mm-small">All tools</a>
+  <a href="ages.html" class="mm-small">By age</a>
+  <a href="about.html" class="mm-small">About</a>
+</div>
+
+<header class="page-hero pp-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="training.html">Train</a> &rsaquo; Team Circuit</div>
+    <h1>Team Circuit</h1>
+    <p>One coach, a group of kids, a station circuit. Six questions. Same moves, doses and safety rules as the <a href="athlete.html">Athlete Plan</a>.</p>
+  </div>
+</header>
+
+<main class="pp-wrap" id="main">
+  <form class="pp-form" id="tc-form" onsubmit="return false">
+    <fieldset class="pp-q">
+      <legend>How many athletes?</legend>
+      <div class="tc-step" role="group" aria-label="Number of athletes">
+        <button type="button" class="tc-step-b" id="p-minus" aria-label="One fewer">&minus;</button>
+        <output class="tc-step-n" id="p-n" aria-live="polite">8</output>
+        <button type="button" class="tc-step-b" id="p-plus" aria-label="One more">+</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend>What ages? <i>Pick all that fit</i></legend>
+      <div class="pp-opts tc-multi" id="q-stages" role="group" aria-label="Ages in the group">
+        <button type="button" class="pp-opt" aria-pressed="false" data-v="fun">6-9</button>
+        <button type="button" class="pp-opt" aria-pressed="false" data-v="learn">10-12</button>
+        <button type="button" class="pp-opt" aria-pressed="false" data-v="train">13-15</button>
+        <button type="button" class="pp-opt" aria-pressed="false" data-v="compete">16-18</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend>How long is the session?</legend>
+      <div class="pp-opts" id="q-minutes" role="radiogroup" aria-label="Session length">
+        <button type="button" class="pp-opt" role="radio" data-v="30">30 min</button>
+        <button type="button" class="pp-opt" role="radio" data-v="45">45 min</button>
+        <button type="button" class="pp-opt" role="radio" data-v="60">60 min</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend>How many adults are helping?</legend>
+      <div class="pp-opts" id="q-adults" role="radiogroup" aria-label="Adults helping">
+        <button type="button" class="pp-opt" role="radio" data-v="1">Just me</button>
+        <button type="button" class="pp-opt" role="radio" data-v="2">2</button>
+        <button type="button" class="pp-opt" role="radio" data-v="3">3 or more</button>
+      </div>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend>How many stations?</legend>
+      <div class="pp-opts" id="q-stations" role="radiogroup" aria-label="Stations">
+        <button type="button" class="pp-opt" role="radio" data-v="0">Auto</button>
+        <button type="button" class="pp-opt" role="radio" data-v="3">3</button>
+        <button type="button" class="pp-opt" role="radio" data-v="4">4</button>
+        <button type="button" class="pp-opt" role="radio" data-v="5">5</button>
+        <button type="button" class="pp-opt" role="radio" data-v="6">6</button>
+      </div>
+      <p class="tc-hint" id="auto-hint"></p>
+    </fieldset>
+    <fieldset class="pp-q">
+      <legend>Gear on hand? <i>Optional</i></legend>
+      <div class="pp-opts tc-multi" id="q-gear" role="group" aria-label="Gear on hand"></div>
+    </fieldset>
+    <div class="pp-sticky" id="build-wrap">
+      <button type="button" class="btn btn-primary btn-lg btn-full" id="build">Build the circuit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
+    </div>
+  </form>
+
+  <section class="pp-out tc-out" id="out" hidden aria-labelledby="out-title">
+    <div class="pp-out-h">
+      <p class="eyebrow">Team circuit</p>
+      <h2 id="out-title" tabindex="-1"></h2>
+      <div class="sub" id="out-sub"></div>
+    </div>
+    <div class="tc-stats" id="stats"></div>
+    <div class="pp-actions tc-actions" role="toolbar" aria-label="Circuit actions">
+      <button type="button" id="save"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16.500l-6-4.500-6 4.500z"/></svg><span>Save</span></button>
+      <button type="button" id="print-sheet" aria-label="Print the sheet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4.500V9h15v8H17M7 14h10v6H7z"/></svg><span>Sheet</span></button>
+      <button type="button" id="print-cards" aria-label="Print the station cards"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.500"/><rect x="4" y="13" width="16" height="7" rx="1.500"/><path d="M7.500 7.500h3M7.500 16.500h3"/></svg><span>Cards</span></button>
+      <button type="button" id="reshuffle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.500l9 10H20M4 17h3.500l2.600-2.900M13.900 9.900 16.500 7H20M17.500 4.500 20 7l-2.500 2.500M17.500 14.500 20 17l-2.500 2.500"/></svg><span>New mix</span></button>
+    </div>
+
+    <h3 class="tc-h">The clock</h3>
+    <div class="tc-bar" id="bar" role="img" aria-label="Session timeline"></div>
+
+    <h3 class="tc-h">The floor</h3>
+    <div class="tc-map" id="map"></div>
+    <p class="tc-setup" id="setup"></p>
+
+    <h3 class="tc-h">The session</h3>
+    <ol class="tc-blocks" id="blocks"></ol>
+
+    <section class="tc-why" aria-labelledby="why-h">
+      <h3 class="tc-h" id="why-h">Guidelines and sources</h3>
+      <ul class="tc-rules" id="rules"></ul>
+      <ol class="tc-src" id="sources"></ol>
+    </section>
+    <p class="pp-note"><b>Educational resource only. Not medical advice.</b> This is a general group session, not a personal training prescription. It does not replace a qualified strength coach, athletic trainer, or physician who can see your athletes. With any pain, or around a growth spurt, check with a professional first. No throwing work here on purpose.</p>
+    <div class="pp-runbar"><button type="button" class="btn btn-primary btn-lg btn-full" id="run"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg>Run circuit</button></div>
+  </section>
+
+  <section class="pp-saved" id="saved" aria-labelledby="saved-h">
+    <h2 id="saved-h">Your circuits</h2>
+    <p class="pp-saved-sub">Saved on this phone. Nothing leaves it.</p>
+    <div id="saved-list"></div>
+  </section>
+
+  <section class="pp-more" aria-labelledby="more-h">
+    <h2 id="more-h">More for training</h2>
+    <div class="rows">
+      <a href="athlete.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/></svg><span class="tx"><b>Athlete Plan</b><span>A weekly workout plan for one player.</span></span></a>
+      <a href="moves.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.500" cy="5" r="2.200"/><path d="M5.500 11.500l3.500-3 4.500 1 4 1M13.500 9.500l-3.500 6M10 15.500l-5.500 3M10 15.500l4.500 1.500 1 4.500"/></svg><span class="tx"><b>Movement Library</b><span>Every exercise, and how to do it.</span></span></a>
+      <a href="stage-finder.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="2"/><path d="M4 20v-4.500a3 3 0 0 1 6 0V20"/><circle cx="16.500" cy="6" r="2.500"/><path d="M12.500 20v-6.500a4 4 0 0 1 8 0V20"/></svg><span class="tx"><b>Stage Finder</b><span>Two questions to find a safe starting point.</span></span></a>
+      <a href="development.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500C6.500 4.500 9.500 4.500 12 6c2.500-1.500 5.500-1.500 8-.5V19c-2.500-1-5.500-1-8 .5C9.500 18 6.500 18 4 19z"/><path d="M12 6v13.500"/></svg><span class="tx"><b>The Development Guide</b><span>How young athletes grow, stage by stage.</span></span></a>
+    </div>
+  </section>
+</main>
+
+<div class="tc-cards" id="cards" aria-hidden="true"></div>
+
+<dialog class="pp-dialog pp-runmode tc-run" id="run-dlg" aria-labelledby="run-name">
+  <div class="run-top">
+    <span class="run-step" id="run-step"></span>
+    <button type="button" class="run-x" id="run-close" aria-label="Close the timer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="run-main">
+    <p class="run-slot" id="run-slot"></p>
+    <h2 class="run-name" id="run-name"></h2>
+    <div class="run-clock" id="run-clock" role="timer" aria-live="off">0:00</div>
+    <p class="run-cue" id="run-cue"></p>
+    <div class="run-setup" id="run-setup"></div>
+  </div>
+  <p class="run-up" id="run-up"></p>
+  <div class="run-ctrl">
+    <button type="button" class="btn btn-outline" id="run-prev" aria-label="Previous step">Back</button>
+    <button type="button" class="btn btn-primary run-go" id="run-go">Start</button>
+    <button type="button" class="btn btn-outline" id="run-next" aria-label="Next step">Next</button>
+  </div>
+  <p class="sr-only" id="run-live" aria-live="assertive"></p>
+</dialog>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Dugout<span>Lab</span></div>
+      <p>For the coach trying to get it right. No bad practices. Only experiments. Free tools and honest, evidence-checked coaching for volunteer coaches and parents.</p>
+      <div class="theme-switch" role="group" aria-label="Page style">
+        <span>Page style</span>
+        <button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="practice.html">Practice in a Pinch</a></li>
+        <li><a href="games.html">Games Library</a></li>
+        <li><a href="framework.html">Practice Framework</a></li>
+        <li><a href="progression.html">Season Plan</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Game Day</h4>
+      <ul>
+        <li><a href="lineup.html">Lineup Builder</a></li>
+        <li><a href="pods.html">Pod Rotation</a></li>
+        <li><a href="pitch-tracker.html">Pitch Tracker</a></li>
+        <li><a href="pocket-card.html">Back Pocket Card</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Train and Learn</h4>
+      <ul>
+        <li><a href="training.html">Train</a></li>
+        <li><a href="articles.html">Field Notes</a></li>
+        <li><a href="parents.html">For parents</a></li>
+        <li><a href="how-kids-learn.html">How kids learn</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>DugoutLab</h4>
+      <ul>
+        <li><a href="tools.html">All tools</a></li>
+        <li><a href="ages.html">By age</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 DugoutLab. Built for volunteer coaches.</span>
+    <span>Your job is to make them want to come back tomorrow.</span>
+  </div>
+</footer>
+
+<script src="js/email-gate.js?v=20261227p" data-mode="actions"></script>
+<script src="js/site.js?v=20261227p"></script>
+<script src="js/athlete-rules.js?v=20261227p"></script>
+<script src="js/athlete-howto.js?v=20261227p"></script>
+<script src="js/circuit.js?v=20261227p"></script>
+</body>
+</html>
