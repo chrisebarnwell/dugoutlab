@@ -1,7 +1,21 @@
 # DugoutLab design system
 
-One idea: **a serious coaching tool a volunteer can use with one hand.** Light
-pages, one forest green, one gold, two fonts. See every part live on `/design`.
+One idea: **a serious coaching tool a volunteer can use with one hand.** The look
+is Modern Heritage: warm white pages, forest green, a muted gold, thin lines, and
+a field drawn the way a scorebook draws it. See every part live on `/design`.
+
+## Neon: a pinch, in three places
+
+`--dl-neon` (#B9FF2E) appears only here:
+
+1. **The logo.** On light, the openings inside the "a" and "b" of "Lab" are neon.
+   On dark, the word "Lab" is neon. The one-color logo has none.
+2. **The menu.** The middle line of the menu button, held in a forest edge, and
+   the small diamond beside the page you are on.
+3. **The arrow on a main button**, on light pages.
+
+It always sits on forest or inside a forest edge. Alone on cream it is 1.1:1 and
+nobody can see it. If a page looks like a neon design, there is too much.
 
 ## Where things live
 
@@ -22,23 +36,23 @@ Parts never use a color directly. They use names like `--bg`, `--ink`, `--fill`,
 | Surface | Used for | How |
 | --- | --- | --- |
 | Light | Every page | `<body class="paper">` |
-| Forest | Header, footer, hero, coaching philosophy, field diagrams, camera views | `.on-dark` |
+| Forest | Coaching philosophy, field diagrams, camera views, dialogs of the game tools | `.on-dark` |
 | Dark | Page style: Dark, or Auto on a phone in dark mode | `html[data-theme="dark"]`, set before first paint |
 
 Light is the default. The footer switch stores `dl_theme`.
 
-`--fill` is the action color of the surface: green on light, gold on forest and
-in Dark. `--on-fill` is the text on it. `--select-bg` is a picked choice.
+`--fill` is the action color of the surface: forest on light, gold on forest,
+cream in Dark (gold beside the neon in the header fights). `--on-fill` is the text on it. `--select-bg` is a picked choice.
 
 ## Rules
 
 - One main button per screen. 54px tall. Second button 48px.
 - Nothing a coach taps is under 44px, and main controls are 48px or more.
-- Barlow Semi Condensed 600 and 700 for headings. Inter 400 to 700 for the rest.
-  No third font, no italics for style, no all caps, no added letter spacing.
+- Plus Jakarta Sans 600 for headings. Inter 400 to 600 for the rest.
+  No third font, no italics for style, no all caps.
 - Text on gold is always dark. Gold is never text on white.
-- Cards: white, 1px border, 16px corners. No gradients, no colored side bars.
-- Smallest text is 13px. Body is 17px. Inputs are 16px or more, so an iPhone
+- Cards: white, 1px border, 12px corners, no shadow. Main buttons are full round.
+- Smallest text is 13px, 12px in the bottom bar. Body is 16px. Inputs are 16px or more, so an iPhone
   does not zoom in.
 - Diagrams drawn for a dark field get `.on-dark` on their box.
 - Evidence labels (Research supported, Field tested, Coaching experiment) go on
@@ -48,13 +62,15 @@ in Dark. `--on-fill` is the text on it. `--select-bg` is a picked choice.
 
 | Pair | Ratio |
 | --- | --- |
-| Text on page | 15.4 |
-| Second text on page | 6.1 |
-| Green on page | 7.0 |
-| White on green | 7.4 |
-| Forest on gold | 7.5 |
-| Second text on forest | 10.2 |
-| Control border on page | 3.4 |
+| Text on page | 16.5 |
+| Second text on page | 5.9 |
+| Forest on page | 11.2 |
+| White on forest | 11.9 |
+| Dark forest on gold | 5.9 |
+| Second text on forest | 8.7 |
+| Neon on forest | 9.9 |
+| Neon on page | 1.1, so never alone |
+| Control border on page | 3.6 |
 
 ## Why light is the default (evidence vs. judgment)
 

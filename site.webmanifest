@@ -3,8 +3,8 @@
   "short_name": "DugoutLab",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#102B20",
-  "theme_color": "#102B20",
+  "background_color": "#173D32",
+  "theme_color": "#173D32",
   "icons": [
     {
       "src": "/assets/brand/icon-192.png",

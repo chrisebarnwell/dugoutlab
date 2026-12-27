@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dugoutlab.com/athlete">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#102B20">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
@@ -22,10 +22,8 @@
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/directions.js"></script>
-<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -143,14 +141,14 @@
   .setacts button { display: inline-flex; align-items: center; gap: 6px; }
   .setacts svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
   .stack { position: relative; margin-top: 12px; padding-bottom: 4px; }
-  .stack .ex { position: relative; margin-top: -16px; cursor: default; box-shadow: 0 -4px 12px rgba(16,43,32,0.10); background: var(--card); transition: margin 0.32s cubic-bezier(.2,.8,.2,1), transform 0.32s cubic-bezier(.2,.8,.2,1), box-shadow 0.32s, border-color 0.32s; }
+  .stack .ex { position: relative; margin-top: -16px; cursor: default; box-shadow: 0 -4px 12px rgba(23,61,50,0.10); background: var(--card); transition: margin 0.32s cubic-bezier(.2,.8,.2,1), transform 0.32s cubic-bezier(.2,.8,.2,1), box-shadow 0.32s, border-color 0.32s; }
   .stack .ex:first-child { margin-top: 0; }
   .stack .ex-h { cursor: pointer; padding-bottom: 14px; -webkit-tap-highlight-color: transparent; }
   .stack .ex:not(.open) { padding-bottom: 2px; }
   .stack .ex:not(.open) .lastln { display: none; }
   .stack .ex:not(.open):hover { transform: translateY(-3px); }
   .ex-b { display: none; }
-  .stack .ex.open { margin-top: 14px; margin-bottom: 18px; border-color: var(--fill); box-shadow: 0 8px 24px rgba(16,43,32,0.16); z-index: 5; }
+  .stack .ex.open { margin-top: 14px; margin-bottom: 18px; border-color: var(--fill); box-shadow: 0 8px 24px rgba(23,61,50,0.16); z-index: 5; }
   .stack .ex.open:first-child { margin-top: 4px; }
   .stack .ex.open .ex-b { display: block; animation: dealdown 0.32s cubic-bezier(.2,.8,.2,1); }
   @keyframes dealdown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
@@ -183,7 +181,7 @@
   .finish { position: fixed; left: 0; right: 0; bottom: calc(var(--tab) + env(safe-area-inset-bottom)); z-index: 45; padding: 12px 16px; background: linear-gradient(to top, var(--bg) 60%, transparent); }
   .finish .cta { max-width: 528px; margin: 0 auto; justify-content: center; gap: 12px; transition: all 0.25s; }
   .finish:not(.ready) { left: auto; background: none; padding: 10px 16px; pointer-events: none; }
-  .finish:not(.ready) .cta { pointer-events: auto; width: auto; min-height: 0; margin-top: 0; padding: 9px 14px; font-size:0.8125rem; font-weight: 600; background: var(--card); color: var(--ink2); border: 1px solid var(--line2); box-shadow: 0 4px 14px rgba(16,43,32,0.16); }
+  .finish:not(.ready) .cta { pointer-events: auto; width: auto; min-height: 0; margin-top: 0; padding: 9px 14px; font-size:0.8125rem; font-weight: 600; background: var(--card); color: var(--ink2); border: 1px solid var(--line2); box-shadow: 0 4px 14px rgba(23,61,50,0.16); }
   .finish.ready .cta { animation: finpop 0.4s cubic-bezier(.2,.8,.2,1); }
   @keyframes finpop { from { transform: translateY(16px) scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
   .rest { position: fixed; right: 12px; bottom: calc(var(--tab) + env(safe-area-inset-bottom) + 92px); z-index: 60; background: var(--forest3); border: 1px solid var(--border); border-radius: 18px; padding: 12px 18px; display: flex; align-items: center; gap: 18px; box-shadow: var(--shadow-lg); }
@@ -1020,7 +1018,7 @@
     var area = 'M' + pts[0][0].toFixed(1) + ',' + (h - pd) + ' L' + line.split(' ').join(' L') + ' L' + pts[pts.length - 1][0].toFixed(1) + ',' + (h - pd) + ' Z';
     var last = pts[pts.length - 1];
     return '<svg class="spk" viewBox="0 0 ' + w + ' ' + h + '" width="' + (big ? '100%' : w) + '" height="' + (big ? 'auto' : h) + '" preserveAspectRatio="none">' +
-      '<path d="' + area + '" fill="rgba(232,173,56,0.14)"/><polyline points="' + line + '" fill="none" stroke="var(--gold)" stroke-width="' + (big ? 2.5 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<path d="' + area + '" fill="rgba(200,155,70,0.14)"/><polyline points="' + line + '" fill="none" stroke="var(--gold)" stroke-width="' + (big ? 2.5 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round"/>' +
       (big ? pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3" fill="var(--forest2)" stroke="var(--gold)" stroke-width="2"/>'; }).join('') : '') +
       '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="' + (big ? 5 : 3.5) + '" fill="var(--gold-light)"/></svg>';
   }
@@ -1159,7 +1157,7 @@
       '<div class="card"><div class="eb">Why this plan</div>' + whyList(plan.why, 4) + (plan.why.length > 4 ? '<details class="src"><summary>All ' + plan.why.length + ' reasons</summary>' + whyList(plan.why.slice(4)) + '</details>' : '') + sources(plan) + '</div>' +
       '<a href="moves.html" class="card noprint" style="display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)"><span><span class="eb acc">Movement Library</span><span class="h2" style="display:block;margin-top:6px">Build your own workout</span></span><span style="color:var(--acc);font-size:1.4rem">&rarr;</span></a>' +
       '<div class="card noprint"><div class="eb">Backup</div><p class="muted" style="margin-top:8px" id="p-bk"></p><div class="chips">' +
-      (S.account ? '<button type="button" class="btn-sm" id="p-sync">Back up now</button><button type="button" class="btn-sm" id="p-out">Sign out</button>' : '<button type="button" class="btn-sm" id="p-in" style="background:var(--acc);color:#102B20;border-color:var(--acc)">Sign in to back up</button>') +
+      (S.account ? '<button type="button" class="btn-sm" id="p-sync">Back up now</button><button type="button" class="btn-sm" id="p-out">Sign out</button>' : '<button type="button" class="btn-sm" id="p-in" style="background:var(--acc);color:#173D32;border-color:var(--acc)">Sign in to back up</button>') +
       '<button type="button" class="btn-sm" id="p-exp">Export</button><button type="button" class="btn-sm" id="p-imp">Import</button><button type="button" class="btn-sm" id="p-print">Print</button></div><input type="file" id="p-file" accept="application/json" class="hidden"></div>' +
       '<div class="card noprint"><button type="button" class="btn-sm" id="p-del">Delete ' + esc(a.profile.nickname) + ' and every log</button></div>' + foot();
     each(M.querySelectorAll('.chip[data-id]'), function (b) { b.addEventListener('click', function () { S.current = b.getAttribute('data-id'); save(); go('plan'); }); });

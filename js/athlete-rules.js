@@ -39,7 +39,7 @@ window.DL_RULES = (function () {
       goal: 'Build body control through play. Movement variety, not training load. The win is a kid who loves to move and can handle their own bodyweight.' },
     learn: { key: 'learn', name: 'Learn to Train', ages: '10 to 12', focus: 'Explore and build skills', color: '#5C7A62',
       goal: 'A productive stretch for learning how to move: no growth spurt yet and years of practice ahead. Master bodyweight strength, soft landings and clean movement now.' },
-    train: { key: 'train', name: 'Train to Train', ages: '13 to 15', focus: 'Through the growth spurt', color: '#E8AD38',
+    train: { key: 'train', name: 'Train to Train', ages: '13 to 15', focus: 'Through the growth spurt', color: '#C89B46',
       goal: 'Strength and power take off here, and so does injury risk around the growth spurt. Form leads. Light load only when ready, and only with an adult watching.' },
     compete: { key: 'compete', name: 'Train to Compete', ages: '16 to 18', focus: 'Build the real engine', color: '#3E5A43',
       goal: 'After the growth spurt the body is ready for progressive strength and power. Barbell work belongs with a qualified coach in the room, so this plan stays bodyweight-first on purpose.' }
@@ -430,7 +430,7 @@ window.DL_RULES = (function () {
     if (stage === 'fun') T = T.map(function (t) { var b = t[2].slice(); if (b.indexOf('play') < 0) b.push('play'); return [t[0], t[1].indexOf('Compete') < 0 ? t[1] + ' + Compete' : t[1], b]; });
     var order = days === 2 ? [0, 1] : days === 3 ? [0, 1, T.length > 2 ? 2 : 0] : [0, 1, T.length > 2 ? 2 : 0, T.length > 2 ? 0 : 1];
     var BLOCK_NAMES = { warm: 'Prep', move: 'Power', strength: 'Strength', play: 'Compete' };
-    var BLOCK_COLORS = { warm: '#6E8F74', move: '#E8AD38', strength: '#3E5A43', play: '#7A9480' };
+    var BLOCK_COLORS = { warm: '#6E8F74', move: '#C89B46', strength: '#3E5A43', play: '#7A9480' };
 
     var sessions = order.map(function (ti, i) {
       var t = T[ti], short = minutes <= 10, blocks = [];

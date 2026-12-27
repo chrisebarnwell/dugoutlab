@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dugoutlab.com/stages">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#102B20">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
@@ -22,10 +22,8 @@
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/directions.js"></script>
-<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -84,15 +82,15 @@
       <!-- Legend -->
       <div style="display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;margin-top:0.75rem;font-size:0.8125rem;color:var(--ink-soft)">
         <div style="display:flex;align-items:center;gap:0.5rem">
-          <span style="display:inline-block;width:14px;height:14px;background:#216044;border-radius:3px"></span>
+          <span style="display:inline-block;width:14px;height:14px;background:#173D32;border-radius:3px"></span>
           Ecological / Play-Based
         </div>
         <div style="display:flex;align-items:center;gap:0.5rem">
-          <span style="display:inline-block;width:14px;height:14px;background:#5fa382;border-radius:3px"></span>
+          <span style="display:inline-block;width:14px;height:14px;background:#7DB99B;border-radius:3px"></span>
           Variable / Game-Realistic
         </div>
         <div style="display:flex;align-items:center;gap:0.5rem">
-          <span style="display:inline-block;width:14px;height:14px;background:#E8AD38;border-radius:3px"></span>
+          <span style="display:inline-block;width:14px;height:14px;background:#C89B46;border-radius:3px"></span>
           Isolated Drilling
         </div>
       </div>
@@ -162,9 +160,9 @@
     adv:   { label:'Advanced',     eco:-6,  vary:+2, iso:+4 }
   };
   var BUCKETS = [
-    { key:'eco',  name:'Games &amp; live play',      color:'#216044', desc:'Small-sided games, scrimmage situations, live reads' },
-    { key:'vary', name:'Varied skill work', color:'#5fa382', desc:'Stations with changing speeds, locations, and decisions' },
-    { key:'iso',  name:'Isolated technique', color:'#E8AD38', desc:'Blocked reps on one specific fix, then back into play' }
+    { key:'eco',  name:'Games &amp; live play',      color:'#173D32', desc:'Small-sided games, scrimmage situations, live reads' },
+    { key:'vary', name:'Varied skill work', color:'#7DB99B', desc:'Stations with changing speeds, locations, and decisions' },
+    { key:'iso',  name:'Isolated technique', color:'#C89B46', desc:'Blocked reps on one specific fix, then back into play' }
   ];
   var state = { age:'a79', skill:'dev', len:'75' };
 
@@ -207,7 +205,7 @@
     rows.innerHTML = '';
     BUCKETS.forEach(function(bk){
       var seg = document.createElement('div');
-      seg.style.cssText = 'background:'+bk.color+';width:'+pct[bk.key]+'%;display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:var(--dl-w-bold);color:'+(bk.key==='eco'?'#fff':'#102B20')+';transition:width 0.25s';
+      seg.style.cssText = 'background:'+bk.color+';width:'+pct[bk.key]+'%;display:flex;align-items:center;justify-content:center;font-size:0.82rem;font-weight:var(--dl-w-bold);color:'+(bk.key==='eco'?'#fff':'#173D32')+';transition:width 0.25s';
       if (pct[bk.key] >= 10) seg.textContent = pct[bk.key] + '%';
       bar.appendChild(seg);
       var row = document.createElement('div');
@@ -306,7 +304,7 @@
       </div>
       <div style="padding-left:3.5rem">
         <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">This is the most important stage for the majority of rec ball coaches. Most Little League teams of 8-12 year olds are in the Sampling Stage. Kids are ready to learn real skills now. The frameworks above put the emphasis on <em>variety</em>: variety of movements, variety of sports, variety of challenges within the game itself.</p>
-        <div style="background:rgba(232,173,56,0.08);border:1px solid rgba(232,173,56,0.25);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem">
+        <div style="background:rgba(200,155,70,0.08);border:1px solid rgba(200,155,70,0.25);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem">
           <div style="font-size:0.8125rem;font-weight:var(--dl-w-bold);color:var(--gold);margin-bottom:0.6rem">Your priorities at this stage</div>
           <ul style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;padding-left:1.25rem;margin:0">
             <li>Games-first. Use simple, repeated reps to get a brand-new skill started, then put it into a game.</li>
@@ -335,7 +333,7 @@
       </div>
       <div style="padding-left:3.5rem">
         <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem">Many players are now ready to focus more on one sport. Readiness depends on maturity, not the birthday. C&ocirc;t&eacute;'s model describes these years as a gradual shift toward more structured practice, with play still in the mix. Players can start to explore positions in more depth. Competition matters more to them now. What we recognize stays the same: effort, decisions, and improvement.</p>
-        <div style="background:rgba(16,43,32,0.06);border:1px solid rgba(16,43,32,0.2);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem">
+        <div style="background:rgba(23,61,50,0.06);border:1px solid rgba(23,61,50,0.2);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem">
           <div style="font-size:0.8125rem;font-weight:var(--dl-w-bold);color:var(--ink);margin-bottom:0.6rem">Your priorities at this stage</div>
           <ul style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;padding-left:1.25rem;margin:0">
             <li>More structured skill practice, still wrapped in game-like work (C&ocirc;t&eacute; et al., 2007).</li>
@@ -467,12 +465,12 @@
   var plotH = H - padT - padB;
 
   // ── Colors ──
-  var COLOR_ECO  = '#216044';  // darker forest green
-  var COLOR_VARY = '#5fa382';  // mid sage
-  var COLOR_ISO  = '#E8AD38';  // gold
+  var COLOR_ECO  = '#173D32';  // darker forest green
+  var COLOR_VARY = '#7DB99B';  // mid sage
+  var COLOR_ISO  = '#C89B46';  // gold
   var STROKE_ECO = '#4a9d6e';
   var STROKE_VARY= '#74b894';
-  var STROKE_ISO = '#E8AD38';
+  var STROKE_ISO = '#C89B46';
 
   // Generate x positions (one per stage)
   var xPositions = stages.map(function(_, i) {
@@ -542,7 +540,7 @@
     var y = pctToY(pct);
     addEl('line', {
       x1: padL, y1: y, x2: W - padR, y2: y,
-      stroke: 'rgba(247,248,245,0.06)', 'stroke-width': 1,
+      stroke: 'rgba(250,248,244,0.06)', 'stroke-width': 1,
       'stroke-dasharray': pct === 0 || pct === 100 ? '' : '2,4'
     });
   });
@@ -601,21 +599,21 @@
       // Two-line label
       addEl('text', {
         x: xPositions[i], y: H - padB + 22,
-        'font-family': 'Barlow Semi Condensed,Inter,sans-serif',
-        'font-size': 16, 'font-weight': 600, fill: '#F7F8F5',
+        'font-family': 'Plus Jakarta Sans,Inter,sans-serif',
+        'font-size': 16, 'font-weight': 600, fill: '#FAF8F4',
         'text-anchor': 'middle'
       }, labelLines[0].trim());
       addEl('text', {
         x: xPositions[i], y: H - padB + 41,
-        'font-family': 'Barlow Semi Condensed,Inter,sans-serif',
-        'font-size': 16, 'font-weight': 600, fill: '#F7F8F5',
+        'font-family': 'Plus Jakarta Sans,Inter,sans-serif',
+        'font-size': 16, 'font-weight': 600, fill: '#FAF8F4',
         'text-anchor': 'middle'
       }, 'Years');
     } else {
       addEl('text', {
         x: xPositions[i], y: H - padB + 32,
-        'font-family': 'Barlow Semi Condensed,Inter,sans-serif',
-        'font-size': 16, 'font-weight': 600, fill: '#F7F8F5',
+        'font-family': 'Plus Jakarta Sans,Inter,sans-serif',
+        'font-size': 16, 'font-weight': 600, fill: '#FAF8F4',
         'text-anchor': 'middle'
       }, s.name);
     }
@@ -623,7 +621,7 @@
     addEl('text', {
       x: xPositions[i], y: H - padB + 60,
       'font-family': 'Inter,system-ui,sans-serif',
-      'font-size': 11, fill: 'rgba(247,248,245,0.55)',
+      'font-size': 11, fill: 'rgba(250,248,244,0.55)',
       'text-anchor': 'middle', 'letter-spacing': '0.08em'
     }, s.age.toUpperCase());
   });
@@ -647,7 +645,7 @@
     // Also hover marker line (initially hidden)
     var marker = addEl('line', {
       x1: xPositions[i], y1: padT, x2: xPositions[i], y2: padT + plotH,
-      stroke: 'rgba(247,248,245,0.3)', 'stroke-width': 1, 'stroke-dasharray': '4,4',
+      stroke: 'rgba(250,248,244,0.3)', 'stroke-width': 1, 'stroke-dasharray': '4,4',
       opacity: 0, 'data-marker-for': String(i)
     });
     overlay.addEventListener('mouseenter', function() { marker.setAttribute('opacity', 1); });
@@ -656,11 +654,11 @@
 
   function showTooltip(s, event) {
     tooltip.innerHTML = ''
-      + '<div style="font-family:Barlow Semi Condensed,Inter,sans-serif;font-size:0.95rem;font-weight:600;color:#F7F8F5;margin-bottom:0.35rem;letter-spacing:-0.01em">' + s.name + '</div>'
+      + '<div style="font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:0.95rem;font-weight:600;color:#FAF8F4;margin-bottom:0.35rem;letter-spacing:-0.01em">' + s.name + '</div>'
       + '<div style="font-family:Inter,system-ui,sans-serif;font-size:0.8125rem;color:var(--ink-soft);margin-bottom:0.6rem">' + s.age + '</div>'
-      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_ECO + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Ecological</span><span style="font-weight:600;color:#F7F8F5">' + s.eco + '%</span></div>'
-      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_VARY + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Variable</span><span style="font-weight:600;color:#F7F8F5">' + s.vary + '%</span></div>'
-      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_ISO + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Isolated</span><span style="font-weight:600;color:#F7F8F5">' + s.iso + '%</span></div>';
+      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_ECO + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Ecological</span><span style="font-weight:600;color:#FAF8F4">' + s.eco + '%</span></div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_VARY + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Variable</span><span style="font-weight:600;color:#FAF8F4">' + s.vary + '%</span></div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--ink-soft);padding:0.18rem 0"><span><span style="display:inline-block;width:9px;height:9px;background:' + COLOR_ISO + ';border-radius:2px;margin-right:0.4rem;vertical-align:-1px"></span>Isolated</span><span style="font-weight:600;color:#FAF8F4">' + s.iso + '%</span></div>';
 
     // Position relative to wrap
     var wrapRect = wrap.getBoundingClientRect();

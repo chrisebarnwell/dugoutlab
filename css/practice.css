@@ -45,7 +45,7 @@
 .pp-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; color: var(--ink-soft); font-size: 1rem; }
 .pp-line { display: flex; gap: 3px; height: 30px; margin-top: 14px; }
 .pp-line i { display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 6px; background: var(--dl-green); color: #fff; font-size: 14px; font-weight: var(--dl-w-bold); }
-.pp-line i:nth-child(even) { background: #CFE0D6; color: var(--dl-forest); }
+.pp-line i:nth-child(even) { background: #E9E0CB; color: var(--dl-forest); }
 .pp-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
 .pp-actions button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 60px; padding: 6px 2px; border: 1px solid var(--border); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font-size: var(--dl-size-small); font-weight: 600; line-height: 1.1; }
 .pp-actions button .ic { width: 22px; height: 22px; color: var(--icon); }
@@ -103,7 +103,7 @@
 /* ── Field timer ────────────────────────────────────────────────────── */
 .pp-dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--forest2); color: var(--ink); box-shadow: var(--shadow-lg); }
 .pp-dialog:not([open]) { display: none; }
-.pp-dialog::backdrop { background: rgba(11,32,24,.7); }
+.pp-dialog::backdrop { background: rgba(15,44,36,.7); }
 .pp-runmode[open] { display: flex; flex-direction: column; padding: 12px 20px 20px; }
 .run-top { display: flex; align-items: center; justify-content: space-between; }
 .run-step { font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
@@ -161,6 +161,41 @@
 }
 @media (max-width: 359px) { .pp-opt { font-size: 1rem; } .pp-opts { gap: 6px; } .pp-block { grid-template-columns: 52px minmax(0, 1fr); padding-inline: 12px; } }
 @media (max-height: 700px) { .run-clock { font-size: 6rem; } .run-main { padding-top: 8px; } .run-cue { margin-top: 10px; padding: 10px 14px; font-size: 1.1875rem; } .run-ctrl .btn { min-height: 60px; } }
+
+
+/* ── Modern Heritage ─────────────────────────────────────────────── */
+.pp-q legend { font-size: 1.125rem; letter-spacing: -.01em; }
+.pp-opt { border-width: 1px; font-size: 1.0625rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pp-opt.active { font-weight: 600; }
+.pp-line { height: 26px; gap: 2px; }
+.pp-line i { font-weight: 500; font-variant-numeric: tabular-nums; }
+.pp-block { padding-top: 20px; }
+.pp-time b { font-size: 1.125rem; font-weight: 500; }
+.pp-name { font-size: 1.1875rem; line-height: 1.25; }
+.pp-slot { font-weight: 500; }
+.pp-who { font-weight: 500; }
+.pp-cue, .run-cue { font-weight: 500; border-radius: 8px; }
+.pp-actions button { font-weight: 500; font-size: 14px; }
+.pp-swap { font-weight: 500; }
+.run-clock { font-weight: 500; letter-spacing: -.045em; font-size: clamp(5.5rem, 30vw, 8.5rem); }
+.run-name { font-size: clamp(1.75rem, 7.4vw, 2.25rem); line-height: 1.14; }
+.run-line { height: 4px; }
+.run-line i { border-radius: 2px; }
+.run-line i.done { background: var(--fill); }
+html[data-theme="dark"] .run-line i.done { background: var(--ok); }
+.run-bar { height: 6px; border-radius: 3px; background: var(--rule); }
+.run-cue { font-size: 1.25rem; }
+.run-go { font-size: 1.25rem; }
+.pp-dialog::backdrop { background: rgba(23,26,29,.55); }
+.pp-opts { gap: 6px; }
+.pp-opt { border-color: var(--thread); }
+.pp-opt.active { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
+.pp-actions button, .pp-swap { border-radius: 12px; }
+.pp-swap { border-radius: 99px; }
+.pp-line i { border-radius: 99px; background: var(--dl-green); }
+html[data-theme="dark"] .pp-line i { background: #2F6352; }
+.pp-line i:nth-child(even), html[data-theme="dark"] .pp-line i:nth-child(even) { background: #E9E0CB; color: var(--dl-text); }
+.pp-custom summary { border-radius: 12px; }
 
 @media print {
   .pp-hero, .pp-form, .pp-actions, .pp-swap, .pp-how, .pp-note, .pp-saved, .pp-more, .pp-resume, .pp-runbar, .pp-link, .pp-dialog { display: none !important; }

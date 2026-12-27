@@ -286,20 +286,20 @@
         var z = it[0], b = it[1]; if (!b) return;
         var hot = trail && Date.now() - trailT < 1200 && trail.zone === z;
         ctx.lineWidth = hot ? 4 : 2;
-        ctx.strokeStyle = z === 'hitter' ? 'rgba(247,248,245,0.45)' : (hot ? '#F2C566' : 'rgba(232,173,56,0.9)');
+        ctx.strokeStyle = z === 'hitter' ? 'rgba(250,248,244,0.45)' : (hot ? '#DDB566' : 'rgba(200,155,70,0.9)');
         ctx.setLineDash(z === 'hitter' ? [6, 5] : []);
-        ctx.fillStyle = hot ? 'rgba(232,173,56,0.35)' : (z === 'hitter' ? 'rgba(0,0,0,0.25)' : 'rgba(232,173,56,0.10)');
+        ctx.fillStyle = hot ? 'rgba(200,155,70,0.35)' : (z === 'hitter' ? 'rgba(0,0,0,0.25)' : 'rgba(200,155,70,0.10)');
         ctx.fillRect(b[0] * W, b[1] * H, b[2] * W, b[3] * H); ctx.strokeRect(b[0] * W, b[1] * H, b[2] * W, b[3] * H);
         ctx.setLineDash([]);
-        ctx.fillStyle = '#F7F8F5'; ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = '#FAF8F4'; ctx.font = '600 11px Inter, sans-serif';
         ctx.fillText(z === 'hitter' ? 'HITTER' : ZN[z], b[0] * W + 5, b[1] * H + 14);
-        if (setup) { ctx.fillStyle = '#E8AD38'; ctx.fillRect((b[0] + b[2]) * W - 9, (b[1] + b[3]) * H - 9, 12, 12); }
+        if (setup) { ctx.fillStyle = '#C89B46'; ctx.fillRect((b[0] + b[2]) * W - 9, (b[1] + b[3]) * H - 9, 12, 12); }
       });
       if (trail && Date.now() - trailT < 1600) {
-        ctx.strokeStyle = '#F7F8F5'; ctx.lineWidth = 3; ctx.beginPath();
+        ctx.strokeStyle = '#FAF8F4'; ctx.lineWidth = 3; ctx.beginPath();
         trail.path.forEach(function (p, i) { if (i) ctx.lineTo(p.x * W, p.y * H); else ctx.moveTo(p.x * W, p.y * H); });
         ctx.stroke();
-        ctx.fillStyle = '#F2C566'; ctx.beginPath(); ctx.arc(trail.impact.x * W, trail.impact.y * H, 8, 0, 7); ctx.fill();
+        ctx.fillStyle = '#DDB566'; ctx.beginPath(); ctx.arc(trail.impact.x * W, trail.impact.y * H, 8, 0, 7); ctx.fill();
       }
     }
 

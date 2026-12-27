@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dugoutlab.com/player">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#102B20">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
@@ -22,10 +22,8 @@
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/directions.js"></script>
-<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/main.css">
@@ -214,18 +212,18 @@
     var g = '', ticks = 4, st10 = (hi - lo) * 10 / ticks, dec = Math.abs(st10 - Math.round(st10)) > 0.01 ? 2 : 1;
     for (var t = 0; t <= ticks; t++) {
       var v = lo + (hi - lo) * t / ticks;
-      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="rgba(247,248,245,' + (t === 0 ? 0.22 : 0.08) + ')"/>';
-      g += '<text x="' + (L - 6) + '" y="' + (y(v) + 3.5).toFixed(1) + '" text-anchor="end" font-family="Inter",system-ui,sans-serif" font-size="9.5" fill="rgba(247,248,245,0.55)">' + v.toFixed(dec) + '</text>';
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="rgba(250,248,244,' + (t === 0 ? 0.22 : 0.08) + ')"/>';
+      g += '<text x="' + (L - 6) + '" y="' + (y(v) + 3.5).toFixed(1) + '" text-anchor="end" font-family="Inter",system-ui,sans-serif" font-size="9.5" fill="rgba(250,248,244,0.55)">' + v.toFixed(dec) + '</text>';
     }
-    ss.forEach(function (s, i) { s.runs.forEach(function (r) { if (r.seconds !== s.best) g += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.seconds).toFixed(1) + '" r="3" fill="none" stroke="rgba(247,248,245,0.45)" stroke-width="1.2"/>'; }); });
-    if (n > 1) g += '<path d="' + ss.map(function (s, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(s.best).toFixed(1); }).join(' ') + '" fill="none" stroke="#E8AD38" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    ss.forEach(function (s, i) { s.runs.forEach(function (r) { if (r.seconds !== s.best) g += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.seconds).toFixed(1) + '" r="3" fill="none" stroke="rgba(250,248,244,0.45)" stroke-width="1.2"/>'; }); });
+    if (n > 1) g += '<path d="' + ss.map(function (s, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(s.best).toFixed(1); }).join(' ') + '" fill="none" stroke="#C89B46" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
     ss.forEach(function (s, i) {
-      g += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(s.best).toFixed(1) + '" r="' + (s.pb ? 6 : 4.5) + '" fill="' + (s.pb ? '#F2C566' : '#E8AD38') + '" stroke="#0B2018" stroke-width="2"/>' +
+      g += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(s.best).toFixed(1) + '" r="' + (s.pb ? 6 : 4.5) + '" fill="' + (s.pb ? '#DDB566' : '#C89B46') + '" stroke="#0F2C24" stroke-width="2"/>' +
            '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(s.best).toFixed(1) + '" r="15" fill="transparent" data-i="' + i + '" style="cursor:pointer"/>';
     });
-    g += '<text x="' + L + '" y="' + (H - 8) + '" font-family="Inter,sans-serif" font-size="10" fill="rgba(247,248,245,0.55)">' + nice(ss[0].date) + '</text>';
-    if (n > 1) g += '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(247,248,245,0.55)">' + nice(ss[n - 1].date) + '</text>';
-    g += '<text x="' + (L - 6) + '" y="' + (H - 8) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="rgba(247,248,245,0.45)">sec</text>';
+    g += '<text x="' + L + '" y="' + (H - 8) + '" font-family="Inter,sans-serif" font-size="10" fill="rgba(250,248,244,0.55)">' + nice(ss[0].date) + '</text>';
+    if (n > 1) g += '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(250,248,244,0.55)">' + nice(ss[n - 1].date) + '</text>';
+    g += '<text x="' + (L - 6) + '" y="' + (H - 8) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="rgba(250,248,244,0.45)">sec</text>';
     $('p-chart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Home to first time by session, oldest to newest. Lower is faster.">' + g + '</svg>';
     function tip(i) { var s = ss[i]; $('p-tip').innerHTML = '<b style="color:var(--ink)">' + nice(s.date) + '</b> &middot; ' + esc(s.type) + ' &middot; ' + s.runs.map(function (r) { return fmt(r.seconds); }).join(' and ') + (s.pb ? ' &middot; <b style="color:var(--gold-light)">New PB!</b>' : ''); }
     Array.prototype.forEach.call($('p-chart').querySelectorAll('[data-i]'), function (c) {

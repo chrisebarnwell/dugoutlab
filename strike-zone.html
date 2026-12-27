@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dugoutlab.com/strike-zone">
 <meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#102B20">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png">
@@ -22,10 +22,8 @@
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/directions.js"></script>
-<link rel="stylesheet" href="/css/directions.css">
 <!-- /dl:head -->
 <link rel="stylesheet" href="css/main.css">
 <style>
@@ -148,9 +146,9 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
         <div class="tool-note">If nothing opens: download the zone, open it from your Files app (Downloads), then tap <b style="color:var(--ink)">AR</b> at the top.</div>
       </div>
       <ul class="ar-legend">
-        <li><i style="background:rgba(232,173,56,0.35);border:2px solid #E8AD38"></i><span>Gold box: the strike zone, shaped like the plate, top to bottom.</span></li>
-        <li><i style="background:#F7F8F5"></i><span>White: home plate, true size.</span></li>
-        <li><i style="background:#F2C566"></i><span>Lines on the front face: the same 9 boxes you tap in the Pitch Tracker.</span></li>
+        <li><i style="background:rgba(200,155,70,0.35);border:2px solid #C89B46"></i><span>Gold box: the strike zone, shaped like the plate, top to bottom.</span></li>
+        <li><i style="background:#FAF8F4"></i><span>White: home plate, true size.</span></li>
+        <li><i style="background:#DDB566"></i><span>Lines on the front face: the same 9 boxes you tap in the Pitch Tracker.</span></li>
       </ul>
       <div class="tool-note">iPhone or iPad. Uses the AR viewer built into your phone. The zone is drawn on your phone and nothing leaves it.</div>
     </div>
@@ -263,20 +261,20 @@ details.setup summary { padding: 12px 0; cursor: pointer; font-size: 0.85rem; fo
     var W = 340, H = 300, S = 4, gx = W / 2, gy = H - 26, hw = 8.5 * S, g = '';
     for (var t = 0; t <= 60; t += 12) {
       var y = gy - t * S;
-      g += '<line x1="34" x2="' + (W - 10) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(247,248,245,' + (t ? 0.07 : 0.3) + ')"/>';
-      g += '<text x="28" y="' + (y + 4) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(247,248,245,0.5)">' + (t ? (t / 12) + ' ft' : '0') + '</text>';
+      g += '<line x1="34" x2="' + (W - 10) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(250,248,244,' + (t ? 0.07 : 0.3) + ')"/>';
+      g += '<text x="28" y="' + (y + 4) + '" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(250,248,244,0.5)">' + (t ? (t / 12) + ' ft' : '0') + '</text>';
     }
     var yt = gy - Z.top * S, yb = gy - Z.bot * S;
-    g += '<rect x="' + (gx - hw) + '" y="' + yt + '" width="' + (2 * hw) + '" height="' + (yb - yt) + '" fill="rgba(232,173,56,0.22)" stroke="#E8AD38" stroke-width="2" rx="2"/>';
+    g += '<rect x="' + (gx - hw) + '" y="' + yt + '" width="' + (2 * hw) + '" height="' + (yb - yt) + '" fill="rgba(200,155,70,0.22)" stroke="#C89B46" stroke-width="2" rx="2"/>';
     for (var i = 1; i < 3; i++) {
       var x = gx - hw + i * (2 * hw / 3), yy = yt + i * (yb - yt) / 3;
-      g += '<line x1="' + x + '" x2="' + x + '" y1="' + yt + '" y2="' + yb + '" stroke="#F2C566" stroke-width="1"/>';
-      g += '<line x1="' + (gx - hw) + '" x2="' + (gx + hw) + '" y1="' + yy + '" y2="' + yy + '" stroke="#F2C566" stroke-width="1"/>';
+      g += '<line x1="' + x + '" x2="' + x + '" y1="' + yt + '" y2="' + yb + '" stroke="#DDB566" stroke-width="1"/>';
+      g += '<line x1="' + (gx - hw) + '" x2="' + (gx + hw) + '" y1="' + yy + '" y2="' + yy + '" stroke="#DDB566" stroke-width="1"/>';
     }
-    g += '<rect x="' + (gx - hw) + '" y="' + (gy - 3) + '" width="' + (2 * hw) + '" height="5" fill="#F7F8F5" rx="1"/>';
-    g += '<text x="' + (gx + hw + 10) + '" y="' + (yt + 4) + '" font-family="Inter,sans-serif" font-size="11" fill="#F7F8F5">Top ' + Z.top + ' in</text>';
-    g += '<text x="' + (gx + hw + 10) + '" y="' + (yb + 4) + '" font-family="Inter,sans-serif" font-size="11" fill="#F7F8F5">Bottom ' + Z.bot + ' in</text>';
-    g += '<text x="' + gx + '" y="' + (gy + 19) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(247,248,245,0.5)">Home plate, 17 in. View from the mound.</text>';
+    g += '<rect x="' + (gx - hw) + '" y="' + (gy - 3) + '" width="' + (2 * hw) + '" height="5" fill="#FAF8F4" rx="1"/>';
+    g += '<text x="' + (gx + hw + 10) + '" y="' + (yt + 4) + '" font-family="Inter,sans-serif" font-size="11" fill="#FAF8F4">Top ' + Z.top + ' in</text>';
+    g += '<text x="' + (gx + hw + 10) + '" y="' + (yb + 4) + '" font-family="Inter,sans-serif" font-size="11" fill="#FAF8F4">Bottom ' + Z.bot + ' in</text>';
+    g += '<text x="' + gx + '" y="' + (gy + 19) + '" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(250,248,244,0.5)">Home plate, 17 in. View from the mound.</text>';
     $('sz-viz').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Strike zone from ' + Z.bot + ' to ' + Z.top + ' inches over a 17 inch plate">' + g + '</svg>';
   }
 

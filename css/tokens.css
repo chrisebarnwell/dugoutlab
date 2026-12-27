@@ -7,50 +7,54 @@
 
 :root {
   /* ── Color ─────────────────────────────────────────────────────── */
-  --dl-forest:       #102B20;  /* brand: header, footer, hero, coaching philosophy */
-  --dl-forest-2:     #17382A;  /* a card on forest */
-  --dl-green:        #216044;  /* the action green: main buttons, links, icons */
-  --dl-green-press:  #184A34;  /* the same, pressed or hovered */
-  --dl-green-tint:   #E8F0EB;  /* quiet highlight behind the current tab or a selected row */
-  --dl-gold:         #E8AD38;  /* accent: the main button on forest, a coaching cue, a highlight */
-  --dl-gold-press:   #F3BD50;
-  --dl-gold-tint:    #FBF1DA;  /* a coaching cue on white */
-  --dl-page:         #F7F8F5;  /* page background */
+  --dl-page:         #FAF8F4;  /* warm white: page background */
   --dl-card:         #FFFFFF;  /* cards and controls */
-  --dl-well:         #EEF2EE;  /* a well inside a card: table heads, unfilled bars */
-  --dl-text:         #17221C;  /* 15.4:1 on the page */
-  --dl-text-2:       #526159;  /* 6.1:1 on the page */
-  --dl-line:         #DDE3DE;  /* card borders and dividers */
-  --dl-line-strong:  #7C8B82;  /* borders of inputs and choices: 3.4:1, so they show in sunlight */
+  --dl-well:         #F3F0E8;  /* a well inside a card: table heads, unfilled bars */
+  --dl-sand:         #F1EDE3;  /* the footer, the outfield in a field drawing */
+  --dl-line:         #E6E2D8;  /* card borders and dividers */
+  --dl-line-2:       #CFC8B7;  /* a quiet border on a choice, the thread down a timeline */
+  --dl-line-strong:  #7F8579;  /* borders of inputs and second buttons: 3.6:1, so they show in sunlight */
+  --dl-text:         #171A1D;  /* graphite. 16.5:1 on the page */
+  --dl-text-2:       #59616A;  /* slate. 5.9:1 on the page */
+  --dl-forest:       #173D32;  /* the brand: logo, headings, coaching philosophy, field drawings */
+  --dl-forest-2:     #20493D;  /* a card on forest */
+  --dl-green:        #173D32;  /* main buttons, links, icons */
+  --dl-green-press:  #0F2C24;
+  --dl-green-tint:   #F3F0E8;  /* quiet highlight */
+  --dl-gold:         #C89B46;  /* the play, the first activity, the philosophy line. A fill or a drawn line, never small text on white */
+  --dl-gold-press:   #D6AD5F;
+  --dl-gold-tint:    #F6F1E4;  /* a coaching cue */
+  --dl-neon:         #B9FF2E;  /* three places only: "Lab" in the logo, the menu, the arrow on a main button. Always on or inside forest (9.9:1), never alone on cream (1.1:1) */
   --dl-danger:       #A3372A;
   --dl-on-forest:    #FFFFFF;
-  --dl-on-forest-2:  #C9D8CE;  /* 10.2:1 on forest */
+  --dl-on-forest-2:  #D3DEDA;  /* 8.7:1 on forest */
 
   /* ── Type: two families ────────────────────────────────────────── */
-  --dl-head: "Barlow Semi Condensed", "Arial Narrow", Inter, system-ui, sans-serif;   /* 600 and 700 */
-  --dl-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;                 /* 400 to 700 */
-  --dl-w-head: 700; --dl-w-card: 600; --dl-w-bold: 700;   /* heading, card title, emphasis */
-  --dl-size-hero:    clamp(2.375rem, 1.5rem + 3.6vw, 3.75rem);  /* 38 on a phone, 60 on a desktop */
-  --dl-size-title:   clamp(1.9375rem, 1.7rem + 1vw, 2.5rem);    /* 31 to 40, page title */
-  --dl-size-section: clamp(1.5625rem, 1.45rem + .5vw, 1.875rem);/* 25 to 30, section heading */
-  --dl-size-tool:    1.1875rem;                                 /* 19, tool and card title */
-  --dl-size-body:    1.0625rem;                                 /* 17 */
-  --dl-size-button:  1.0625rem;                                 /* 17 */
+  --dl-head: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --dl-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dl-w-head: 600; --dl-w-card: 600; --dl-w-bold: 600;   /* heading, card title, emphasis. Body is 400 */
+  --dl-track: -.025em;                                     /* page and section headings */
+  --dl-size-hero:    clamp(2.375rem, 1.45rem + 3.7vw, 3.75rem); /* 38 on a phone, 60 on a desktop */
+  --dl-size-title:   clamp(1.875rem, 1.65rem + 1vw, 2.5rem);    /* 30 to 40, page title */
+  --dl-size-section: clamp(1.5rem, 1.4rem + .45vw, 1.875rem);   /* 24 to 30, section heading */
+  --dl-size-tool:    1.0625rem;                                 /* 17, tool and card title */
+  --dl-size-body:    1rem;                                      /* 16 */
+  --dl-size-button:  1rem;                                      /* 16 */
   --dl-size-small:   .9375rem;                                  /* 15, supporting text */
-  --dl-size-label:   .8125rem;                                  /* 13, navigation labels and the smallest text we use */
-  --dl-lead-head: 1.1;
-  --dl-lead-body: 1.5;
+  --dl-size-label:   .75rem;                                    /* 12, bottom bar labels only */
+  --dl-lead-head: 1.16;
+  --dl-lead-body: 1.55;
 
   /* ── Shape ─────────────────────────────────────────────────────── */
-  --dl-r-button: 12px;
+  --dl-r-button: 99px;
   --dl-r-input:  10px;
-  --dl-r-card:   16px;
+  --dl-r-card:   12px;
   --dl-r-small:  8px;
   --dl-h-button:   54px;  /* main button */
   --dl-h-button-2: 48px;  /* second button, choices, inputs */
   --dl-tap:        48px;  /* nothing a coach taps is smaller */
-  --dl-shadow: 0 1px 2px rgba(16,43,32,.05);
-  --dl-shadow-over: 0 12px 40px rgba(16,43,32,.22);  /* only for things that float over the page */
+  --dl-shadow: none;
+  --dl-shadow-over: 0 12px 40px rgba(23,61,50,.22);  /* only for things that float over the page */
 
   /* ── Space: steps of 4 ─────────────────────────────────────────── */
   --dl-1: 4px; --dl-2: 8px; --dl-3: 12px; --dl-4: 16px; --dl-5: 20px; --dl-6: 24px; --dl-8: 32px; --dl-10: 40px; --dl-14: 56px;
@@ -58,8 +62,11 @@
   --dl-width: 1120px;      /* page */
   --dl-width-tool: 760px;  /* one-column tools and reading */
   --dl-header: 60px;
-  --dl-tabbar: 66px;
+  --dl-tabbar: 62px;
   /* Breakpoints, written out in media queries: 560 (small phone layouts end), 768 (header links replace the tab bar), 1000 (two columns). */
+
+  /* ── Logo: css/main.css paints it. One file for light, one for dark ── */
+  --logo: url("/assets/brand/logo.svg"); --logo-dark: url("/assets/brand/logo-white.svg"); --logo-r: 470.8/100; --logo-h: 33px;
 }
 @media (max-width: 768px) { :root { --dl-header: 56px; } }
 @media (max-width: 359px) { :root { --dl-gutter: 16px; } }
@@ -70,31 +77,35 @@
    below, which change with the surface they sit on. That is how one
    button works on white, on forest and in Dark.
      light   body.paper          the default for pages
-     forest  .on-dark and bands  header, footer, hero, dialogs of the game tools
+     forest  .on-dark and bands  field diagrams, dialogs of the game tools
      dark    Page style: Dark    the same names, set for night
    ════════════════════════════════════════════════════════════════════ */
 
 /* Forest, and Dark */
 :root, .on-dark,
-body.paper .nav, body.paper .mobile-menu, body.paper .footer, body.paper .hero, body.paper .on-dark, .surface-paper .on-dark,
+body.paper .hero, body.paper .on-dark, .surface-paper .on-dark,
 html[data-theme="dark"] body.paper, html[data-theme="dark"] .surface-paper {
   --bg: var(--dl-forest);
   --forest: var(--dl-forest);
   --forest2: var(--dl-forest-2);        /* card */
-  --forest3: #1D4232;                   /* raised, table head */
-  --forest-deep: #0B2018;               /* well */
-  --input-bg: #0B2018;                     /* input */
-  --ink: #FFFFFF; --ink-soft: var(--dl-on-forest-2); --ink-mid: #B4C6BB; --ink-faint: #A9BCB1;
-  --text: #FFFFFF; --text-mid: var(--dl-on-forest-2); --text-light: #A9BCB1;
-  --rule: rgba(255,255,255,.16); --border: rgba(255,255,255,.22); --border2: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.5);
-  --gold: var(--dl-gold); --gold-light: #F2C566; --gold-dark: var(--dl-gold);
-  --fill: var(--dl-gold); --fill-hover: var(--dl-gold-press); --on-fill: var(--dl-forest);
-  --select-bg: var(--dl-gold); --select-ink: var(--dl-forest);
-  --tint: rgba(232,173,56,.14); --cue-bg: rgba(232,173,56,.14); --cue-line: rgba(232,173,56,.5); --cue-ink: #FFFFFF;
-  --ok: #8FD3AE; --danger: #F2A79C; --sage-ink: #A9D4B5; --icon: var(--dl-gold);
+  --forest3: #28554A;                   /* raised, table head */
+  --forest-deep: #0F2C24;               /* well */
+  --input-bg: #0F2C24;                  /* input */
+  --ink: #FFFFFF; --ink-soft: var(--dl-on-forest-2); --ink-mid: #C2D0CA; --ink-faint: #B9C9C2;
+  --text: #FFFFFF; --text-mid: var(--dl-on-forest-2); --text-light: #B9C9C2;
+  --rule: rgba(255,255,255,.16); --border: rgba(255,255,255,.24); --border2: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.5);
+  --gold: #DDB566; --gold-light: #E6C27A; --gold-dark: #DDB566;   /* gold as text is a step lighter: 6.2:1 on forest */
+  --fill: var(--dl-gold); --fill-hover: var(--dl-gold-press); --on-fill: #0F2C24;
+  --select-bg: var(--dl-gold); --select-ink: #0F2C24;
+  --tint: rgba(200,155,70,.16); --cue-bg: rgba(200,155,70,.16); --cue-line: rgba(200,155,70,.45); --cue-ink: #FFFFFF;
+  --ok: #8FD3AE; --danger: #F2A79C; --sage-ink: #D3DEDA; --icon: #DDB566;
+  --title: #FFFFFF; --bar: var(--dl-forest); --thread: rgba(255,255,255,.28); --arrow: #0F2C24;
+  --logo-now: var(--logo-dark);
   --shadow: none; --shadow-lg: 0 12px 40px rgba(0,0,0,.45);
   color-scheme: dark;
 }
+/* At night the main button is cream, so gold stays small and never sits beside the neon in the header */
+html[data-theme="dark"] body.paper { --fill: #F3F0E8; --fill-hover: #FFFFFF; --bg: #0F211B; --forest2: #18322A; --forest3: #204036; --bar: #132920; --input-bg: #0B1A15; --forest-deep: #0B1A15; }
 /* Light */
 body.paper, .surface-paper {
   --bg: var(--dl-page);
@@ -105,12 +116,14 @@ body.paper, .surface-paper {
   --input-bg: var(--dl-card);
   --ink: var(--dl-text); --ink-soft: var(--dl-text-2); --ink-mid: var(--dl-text-2); --ink-faint: var(--dl-text-2);
   --text: var(--dl-text); --text-mid: var(--dl-text-2); --text-light: var(--dl-text-2);
-  --rule: var(--dl-line); --border: #C6D0C9; --border2: var(--dl-line); --line-strong: var(--dl-line-strong);
-  --gold: var(--dl-green); --gold-light: var(--dl-green); --gold-dark: var(--dl-green);   /* accent text is green on white */
+  --rule: var(--dl-line); --border: #D8D3C6; --border2: var(--dl-line); --line-strong: var(--dl-line-strong);
+  --gold: var(--dl-green); --gold-light: var(--dl-green); --gold-dark: var(--dl-green);   /* accent text is forest on white */
   --fill: var(--dl-green); --fill-hover: var(--dl-green-press); --on-fill: #FFFFFF;
   --select-bg: var(--dl-forest); --select-ink: #FFFFFF;
-  --tint: var(--dl-green-tint); --cue-bg: var(--dl-gold-tint); --cue-line: #EBCB82; --cue-ink: var(--dl-text);
-  --ok: var(--dl-green); --danger: var(--dl-danger); --sage-ink: var(--dl-green); --icon: var(--dl-green);
+  --tint: var(--dl-green-tint); --cue-bg: var(--dl-gold-tint); --cue-line: var(--dl-line); --cue-ink: var(--dl-text);
+  --ok: #1F6B4A; --danger: var(--dl-danger); --sage-ink: var(--dl-green); --icon: var(--dl-green);
+  --title: var(--dl-forest); --bar: var(--dl-page); --thread: var(--dl-line-2); --arrow: var(--dl-neon);
+  --logo-now: var(--logo);
   --shadow: var(--dl-shadow); --shadow-lg: var(--dl-shadow-over);
   color-scheme: light;
 }

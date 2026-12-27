@@ -20,21 +20,21 @@
   function page() { return (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index'; }
 
   var css = '' +
-    '.dl-gate{position:fixed;inset:0;z-index:2000;background:rgba(11,32,24,0.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem}' +
-    '.dl-gate-box{background:#17382A;border:1px solid #E8AD38;border-radius:16px;max-width:420px;width:100%;padding:1.6rem 1.3rem;color:#F7F8F5;box-shadow:0 8px 32px rgba(0,0,0,0.4)}' +
-    '.dl-gate-eb{font-family:\'Inter\',system-ui,sans-serif;font-size:0.8125rem;color:#E8AD38;margin-bottom:0.5rem}' +
-    '.dl-gate-h{font-family:\'Barlow Semi Condensed\',Inter,sans-serif;font-size:1.5rem;font-weight:600;line-height:1.15;letter-spacing:-0.015em;margin-bottom:0.5rem}' +
-    '.dl-gate-p{color:rgba(247,248,245,0.72);font-size:1rem;line-height:1.5;margin-bottom:1rem}' +
-    '.dl-gate input[type=email]{width:100%;background:#0B2018;border:1px solid rgba(247,248,245,0.16);color:#F7F8F5;border-radius:9px;padding:0.8rem 0.9rem;font-family:\'Inter\',system-ui,sans-serif;font-size:1rem;margin-bottom:0.7rem}' +
-    '.dl-gate input[type=email]:focus{outline:2px solid #E8AD38;outline-offset:-1px}' +
-    '.dl-gate label{display:flex;gap:0.55rem;align-items:flex-start;font-size:0.92rem;color:rgba(247,248,245,0.72);line-height:1.4;margin-bottom:0.9rem;cursor:pointer}' +
-    '.dl-gate label input{width:20px;height:20px;flex:0 0 20px;accent-color:#E8AD38;margin-top:1px}' +
-    '.dl-gate-err{color:#F2C566;font-size:0.9rem;min-height:1.2em;margin:-0.3rem 0 0.5rem}' +
-    '.dl-gate-note{color:rgba(247,248,245,0.5);font-size:0.8125rem;line-height:1.45;margin-top:0.8rem}' +
-    '.dl-gate-x{background:none;border:0;color:rgba(247,248,245,0.5);font-size:0.85rem;margin-top:0.6rem;padding:0;text-decoration:underline}' +
-    '.dl-gate-btn{display:block;width:100%;background:#E8AD38;color:#0B2018;border:0;border-radius:10px;padding:0.95rem 1rem;font-family:\'Inter\',system-ui,sans-serif;font-size:1rem;font-weight:600;cursor:pointer}' +
+    '.dl-gate{position:fixed;inset:0;z-index:2000;background:rgba(15,44,36,0.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem}' +
+    '.dl-gate-box{background:#20493D;border:1px solid #C89B46;border-radius:16px;max-width:420px;width:100%;padding:1.6rem 1.3rem;color:#FAF8F4;box-shadow:0 8px 32px rgba(0,0,0,0.4)}' +
+    '.dl-gate-eb{font-family:\'Inter\',system-ui,sans-serif;font-size:0.8125rem;color:#C89B46;margin-bottom:0.5rem}' +
+    '.dl-gate-h{font-family:\'Plus Jakarta Sans\',Inter,sans-serif;font-size:1.5rem;font-weight:600;line-height:1.15;letter-spacing:-0.015em;margin-bottom:0.5rem}' +
+    '.dl-gate-p{color:rgba(250,248,244,0.72);font-size:1rem;line-height:1.5;margin-bottom:1rem}' +
+    '.dl-gate input[type=email]{width:100%;background:#0F2C24;border:1px solid rgba(250,248,244,0.16);color:#FAF8F4;border-radius:9px;padding:0.8rem 0.9rem;font-family:\'Inter\',system-ui,sans-serif;font-size:1rem;margin-bottom:0.7rem}' +
+    '.dl-gate input[type=email]:focus{outline:2px solid #C89B46;outline-offset:-1px}' +
+    '.dl-gate label{display:flex;gap:0.55rem;align-items:flex-start;font-size:0.92rem;color:rgba(250,248,244,0.72);line-height:1.4;margin-bottom:0.9rem;cursor:pointer}' +
+    '.dl-gate label input{width:20px;height:20px;flex:0 0 20px;accent-color:#C89B46;margin-top:1px}' +
+    '.dl-gate-err{color:#DDB566;font-size:0.9rem;min-height:1.2em;margin:-0.3rem 0 0.5rem}' +
+    '.dl-gate-note{color:rgba(250,248,244,0.5);font-size:0.8125rem;line-height:1.45;margin-top:0.8rem}' +
+    '.dl-gate-x{background:none;border:0;color:rgba(250,248,244,0.5);font-size:0.85rem;margin-top:0.6rem;padding:0;text-decoration:underline}' +
+    '.dl-gate-btn{display:block;width:100%;background:#C89B46;color:#0F2C24;border:0;border-radius:10px;padding:0.95rem 1rem;font-family:\'Inter\',system-ui,sans-serif;font-size:1rem;font-weight:600;cursor:pointer}' +
     '.dl-gate-btn:disabled{opacity:0.6}' +
-    '.dl-gate a{color:#F2C566}' +
+    '.dl-gate a{color:#DDB566}' +
     '.dl-gate .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}' +
     'body.dl-gated{overflow:hidden}';
 
@@ -54,7 +54,7 @@
         '<label id="dl-gate-adult-row"><input type="checkbox" id="dl-gate-adult"> <span>I\'m 18 or older (a coach or parent).</span></label>' +
         '<div class="dl-gate-err" id="dl-gate-err"></div>' +
         '<button type="button" class="dl-gate-btn" id="dl-gate-go">Continue</button>' +
-        '<div class="dl-gate-note" style="font-size:0.95rem;color:rgba(247,248,245,0.72)"><span id="dl-gate-swap-t">Already signed up?</span> <button type="button" class="dl-gate-x" style="margin:0;color:#F2C566;font-weight:600;font-size:0.95rem" id="dl-gate-swap">Sign in</button></div>' +
+        '<div class="dl-gate-note" style="font-size:0.95rem;color:rgba(250,248,244,0.72)"><span id="dl-gate-swap-t">Already signed up?</span> <button type="button" class="dl-gate-x" style="margin:0;color:#DDB566;font-weight:600;font-size:0.95rem" id="dl-gate-swap">Sign in</button></div>' +
                 (canClose ? '<button type="button" class="dl-gate-x" id="dl-gate-x">Not now, just continue</button>' : '') +
       '</div>';
     document.body.appendChild(wrap);
