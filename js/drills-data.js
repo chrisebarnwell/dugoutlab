@@ -956,7 +956,7 @@ var DRILLS = [
  why:'Combines fielding and throwing at a target, the way it happens in a game. The target gives instant feedback. Keep the throw count modest and the effort comfortable.',
  principle:'external-focus',practiceSlot:'variable',
  sport:'both',
- execution:'Mark a chest-high target on a fence or backstop. Stand 30-45 feet away. Roll a ball out, charge it, field it, set your feet, and throw to the target. Hit = 1 point. After 5 throws, walk up and collect the balls. 20 throws total at comfortable effort, never max effort. Stop if your arm is sore.',
+ execution:'Mark a chest-high target on a fence or backstop. Stand 30-45 feet away. Roll a ball out, charge it, field it, set your feet, and throw to the target. Hit = 1 point. After 5 throws, walk up and collect the balls. 20 throws total at easy to medium effort. Stop if your arm is tired or sore.',
  watchFor:'Throwing max effort. Rushing the throw before finding the target. Any arm pain: stop and tell a parent.',
  progressions:'Roll the ball to your glove side and backhand side. Time yourself from field to throw.',
  regression:'Stay at 20-30 feet. Tennis balls. Skip the ground ball and just throw at the target.'
@@ -1895,7 +1895,7 @@ var DRILLS = [
  why:'Practices the catch, turn, and throw a relay player makes, with a target for feedback. Keep the throw count modest and the effort comfortable.',
  principle:'coach-application',practiceSlot:'variable',
  sport:'both',
- execution:'Stand 30-45 feet from a fence target, facing away from it. Toss the ball up to yourself and catch it. Turn toward your glove side, find the target with your eyes, and throw. Hit = 1 point. Collect balls every 5 throws. 15-20 throws at comfortable effort, never max. Stop if your arm is sore.',
+ execution:'Stand 30-45 feet from a fence target, facing away from it. Toss the ball up to yourself and catch it. Turn toward your glove side, find the target with your eyes, and throw. Hit = 1 point. Collect balls every 5 throws. 15-20 throws at easy to medium effort. Stop if your arm is tired or sore.',
  watchFor:'Turning the wrong way (toward the throwing-hand side). Throwing before the eyes find the target. Max-effort throws.',
  progressions:'Shorten the time between catch and throw. Add a partner who calls a new target each rep.',
  regression:'Face the target and just catch and throw at 20-30 feet.'

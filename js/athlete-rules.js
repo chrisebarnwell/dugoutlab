@@ -5,44 +5,56 @@
    Every rule carries an id, a plain-language "why" the athlete or parent sees, and a source key
    from SOURCES. Change a rule here and every athlete's next plan follows it.
 
-   Safety rules baked in (do not remove):
-   - No throwing or pitching work. Ever. Pitching is logged as reported workload only.
-   - Bodyweight first. Light dumbbells unlock at 13+ when no growth spurt is reported. No barbell.
-   - Growth spurt reported: jumping volume comes down, box jumps become step-downs, mobility goes up.
-   - Reported discomfort holds the plan. We never diagnose and never clear anyone to play. */
+   No rule goes in here without good evidence behind it, or a plain label saying it is our call (Dec 2026 evidence sweep).
+   Kept on purpose:
+   - No throwing or pitching work. Ever. Pitching is logged as reported workload only. (Site choice.)
+   - An adult watches every loaded set. No barbell: this is a home plan. (Site choice.)
+   - Growth spurt reported: jumps, landings and sprints stay at a steady dose, dumbbells stay at the same weight, the depth drop waits. (Thin evidence, our call.)
+   - Reported discomfort changes only the moves that load the sore area. Knee or heel stops jumping. We never diagnose and never clear anyone to play. (Thin evidence, our call.)
+   Age sets where an athlete starts. Practice opens the harder moves (see levelOf). */
 window.DL_RULES = (function () {
   'use strict';
 
   /* ---------- sources ---------- */
   var SOURCES = {
     ltad: 'Sport for Life, Long-Term Development framework (Balyi et al.). Stage names only. A coaching consensus model, not tested science. Its "windows of trainability" are contested (Ford et al., 2011, J Sports Sci), so ages are guides, not gates.',
-    nsca2009: 'Faigenbaum et al. (2009). Youth Resistance Training: Updated Position Statement Paper from the NSCA. J Strength Cond Res. Light loads, correct technique, gradual progression, qualified supervision. Strength 1 to 3 sets of 6 to 15, power 1 to 3 sets of 3 to 6.',
+    nsca2009: 'Faigenbaum et al. (2009). Youth Resistance Training: Updated Position Statement Paper from the NSCA. J Strength Cond Res. Light loads, correct technique, gradual progression, qualified supervision. Strength 1 to 3 sets of 6 to 15, power 1 to 3 sets of 3 to 6. About 1 minute of rest is enough for most children.',
     lloyd2014: 'Lloyd et al. (2014). Position Statement on Youth Resistance Training: the 2014 International Consensus. Br J Sports Med. Resistance training is safe and effective for youth when appropriately prescribed and supervised.',
     lloyd2016ltad: 'Lloyd et al. (2016). NSCA Position Statement on Long-Term Athletic Development. J Strength Cond Res. Readiness over age. Movement competency through childhood.',
-    lloyd2016phv: 'Lloyd, Radnor, De Ste Croix, Cronin and Oliver (2016). Changes in sprint and jump performances after traditional, plyometric, and combined resistance training in male youth pre- and post-peak height velocity. J Strength Cond Res 30(5):1239-1247. Plyometrics gave the biggest gains before the growth spurt; combined training after it.',
-    bergeron2015: 'Bergeron et al. (2015). International Olympic Committee consensus statement on youth athletic development. Br J Sports Med. Overuse complaints at the knee and heel rise around peak height velocity.',
-    webster2018: 'Webster and Hewett (2018). Meta-analysis of meta-analyses of ACL injury reduction training programs. J Orthop Res. Neuromuscular warm-ups cut ACL injury rates by roughly half, mostly studied in soccer, basketball and handball.',
+    lloyd2016phv: 'Lloyd, Radnor, De Ste Croix, Cronin and Oliver (2016). Changes in sprint and jump performances after traditional, plyometric, and combined resistance training in male youth pre- and post-peak height velocity. J Strength Cond Res 30(5):1239-1247. 80 boys, 6 weeks. Jump training and combined strength and jump training both worked, before and after the growth spurt.',
+    aap2020: 'Stricker, Faigenbaum, McCambridge and the AAP Council on Sports Medicine and Fitness (2020). Resistance Training for Children and Adolescents. Pediatrics 145(6). Start with little or no load, learn the technique, then add weight in 5 to 10 percent steps, well supervised. No apparent harm to growth or growth plates. About 1 minute of rest for beginners.',
+    bergeron2015: 'Bergeron et al. (2015). International Olympic Committee consensus statement on youth athletic development. Br J Sports Med. Names Osgood-Schlatter and Sever as growth-related problems and says growth may predispose some athletes to injury.',
+    myer2009: 'Myer et al. (2009). Youth versus adult weightlifting injuries presenting to US emergency rooms. J Strength Cond Res. At ages 8 to 13, about 77 percent were accidents, most often a dropped weight or a pinch.',
+    parry2024: 'Parry et al. (2024). Growth, maturation and injury in youth athletes, a review of 30 studies. Br J Sports Med. Growth-related injuries were most common around the growth spurt. Mostly boys in soccer academies, and the studies were generally low quality.',
+    johnson2023: 'Johnson et al. (2023). Can we reduce injury risk during the adolescent growth spurt? Ann Hum Biol. 77 boys in one soccer academy, no comparison group. High-risk players got lighter impact plus landing, balance and strength work, and were hurt less.',
+    moran2017: 'Moran et al. (2017). Resistance training and maturity in boys, a meta-analysis of 19 studies. J Sports Sci. Strength gains during the growth spurt were as large as after it.',
+    faig2014: 'Faigenbaum et al. (2014). Integrative neuromuscular training in 7-year-old children. J Athl Train 49(2). 40 second graders did squat jumps, 90-degree jumps and balance work twice a week for 8 weeks with trained instructors. No injuries reported.',
+    drouzas2020: 'Drouzas et al. (2020). J Hum Kinet. 68 boys, average age about 10, did one-leg or two-leg jump training for 10 weeks and got faster and jumped farther. No injuries stated. The authors still advise young athletes to avoid depth jumps.',
+    steib2017: 'Steib et al. (2017). Neuromuscular training dose in youth athletes, a meta-analysis of 16 trials. Front Physiol. Leg injuries were about 50 percent lower with 2 sessions a week and 60 percent lower with 3. Once a week was not a clear benefit. Sessions of 10 to 15 minutes worked about as well as longer ones. Mostly ages 12 to 18.',
+    rossler2018: 'Rossler et al. (2018). 11+ Kids warm-up, a randomized trial of 3,895 soccer players about 7 to 13. Sports Med. A warm-up of about 18 minutes cut injuries by 48 percent. 96 percent were boys.',
+    aap2024: 'Brenner, Watson and the AAP Council on Sports Medicine and Fitness (2024). Overuse Injuries, Overtraining, and Burnout in Young Athletes. Pediatrics 153(2). Expert advice: at least 1 day off a week from organized sports, and 2 to 3 months off from each sport a year.',
+    mossman2022: 'Mossman et al. (2022). Autonomy support in sport and exercise, a meta-analysis of 131 samples. Athletes who get choice and input are more motivated. These are links, not proof of cause.',
+    webster2018: 'Webster and Hewett (2018). Meta-analysis of meta-analyses of ACL injury reduction training programs. J Orthop Res. Programs like this cut ACL injury rates by roughly half, mostly studied in teenage girls playing soccer, basketball and handball. Not tested in baseball or softball.',
     mandelbaum2005: 'Mandelbaum et al. (2005). Effectiveness of a neuromuscular and proprioceptive training program (PEP) in preventing ACL injuries in female athletes. Am J Sports Med.',
-    aap2016: 'Brenner and the AAP Council on Sports Medicine and Fitness (2016). Sports Specialization and Intensive Training in Young Athletes. Pediatrics. Rest days, workload limits and multi-sport play.',
-    vanhooren2016: 'Van Hooren and Bosch (2016). Influence of Muscle Slack on High-Intensity Sport Performance: A Review. Strength Cond J 38(5):75-87. Force has to be ready before contact (pre-tension). Reactive landings and unstable loads train that timing.',
-    szymanski2007: 'Szymanski et al. (2007). Effect of Twelve Weeks of Medicine Ball Training on High School Baseball Players. J Strength Cond Res. Rotational medicine-ball work in high school hitters.',
-    wulf2016: 'Wulf and Lewthwaite (2016). Optimizing performance through intrinsic motivation and attention for learning: the OPTIMAL theory. Psychon Bull Rev. Cues that point outside the body, plus choice, help learning.',
+    vanhooren2016: 'Van Hooren and Bosch (2016). Influence of Muscle Slack on High-Intensity Sport Performance: A Review. Strength Cond J 38(5):75-87. A theory review: force has to be ready before contact (pre-tension). An idea about timing, not a tested training plan for kids.',
+    szymanski2007: 'Szymanski et al. (2007). Effect of Twelve Weeks of Medicine Ball Training on High School Baseball Players. J Strength Cond Res. 49 players ages 14 to 18 used 11, then 9, then 6.6 lb balls (5, 4 and 3 kg) for 12 weeks and gained more rotational power than the comparison group.',
+    wulf2016: 'Wulf and Lewthwaite (2016). Optimizing performance through intrinsic motivation and attention for learning: the OPTIMAL theory. Psychon Bull Rev. A theory that cues pointing outside the body, plus choice, help learning. Later reviews that corrected for unpublished studies (McKay 2022, 2024) found small to no average benefit.',
     aspen2019: 'Aspen Institute Project Play and Utah State University (2019). National survey of youth-sports parents. "Not fun anymore" was the most common reason given for a child quitting a sport.',
     alphafit: 'Ruiz et al. (2011). Field-based fitness assessment in young people: the ALPHA health-related fitness test battery for children and adolescents. Br J Sports Med 45:518-524. The standing broad jump is a valid, reliable field test of lower-body muscular fitness in youth.',
     fitnessgram: 'The Cooper Institute. FITNESSGRAM Test Administration Manual. Youth push-up and trunk tests. Our 30-second push-up count is an adapted version, not the official test.',
-    ours: 'DugoutLab rule. Our conservative call for parent-led and volunteer-led training. Not a research finding.'
+    ours: 'DugoutLab call. Our own judgment for parent-led and volunteer-led training. Not a research finding, and yours to change.'
   };
 
   /* ---------- stages (names from LTAD, content ours) ---------- */
   var STAGES = {
     fun: { key: 'fun', name: 'FUNdamentals', ages: '6 to 9', focus: 'Fall in love with movement', color: '#7A9480',
-      goal: 'Build body control through play. Movement variety, not training load. The win is a kid who loves to move and can handle their own bodyweight.' },
+      goal: 'Build body control through play. Movement variety and fun first, with a little strength work. The win is a kid who loves to move and can handle their own bodyweight.' },
     learn: { key: 'learn', name: 'Learn to Train', ages: '10 to 12', focus: 'Explore and build skills', color: '#5C7A62',
-      goal: 'A productive stretch for learning how to move: no growth spurt yet and years of practice ahead. Master bodyweight strength, soft landings and clean movement now.' },
+      goal: 'A great stretch for learning how to move. Build strength, soft landings and clean movement. Many girls hit their growth spurt at 10 to 12, many boys at 12 to 14.' },
     train: { key: 'train', name: 'Train to Train', ages: '13 to 15', focus: 'Through the growth spurt', color: '#C89B46',
-      goal: 'Strength and power take off here, and so does injury risk around the growth spurt. Form leads. Light load only when ready, and only with an adult watching.' },
+      goal: 'Strength and power take off here. Sore knees and heels get more common around the growth spurt. Form leads. Add load as form holds, with an adult watching.' },
     compete: { key: 'compete', name: 'Train to Compete', ages: '16 to 18', focus: 'Build the real engine', color: '#3E5A43',
-      goal: 'After the growth spurt the body is ready for progressive strength and power. Barbell work belongs with a qualified coach in the room, so this plan stays bodyweight-first on purpose.' }
+      goal: 'Time to build real strength and power. Barbell and heavy work belong with a qualified coach in the room, so this home plan does not include them. With a coach, the research supports more.' }
   };
   var STAGE_ORDER = ['fun', 'learn', 'train', 'compete'];
   function stageOf(age) { age = +age || 10; return age <= 9 ? 'fun' : age <= 12 ? 'learn' : age <= 15 ? 'train' : 'compete'; }
@@ -57,7 +69,7 @@ window.DL_RULES = (function () {
     { id: 'bands', label: 'Resistance bands' },
     { id: 'cones', label: 'Cones or markers' },
     { id: 'bar', label: 'Pull-up bar' },
-    { id: 'db', label: 'Light dumbbells', minStage: 'train', lockNote: 'Dumbbells unlock at 13 and up, with no growth spurt reported. Bodyweight first.' }
+    { id: 'db', label: 'Light dumbbells', load: 1 }
   ];
   var OPTIONS = {
     sport: [['baseball', 'Baseball'], ['softball', 'Softball']],
@@ -81,61 +93,63 @@ window.DL_RULES = (function () {
   var POWER = { fun: [1, 5], learn: [2, 5], train: [2, 5], compete: [3, 5] };
   var DEFAULTS = { tierFor: { new: 0, some: 1, exp: 1 }, maxTier: 2 };
 
-  /* Week wave inside a 4-week block: learn it, add a little, best week, deload. */
+  /* Week wave inside a 4-week block: learn it, add a little, then hold the top. An easy week is a choice at check-in, never forced:
+     no youth study shows a scheduled easy week helps. */
   var WEEKS = [
     { n: 1, name: 'Learn it', note: 'Easy end of every range. Two reps left in the tank.' },
     { n: 2, name: 'Add a little', note: 'One more rep per set, or a touch more control.' },
-    { n: 3, name: 'Best week', note: 'Top of the range. Best quality reps. The hardest week.' },
-    { n: 4, name: 'Deload', note: 'Fewer sets. Move well, recover, feel fresh.' }
+    { n: 3, name: 'Best week', note: 'Top of the range. Best quality reps.' },
+    { n: 4, name: 'Own it', note: 'Same work as last week, done better. Worn down? Pick an easy week at the next check-in.' }
   ];
+  var EASY_WEEK = { n: 0, name: 'Easy week', note: 'Fewer sets, because you asked for it. Move well and feel fresh.' };
   function wave(sets, reps, weekNo, isPower) {
     weekNo = weekNo || 1;
     if (weekNo === 1) return [sets, isPower ? reps : Math.max(5, reps - 2)];
     if (weekNo === 3) return [sets, isPower ? reps : reps + 2];
-    if (weekNo === 4) return [Math.max(1, sets - 1), reps];
+    if (weekNo === 4) return [Math.max(1, sets - 1), reps]; /* the easy week */
     return [sets, reps];
   }
   function doseText(sr, each) { return sr[0] + ' x ' + sr[1] + (each ? ' each' : ''); }
 
   /* ---------- rules (id, why, source) ---------- */
   var RULES = {
-    stage: { src: ['ltad', 'ours'], why: function (s) { return 'Age sets the starting stage: ' + STAGES[s].name + ' (' + STAGES[s].ages + '). Ages are guides, not gates. Girls often reach the next stage a year or two earlier, so train the athlete in front of you.'; } },
-    bodyweight: { src: ['nsca2009', 'lloyd2014', 'ours'], why: 'Bodyweight first. The research allows supervised light loads at every age; our default for home and volunteer-led training is to master bodyweight patterns before adding any weight.' },
-    dbUnlock: { src: ['nsca2009', 'ours'], why: 'Light dumbbells are in because the athlete is 13 or older with no growth spurt reported. Form leads. An adult watches every loaded set.' },
-    dbLocked: { src: ['ours'], why: 'Dumbbells stay out of this plan. They unlock at 13 and up with no growth spurt reported.' },
-    spurt: { src: ['bergeron2015', 'ours'], why: 'Growth spurt reported. Overuse complaints at the knee and heel rise in this window, so jumping volume comes down, box jumps become step-downs, and mobility goes up. Reported by you, not a diagnosis.' },
-    spurtUnsure: { src: ['bergeron2015'], why: 'Not sure about a growth spurt? Watch for a fast height jump, a new shoe size, new clumsiness, or sore knees or heels. If you see those, answer "In one now" at the next check-in.' },
-    warm: { src: ['webster2018', 'mandelbaum2005'], why: 'Every session opens with a short neuromuscular warm-up: soft landings, single-leg balance, light hops. Programs like this cut ACL injury rates by roughly half in meta-analyses.' },
-    move: { src: ['vanhooren2016', 'lloyd2016phv'], why: 'The Power block trains timing, not just force: land, stick, bounce. Force has to be ready before contact. Before the growth spurt, this kind of work produced the biggest sprint and jump gains in one controlled study.' },
-    waterbag: { src: ['vanhooren2016', 'ours'], why: 'Water bag work is in because you have one. The shifting load forces the body to brace before it moves. Promising and plausible, not yet tested in youth. Keep it light, half full, and low rep.' },
-    medball: { src: ['szymanski2007'], why: 'Light rotational medicine-ball throws are in because you have a ball. Studied in high school hitters.' },
+    stage: { src: ['ltad', 'ours'], why: function (s) { return 'Age sets where you start: ' + STAGES[s].name + ' (' + STAGES[s].ages + '). Experience opens the harder moves, so a younger kid who trains is not held back by a birthday. The starting points are our call.'; } },
+    bodyweight: { src: ['aap2020', 'lloyd2014'], why: 'Learn the move first. Start with no load or a light one, and add weight when form holds. That is expert guidance at every age. It is not a rule that kids must wait for weights.' },
+    dbUnlock: { src: ['aap2020', 'myer2009', 'ours'], why: function (spurt) { return 'Light dumbbells are in, with an adult watching every loaded set. ' + (spurt ? 'During the growth spurt, keep the weight where it is and add clean reps instead. That part is our call. ' : 'Pick a weight they can lift for 10 to 15 clean reps, then go up 5 to 10 percent when that gets easy. ') + 'Clear floor, shoes on: in emergency room data for ages 8 to 13, most weight-training injuries were accidents like a dropped weight.'; } },
+    dbLocked: { src: ['ours'], why: 'Dumbbells wait for now. Under 13, an adult has to run the sessions. They also rest while an arm, a back or an unnamed spot is sore. Our caution, not a research finding.' },
+    spurt: { src: ['parry2024', 'johnson2023', 'moran2017', 'ours'], why: 'Growth spurt reported. Sore knees and heels are more common in this window. Landings, jumps and sprints stay in at a steady dose, and only the hardest drop jump waits. Dumbbells stay at the same weight. If knees or heels get sore, report it and the jumping stops. Holding steady is our call: it has barely been tested. Reported by you, not a diagnosis.' },
+    spurtUnsure: { src: ['parry2024'], why: 'Not sure about a growth spurt? Watch for a fast height jump, a new shoe size, or sore knees or heels. If you see those, answer "In one now" at the next check-in. Nothing changes until you do.' },
+    warm: { src: ['rossler2018', 'steib2017', 'webster2018'], why: 'Every session opens with landing, balance and side-to-side work, for boys and girls. Full versions of 10 to 20 minutes, two or three times a week, cut injuries by about half in trials. Ours is shorter, so do not expect the whole effect. Got time? Run it twice.' },
+    move: { src: ['lloyd2016phv', 'faig2014', 'drouzas2020'], why: 'The Power block is jumping, landing and quick feet: land, stick, bounce. Jump training has helped kids sprint and jump better before, during and after the growth spurt, and mixing it with strength is a good default.' },
+    waterbag: { src: ['vanhooren2016', 'ours'], why: 'Water bag work is in because you have one. The water shifts, so the body has to brace. That idea is plausible and not yet tested in kids. Set the weight by body weight, bag and water together: about 3 to 6 percent for anything fast, up to 10 percent for squats and carries. For a 60 lb kid that is 2 to 4 lb, up to 6. Go up when 15 clean reps are easy. The percentages are our starting point, not research.' },
+    medball: { src: ['szymanski2007', 'ours'], why: 'Rotational medicine-ball throws are in because you have a ball. High school players in one 12-week study trained with 6.6 to 11 lb. For younger kids start around 2 to 5 lb. The ball should still fly fast.' },
     dose: { src: ['nsca2009'], why: 'Sets and reps sit inside the NSCA youth ranges: strength 1 to 3 sets of 6 to 15, power 1 to 3 sets of 3 to 6.' },
-    season: { src: ['aap2016', 'ours'], why: 'In-season or tournament-heavy: the plan caps at 2 short sessions a week so games and practices stay the priority and rest days survive.' },
-    heavy: { src: ['aap2016', 'ours'], why: 'Five or more games and practices this week counts as a heavy week. The plan drops to 2 short sessions until it eases.' },
-    knee: { src: ['bergeron2015', 'ours'], why: 'Knee or heel discomfort reported. No hopping or jumping this week. The Move block becomes balance, step-downs and mobility. If it lasts two weeks, have a professional look.' },
-    arm: { src: ['ours'], why: 'Arm or shoulder discomfort reported. This plan has no throwing work by design and now skips overhead and throwing moves too. Pitch counts and rest days live in the Pitch Tracker.' },
-    back: { src: ['ours'], why: 'Back discomfort reported. Rotational throws and loaded carries come out. Core work goes to dead bugs and bird dogs. If it lasts two weeks, have a professional look.' },
-    other: { src: ['ours'], why: 'Something else reported. The plan holds at the easiest dose until it clears. We do not diagnose; if it lasts, have a professional look.' },
-    progress: { src: ['nsca2009', 'ours'], why: '2-for-2 rule: two weeks in a row with every session done and nothing rated hard moves the dose up one notch.' },
-    smaller: { src: ['ours'], why: 'Fewer than half the sessions happened. Smaller is fine. Showing up is the skill, so the plan shrinks to fit the week.' },
-    hold: { src: ['nsca2009'], why: 'Two sessions felt hard. The dose holds. Progression is gradual on purpose.' },
-    deload: { src: ['nsca2009', 'ours'], why: 'Week 4 is a deload: fewer sets, same moves. Then a new block starts.' },
-    play: { src: ['aspen2019', 'wulf2016'], why: 'Play is in the plan on purpose. Not fun anymore is the top reason kids quit, and choosing the game is part of learning.' },
+    season: { src: ['steib2017', 'aap2024'], why: 'In season: keep going, short and easy to fit in. Two short sessions a week is a good target, since that is where trials saw fewer leg injuries. You choose the number, nothing is capped. Keep at least one full day off a week from organized sports.' },
+    heavy: { src: ['aap2024', 'ours'], why: 'Five or more games and practices this week. Nothing is cut for you. If they look worn out, skip a session or pick an easy week. Keep at least one full day off a week.' },
+    knee: { src: ['ours'], why: 'Knee or heel discomfort reported. No hopping, jumping or sprinting this week. The Power block becomes balance, step-downs and mobility, and squats and lunges hold at the easiest dose. The rest of the plan carries on. When it clears, come back in steps: landings, small hops, then full jumps. If it lasts two weeks, have a professional look.' },
+    arm: { src: ['ours'], why: 'Arm or shoulder discomfort reported. Overhead moves, hangs, throws and dumbbells come out. Push-ups and rows stay at the easiest dose, only if they do not hurt. The rest of the plan carries on. This plan has no throwing work by design. If it lasts two weeks, have a professional look.' },
+    back: { src: ['ours'], why: 'Back discomfort reported. Twisting, throws, carries and weights come out. Planks, dead bugs and bird dogs stay at the easiest dose, only if they do not hurt. The rest of the plan carries on. If it lasts two weeks, have a professional look.' },
+    other: { src: ['ours'], why: 'Something else reported. We cannot tell which moves load it, so everything holds at the easiest dose and dumbbells wait until it clears. If it is a knee, heel, arm, shoulder or back, pick that instead and only those moves change. We do not diagnose; if it lasts, have a professional look.' },
+    progress: { src: ['aap2020', 'nsca2009', 'ours'], why: 'A good week moves the dose up: nearly every session done, two or more felt easy, none felt hard. Going up as it gets easy is the guidance. The exact trigger is ours.' },
+    hold: { src: ['ours'], why: 'Two sessions felt hard, so the dose stays put this week.' },
+    easy: { src: ['ours'], why: 'Easy week, because you asked for one: fewer sets, same moves. Good after a run of games, poor sleep or a cold. Nobody has shown kids need one on a schedule.' },
+    play: { src: ['aspen2019', 'mossman2022'], why: 'Play is in the plan on purpose. Losing interest is the top reason parents give when a kid quits a sport, and kids who get a say tend to be more motivated.' },
     noThrow: { src: ['ours'], why: 'No throwing or pitching work lives in this plan. Throwing volume has to be managed by someone who can see the athlete and the real game schedule.' },
-    tests: { src: ['alphafit', 'fitnessgram', 'ours'], why: 'Test day opens every 4-week block: six quick tests, about 10 minutes. Each kid beats only their own last number. No norms, no rankings, no comparing kids.' },
+    tests: { src: ['alphafit', 'fitnessgram', 'ours'], why: 'Test day opens every 4-week block: six quick tests, about 10 minutes. Each kid beats only their own last number. Small changes are mostly noise with a phone stopwatch, so look for a trend. No norms, no rankings, no comparing kids.' },
     rotate: { src: ['ours'], why: 'Moves rotate every 4-week block and differ between sessions. Each move stays put for a block, long enough to beat last week, then a new variation keeps it fresh.' },
-    cues: { src: ['wulf2016'], why: 'Cues point outside the body (quiet feet, push the floor away) instead of at body parts.' }
+    cues: { src: ['wulf2016'], why: 'Cues point at a target or a result (quiet feet, push the floor away) because they are short and easy to picture. That is our style. The learning benefit is small at best.' }
   };
   function why(id, arg) { var r = RULES[id]; return { rule: id, text: typeof r.why === 'function' ? r.why(arg) : r.why, sources: r.src.slice() }; }
 
   /* ---------- move library ----------
      Every move: id (also the demo file name: assets/moves/<id>.mp4), slot, name, cue (points outside the body),
-     and options: min stage, gear needed, dose type, and safety tags.
+     and options: min (the age stage that starts with it; practice opens it earlier, see levelOf), gear needed, dose type, and safety tags.
        jump: impact or landing work          (out when knee or heel discomfort is reported)
        overhead: arms overhead or throwing   (out when arm or shoulder discomfort is reported)
        back: spinal load or rotation         (out when back discomfort is reported)
-       load: external weight                 (only when loadOK: 13+, no growth spurt, nothing sore)
-       spurtOK: jump move gentle enough for a reported growth spurt
+       run: running at speed                (out when knee or heel discomfort is reported)
+       load: external weight                 (only when loadOK: an adult runs it under 13, and no sore arm, back or unnamed spot)
+       peak: the hardest landing we use      (out during a reported growth spurt)
      Dose types: str (strength sets x reps), pow (power sets x reps), hop (10 contacts), hold (seconds),
        trip (carries), or a fixed string. each: per side.
      Moves rotate every 4-week block and differ between sessions A, B and C, so the plan stays fresh while a
@@ -144,16 +158,16 @@ window.DL_RULES = (function () {
   function L(slot, id, name, cue, o) { o = o || {}; o.slot = slot; o.id = id; o.name = name; o.cue = cue; LIB.push(o); }
 
   /* ---------- library: high school and college style training, scaled by stage ----------
-     Standard strength-and-conditioning names (NSCA, PEP, Lloyd and Oliver). min = youngest stage that sees it,
-     max = oldest stage that sees it (entry-level moves drop out as athletes age). Gear, growth-spurt and discomfort
-     gates still decide the rest. Bodyweight first; light dumbbells only 13+ with no spurt; no barbell. */
+     Standard strength-and-conditioning names (NSCA, PEP, Lloyd and Oliver). min = the stage that starts with it from day one.
+     Younger kids open it with practice (levelOf). max = oldest stage that sees it (entry-level moves drop out as athletes age).
+     Gear, growth-spurt and discomfort checks decide the rest. No barbell. */
 
   /* A. PREP */
   L('prep', 'prep-skip', 'A-skip + lunge + swings', 'Tall and loose.', { dose: '3 min' });
   L('prep', 'prep-world', 'World\'s greatest + march', 'Long reach, tall hips.', { dose: '3 min' });
   L('prep', 'prep-inch', 'Inchworm + shuffle', 'Hands out, feet in.', { dose: '3 min' });
   L('prep', 'prep-gate', 'Open-close gate + carioca', 'Knee leads, hips stay square.', { dose: '3 min' });
-  L('land', 'land-ko', 'Hop to stick', 'Land silent. Knees over toes.', { dose: '2 x 5', jump: 1, spurtOK: 1, max: 'learn' });
+  L('land', 'land-ko', 'Hop to stick', 'Land silent. Knees over toes.', { dose: '2 x 5', jump: 1, max: 'learn' });
   L('land', 'land-drop', 'Drop squat', 'Drop fast. Freeze.', { dose: '2 x 5' });
   L('land', 'land-snap', 'Snap-down', 'Snap down. Freeze.', { dose: '2 x 5' });
   L('land', 'land-1', 'Single-leg snap-down', 'Freeze on one leg.', { dose: '2 x 4 each', min: 'train' });
@@ -163,16 +177,16 @@ window.DL_RULES = (function () {
   L('bal', 'bal-rdl', 'Single-leg RDL hold', 'Hips square to the floor.', { dose: '2 x 15 sec each', min: 'learn' });
   L('lat', 'lat-shuffle', 'Lateral shuffle', 'Low hips. Never click the heels.', { dose: '2 x 10 yd each way' });
   L('lat', 'lat-carioca', 'Carioca', 'Hips turn, shoulders square.', { dose: '2 x 10 yd each way' });
-  L('lat', 'lat-xover', 'Crossover run', 'Rip the hips through.', { dose: '2 x 10 yd each way', min: 'learn' });
+  L('lat', 'lat-xover', 'Crossover run', 'Rip the hips through.', { dose: '2 x 10 yd each way', min: 'learn', run: 1 });
 
   /* B. POWER: elastic */
   L('hop', 'pogo', 'Pogo jumps', 'Stiff ankles. Short contacts.', { dose: 'hop', jump: 1, max: 'learn' });
   L('hop', 'hurdle-hop', 'Mini-hurdle hops', 'Off the ground fast.', { dose: 'hop', jump: 1, gear: 'cones', min: 'learn' });
   L('hop', 'pogo-1', 'Single-leg pogo', 'Ball of the foot.', { dose: '2 x 6 each', jump: 1, min: 'learn' });
   L('hop', 'broad-cont', 'Triple broad jump', 'Bounce out of each landing. Stick the third.', { dose: '2 x 3', jump: 1, min: 'train' });
-  L('hop', 'rope', 'Jump rope, double-leg', 'Quiet, quick.', { dose: '2 x 30 sec', jump: 1, gear: 'rope', spurtOK: 1 });
-  L('hop-s', 'pogo-low', 'Low-amplitude pogo', 'Small and quick.', { dose: '2 x 6', jump: 1, spurtOK: 1 });
-  L('hop-s', 'ankle-bounce', 'Ankle hops', 'Heels never touch.', { dose: '2 x 8', jump: 1, spurtOK: 1 });
+  L('hop', 'rope', 'Jump rope, double-leg', 'Quiet, quick.', { dose: '2 x 30 sec', jump: 1, gear: 'rope' });
+  L('hop-s', 'pogo-low', 'Low-amplitude pogo', 'Small and quick.', { dose: '2 x 6', jump: 1 });
+  L('hop-s', 'ankle-bounce', 'Ankle hops', 'Heels never touch.', { dose: '2 x 8', jump: 1 });
   /* B. POWER: jump and land */
   L('stick', 'sqj-stick', 'Vertical jump to stick', 'Jump tall. Land silent.', { dose: 'pow', jump: 1 });
   L('stick', 'step-stick', 'Box drop to stick', 'Land and own it for two.', { dose: 'pow', jump: 1, gear: 'box' });
@@ -181,7 +195,7 @@ window.DL_RULES = (function () {
   L('stick', 'seated-box', 'Seated box jump', 'Explode from the seat.', { dose: 'pow', jump: 1, gear: 'box', min: 'learn' });
   L('stick', 'hop-stick-1', 'Single-leg hop to stick', 'Stick it for two.', { dose: '2 x 4 each', jump: 1, min: 'train' });
   L('stick', 'split-jump', 'Split-squat jump', 'Switch in the air. Land soft.', { dose: '2 x 4 each', jump: 1, min: 'train' });
-  L('stick', 'depth-drop', 'Depth drop, low box', 'Absorb it. No sound.', { dose: '2 x 4', jump: 1, gear: 'box', min: 'train' });
+  L('stick', 'depth-drop', 'Depth drop, low box', 'Absorb it. No sound.', { dose: '2 x 4', jump: 1, gear: 'box', min: 'train', ageOnly: 1, peak: 1 });
   L('stick-s', 'stepdown', 'Eccentric step-down', 'Three seconds down.', { dose: '2 x 5 each' });
   L('stick-s', 'drop-freeze', 'Snap-down, no jump', 'Snap down. Freeze.', { dose: '2 x 5' });
   /* B. POWER: lateral (fielding range) */
@@ -196,13 +210,13 @@ window.DL_RULES = (function () {
   L('react', 'wb-stride', 'Water bag stride + stick', 'Stride, plant, freeze. Let the water settle.', { dose: '2 x 5 each', gear: 'waterbag', back: 1 });
   L('react', 'wb-shuffle', 'Water bag shuffle-stop', 'Stop the water, not just your feet.', { dose: '2 x 4 each', gear: 'waterbag', back: 1 });
   L('react', 'wb-lunge', 'Water bag reverse lunge', 'Keep the water quiet.', { dose: '2 x 5 each', gear: 'waterbag', back: 1 });
-  L('react', 'mb-rot', 'Med ball scoop toss', 'Throw it through the wall.', { dose: '2 x 6 each', gear: 'medball', back: 1 });
-  L('react', 'mb-shot', 'Med ball shot put', 'Back hip drives it.', { dose: '2 x 5 each', gear: 'medball', back: 1, min: 'learn' });
+  L('react', 'mb-rot', 'Med ball scoop toss', 'Throw it through the wall.', { dose: '2 x 6 each', gear: 'medball', overhead: 1, back: 1 });
+  L('react', 'mb-shot', 'Med ball shot put', 'Back hip drives it.', { dose: '2 x 5 each', gear: 'medball', overhead: 1, back: 1, min: 'learn' });
   L('react', 'mb-slam', 'Med ball overhead slam', 'Through the floor.', { dose: '2 x 6', gear: 'medball', overhead: 1, back: 1, min: 'learn' });
-  L('react', 'mb-step', 'Step-behind scoop toss', 'Step, turn, launch.', { dose: '2 x 5 each', gear: 'medball', back: 1, min: 'train' });
+  L('react', 'mb-step', 'Step-behind scoop toss', 'Step, turn, launch.', { dose: '2 x 5 each', gear: 'medball', overhead: 1, back: 1, min: 'train' });
   L('react', 'band-rot', 'Band rotation', 'Belt buckle to the wall.', { dose: '2 x 8 each', gear: 'bands', back: 1 });
   L('react', 'shadow', 'Dry swings to stick', 'Front foot lands and freezes.', { dose: '2 x 6', back: 1, overhead: 1 });
-  L('react', 'drop-ball', 'Ball-drop reaction start', 'First step before the second bounce.', { dose: '2 x 5' });
+  L('react', 'drop-ball', 'Ball-drop reaction start', 'First step before the second bounce.', { dose: '2 x 5', run: 1 });
   L('react', 'mirror', 'Partner mirror shuffle', 'Read, react, stop.', { dose: '3 x 15 sec' });
   /* B. POWER: baseball speed (30-minute sessions) */
   L('speed', 'fall-start', 'Falling start, 10 yd', 'Lean. Fall. Go.', { dose: '4 reps', jump: 1 });
@@ -258,8 +272,8 @@ window.DL_RULES = (function () {
   L('hinge', 'bandgm', 'Band good morning', 'Hips to the back wall.', { dose: 'str', gear: 'bands', back: 1 });
   L('hinge', 'nordic', 'Nordic lower, assisted', 'Partner holds the feet. Fall as slow as you can.', { dose: '2 x 3', min: 'train' });
   L('hinge', 'db-rdl', 'DB Romanian deadlift', 'Slide it down the thighs.', { dose: 'str', gear: 'db', load: 1, back: 1 });
-  L('core', 'plank', 'Front plank', 'Squeeze everything.', { dose: 'hold', back: 1, max: 'learn' });
-  L('core', 'sideplank', 'Side plank', 'Hips high.', { dose: 'hold', each: 1, back: 1 });
+  L('core', 'plank', 'Front plank', 'Squeeze everything.', { dose: 'hold', max: 'learn' });
+  L('core', 'sideplank', 'Side plank', 'Hips high.', { dose: 'hold', each: 1 });
   L('core', 'sp-reach', 'Side plank reach-through', 'Hips stay stacked.', { dose: '2 x 6 each', back: 1, min: 'learn' });
   L('core', 'deadbug', 'Dead bug', 'Low back glued down.', { dose: '2 x 8 each' });
   L('core', 'birddog', 'Bird dog', 'Hips stay flat.', { dose: '2 x 6 each', max: 'learn' });
@@ -282,19 +296,27 @@ window.DL_RULES = (function () {
   L('mobil', 'mob-hip', 'Hip mobility', 'Slow and smooth.', { dose: '1 round' });
   L('mobil', 'mob-couch', 'Couch stretch + 90/90', 'Long exhale.', { dose: '1 round' });
   L('mobil', 'mob-ankle', 'Ankle + hip circuit', 'Knee past the toes, heel down.', { dose: '1 round' });
-  L('rope-easy', 'rope-easy', 'Easy jump rope', 'Quiet, quick.', { dose: '3 x 30 sec', gear: 'rope', jump: 1, spurtOK: 1 });
+  L('rope-easy', 'rope-easy', 'Easy jump rope', 'Quiet, quick.', { dose: '3 x 30 sec', gear: 'rope', jump: 1 });
 
   var LIB_BY = {}; LIB.forEach(function (m) { LIB_BY[m.id] = m; });
   var DEMO_PRIORITY = {};
 
   function has(g, id) { return g.indexOf(id) >= 0; }
+  /* Practice opens moves, not birthdays. A move marked min 'learn' needs level 2, 'train' needs level 3.
+     New to training = 1, a few months = 2, a year or more = 3, plus one for every 4-week block finished here.
+     Older athletes keep the moves their stage starts with. Technique before difficulty is expert consensus
+     (Lloyd et al. 2014, AAP 2020); the exact steps are our call.
+     ageOnly: the depth drop stays at 13 and up. The researchers who trained the youngest jumpers advise against it. */
+  var NEED = { learn: 2, train: 3, compete: 3 };
+  function levelOf(p, st) { return Math.min(3, ({ new: 1, some: 2, exp: 3 }[p.exp] || 1) + Math.max(0, ((st && st.blockNo) || 1) - 1)); }
   function okMove(m, g, f, stage) {
-    if (m.min && !stageAtLeast(stage, m.min)) return false;
+    if (m.min && !stageAtLeast(stage, m.min) && (m.ageOnly || !(f.level >= NEED[m.min]))) return false;
     if (m.max && STAGE_ORDER.indexOf(stage) > STAGE_ORDER.indexOf(m.max)) return false;
     if (m.gear && !has(g, m.gear)) return false;
     if (m.load && !f.loadOK) return false;
-    if (m.jump && f.noJump) return false;
-    if (m.jump && f.spurt && !m.spurtOK && /^(hop|stick|lat2|speed|land|lat|play)$/.test(m.slot)) return false;
+    if ((m.jump || m.run) && f.noJump) return false;
+    if (m.peak && f.spurt) return false;
+    if (m.load && f.noJump && m.slot === 'squat') return false;
     if (m.overhead && f.noOverhead) return false;
     if (m.back && f.noBack) return false;
     return true;
@@ -307,15 +329,18 @@ window.DL_RULES = (function () {
     c.sort(function (a, b) { return (b.gear ? 1 : 0) - (a.gear ? 1 : 0); });
     return c[((rot % c.length) + c.length) % c.length];
   }
+  /* A sore spot holds only the moves that load it at the easiest dose. The rest of the plan carries on. */
+  var SORE = { knee: ['squat'], arm: ['push', 'pull'], back: ['core', 'hinge', 'carry'] };
   function doseFor(m, stage, f, wk, tier) {
     var d = m.dose;
+    if (SORE[f.sore] && has(SORE[f.sore], m.slot)) tier = 0;
     if (d === 'str') {
       var sr = STRENGTH[stage][Math.min(tier, DEFAULTS.maxTier)], w = wave(sr[0], sr[1], wk);
       if (m.each) w[1] = Math.max(5, Math.floor((w[1] - 2) / 2) * 2);
       return doseText(w, m.each);
     }
-    if (d === 'pow') { var p = POWER[stage], s = f.spurt ? Math.max(1, p[0] - 1) : p[0]; return doseText(wave(s, p[1], wk, true)); }
-    if (d === 'hop') { var hp = POWER[stage]; return doseText(wave(f.spurt ? Math.max(1, hp[0] - 1) : hp[0], f.spurt ? 6 : 10, wk, true)); }
+    if (d === 'pow') { var p = POWER[stage]; return doseText(wave(p[0], p[1], wk, true)); }
+    if (d === 'hop') { var hp = POWER[stage]; return doseText(wave(hp[0], 10, wk, true)); }
     if (d === 'hold') {
       var base = { fun: 15, learn: 20, train: 25, compete: 30 }[stage] + 5 * Math.min(tier, DEFAULTS.maxTier) + (wk === 3 ? 5 : 0);
       return (wk === 4 ? 1 : 2) + ' x ' + base + ' sec' + (m.each ? ' each' : '');
@@ -339,7 +364,7 @@ window.DL_RULES = (function () {
   }
   function moveBlock(stage, g, f, wk, tier, rot, long) {
     if (f.noJump) return fill([['nj'], ['nj'], ['nj'], ['react']], g, f, stage, wk, tier, rot);
-    var sl = f.spurt ? [['hop-s', 'hop'], ['stick-s'], ['lat-s'], ['react']] : [['hop'], ['stick'], ['lat2'], ['react']];
+    var sl = [['hop'], ['stick'], ['lat2'], ['react']]; /* same in a growth spurt: the dose holds steady */
     if (long) sl.push(['speed']);
     return fill(sl, g, f, stage, wk, tier, rot);
   }
@@ -354,8 +379,8 @@ window.DL_RULES = (function () {
      Six quick tests, about 10 minutes. Each kid compares only to their own last number. No norms, no rankings. */
   var TESTS = [
     { id: 'broad', name: 'Standing broad jump', unit: 'in', better: 'up', how: 'Toes behind a line. Jump forward as far as you can and stick the landing. Measure from the line to the back of the closest heel. Best of 3.', cue: 'Jump out, land like a statue.', jump: 1, src: ['alphafit'] },
-    { id: 'pogo20', name: 'Pogo hops in 20 seconds', unit: 'hops', better: 'up', how: 'Two feet, small fast bounces in place. Partner counts every landing for 20 seconds. One try.', cue: 'Bounce like the floor is hot.', jump: 1, spurtOK: 1, src: ['vanhooren2016', 'ours'] },
-    { id: 'sprint10', name: '10-yard sprint', unit: 'sec', better: 'down', dec: 2, how: 'Partner starts a phone stopwatch on your first move and stops it when your chest crosses 10 yards. Best of 2. No partner? Skip it.', cue: 'Fastest first step wins.', jump: 1, min: 'learn', src: ['ours'] },
+    { id: 'pogo20', name: 'Pogo hops in 20 seconds', unit: 'hops', better: 'up', how: 'Two feet, small fast bounces in place. Partner counts every landing for 20 seconds. One try.', cue: 'Bounce like the floor is hot.', jump: 1, src: ['vanhooren2016', 'ours'] },
+    { id: 'sprint10', name: '10-yard sprint', unit: 'sec', better: 'down', dec: 2, how: 'Partner starts a phone stopwatch on your first move and stops it when your chest crosses 10 yards. Best of 3, same timer each time. No partner? Skip it.', cue: 'Fastest first step wins.', jump: 1, src: ['ours'] },
     { id: 'push30', name: 'Push-ups in 30 seconds', unit: 'reps', better: 'up', how: 'Good reps only: body like a plank, chest down to a fist on the floor. Knees are fine for 6 to 9. Count in 30 seconds.', cue: 'Push the floor away.', overhead: 1, src: ['fitnessgram'] },
     { id: 'plank', name: 'Plank hold', unit: 'sec', better: 'up', cap: 120, how: 'Elbows under shoulders, body straight. Stop when the hips sag or lift. Cap at 2 minutes.', cue: 'Still as a table.', back: 1, src: ['ours'] },
     { id: 'balance', name: 'Single-leg balance', unit: 'sec', better: 'up', cap: 60, how: 'Hands on hips, one foot up. Count until the foot touches down or the hands come off. Do both legs and enter the shorter time. 10 and up: eyes closed. 6 to 9: eyes open. Cap at 60.', cue: 'Grow tall through the top of your head.', src: ['ours'] }
@@ -364,46 +389,44 @@ window.DL_RULES = (function () {
     var f = flagsFor(p), stage = f.stage;
     return TESTS.map(function (t) {
       var skip = null;
-      if (t.min && !stageAtLeast(stage, t.min)) skip = 'Starts at age 10.';
-      else if (t.jump && f.noJump) skip = 'Skipped: knee or heel discomfort reported.';
-      else if (t.jump && f.spurt && !t.spurtOK) skip = 'Skipped during a reported growth spurt. Back next block.';
-      else if (t.overhead && f.noOverhead) skip = 'Skipped: arm or shoulder discomfort reported.';
-      else if (t.back && f.noBack) skip = 'Skipped: back discomfort reported.';
-      var o = {}; for (var k in t) o[k] = t[k]; o.skip = skip; o.demo = 'assets/moves/test-' + t.id + '.mp4'; return o;
+      if (t.jump && f.noJump) skip = 'Skipped: knee or heel discomfort reported.';
+      var o = {}; for (var k in t) o[k] = t[k]; o.skip = skip;
+      if ((t.overhead && f.noOverhead) || (t.back && f.noBack)) o.how = 'Only if it does not hurt at all. Any pain, stop and skip it. ' + t.how; o.demo = 'assets/moves/test-' + t.id + '.mp4'; return o;
     });
   }
 
   /* ---------- flags from the profile ---------- */
-  function flagsFor(p) {
+  function flagsFor(p, st) {
     var stage = stageOf(p.age), d = p.discomfort || 'none';
     var spurt = p.spurt === 'yes';
     return {
-      stage: stage, spurt: spurt,
+      stage: stage, spurt: spurt, level: levelOf(p, st),
       noJump: d === 'knee', noOverhead: d === 'arm', noBack: d === 'back',
-      holdTier: d !== 'none',
-      loadOK: stageAtLeast(stage, 'train') && !spurt && d === 'none'
+      sore: d, hold: d === 'other',
+      loadOK: adultOn(p, stage) && (d === 'none' || d === 'knee')
     };
   }
+  /* Weights need an adult there. From 13 the plan trusts the family to do that; under 13 a parent or coach has to run it. */
+  function adultOn(p, stage) { return stageAtLeast(stage, 'train') || p.who === 'parent' || p.who === 'coach'; }
   function gearAllowed(p, id) {
     var g = null; for (var i = 0; i < GEAR.length; i++) if (GEAR[i].id === id) g = GEAR[i];
-    if (!g || !g.minStage) return true;
-    var f = flagsFor(p); return stageAtLeast(f.stage, g.minStage) && !f.spurt;
+    if (!g || !g.load) return true;
+    return adultOn(p, stageOf(p.age));
   }
 
   /* ---------- the plan ---------- */
   /* profile p: { nickname, age, sport, positions[], exp, season, goal, spurt, workload:{practices,games,otherSport,throws}, days, minutes, gear[], discomfort, who }
-     state st: { tier, weekNo (1-4), blockNo, version } */
+     state st: { tier, weekNo (1-4), blockNo, version, easy (true when an easy week was asked for) } */
   function buildPlan(p, st) {
     st = st || {};
-    var f = flagsFor(p), stage = f.stage, g = (p.gear || []).filter(function (id) { return gearAllowed(p, id); });
-    var wk = st.weekNo || 1, tier = f.holdTier ? 0 : Math.min(st.tier == null ? DEFAULTS.tierFor[p.exp] || 0 : st.tier, DEFAULTS.maxTier);
+    var f = flagsFor(p, st), stage = f.stage, g = (p.gear || []).filter(function (id) { return gearAllowed(p, id); });
+    var weekNo = st.weekNo || 1, wk = st.easy ? 4 : Math.min(weekNo, 3), tier = f.hold ? 0 : Math.min(st.tier == null ? DEFAULTS.tierFor[p.exp] || 0 : st.tier, DEFAULTS.maxTier);
     var W = [], days = +p.days || 3, minutes = +p.minutes || 20;
     var wl = p.workload || {}, heavy = ((+wl.games || 0) + (+wl.practices || 0)) >= 5;
     var inSeason = p.season === 'in' || p.season === 'tourney';
 
     W.push(why('stage', stage));
-    if (inSeason) { days = Math.min(days, 2); minutes = Math.min(minutes, 20); W.push(why('season')); }
-    else if (heavy) { days = Math.min(days, 2); minutes = Math.min(minutes, 20); W.push(why('heavy')); }
+    if (heavy) W.push(why('heavy')); else if (inSeason) W.push(why('season'));
     if (f.spurt) W.push(why('spurt')); else if (p.spurt === 'unsure') W.push(why('spurtUnsure'));
     if (f.noJump) W.push(why('knee'));
     if (f.noOverhead) W.push(why('arm'));
@@ -414,9 +437,9 @@ window.DL_RULES = (function () {
     if (has(g, 'waterbag') && !f.noBack) W.push(why('waterbag'));
     else if (has(g, 'medball') && !f.noOverhead && !f.noBack) W.push(why('medball'));
     W.push(why('bodyweight'));
-    if ((p.gear || []).indexOf('db') >= 0) W.push(why(f.loadOK ? 'dbUnlock' : 'dbLocked'));
+    if ((p.gear || []).indexOf('db') >= 0) W.push(why(f.loadOK ? 'dbUnlock' : 'dbLocked', f.spurt));
     W.push(why('dose'));
-    if (wk === 4) W.push(why('deload'));
+    if (st.easy) W.push(why('easy'));
     W.push(why('play'));
     W.push(why('rotate'));
     W.push(why('tests'));
@@ -444,7 +467,7 @@ window.DL_RULES = (function () {
     });
 
     return {
-      version: st.version || 1, stage: STAGES[stage], tier: tier, weekNo: wk, week: WEEKS[wk - 1], blockNo: st.blockNo || 1,
+      version: st.version || 1, stage: STAGES[stage], tier: tier, weekNo: weekNo, week: st.easy ? EASY_WEEK : WEEKS[weekNo - 1], easy: !!st.easy, blockNo: st.blockNo || 1,
       days: days, minutes: minutes, spurt: f.spurt, hold: p.discomfort || 'none', gear: g, loadOK: f.loadOK,
       sessions: sessions, why: W, cues: why('cues')
     };
@@ -460,12 +483,12 @@ window.DL_RULES = (function () {
     function add(id, text) { var w = why(id); if (text) w.text = text; changes.push(w); }
 
     /* carry forward, then apply what changed */
-    if (c.season && c.season !== p.season) { np.season = c.season; add('season', 'Season changed to ' + label('season', c.season) + '. ' + (c.season === 'in' || c.season === 'tourney' ? RULES.season.why : 'Full days and minutes are back.')); }
-    if (c.spurt && c.spurt !== p.spurt) { np.spurt = c.spurt; if (c.spurt === 'yes') add('spurt'); else add('spurt', 'Growth spurt no longer reported. Jumping volume comes back one step at a time.'); }
+    if (c.season && c.season !== p.season) { np.season = c.season; add('season', 'Season changed to ' + label('season', c.season) + '. ' + (c.season === 'in' || c.season === 'tourney' ? RULES.season.why : 'Your days and minutes stay where you set them.')); }
+    if (c.spurt && c.spurt !== p.spurt) { np.spurt = c.spurt; if (c.spurt === 'yes') add('spurt'); else add('spurt', 'Growth spurt no longer reported. Dumbbell weight can go up again as it gets easy.'); }
     if (c.discomfort !== undefined && c.discomfort !== null) {
       if (c.discomfort !== (p.discomfort || 'none')) {
         np.discomfort = c.discomfort; ns.holdWeeks = c.discomfort === 'none' ? 0 : 1;
-        if (c.discomfort === 'none') add('hold', 'Discomfort cleared. The plan comes back to the normal dose.'); else add(c.discomfort);
+        if (c.discomfort === 'none') add('hold', 'Discomfort cleared. The moves we held back return at the normal dose. Knee or heel? Come back in steps: landings, small hops, then full jumps.'); else add(c.discomfort);
       } else if (c.discomfort !== 'none') {
         ns.holdWeeks += 1;
         if (ns.holdWeeks >= 2) flags.push('Two weeks of the same ' + label('discomfort', c.discomfort).toLowerCase() + ' discomfort. Have a professional look before continuing that part of the plan. We do not diagnose.');
@@ -479,22 +502,21 @@ window.DL_RULES = (function () {
     if (c.pitched || c.discomfort === 'arm') flags.push('Pitching and arm fatigue are logged as reported, nothing more. This plan has no throwing work by design. Pitch counts and rest days live in the Pitch Tracker.');
 
     /* completion and feel */
-    var rate = week.planned ? week.done / week.planned : 0, hold = np.discomfort && np.discomfort !== 'none', spurt = np.spurt === 'yes';
+    var rate = week.planned ? week.done / week.planned : 0, hold = np.discomfort === 'other', easy = !!c.easyWeek;
     if (week.planned && rate >= 0.8 && week.feels.hard === 0 && week.feels.easy >= 2) {
       ns.easyStreak += 1;
-      if (ns.easyStreak >= 2 && ns.tier < DEFAULTS.maxTier && !hold && !spurt) { ns.tier += 1; ns.easyStreak = 0; add('progress'); }
-      else if (ns.easyStreak >= 2 && ns.tier >= DEFAULTS.maxTier) { flags.push('Top of the dose range for this stage. The next step up is a harder variation of each move, with an adult watching, not more weight.'); }
-      else if (ns.easyStreak === 1) flags.push('One more week like this and the dose steps up (2-for-2 rule).');
+      if (ns.tier < DEFAULTS.maxTier && !hold) { ns.tier += 1; ns.easyStreak = 0; add('progress'); }
+      else if (ns.tier >= DEFAULTS.maxTier && !hold) flags.push(np.spurt === 'yes' ? 'Top of the dose range here. Next step: a harder version of the move. Keep dumbbell weight where it is during the growth spurt.' : 'Top of the dose range here. Next step: a harder version of the move or, if you use dumbbells, 5 to 10 percent more weight. An adult watches.');
     } else ns.easyStreak = 0;
     if (week.planned >= 2 && rate < 0.5) {
-      if (np.days > 2) np.days -= 1; else if (np.minutes > 10) np.minutes = np.minutes >= 30 ? 20 : 10;
-      add('smaller');
+      flags.push('Fewer than half the sessions happened. Nothing was cut. If the plan is too big for real life, go down a day or 10 minutes under Plan, Edit answers.');
     }
     if (week.feels.hard >= 2) { ns.easyStreak = 0; add('hold'); }
+    ns.easy = easy; if (easy) add('easy');
 
     /* the 4-week wave */
     if (ns.weekNo >= 4) { ns.weekNo = 1; ns.blockNo += 1; flags.push('New block. Week 1 again: learn it, easy end of every range.'); }
-    else { ns.weekNo += 1; if (ns.weekNo === 4) add('deload'); }
+    else ns.weekNo += 1;
     ns.version += 1;
     ns.lastCheckin = c.date || null;
 
@@ -533,9 +555,9 @@ window.DL_RULES = (function () {
     if (sl === 'hop-s' || sl === 'stick-s' || sl === 'lat-s' || sl === 'nj' || sl === 'rope-easy') return 20;
     if (block === 'move' || block === 'power') return teen ? 45 : 30;
     if (sl === 'core' || sl === 'carry') return 30;
-    return teen ? 60 : 45;
+    return 60;
   }
 
-  return { LIB: LIB, TESTS: TESTS, restFor: restFor, testsFor: testsFor, SOURCES: SOURCES, STAGES: STAGES, GEAR: GEAR, OPTIONS: OPTIONS, RULES: RULES, WEEKS: WEEKS, DEFAULTS: DEFAULTS,
+  return { LIB: LIB, TESTS: TESTS, restFor: restFor, testsFor: testsFor, SOURCES: SOURCES, STAGES: STAGES, GEAR: GEAR, OPTIONS: OPTIONS, RULES: RULES, WEEKS: WEEKS, levelOf: levelOf, DEFAULTS: DEFAULTS,
     stageOf: stageOf, gearAllowed: gearAllowed, label: label, buildPlan: buildPlan, reviewWeek: reviewWeek, summarizeEntries: summarizeEntries, why: why };
 })();
