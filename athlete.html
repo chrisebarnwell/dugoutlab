@@ -421,10 +421,10 @@
 <div class="sheet-bg hidden" id="sheet"><div class="sheet" id="sheet-body"></div></div>
 
 <script src="js/site.js?v=20261227p"></script>
-<script src="js/athlete-rules.js?v=20261227ew"></script>
+<script src="js/athlete-rules.js?v=20261227ex"></script>
 <script src="js/athlete-parse.js?v=20261227p"></script>
 <script src="js/athlete-demos.js?v=20261227p"></script>
-<script src="js/athlete-howto.js?v=20261227ew"></script>
+<script src="js/athlete-howto.js?v=20261227ex"></script>
 <script>
 (function () {
   'use strict';
@@ -549,7 +549,7 @@
       ok: function (p) { if (!p.positions.length) return 'Pick at least one spot'; if (!p.exp) return 'Pick one'; } },
     { t: 'Season', r: function (p) { return q('Where is the season?', opts('season', R.OPTIONS.season, p.season), 'Training in season is worth keeping. You pick the size in a minute, and nothing is capped.') + q('What matters most right now?', opts('goal', R.OPTIONS.goal, p.goal)); },
       ok: function (p) { if (!p.season) return 'Pick a season'; if (!p.goal) return 'Pick a goal'; } },
-    { t: 'Growth', r: function (p) { return q('Growth spurt?', opts('spurt', R.OPTIONS.spurt, p.spurt), 'Signs: a fast height jump, a new shoe size, new clumsiness, sore knees or heels. You report it; it is not a diagnosis. Jumps, sprints and dumbbell weight hold steady. Strength keeps going.'); },
+    { t: 'Growth', r: function (p) { return q('Growth spurt?', opts('spurt', R.OPTIONS.spurt, p.spurt), 'Signs: a fast height jump, a new shoe size, new clumsiness, sore knees or heels. You report it; it is not a diagnosis. From age 10, "In one now" adds 20-yard sprints two days a week. Jumps and dumbbell weight hold steady.'); },
       ok: function (p) { if (!p.spurt) return 'Pick one'; } },
     { t: 'Workload', r: function (p) { return q('Team practices a week', opts('practices', range(0, 5, '5+'), p.workload.practices)) + q('Games a week', opts('games', range(0, 5, '5+'), p.workload.games)) + q('Another sport right now?', opts('otherSport', [[true, 'Yes'], [false, 'No']], p.workload.otherSport), 'Good. It counts as real work.') + q('Pitches or catches regularly?', opts('throws', [[true, 'Yes'], [false, 'No']], p.workload.throws), 'Logged as workload only. No throwing work in this plan.'); },
       ok: function (p) { var w = p.workload; if (w.practices == null || w.games == null || w.otherSport == null || w.throws == null) return 'Answer all four'; } },
@@ -674,7 +674,7 @@
         '<p class="sub" style="margin-top:14px">Six quick tests, about 10 minutes. ' + esc(a.profile.nickname) + ' only competes with ' + esc(a.profile.nickname) + '. Then Session ' + s.tag + ' is next.</p>' +
         '<button type="button" class="btn btn-primary btn-full" id="t-test">Start test day' + ICON.arrow + '</button><button type="button" class="link" id="t-tskip" style="color:var(--ink-faint)">Skip tests this block</button></div>' : '') +
       '<div class="hero' + (testDue(a) ? ' hidden' : '') + '"><div class="row"><div class="tag tag-gold">' + (a.live ? 'In progress' : 'Today\'s session') + '</div><div class="count">' + pad2(blockDone(a)) + '<small> / ' + pad2(plan.days * 4) + '</small></div></div>' +
-      '<div class="eb">' + esc(s.blocks.map(function (b) { return b.key === 'warm' ? 'Prep' : b.key === 'move' ? 'Power' : b.key === 'strength' ? 'Strength' : 'Compete'; }).join(' · ')) + '</div>' +
+      '<div class="eb">' + esc(s.blocks.map(function (b) { return b.key === 'warm' ? 'Prep' : b.key === 'sprint' ? 'Sprint' : b.key === 'move' ? 'Power' : b.key === 'strength' ? 'Strength' : 'Compete'; }).join(' · ')) + '</div>' +
       '<div class="big">Session ' + s.tag + '</div><div class="ses">' + esc(plan.week.name) + '.</div>' +
       '<p class="sub" style="margin-top:14px">' + esc(plan.week.note) + '</p>' +
       '<div class="meta"><span>' + ICON.clock + s.minutes + ' min</span><span>' + ICON.moves + moves + ' moves</span><span>' + ICON.mark + esc(plan.stage.name) + '</span></div>' +
@@ -699,7 +699,7 @@
   }
 
   /* ---------- TRAIN ---------- */
-  var REST = { warm: 0, move: 45, strength: 60, play: 0 };
+  var REST = { warm: 0, sprint: 90, move: 45, strength: 60, play: 0 };
   /* rest seconds per move: R.restFor (rules file has the sources) */
   var NEXT_MOVE = 15;
   var TIMER_I = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
@@ -718,8 +718,9 @@
   }
   function wireHow(root) { each((root || M).querySelectorAll('[data-how]'), function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); howTo(b.getAttribute('data-how'), b.getAttribute('data-hn'), b.getAttribute('data-hc'), b.getAttribute('data-hd')); }); }); }
   function parseDose(d) {
-    var m = String(d).match(/^(\d+)(?:-\d+)? x (\d+)(?:-(\d+))?( sec)?( each)?/);
+    var m = !/^\d+ x \d+ yd$/.test(d) && String(d).match(/^(\d+)(?:-\d+)? x (\d+)(?:-(\d+))?( sec)?( each)?/);
     if (m) return { sets: +m[1], target: +m[2], unit: m[4] ? 'sec' : 'reps', each: !!m[5] };
+    var y = String(d).match(/^(\d+) x (\d+ yd)$/); if (y) return { sets: +y[1], target: null, unit: 'done', each: false, label: y[2] };
     var t = String(d).match(/^(\d+)(?:-(\d+))? trips/); if (t) return { sets: +t[1], target: null, unit: 'trip', each: false, label: '1 trip' };
     return { sets: 1, target: null, unit: 'done', each: false, label: d };
   }
@@ -745,7 +746,7 @@
         n++; var code = b.name.charAt(0) + (ii + 1), k = keyOf(b, it), d = parseDose(it.dose), rows = a.live.sets[k] || [], l = lastFor(a, k), all = rows.length && rows.every(function (r) { return r.done; });
         var lastTxt = l ? 'Last time (' + nice(l.date) + '): ' + l.sets.filter(function (r) { return r.done; }).map(function (r) { return r.v != null ? r.v : 'done'; }).join(', ') + (d.unit === 'sec' ? ' sec' : d.unit === 'reps' ? ' reps' : '') + '.' : 'First time on this one.';
         html += '<div class="ex' + (all ? ' complete' : '') + '" data-k="' + esc(k) + '" data-unit="' + d.unit + '" data-label="' + esc(d.label || '') + '" data-rest="' + rs + '" data-dose="' + esc(it.dose) + '" data-n="' + esc(it.name) + '" data-block="' + b.key + '">' +
-          '<div class="ex-h"><div class="num">' + code + '</div><div><div class="eb">' + esc(b.key === 'warm' ? 'Prep' : b.key === 'move' ? 'Power' : b.key === 'strength' ? 'Strength' : 'Compete') + ' &middot; ' + esc(gearOf(it)) + '</div><div class="ex-n">' + esc(it.name) + '</div><div class="ex-d">' + esc(it.dose) + (rs ? ' &middot; ' + rs + 's rest' : '') + '</div>' + (l && (d.unit === 'reps' || d.unit === 'sec') ? '<div class="lastln">' + esc(lastTxt.replace('Last time ', 'Last ')) + '</div>' : '') + '</div><button type="button" class="howq" data-how="' + esc(it.id) + '" data-hn="' + esc(it.name) + '" data-hc="' + esc(it.cue || '') + '" data-hd="' + esc(it.dose) + '" aria-label="How to do ' + esc(it.name) + '">' + HOWBTN + '</button><span class="ex-p">' + prog(rows) + '</span></div><div class="ex-b">' +
+          '<div class="ex-h"><div class="num">' + code + '</div><div><div class="eb">' + esc(b.key === 'warm' ? 'Prep' : b.key === 'sprint' ? 'Sprint' : b.key === 'move' ? 'Power' : b.key === 'strength' ? 'Strength' : 'Compete') + ' &middot; ' + esc(gearOf(it)) + '</div><div class="ex-n">' + esc(it.name) + '</div><div class="ex-d">' + esc(it.dose) + (rs ? ' &middot; ' + rs + 's rest' : '') + '</div>' + (l && (d.unit === 'reps' || d.unit === 'sec') ? '<div class="lastln">' + esc(lastTxt.replace('Last time ', 'Last ')) + '</div>' : '') + '</div><button type="button" class="howq" data-how="' + esc(it.id) + '" data-hn="' + esc(it.name) + '" data-hc="' + esc(it.cue || '') + '" data-hd="' + esc(it.dose) + '" aria-label="How to do ' + esc(it.name) + '">' + HOWBTN + '</button><span class="ex-p">' + prog(rows) + '</span></div><div class="ex-b">' +
           (it.cue ? '<p class="ex-cue">' + esc(it.cue) + '</p>' : '') +
           '<button type="button" class="btn btn-secondary btn-sm" data-how="' + esc(it.id) + '" data-hn="' + esc(it.name) + '" data-hc="' + esc(it.cue || '') + '" data-hd="' + esc(it.dose) + '">' + HOWBTN + 'How to do it</button>' +
           
