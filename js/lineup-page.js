@@ -58,7 +58,7 @@
   function drawForm() {
     var p = parse(S.text), names = p.names, gone = here(names).length;
     ['pit', 'cat', 'strong'].forEach(function (k) { S[k] = S[k].filter(function (n) { return names.indexOf(n) >= 0; }); });
-    $('count').innerHTML = !names.length ? 'Your names stay on this phone.' : '<b>' + names.length + (names.length === 1 ? ' player' : ' players') + '.</b>'
+    $('count').innerHTML = !names.length ? 'Names stay on this phone unless you email a lineup or save it while signed in.' : '<b>' + names.length + (names.length === 1 ? ' player' : ' players') + '.</b>'
       + p.twins.map(function (t) { return ' Two kids are named ' + esc(t[0]) + ', so one shows as <b>' + esc(t[1]) + '</b>.'; }).join('') + (p.twins.length ? ' Add a last initial to tell them apart.' : '')
       + (gone < names.length ? ' Not here today: ' + esc(list(names.filter(function (n) { return awayToday().indexOf(n) >= 0; }))) + '. <button type="button" class="lf-link" id="allHere">Everyone\'s here</button>' : '');
     chips('pit', names, function (n) { return S.pit.indexOf(n) + 1; }, function (n, x) { return (x ? '<i>' + x + '.</i> ' : '') + esc(n); });

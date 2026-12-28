@@ -34,7 +34,7 @@
 .lf-l { display: block; margin-bottom: 6px; font: var(--dl-w-head) var(--dl-size-tool)/1.25 var(--dl-head); color: var(--ink); }
 .lf-h { margin: 0 0 10px; font-size: var(--dl-size-small); color: var(--ink-soft); }
 .lf textarea, .lf select, .lf-in { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--dl-r-input); background: var(--input-bg); color: var(--ink); font: 400 1rem/1.45 var(--dl-body); }
-.lf textarea { min-height: 176px; resize: vertical; }
+.lf textarea { min-height: 128px; max-height: 420px; resize: vertical; field-sizing: content; }
 .lf textarea::placeholder, .lf-in::placeholder { color: var(--ink-soft); opacity: 1; }
 .lf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .lf-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -47,7 +47,7 @@
 .lf-more > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 auto; border: solid var(--icon); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .lf-more[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
 .lf-more > summary b { display: block; font: var(--dl-w-head) var(--dl-size-tool)/1.25 var(--dl-head); }
-.lf-more > summary span span { font-size: var(--dl-size-small); color: var(--ink-soft); }
+.lf-more > summary span span { font-weight: 400; font-size: var(--dl-size-small); color: var(--ink-soft); }
 .lf-in-more { padding: 2px 18px 18px; }
 .lf-in-more > * + .lf-l { margin-top: 18px; }
 .lf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -69,7 +69,7 @@
 .pod-sw { margin-bottom: 14px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); }
 
 /* The lineup */
-#res { scroll-margin-top: 76px; }
+#res { scroll-margin-top: 4px; }
 .lf-out { padding: 18px; }
 .lf-out h2 { margin: 0 0 4px; font-size: var(--dl-size-section); }
 .lf-fair { margin: 0 0 4px; font-weight: 600; }
@@ -90,7 +90,9 @@
 .lf-t .off { color: var(--ink-soft); font-weight: 400; }
 .lf-t button.sel { border-color: var(--fill); box-shadow: 0 0 0 2px var(--forest2), 0 0 0 4px var(--fill); }
 .lf-t button.can { border-color: var(--line-strong); border-style: dashed; }
-.lf-tip { min-height: 48px; margin: 10px 0 0; padding: 10px 14px; border-radius: var(--dl-r-input); background: var(--forest3); font-size: var(--dl-size-small); }
+/* stays in sight while the coach taps down a long list */
+.lf-tip { position: sticky; bottom: calc(var(--dl-tabbar) + env(safe-area-inset-bottom) + 8px); z-index: 2; min-height: 48px; margin: 10px 0 0; padding: 10px 14px; border: 1px solid var(--choice); border-radius: var(--dl-r-input); background: var(--forest3); font-size: var(--dl-size-small); }
+@media (min-width: 769px) { .lf-tip { bottom: 12px; } }
 .lf-tip .lf-row { margin-top: 8px; }
 .lf-tip select { width: auto; }
 .lf-warn { margin: 12px 0 0; padding: 12px 14px; border: 1.5px solid var(--dl-gold); border-radius: var(--dl-r-input); font-size: 1rem; }
