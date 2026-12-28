@@ -142,7 +142,7 @@ var DL_SECTION = (function () {
   var MAP = {
     '': ['index.html', '404.html'],
     'practice.html': ['practice.html', 'practice-example.html'],
-    'lineup.html': ['lineup.html', 'pods.html', 'lineups.html'],
+    'lineup.html': ['lineup.html', 'lineups.html'],
     'drills.html': ['drills.html']
   };
   var sec = 'tools.html';
@@ -193,7 +193,7 @@ var DL_SECTION = (function () {
 (function () {
   var page = window.location.pathname.split('/').pop() || 'index.html';
   if (page.indexOf('.') < 0) page += '.html'; /* Cloudflare serves /practice, not /practice.html */
-  var FIELD = ['pitch-tracker.html', 'h2f.html', 'lineup.html', 'pods.html', 'practice.html', 'practice-example.html',
+  var FIELD = ['pitch-tracker.html', 'h2f.html', 'lineup.html', 'practice.html', 'practice-example.html',
                'game.html', 'arena.html', 'field-layout.html', 'strike-zone.html', 'cage-targets.html', 'games.html'];
   if (FIELD.indexOf(page) < 0 || !('wakeLock' in navigator)) return;
   var lock = null;
@@ -369,7 +369,7 @@ var DL_SECTION = (function () {
   var bi = document.getElementById('acct-in'); if (bi) bi.addEventListener('click', openSignIn);
   // My Team roster and the run save queue, on every page for anyone signed in (js/team.js).
   if (s && !window.DLTeam && !document.querySelector('script[src*="js/team.js"]')) {
-    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261228c'; ts.defer = true; document.head.appendChild(ts);
+    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261228d'; ts.defer = true; document.head.appendChild(ts);
   }
 })();
 
