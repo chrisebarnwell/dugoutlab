@@ -43,7 +43,7 @@
     if (h.k === 'S') { r = Math.max(2, 2 * Math.round(size / 8)); if (size / r < 3) r = 2; return parts(size, r, 'team') + (r > 2 ? ', ' + 'side by side' : ''); }
     if (h.k === 'G') { r = h.n; return parts(size, r, 'team'); }
     if (h.k === 'F' && teen) return 'Players feed each other and switch fast';
-    if (h.k === 'F') return d.category === 'hitting' ? 'One hits, one is on deck, the rest field. Switch fast' : 'An adult feeds, kids take quick turns';
+    if (h.k === 'F') return d.category === 'hitting' ? 'One hits, the next one waits without a bat, the rest field. Switch fast' : 'An adult feeds, kids take quick turns';
     if (h.k === 'L') return 'A couple go at a time. Quick turns';
     if (h.k === 'X') return 'Fill the spots, then rotate the rest in every few reps';
     return 'All ' + size + ' at once';

@@ -2,6 +2,8 @@
    Accounts belong to adults (parents or coaches). Kids are hitters under a parent account:
    nickname and age group only. No kid email, no exact age. */
 
+import { auth, requestCode, checkCode, holdCode, spendCode, startSession, endSession, endAllSessions } from '../_lib/session.js';
+
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS accounts (
     id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
@@ -113,7 +115,6 @@ async function ensure(db) {
   for (const m of MIGRATIONS) { try { await db.prepare(m).run(); } catch (e) { if (!/duplicate column/i.test(String(e.message || e))) throw e; } }
   migrated = true;
 }
-async function auth(db, token) { return token ? db.prepare('SELECT * FROM accounts WHERE token = ?').bind(token).first() : null; }
 async function ownHitter(db, acct, hid) {
   if (!acct || !hid) return null;
   return db.prepare('SELECT * FROM hitters WHERE id = ? AND account_id = ?').bind(clean(hid, 40), acct.id).first();
@@ -362,39 +363,42 @@ export async function onRequest(ctx) {
         'cache-control': 'public, max-age=86400' } });
     }
 
-    if (route === 'signup' && method === 'POST') {
-      await ensure(db);
-      const name = clean(body.name, 40), email = clean(body.email, 120).toLowerCase();
-      const role = body.role === 'coach' ? 'coach' : 'parent';
-      if (name.length < 2) return bad('Add your name');
-      if (!emailOK(email)) return bad('That email does not look right');
-      if (!body.adult) return bad(role === 'coach' ? 'Confirm you are an adult coach' : 'Confirm you are the parent or legal guardian');
-      const existing = await db.prepare('SELECT * FROM accounts WHERE email = ?').bind(email).first();
-      if (existing) {
-        await db.prepare('UPDATE accounts SET name = ?, role = CASE WHEN role = ? THEN role ELSE ? END, consent_at = COALESCE(consent_at, ?) WHERE id = ?')
-          .bind(name, 'coach', role, now, existing.id).run();
-        const a = await db.prepare('SELECT * FROM accounts WHERE id = ?').bind(existing.id).first();
-        return json({ account: pubAcct(a), token: a.token, returning: true });
-      }
-      const a = { id: id(), email, name, role, plan: 'free', token: tok(), consent_at: now, created: now };
-      await db.prepare('INSERT INTO accounts (id,email,name,role,plan,token,consent_at,created) VALUES (?,?,?,?,?,?,?,?)')
-        .bind(a.id, a.email, a.name, a.role, a.plan, a.token, a.consent_at, a.created).run();
-      ctx.waitUntil(mirrorEmail(env, a, body.app === 'pitch' ? 'pitch' : body.app === 'athlete' ? 'athlete' : 'game'));
-      return json({ account: pubAcct(a), token: a.token, returning: false });
-    }
-
-    if (route === 'signin' && method === 'POST') {
-      /* Returning users: email only. Finds a game/pitch account, else a tool-gate subscriber. */
+    if (route === 'signin-code' && method === 'POST') {
+      /* Step 1: email a six-digit code. New people and returning people get the same answer. */
       if (body.website) return json({ ok: true });
       const email = clean(body.email, 120).toLowerCase();
       if (!emailOK(email)) return bad('That email does not look right');
-      await ensure(db);
-      const a = await db.prepare('SELECT * FROM accounts WHERE email = ?').bind(email).first();
-      if (a) return json({ account: pubAcct(a), token: a.token, returning: true });
-      const sub = await db.prepare('SELECT email FROM subscribers WHERE email = ?').bind(email).first();
-      if (sub) return json({ ok: true, subscriber: true });
-      return bad('No account with that email yet. Tap Sign up.', 404);
+      const r = await requestCode(env, db, email, request.headers.get('cf-connecting-ip') || 'unknown', now);
+      return r.ok ? json({ ok: true }) : bad(r.error, r.status);
     }
+
+    if (route === 'signin-verify' && method === 'POST') {
+      /* Step 2: the code. Someone new also sends { name, adult: true }. Until they do, they get { ok, isNew } and no account. */
+      const email = clean(body.email, 120).toLowerCase();
+      if (!emailOK(email)) return bad('That email does not look right');
+      await ensure(db);
+      const c = await checkCode(db, email, body.code, now);
+      if (!c.ok) return json({ error: c.error, over: !!c.over }, c.status);
+      let a = await db.prepare('SELECT * FROM accounts WHERE email = ?').bind(email).first();
+      const name = clean(body.name, 40), role = body.role === 'coach' ? 'coach' : 'parent', returning = !!a;
+      if (!a) {
+        const problem = !('name' in body) ? 'new' : name.length < 2 ? 'Add your name' : body.adult !== true ? 'Check the box to confirm you are the adult signing up.' : '';
+        if (problem) { await holdCode(db, c.id); return problem === 'new' ? json({ ok: true, isNew: true }) : bad(problem); }
+      }
+      if (!(await spendCode(db, c.id))) return json({ error: 'That code has been used. Ask for a new one.', over: true }, 400);
+      if (!a) {
+        a = { id: id(), email, name, role, plan: 'free', token: tok(), consent_at: now, created: now };
+        await db.prepare('INSERT INTO accounts (id,email,name,role,plan,token,consent_at,created) VALUES (?,?,?,?,?,?,?,?)')
+          .bind(a.id, a.email, a.name, a.role, a.plan, a.token, a.consent_at, a.created).run();
+        ctx.waitUntil(mirrorEmail(env, a, body.app === 'pitch' ? 'pitch' : body.app === 'athlete' ? 'athlete' : 'game'));
+      }
+      return json({ account: pubAcct(a), token: await startSession(db, a.id, now), returning });
+    }
+
+    if (route === 'signout' && method === 'POST') { await endSession(db, token); return json({ ok: true }); }
+
+    /* The old routes handed an account to anyone who typed its email. Pages still open from before get a plain answer. */
+    if (route === 'signup' || route === 'signin') return bad('Sign-in has changed. Refresh this page and we will email you a code.', 410);
 
     if (route === 'subscribe' && method === 'POST') {
       /* Free practice plan signup. Email only. Honeypot field "website" must stay empty. */
@@ -653,6 +657,7 @@ export async function onRequest(ctx) {
         /* Timed runs live in functions/api/team. The table may not exist yet on a fresh database. */
         try { await db.prepare('DELETE FROM runs WHERE coach_id = ?').bind(me.id).run(); } catch (e) { /* no runs table yet */ }
         await db.prepare('DELETE FROM subscribers WHERE email = ?').bind(me.email).run();
+        await endAllSessions(db, me.id);
         await db.prepare('DELETE FROM accounts WHERE id = ?').bind(me.id).run();
         return json({ ok: true });
       }
@@ -663,6 +668,14 @@ export async function onRequest(ctx) {
       }
 
       return bad('Not found', 404);
+    }
+
+    if (route === 'be-coach' && method === 'POST') {
+      /* Head-to-head needs a coach account. The adult confirms it on the page. */
+      if (body.adult !== true) return bad('Confirm you are an adult coach');
+      await db.prepare("UPDATE accounts SET role = 'coach' WHERE id = ?").bind(me.id).run();
+      me.role = 'coach';
+      return json({ account: pubAcct(me) });
     }
 
     if (route === 'me') {

@@ -51,24 +51,12 @@
         '<label id="dl-gate-adult-row"><input type="checkbox" id="dl-gate-adult"> <span>I\'m 18 or older (a coach or parent).</span></label>' +
         '<div class="dl-gate-err" id="dl-gate-err"></div>' +
         '<button type="button" class="btn btn-primary btn-full" id="dl-gate-go">Continue</button>' +
-        '<div class="dl-gate-note"><span id="dl-gate-swap-t">Already signed up?</span> <button type="button" class="dl-gate-x" id="dl-gate-swap">Sign in</button></div>' +
                 (canClose ? '<button type="button" class="dl-gate-x" id="dl-gate-x">Not now, just continue</button>' : '') +
       '</div>';
     document.body.appendChild(wrap);
     document.body.classList.add('dl-gated');
     var input = document.getElementById('dl-gate-email');
-    var signin = false;
-    function setIn(v) {
-      signin = v;
-      document.getElementById('dl-gate-h').textContent = v ? 'Welcome back.' : 'Want the next tool when it is ready?';
-      document.getElementById('dl-gate-adult-row').style.display = v ? 'none' : '';
-      document.getElementById('dl-gate-go').textContent = v ? 'Sign in' : 'Continue';
-      document.getElementById('dl-gate-swap-t').textContent = v ? 'New here?' : 'Already signed up?';
-      document.getElementById('dl-gate-swap').textContent = v ? 'Sign up' : 'Sign in';
-      document.getElementById('dl-gate-err').textContent = '';
-    }
-    document.getElementById('dl-gate-swap').addEventListener('click', function () { setIn(!signin); input.focus(); });
-    try { var lastE = localStorage.getItem('dl_last_email'); if (lastE) { input.value = lastE; setIn(true); } } catch (e) {}
+    try { input.value = localStorage.getItem('dl_last_email') || ''; } catch (e) {}
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 50);
 
     function close() { wrap.parentNode && wrap.parentNode.removeChild(wrap); document.body.classList.remove('dl-gated'); }
@@ -81,15 +69,6 @@
       var email = String(input.value || '').trim().toLowerCase();
       err.textContent = '';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'That email does not look right.'; return; }
-      if (signin) {
-        b.disabled = true; b.textContent = 'Signing in...';
-        return fetch('/api/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email }) })
-          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-            if (!r.ok) { err.textContent = j.error || 'Could not sign in. Try again.'; b.disabled = false; b.textContent = 'Sign in'; if (r.status === 404) setIn(false), err.textContent = j.error; return; }
-            mark(email); close(); if (after) after();
-          }); })
-          .catch(function () { mark(email); close(); if (after) after(); });
-      }
       if (!document.getElementById('dl-gate-adult').checked) { err.textContent = 'Check the box to confirm you are 18 or older.'; return; }
       b.disabled = true; b.textContent = 'One sec...';
       fetch('/api/subscribe', {

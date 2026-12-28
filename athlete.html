@@ -12,20 +12,20 @@
 <meta property="og:title" content="Athlete Plan">
 <meta property="og:description" content="Eight quick questions build a youth baseball or softball athlete plan from DugoutLab&#x27;s guidelines: good form first, land and stick, play on purpose. Log every set, check in weekly, and the plan adjusts with a reason you can read.">
 <meta property="og:url" content="https://dugoutlab.com/athlete">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227sf">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261228d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="/assets/brand/favicon.svg?v=20261227sf" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227sf">
-<link rel="icon" href="/assets/brand/icon-32.png?v=20261227sf" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261228d" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261228d">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261228d" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css?v=20261227sf">
+<link rel="stylesheet" href="/css/tokens.css?v=20261228d">
 <!-- /dl:head -->
-<link rel="stylesheet" href="css/main.css?v=20261227sf">
+<link rel="stylesheet" href="css/main.css?v=20261228d">
 <style>
   body, .hero, .rest {
     --bg2: var(--forest-deep); --card: var(--forest2); --card2: var(--forest3); --line: var(--rule); --line2: var(--border);
@@ -404,11 +404,11 @@
 
 <div class="sheet-bg hidden" id="sheet"><div class="sheet" id="sheet-body"></div></div>
 
-<script src="js/site.js?v=20261227sf"></script>
-<script src="js/athlete-rules.js?v=20261227ey"></script>
-<script src="js/athlete-parse.js?v=20261227sf"></script>
-<script src="js/athlete-demos.js?v=20261227sf"></script>
-<script src="js/athlete-howto.js?v=20261227ex"></script>
+<script src="js/site.js?v=20261228d"></script>
+<script src="js/athlete-rules.js?v=20261228d"></script>
+<script src="js/athlete-parse.js?v=20261228d"></script>
+<script src="js/athlete-demos.js?v=20261228d"></script>
+<script src="js/athlete-howto.js?v=20261228d"></script>
 <script>
 (function () {
   'use strict';
@@ -1123,7 +1123,7 @@
     $('p-add').addEventListener('click', function () { editingId = null; startWizard(null); });
     $('p-ci').addEventListener('click', function () { checkin(a); });
     $('p-edit').addEventListener('click', function () { editingId = a.localId; startWizard(a.profile); });
-    $('p-bk').textContent = !S.account ? 'Saved on this phone only. Sign in (email only) to back it up and open it on another phone.' : (a.cloudId ? (a.dirty ? 'Changes waiting to back up.' : 'Backed up ' + new Date(a.synced || a.updated).toLocaleString() + '.') : 'Not backed up yet.');
+    $('p-bk').textContent = !S.account ? 'Saved on this phone only. Sign in to back it up and open it on another phone.' : (a.cloudId ? (a.dirty ? 'Changes waiting to back up.' : 'Backed up ' + new Date(a.synced || a.updated).toLocaleString() + '.') : 'Not backed up yet.');
     if ($('p-in')) $('p-in').addEventListener('click', function () { signin(); });
     if ($('p-sync')) $('p-sync').addEventListener('click', function () { a.dirty = true; sync(a, true); });
     if ($('p-out')) $('p-out').addEventListener('click', function () { if (window.dlSignOut) window.dlSignOut(); else { S.account = null; save(); go('plan'); } });
@@ -1185,7 +1185,7 @@
   function api(path, body) {
     var tk = S.account ? S.account.token : '';
     var opt = body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ token: tk }, body)) } : { method: 'GET' };
-    return fetch('/api/' + path + (body ? '' : (path.indexOf('?') > -1 ? '&' : '?') + 'token=' + encodeURIComponent(tk)), opt).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || 'Something broke. Try again.'); e.status = r.status; e.body = j; throw e; } return j; }); });
+    return fetch('/api/' + path + (body ? '' : (path.indexOf('?') > -1 ? '&' : '?') + 'token=' + encodeURIComponent(tk)), opt).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { if (r.status === 401) { S.account = null; save(); if (window.dlSessionLost) window.dlSessionLost(); } var e = new Error(j.error || 'Something broke. Try again.'); e.status = r.status; e.body = j; throw e; } return j; }); });
   }
   var busy = {};
   function payload(a) { return { profile: a.profile, state: a.state, queue: a.queue, history: a.history, entries: a.entries, created: a.created, localId: a.localId }; }
@@ -1214,51 +1214,23 @@
       }));
     }).then(function () { list().forEach(function (a) { if (a.dirty) sync(a); }); if (!S.current && list().length) S.current = list()[0].localId; save(); });
   }
+  /* One sheet for the whole site, in js/site.js. "Not now" on a new plan still saves it on this phone. */
   function signin(after, gate) {
-    var mode = 'up'; try { if (localStorage.getItem('dl_last_email')) mode = 'in'; } catch (e) {}
-    function draw() {
-      openSheet('<div class="eb acc">Email only</div><div class="h2" style="margin-top:8px">' + (mode === 'in' ? 'Welcome back.' : 'Back it up.') + '</div><p class="muted" style="margin-top:6px">' + (gate ? 'Saves the plan to your account, so clearing the browser or switching phones never loses it. Email only, no password.' : 'One sign-in for every DugoutLab tool. Same account as the Pitch Tracker.') + '</p>' +
-        '<input type="email" class="in" id="si-e" placeholder="you@email.com" autocomplete="email" inputmode="email" maxlength="120" style="margin-top:14px">' +
-        (mode === 'up' ? '<input type="text" class="in" id="si-n" placeholder="Your first name" maxlength="40" style="margin-top:10px"><label class="tick"><input type="checkbox" id="si-a"> <span>I am the parent or legal guardian, or an adult coach, and I am 18 or older.</span></label>' : '') +
-        '<input type="text" class="hp" id="si-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" id="si-err"></div>' +
-        '<button type="button" class="btn btn-primary btn-full" id="si-go">' + (mode === 'in' ? 'Sign in' : 'Sign up') + ICON.arrow + '</button>' +
-        '<p class="muted" style="margin-top:14px;text-align:center">' + (mode === 'in' ? 'New here? ' : 'Have an account? ') + '<button type="button" id="si-sw" style="color:var(--acc);font-weight:var(--dl-w-bold)">' + (mode === 'in' ? 'Sign up' : 'Sign in') + '</button></p>' +
-        '');
-      if ($('si-skip')) $('si-skip').addEventListener('click', function () { closeSheet(); if (after) after(); });
-      try { var le = localStorage.getItem('dl_last_email'); if (le) $('si-e').value = le; } catch (e) {}
-      $('si-sw').addEventListener('click', function () { mode = mode === 'in' ? 'up' : 'in'; draw(); });
-      $('si-go').addEventListener('click', function () {
-        var b = $('si-go'), email = String($('si-e').value || '').trim().toLowerCase(); $('si-err').textContent = '';
-        if (mode === 'up' && !$('si-a').checked) { $('si-err').textContent = 'Check the box to confirm you are the adult signing up.'; return; }
-        b.disabled = true;
-        fetch(mode === 'in' ? '/api/signin' : '/api/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(mode === 'in' ? { email: email, website: $('si-hp').value } : { name: $('si-n').value, email: email, role: 'parent', adult: true, app: 'athlete', website: $('si-hp').value }) })
-          .then(function (r) { return r.json().then(function (j) {
-            if (!r.ok) throw new Error(j.error || 'Could not sign in.');
-            if (!j.token) { mode = 'up'; draw(); $('si-err').textContent = 'Almost there. Add your name to finish the account.'; return; }
-            S.account = { token: j.token, name: j.account ? j.account.name : '' }; try { localStorage.setItem('dl_last_email', email); } catch (e) {}
-            list().forEach(function (a) { a.dirty = true; }); save(); closeSheet(); pull().then(function () { if (after) after(); else go(TAB); });
-          }); }).catch(function (e) { $('si-err').textContent = e.message; b.disabled = false; });
-      });
-    }
-    draw();
+    window.dlSignIn({ app: 'athlete', onSkip: gate ? after : null, note: gate ? 'Saves the plan to your account, so a cleared browser or a new phone never loses it.' : 'Backs up your plans.',
+      onDone: function (j) {
+        S.account = { token: j.token, name: j.account ? j.account.name : '' };
+        list().forEach(function (a) { a.dirty = true; }); save(); pull().then(function () { if (after) after(); else go(TAB); }, function () { if (after) after(); });
+      } });
   }
 
   /* ---------- boot ---------- */
   load(); $('rest-mute').style.opacity = S.mute ? 0.35 : 1;
   function boot() { if (list().length) { if (!S.current || !S.athletes[S.current]) S.current = list()[0].localId; go(cur() && cur().live ? 'train' : 'today'); } else startScreen(); }
   function restoring() { shell(false); M.innerHTML = '<div class="eb acc">Athlete Plan</div><div class="h1">Restoring your plans.</div><p class="sub">Pulling every athlete from your account.</p>'; }
-  /* A cleared browser keeps no plans but may still know the account (another DugoutLab tool, or the last email used).
-     Restore from the cloud before ever showing an empty start screen. */
-  var lastEmail = ''; try { lastEmail = localStorage.getItem('dl_last_email') || ''; } catch (e) {}
+  /* A cleared browser that is still signed in gets its plans back. Otherwise the start screen offers sign in. */
   if (list().length) { boot(); if (S.account) pull().then(function () { if (TAB !== 'train') go(TAB); }, function () {}); }
   else if (S.account) { restoring(); pull().then(boot, boot); }
-  else if (lastEmail) {
-    restoring();
-    fetch('/api/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: lastEmail }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.token) { S.account = { token: j.token, name: j.account ? j.account.name : '' }; save(); return pull(); } })
-      .then(boot, boot);
-  } else boot();
+  else boot();
   status();
   if (S.account) pull().then(function () { if (cur()) go(TAB); else if (list().length) { S.current = list()[0].localId; go('today'); } }).catch(function () {});
   window.addEventListener('online', function () { list().forEach(function (a) { if (a.dirty) sync(a); }); });
