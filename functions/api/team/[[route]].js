@@ -30,6 +30,8 @@
      batting order, plan), created, updated. Ids come from the phone, so a save sent twice is stored once.
    Account deletion in /api/pitch/account-delete also removes runs and parent contacts. */
 
+import { auth } from '../../_lib/session.js';
+
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS pitch_teams (
     id TEXT PRIMARY KEY, account_id TEXT NOT NULL, name TEXT NOT NULL, age INTEGER NOT NULL, created INTEGER NOT NULL)`,
@@ -80,7 +82,6 @@ async function setContact(db, me, pid, name, email, now) {
 }
 function dateOK(d) { return /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) ? String(d) : ''; }
 async function ensure(db) { for (const s of SCHEMA) await db.prepare(s).run(); }
-async function auth(db, token) { return token ? db.prepare('SELECT * FROM accounts WHERE token = ?').bind(token).first() : null; }
 async function ownTeam(db, me, tid) {
   return tid ? db.prepare('SELECT * FROM pitch_teams WHERE id = ? AND account_id = ?').bind(clean(tid, 40), me.id).first() : null;
 }

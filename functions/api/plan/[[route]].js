@@ -1,7 +1,7 @@
 /* DugoutLab Athlete Plan: cloud backup and sync. Cloudflare Pages Function + the same D1 binding (DB) as /api.
    Layer 2: the athlete's reported information and history, stored per adult account.
 
-   Accounts come from /api/signup and /api/signin (adults only, parent or coach). Athletes are kids under an
+   Accounts come from /api/signin-code and /api/signin-verify (adults only, parent or coach). Athletes are kids under an
    adult account: first name or nickname, age (6 to 18), sport, and what the adult reported in the wizard, check-ins
    and logs. No last names, no birthdates, no kid emails, no photos. Nothing here diagnoses or clears anyone to play.
 
@@ -15,6 +15,8 @@
      POST /api/plan/put  { id?, rev, data }   -> { id, rev, updated }   or 409 { conflict: true, rev, data }
      POST /api/plan/delete { id }        -> { ok: true }
    Account deletion in /api/pitch/account-delete also removes these rows. */
+
+import { auth } from '../../_lib/session.js';
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS athletes (
@@ -33,7 +35,6 @@ function clean(s, n) { return String(s || '').replace(/[<>]/g, '').trim().slice(
 function ageOK(n) { n = parseInt(n, 10); return n >= 6 && n <= 18 ? n : 0; }
 function sportOK(s) { return s === 'softball' ? 'softball' : 'baseball'; }
 async function ensure(db) { for (const s of SCHEMA) await db.prepare(s).run(); }
-async function auth(db, token) { return token ? db.prepare('SELECT * FROM accounts WHERE token = ?').bind(token).first() : null; }
 async function own(db, acct, aid) {
   if (!acct || !aid) return null;
   return db.prepare('SELECT * FROM athletes WHERE id = ? AND account_id = ?').bind(clean(aid, 40), acct.id).first();

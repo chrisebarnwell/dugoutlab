@@ -27,6 +27,7 @@
     var u = '/api/' + path + (body ? '' : (path.indexOf('?') < 0 ? '?' : '&') + 'token=' + encodeURIComponent(t));
     return fetch(u, opt).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401 && window.dlSessionLost) window.dlSessionLost();
         if (!r.ok) throw Object.assign(new Error(j.error || 'Something broke. Try again.'), { status: r.status });
         return j;
       });

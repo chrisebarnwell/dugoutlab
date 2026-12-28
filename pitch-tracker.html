@@ -149,19 +149,12 @@
 
   <!-- SIGN IN -->
   <div class="g-card" id="s-signin">
-    <div class="dl-tabs" role="tablist"><button type="button" id="tab-up" class="on" role="tab">Sign up</button><button type="button" id="tab-in" role="tab">Sign in</button></div>
     <div class="g-eb">Pitch Tracker</div>
-    <div class="g-h si-only hidden">Welcome back.</div>
-    <div class="g-h su-only">Grown-ups sign up. Kids just throw.</div>
-    <p class="g-p si-only hidden">Enter the email you signed up with. No password needed.</p>
-    <p class="g-p su-only">One account per parent. Add every kid in the family under it. Kids never get an account and never type anything. No password, no card. Coaching a team? Start here too. Your team lives inside your account.</p>
+    <div class="g-h">Grown-ups sign in. Kids just throw.</div>
+    <p class="g-p">Parents add their own kids. Coaches add a team, with an OK from each player's parent. Kids never get an account and never type anything. We email you a six-digit code, so there is no password.</p>
     <div style="margin-top:1rem">
-      <div class="field su-only"><label for="in-name">Your name</label><input type="text" id="in-name" maxlength="40" autocomplete="name" placeholder="Your first name"></div>
-      <div class="field"><label for="in-email">Your email</label><input type="email" id="in-email" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@email.com"></div>
-      <label class="chk su-only" for="in-adult"><input type="checkbox" id="in-adult"> <span id="in-adult-txt">I'm 18 or older and the parent or legal guardian of every kid I add.</span></label>
       <div class="err" id="in-err"></div>
-      <button type="button" class="btn btn-primary btn-lg btn-full" id="in-go">Sign up</button>
-      <div class="g-note" style="font-size:0.95rem"><span id="in-swap-txt">Already have an account?</span> <button type="button" class="dl-swap" id="in-swap">Sign in</button></div>
+      <button type="button" class="btn btn-primary btn-lg btn-full" id="in-go">Sign in or sign up</button>
       <div class="g-note">One account works for the Pitch Tracker and the Hit Window.</div>
     </div>
   </div>
@@ -570,35 +563,10 @@
   var ageOpts = PT_AGES.map(function (a) { return '<option value="' + a + '"' + (a === 10 ? ' selected' : '') + '>' + a + '</option>'; }).join('');
   $('kid-age').innerHTML = ageOpts; $('tm-age').innerHTML = ageOpts; $('ts-age').innerHTML = ageOpts;
 
-  /* ---------- sign up / sign in tabs ---------- */
-  var MODE = 'up';
-  function setMode(m) {
-    MODE = m;
-    $('tab-up').classList.toggle('on', m === 'up'); $('tab-in').classList.toggle('on', m === 'in');
-    Array.prototype.forEach.call(document.querySelectorAll('.su-only'), function (el) { el.classList.toggle('hidden', m === 'in'); });
-    Array.prototype.forEach.call(document.querySelectorAll('.si-only'), function (el) { el.classList.toggle('hidden', m !== 'in'); });
-    $('in-go').textContent = m === 'in' ? 'Sign in' : 'Sign up';
-    $('in-swap-txt').textContent = m === 'in' ? 'New here?' : 'Already have an account?';
-    $('in-swap').textContent = m === 'in' ? 'Sign up' : 'Sign in';
-    $('in-err').textContent = '';
-  }
-  $('tab-up').addEventListener('click', function () { setMode('up'); });
-  $('tab-in').addEventListener('click', function () { setMode('in'); });
-  $('in-swap').addEventListener('click', function () { setMode(MODE === 'in' ? 'up' : 'in'); });
-  try { var lastE = localStorage.getItem('dl_last_email'); if (lastE) { $('in-email').value = lastE; setMode('in'); } } catch (e) {}
-  function rememberEmail() { try { localStorage.setItem('dl_last_email', String($('in-email').value || '').trim().toLowerCase()); } catch (e) {} }
+  /* ---------- sign in ---------- one sheet for the whole site, in js/site.js */
   $('in-go').addEventListener('click', function () {
-    var b = $('in-go'); b.disabled = true; $('in-err').textContent = '';
-    function done(j) { st.token = j.token; st.account = j.account; rememberEmail(); save(); home(); }
-    function fail(e) { $('in-err').textContent = e.message; }
-    if (MODE === 'in') {
-      return api('signin', { email: $('in-email').value }).then(function (j) {
-        if (!j.token) { setMode('up'); $('in-err').textContent = 'Almost there. Add your name to finish your Pitch Tracker account.'; return; }
-        done(j);
-      }).catch(fail).then(function () { b.disabled = false; });
-    }
-    if (!$('in-adult').checked) { $('in-err').textContent = 'Check the box to confirm you are the adult signing up.'; b.disabled = false; return; }
-    api('signup', { name: $('in-name').value, email: $('in-email').value, role: 'parent', adult: true, app: 'pitch' }).then(done).catch(fail).then(function () { b.disabled = false; });
+    $('in-err').textContent = '';
+    window.dlSignIn({ app: 'pitch', note: 'Saves every pitch count to your account.', onDone: function (j) { st.token = j.token; st.account = j.account; save(); home(); } });
   });
   $('h-out').addEventListener('click', function () {
     if (window.dlSignOut) { window.dlSignOut(); return; }
@@ -645,7 +613,7 @@
         $('resume-go').addEventListener('click', function () { live = resume; live.kid = kidById(resume.kid.id); drawLog(); show('s-log'); });
       }
     }).catch(function (e) {
-      if (/sign in/i.test(e.message)) { st.token = null; save(); return show('s-signin'); }
+      if (/sign in/i.test(e.message)) { st.token = null; save(); if (window.dlSessionLost) window.dlSessionLost(); return show('s-signin'); }
       $('kid-list').innerHTML = '<li><span>' + esc(e.message) + '</span></li>';
     });
   }
@@ -936,6 +904,6 @@
   if (st.token) home(); else show('s-signin');
 })();
 </script>
-<script src="js/site.js?v=20261227t"></script>
+<script src="js/site.js?v=20261228c"></script>
 </body>
 </html>

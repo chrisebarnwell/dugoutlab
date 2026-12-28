@@ -223,13 +223,28 @@ var DL_SECTION = (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function setSession(j) {
     var v = JSON.stringify({ token: j.token, account: j.account || null });
-    try { localStorage.setItem('dl_pitch', v); var g = get('dl_game2') || {}; g.token = j.token; g.account = j.account || null; localStorage.setItem('dl_game2', JSON.stringify(g)); } catch (e) {}
+    try {
+      localStorage.setItem('dl_pitch', v); var g = get('dl_game2') || {};
+      if (!g.account || !j.account || g.account.id !== j.account.id) { delete g.player; localStorage.removeItem('dl_team_v1'); localStorage.removeItem('dl_team_cur'); }
+      g.token = j.token; g.account = j.account || null; localStorage.setItem('dl_game2', JSON.stringify(g));
+    } catch (e) {}
   }
+  /* The server no longer knows this sign-in. Forget it here and keep everything saved on the phone. */
+  function sessionLost() {
+    KEYS.forEach(function (k) { var a = get(k); if (a && a.token) { delete a.token; delete a.account; try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} } });
+    var ap = get('dl_athlete_v1'); if (ap && ap.account) { ap.account = null; try { localStorage.setItem('dl_athlete_v1', JSON.stringify(ap)); } catch (e) {} }
+  }
+  window.dlSessionLost = sessionLost;
+  /* Sign-ins from before the emailed code open nothing now, so drop them quietly. */
+  (function () { var a = session(); if (a && String(a.token).indexOf('s2_') !== 0) sessionLost(); })();
   function signOut() {
     var ap = get('dl_athlete_v1'), unsynced = false;
     if (ap && ap.athletes) Object.keys(ap.athletes).forEach(function (k) { if (ap.athletes[k].dirty) unsynced = true; });
     if (unsynced && !window.confirm('Some Athlete Plan changes on this phone have not backed up yet. Sign out anyway and lose them?')) return;
+    var now = session();
+    if (now) { try { fetch('/api/signout', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: now.token }) }).catch(function () {}); } catch (e) {} }
     try {
+      localStorage.removeItem('dl_team_v1'); localStorage.removeItem('dl_team_cur');
       localStorage.removeItem('dl_pitch'); localStorage.removeItem('dl_pitch_live'); localStorage.removeItem('dl_game2');
       localStorage.removeItem('dl_athlete_v1'); localStorage.removeItem('dl_last_email');
     } catch (e) {}
@@ -252,40 +267,91 @@ var DL_SECTION = (function () {
     '.acct-sh label{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--ink-soft)}' +
     '.acct-sh label input{width:22px;height:22px;flex:none;accent-color:var(--fill)}' +
     '.acct-sh .go{width:100%;justify-content:center;margin-top:14px;min-height:54px;border-radius:var(--dl-r-button);border:0;background:var(--fill);color:var(--on-fill);font-size:var(--dl-size-button)}' +
+    '.acct-sh .acct-code{letter-spacing:.35em;font-size:1.625rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}' +
+    '.acct-sh .lb{display:block;margin-top:14px;font-size:15px;font-weight:600;color:var(--ink)}.acct-sh .lb + input{margin-top:6px}' +
+    '.acct-sh .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}' +
     '.acct-sh .err{color:var(--danger);font-size:15px;margin-top:8px;min-height:1em}' +
     '.acct-sh .x{background:none;border:0;color:var(--ink-soft);min-height:44px;width:100%}';
   document.head.appendChild(css);
 
-  function openSignIn() {
+  /* One sheet for everyone, new or returning: email, then the six-digit code we send, then a name if the account is new.
+     dlSignIn({ app, role, note, onDone, onSkip }) - all optional. Without onDone the page reloads signed in.
+     onSkip runs when they close the sheet without signing in. */
+  function openSignIn(opt) {
+    opt = opt && !opt.target ? opt : {};
     var menu = document.getElementById('mobile-menu'); if (menu) menu.classList.remove('open');
-    var mode = 'in', bg = document.createElement('div'); bg.className = 'acct-bg';
-    function draw(msg) {
-      var le = ''; try { le = localStorage.getItem('dl_last_email') || ''; } catch (e) {}
-      var em = bg.querySelector('#acct-e'); if (em) le = em.value;
-      bg.innerHTML = '<div class="acct-sh" role="dialog" aria-label="Sign in">' +
-        '<h3>' + (mode === 'in' ? 'Sign in' : 'Create your account') + '</h3><p>One account for every tool. Your plans and data back up to it. Email only, no password.</p>' +
-        '<input type="email" id="acct-e" placeholder="you@email.com" autocomplete="email" inputmode="email" maxlength="120" value="' + esc(le) + '">' +
-        (mode === 'up' ? '<input type="text" id="acct-n" placeholder="Your first name" maxlength="40"><label><input type="checkbox" id="acct-a"> <span>I am the parent or legal guardian, or an adult coach, and I am 18 or older.</span></label>' : '') +
-        '<div class="err" id="acct-err">' + esc(msg || '') + '</div><button type="button" class="go" id="acct-go">' + (mode === 'in' ? 'Sign in' : 'Sign up') + '</button>' +
-        '<button type="button" class="x" id="acct-sw">' + (mode === 'in' ? 'New here? Sign up' : 'Have an account? Sign in') + '</button><button type="button" class="x" id="acct-x">Not now</button></div>';
-      bg.querySelector('#acct-x').onclick = function () { bg.remove(); };
-      bg.querySelector('#acct-sw').onclick = function () { mode = mode === 'in' ? 'up' : 'in'; draw(); };
-      bg.querySelector('#acct-go').onclick = function () {
-        var b = this, email = String(bg.querySelector('#acct-e').value || '').trim().toLowerCase(), err = bg.querySelector('#acct-err');
-        if (mode === 'up' && !bg.querySelector('#acct-a').checked) { err.textContent = 'Check the box to confirm you are the adult signing up.'; return; }
-        b.disabled = true; err.textContent = '';
-        var body = mode === 'in' ? { email: email } : { name: bg.querySelector('#acct-n').value, email: email, role: 'parent', adult: true, app: 'athlete' };
-        fetch('/api/' + (mode === 'in' ? 'signin' : 'signup'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-          .then(function (r) { return r.json().then(function (j) {
-            if (!r.ok) throw new Error(j.error || 'Could not sign in.');
-            if (!j.token) { mode = 'up'; draw('Almost there. Add your name to finish the account.'); return; }
-            setSession(j); try { localStorage.setItem('dl_last_email', email); localStorage.setItem('dl_email_ok', JSON.stringify({ email: email, at: Date.now() })); } catch (e) {}
-            window.location.reload();
-          }); }).catch(function (e) { err.textContent = e.message; b.disabled = false; });
-      };
+    var from = document.activeElement, step = 'email', email = '', code = '', busy = false, bg = document.createElement('div'); bg.className = 'acct-bg';
+    try { email = localStorage.getItem('dl_last_email') || ''; } catch (e) {}
+    function q(x) { return bg.querySelector(x); }
+    function close() { document.removeEventListener('keydown', key); bg.remove(); if (from && from.focus) try { from.focus(); } catch (e) {} }
+    function skip() { close(); if (opt.onSkip) opt.onSkip(); }
+    function key(e) {
+      if (e.key === 'Escape') return skip();
+      if (e.key !== 'Tab') return;
+      var f = bg.querySelectorAll('input:not([tabindex="-1"]),button:not(:disabled)'), first = f[0], last = f[f.length - 1];
+      if (!bg.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
-    bg.addEventListener('click', function (e) { if (e.target === bg) bg.remove(); });
-    draw(); document.body.appendChild(bg);
+    function post(path, body) {
+      return fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) throw Object.assign(new Error(j.error || 'That did not work. Try again.'), { over: j.over });
+          return j;
+        });
+      }, function () { throw new Error('No connection. Try again when you have signal.'); });
+    }
+    function say(m) { q('#acct-err').textContent = m || ''; }
+    function send(again) {
+      if (busy) return; if (q('#acct-e')) email = String(q('#acct-e').value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('That email does not look right.');
+      busy = true; say(again ? 'Sending a new code...' : ''); q('#acct-go').disabled = true;
+      post('signin-code', { email: email, website: q('#acct-hp') ? q('#acct-hp').value : '' }).then(function () {
+        busy = false; step = 'code'; draw(again ? 'New code sent. Only the newest one works.' : '');
+      }).catch(function (e) { busy = false; q('#acct-go').disabled = false; say(e.message); });
+    }
+    function verify() {
+      if (busy) return; var body = { email: email, app: opt.app || 'site' }; if (opt.role) body.role = opt.role;
+      if (step === 'code') { code = String(q('#acct-c').value || '').replace(/\D/g, ''); if (code.length !== 6) return say('Type all six numbers.'); }
+      else {
+        body.name = String(q('#acct-n').value || '').trim(); body.adult = q('#acct-a').checked;
+        if (body.name.length < 2) return say('Add your first name.');
+        if (!body.adult) return say('Check the box to confirm you are the adult signing up.');
+      }
+      body.code = code; busy = true; say(''); q('#acct-go').disabled = true;
+      post('signin-verify', body).then(function (j) {
+        busy = false;
+        if (j.isNew) { step = 'name'; return draw(); }
+        setSession(j); try { localStorage.setItem('dl_last_email', email); localStorage.setItem('dl_email_ok', JSON.stringify({ email: email, at: Date.now() })); } catch (e) {}
+        if (opt.onDone) { close(); opt.onDone(j); } else window.location.reload();
+      }).catch(function (e) {
+        busy = false; if (e.over && step === 'name') { step = 'code'; return draw(e.message); }
+        q('#acct-go').disabled = false; say(e.message); if (q('#acct-c')) q('#acct-c').select();
+      });
+    }
+    function draw(msg) {
+      var h = { email: 'Sign in or sign up', code: 'Check your email', name: 'One last thing' }[step];
+      bg.innerHTML = '<form class="acct-sh" role="dialog" aria-modal="true" aria-labelledby="acct-h" novalidate><h3 id="acct-h">' + h + '</h3>' +
+        (step === 'email' ? '<p>' + esc(opt.note || 'One account for every tool.') + ' We email you a six-digit code. No password.</p>' +
+            '<label class="lb" for="acct-e">Your email</label><input type="email" id="acct-e" placeholder="you@email.com" autocomplete="email" inputmode="email" maxlength="120" value="' + esc(email) + '"><input type="text" class="hp" id="acct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' :
+          step === 'code' ? '<p>We sent a code to <b>' + esc(email) + '</b>. It lasts 10 minutes. If you do not see it, look in spam.</p>' +
+            '<label class="lb" for="acct-c">Six-digit code</label><input type="text" class="acct-code" id="acct-c" inputmode="numeric" autocomplete="one-time-code" maxlength="7">' :
+            '<p>That email is new here. Add your name and you are in.</p><label class="lb" for="acct-n">Your first name</label><input type="text" id="acct-n" autocomplete="given-name" maxlength="40">' +
+            '<label><input type="checkbox" id="acct-a"> <span>I am 18 or older, and I am a parent, a guardian or an adult coach.</span></label>') +
+        '<div class="err" id="acct-err" role="status">' + esc(msg || '') + '</div><button type="submit" class="go" id="acct-go">' + { email: 'Email me a code', code: 'Sign in', name: 'Create my account' }[step] + '</button>' +
+        (step === 'code' ? '<button type="button" class="x" id="acct-re">Send a new code</button><button type="button" class="x" id="acct-ch">Use a different email</button>' : '') +
+        '<button type="button" class="x" id="acct-x">Not now</button></form>';
+      q('form').addEventListener('submit', function (e) { e.preventDefault(); step === 'email' ? send() : verify(); });
+      q('#acct-x').onclick = skip;
+      if (step === 'code') {
+        q('#acct-re').onclick = function () { send(true); }; q('#acct-ch').onclick = function () { step = 'email'; draw(); };
+        q('#acct-c').addEventListener('input', function () { if (this.value.replace(/\D/g, '').length === 6) verify(); });
+      }
+      var i = q('input'); if (i) i.focus();
+    }
+    /* Once a code is on its way, a stray tap outside must not throw the sheet away. */
+    bg.addEventListener('click', function (e) { if (e.target === bg && step === 'email') skip(); });
+    document.addEventListener('keydown', key); document.body.appendChild(bg); draw();
   }
   window.dlSignIn = openSignIn; window.dlSignOut = signOut;
 
@@ -303,7 +369,7 @@ var DL_SECTION = (function () {
   var bi = document.getElementById('acct-in'); if (bi) bi.addEventListener('click', openSignIn);
   // My Team roster and the run save queue, on every page for anyone signed in (js/team.js).
   if (s && !window.DLTeam && !document.querySelector('script[src*="js/team.js"]')) {
-    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261227t'; ts.defer = true; document.head.appendChild(ts);
+    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261228c'; ts.defer = true; document.head.appendChild(ts);
   }
 })();
 
