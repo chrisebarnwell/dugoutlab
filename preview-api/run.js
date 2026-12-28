@@ -3,8 +3,11 @@
    No email is sent. The code shows at the top of the page instead. */
 (function () {
   var KEY = 'dl_preview_db', real = window.fetch.bind(window), ready;
+  /* A pretend parent who is already signed in, with one player saved before birth months were asked. */
+  var TOKEN = 's2_' + new Array(65).join('0');
+  try { if (!localStorage.getItem(KEY)) { localStorage.setItem('dl_pitch', JSON.stringify({ token: TOKEN, account: { id: 'pv', name: 'Pretend Parent', role: 'parent', plan: 'free' } })); localStorage.setItem('dl_pitch_sport', '{"pvkid":"baseball"}'); } } catch (e) {}
   function bar(html) { var b = document.getElementById('pv-bar'); if (!b) { b = document.createElement('div'); b.id = 'pv-bar'; b.style.cssText = 'position:sticky;top:0;z-index:10001;background:#c8f53a;color:#16301f;font:600 15px/1.4 Inter,sans-serif;padding:9px 16px;text-align:center'; document.body.insertBefore(b, document.body.firstChild); } b.innerHTML = html; }
-  function base() { bar('Preview. Use a made-up email. Nothing is sent or saved online.'); }
+  function base() { bar('Preview with a pretend player. Nothing is sent or saved online.'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', base); else base();
   function start() {
     return ready || (ready = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); })
@@ -14,7 +17,17 @@
         function rows(sql, a) { var q = db.prepare(sql), out = []; q.bind(a || []); while (q.step()) out.push(q.getAsObject()); q.free(); return out; }
         function st(sql, a) { return { bind: function () { return st(sql, Array.prototype.slice.call(arguments)); }, first: async function () { return rows(sql, a)[0] || null; }, all: async function () { return { results: rows(sql, a) }; }, run: async function () { db.run(sql, a || []); return { meta: { changes: db.getRowsModified() } }; } }; }
         function keep() { var b = db.export(), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); try { localStorage.setItem(KEY, btoa(s)); } catch (e) {} }
-        return Promise.all(['main', 'team/main', 'plan/main'].map(function (m) { return import('/preview-api/api/' + m + '.js'); })).then(function (m) { return { env: { DB: { prepare: function (s) { return st(s); } }, RESEND_API_KEY: 'preview', LINEUP_FROM: 'preview' }, m: { '': m[0], team: m[1], plan: m[2] }, keep: keep }; });
+        return Promise.all(['main', 'team/main', 'plan/main'].map(function (m) { return import('/preview-api/api/' + m + '.js'); })).then(async function (m) {
+          var env = { DB: { prepare: function (s) { return st(s); } }, RESEND_API_KEY: 'preview', LINEUP_FROM: 'preview' };
+          if (!kept) {
+            await m[0].onRequest({ request: new Request(location.origin + '/api/setup', { method: 'POST', body: '{}' }), env: env, params: { route: ['setup'] }, waitUntil: function () {} });
+            var S = await import('/preview-api/_lib/session.js'), t = Date.now();
+            db.run("INSERT INTO accounts (id,email,name,role,plan,token,created) VALUES ('pv','pretend@example.com','Pretend Parent','parent','free','x',?)", [t]);
+            db.run('INSERT INTO sessions (token_hash,account_id,created,used,expires) VALUES (?,?,?,?,?)', [await S.sha256(TOKEN), 'pv', t, t, t + 9e9]);
+            db.run("INSERT INTO pitch_kids (id,account_id,kind,team_id,nickname,age,jersey,own,created) VALUES ('pvkid','pv','kid',NULL,'Ace',9,'',0,?)", [t]); keep();
+          }
+          return { env: env, m: { '': m[0], team: m[1], plan: m[2] }, keep: keep };
+        });
       }));
   }
   window.fetch = function (u, o) {
