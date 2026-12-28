@@ -27,20 +27,20 @@ var DRILLS = [
 // ══ WARM-UPS ══════════════════════════════════════════════════════
 
 
-// ══ CHRIS'S OPENER (added 2026-10-31) ═══════════════════════════════
+// ══ OPENER (added 2026-10-31) ═══════════════════════════════
 
 {id:'wu-race-to-first',name:'Race to First',category:'warmup',
  ageMin:5,ageMax:18,skillLevels:['first-year','developing','experienced'],
- duration:5,minPlayers:2,equipment:'Stopwatch or phone, home plate, first base',
- setup:'Everyone lines up behind home with a bat. Coach at first with a phone timer.',
- execution:'Each player swings at air, drops the bat, and runs through first. Coach calls the time out loud. Second run: beat your own time. Line moves fast, nobody waits more than 30 seconds.',
+ duration:5,minPlayers:2,equipment:'One light bat, a helmet, stopwatch or phone, home plate, first base',
+ setup:'One kid at a time at home plate, with one light bat and a helmet. Everyone else waits well back with empty hands. Coach by home with a phone timer.',
+ execution:'Coach hands the bat to one player and steps back. That player swings at air, drops the bat, and runs through first. Coach picks up the bat and calls the time out loud, then hands it to the next player. Second run: beat your own time.',
  cue:'"Beat your own number."',
  why:'Starts practice at game speed with a number each kid owns. The race is against yourself, so every kid can win.',
  principle:'game-based-play',practiceSlot:'warmup',
  sport:'both',
- watchFor:'Kids slowing down before the bag. Run through first, not to it.',
+ watchFor:'Anyone in line picking up a bat. Then, kids slowing down before the bag. Run through first, not to it.',
  progressions:'Add a defender who fields a rolled ball and throws to first. Now it is a real race.',
- regression:'Youngest players: no timer, just "run past the coach at first."'
+ regression:'Youngest players: no bat and no timer. Just "run through the base."'
 },
 
 {id:'wu-soccer-loose',name:'Small-Sided Soccer',category:'warmup',
@@ -400,13 +400,13 @@ var DRILLS = [
 {id:'br-first-step',name:'First Step Competition',category:'baserunning',
  ageMin:7,ageMax:14,skillLevels:['first-year','developing','experienced'],
  duration:8,minPlayers:4,equipment:'Bases',
- setup:'Players in batting stance at home plate. Coach faces the pitcher\'s mound with a ball.',
+ setup:'Players in batting stance at home plate, hands empty. Coach stands at the pitcher\'s mound with a ball.',
  execution:'On coach\'s signal (ball moves, not voice), players take their first step toward first base. Race to see who gets there first. Debrief: what did you watch for?',
  cue:'"React to the ball moving. Not to a sound."',
  why:'A reaction game. Kids watch for a movement and go, and quick first steps help everywhere on the bases.',
  principle:'perception-decision',practiceSlot:'acquisition',
  sport:'both',
- execution:'Players in batting stance at home plate. Coach stands at pitcher\'s mound holding a ball. Coach does NOT say go. Instead, coach moves the ball (lifts glove, drops arm, or steps toward the plate). Players react to the ball movement with their first step toward first base. Race to see who gets there first. Debrief: "What did you see that made you go?" Run 10 reads.',
+ execution:'Players in batting stance at home plate, hands empty. Coach stands at pitcher\'s mound holding a ball. Coach does NOT say go. Instead, coach moves the ball (lifts glove, drops arm, or steps toward the plate). Players react to the ball movement with their first step toward first base. Race to see who gets there first. Debrief: "What did you see that made you go?" Run 10 reads.',
  watchFor:'Players going on the coach\'s voice instead of movement. False starts from anticipating. First step going backward. It must be toward first.',
  progressions:'Coach sometimes flinches without moving the ball. Anyone who goes on the fake sits out one rep. Then run it from first base, with runners leaving when your league\'s rules allow.',
  regression:'Let players watch the coach\'s hand only. No full body read yet.'
@@ -665,14 +665,14 @@ var DRILLS = [
 
 {id:'tb-tee-free-swing',name:'Free Swing Tee Station',category:'hitting',
  ageMin:4,ageMax:7,skillLevels:['first-year'],
- duration:10,minPlayers:1,equipment:'Tee, foam ball or wiffle ball',
- setup:'Individual tee stations. Soft ball on tee. Kids hit into a net or open space. No instruction initially.',
+ duration:10,minPlayers:1,equipment:'Tee, one light bat, a helmet, foam ball or wiffle ball',
+ setup:'One tee, one hitter in a helmet, one bat. Everyone else waits well back with empty hands. Hit a soft ball into a net or open space.',
  execution:'Let each child swing freely for 5 swings with no coaching cues. After 5, give ONE cue maximum. Prioritize: 1) swing with two hands, 2) keep feet planted. Not both at once.',
  cue:'"Swing with two hands. Together!"',
  why:'Young kids learn a lot by just swinging. One cue at a time keeps it simple so they are not buried in instructions.',
  principle:'perception-decision',practiceSlot:'acquisition',
  sport:'both',
- execution:'Individual tee stations. Foam ball or wiffle ball on the tee. Give each child 5 completely free swings. Zero coaching. Watch what they naturally do. If the grip is dangerous (hands crossed): correct for safety. For everything else: let them swing. After 5 free swings: one cue maximum. Most common best cue at this age: "Swing with two hands together."',
+ execution:'Foam ball or wiffle ball on the tee. One child hits at a time, and nobody else holds a bat. Give each child 5 completely free swings. Zero coaching. Watch what they naturally do. If the grip is dangerous (hands crossed): correct for safety. For everything else: let them swing. After 5 free swings: one cue maximum. Most common best cue at this age: "Swing with two hands together."',
  watchFor:'Coaching more than one thing. Correcting things that do not matter yet.',
  progressions:'Move the tee to different spots. Try a slightly smaller ball.',
  regression:'Lower the tee height. Let child hold the bat with both hands and just push the ball off first.'
@@ -1499,13 +1499,13 @@ var DRILLS = [
 {id:'br-sprint-first',name:'Hustle-to-First Competition',category:'baserunning',
  ageMin:6,ageMax:14,skillLevels:['first-year','developing','experienced'],
  duration:8,minPlayers:4,equipment:'Home plate, first base, stopwatch (optional)',
- setup:'Players line up at home plate in batting stance. Coach at the mound.',
+ setup:'Players line up at home plate and take a batting stance, hands empty. Coach at the mound.',
  execution:'On coach\'s signal, player breaks from stance and sprints through first base. Time each player. Post times. Compete against your own best. Teach: run through the bag, touch the front edge, then break down and look right for an overthrow.',
  cue:'"Run through the base. Don\'t stop AT it."',
  why:'Running through first is one of the most common baserunning fixes for young players, and reps fix it. Timing adds urgency.',
  principle:'classic-staple',practiceSlot:'acquisition',
  sport:'both',
- execution:'Players line up at home plate in batting stance. Coach signals. Player breaks and sprints through first base. Must run through, never stopping. Touch the front edge of the bag. After crossing, break down and look right for an overthrow. In softball, use the orange safety base if your league has one. Time each player and post their time. Compete to improve personal bests each week.',
+ execution:'Players line up at home plate and take a batting stance, hands empty. Coach signals. Player breaks and sprints through first base. Must run through, never stopping. Touch the front edge of the bag. After crossing, break down and look right for an overthrow. In softball, use the orange safety base if your league has one. Time each player and post their time. Compete to improve personal bests each week.',
  watchFor:'Slowing down before the bag. Stopping on the bag. Not looking right.',
  progressions:'Add a live batted ball. Time the player from the swing.',
  regression:'Walk through the motion first before sprinting.'
@@ -1724,7 +1724,7 @@ var DRILLS = [
  why:'Routines give players something familiar to do when they feel nervous. Being consistent matters more than what the routine is. They are widely used in sport; research support is mostly with older athletes.',
  principle:'sport-psych',practiceSlot:'acquisition',
  sport:'both',
- execution:'Coach explains: the routine is 3 steps, always the same. For hitters: (1) step out of the box, (2) tap the bat twice, (3) look to the third base coach, step in. For pitchers: (1) step on the rubber, (2) look at the target for 2 seconds, (3) set and deliver. Practice the routine 10 times without a ball. Then incorporate it into a live at-bat or pitch sequence. Enforce it every single rep.',
+ execution:'Coach explains: the routine is 3 steps, always the same. For hitters: (1) step out of the box, (2) tap the bat twice, (3) look to the third base coach, step in. For pitchers: (1) step on the rubber, (2) look at the target for 2 seconds, (3) set and deliver. Practice the routine 10 times without a ball. Only one hitter at a time holds a bat. Everyone else goes through it with empty hands. Then incorporate it into a live at-bat or pitch sequence. Enforce it every single rep.',
  watchFor:'Players skipping steps when they are in a hurry. Routines taking too long and slowing the game.',
  progressions:'Add a mental component between steps 2 and 3: one breath. Progress to enforcing the routine in competition.',
  regression:'Two-step routine only. Build to three steps.'
@@ -2144,7 +2144,7 @@ var DRILLS = [
 {id:'hit-structured-bp',name:'Structured Batting Practice Rotation',category:'hitting',sport:'both',
  ageMin:11,ageMax:18,skillLevels:['developing','experienced'],
  duration:25,minPlayers:10,equipment:'Full field, pitcher or pitching machine, L-screen, balls',
- setup:'Standard BP rotation: hitter in the box, on-deck circle, shagger in left field, shagger in right field, shagger in center, pitcher, catcher. Everyone rotates after each hitter\'s turn.',
+ setup:'Standard BP rotation: hitter in the box, next hitter waiting without a bat, shagger in left field, shagger in right field, shagger in center, pitcher, catcher. Everyone rotates after each hitter\'s turn.',
  execution:'Each hitter gets one round of 10 pitches. Round structure: 2 bunts, 2 hit-and-run (swing at anything), 2 opposite field, 4 free swings. Coach announces each segment before the pitch. Hitter focuses on the assigned task. Not just putting the ball in play. After 10 pitches: rotate immediately. Total time: 25 minutes for a full team.',
  cue:'"Every pitch has a job. Know your job before it leaves the pitcher\'s hand."',
  why:'Giving each pitch a job makes batting practice more purposeful than just swinging. Hitters get in the habit of knowing their task before the pitch.',

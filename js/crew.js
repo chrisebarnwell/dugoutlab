@@ -4,11 +4,12 @@
      A   everyone at once                         P  pairs, all going at once       T n  small groups of n, all going at once
      S   small sides, 3 or 4 a team               G n  a game with n teams
      F   someone feeds, kids take turns           L  a couple go at a time          X  fill the spots, the rest run or wait
+     O   one kid at a time with short turns, any number of kids
    The number after F, L and X is the most kids one group can keep moving there before a line builds.
    Under 13 every group at an F, L or X needs its own adult. From 13 up, players can feed each other at an F. */
 (function (root) {
   var HOW = {
-    'wu-race-to-first': 'A', 'wu-soccer-loose': 'S', 'wu-flag-football': 'S', 'wu-nuclear-dodgeball': 'A', 'wu-animal-bases': 'A',
+    'wu-race-to-first': 'O', 'wu-soccer-loose': 'S', 'wu-flag-football': 'S', 'wu-nuclear-dodgeball': 'A', 'wu-animal-bases': 'A',
     'wu-rock-paper-scissors-sprint': 'G2', 'wu-dynamic-stretch-circuit': 'A', 'mn-visualization': 'A', 'mn-pre-game-mental': 'A',
     'fd-scatter-grounders': 'F8', 'fd-two-team-pickup': 'G2', 'fd-soft-hands-wall': 'A', 'br-first-step': 'A', 'br-rounding-bases': 'L8',
     'br-lead-off-first': 'X8', 'br-sprint-first': 'L10', 'tb-tee-free-swing': 'F6', 'tb-bucket-toss': 'A', 'fd-no-glove-scoop': 'P',
@@ -67,7 +68,8 @@
     if (h.k === 'S') { r = Math.max(2, 2 * Math.round(size / 8)); if (size / r < 3) r = 2; return parts(size, r, 'team') + (r > 2 ? ', ' + (r / 2) + ' games side by side' : ''); }
     if (h.k === 'G') { r = h.n; return parts(size, r, 'team'); }
     if (h.k === 'F' && teen) return 'Players feed each other and switch fast';
-    if (h.k === 'F') return d.category === 'hitting' ? 'One hits, one is on deck, the rest field. Switch fast' : 'An adult feeds, kids take quick turns';
+    if (h.k === 'F') return d.category === 'hitting' ? 'One hits, the next one waits without a bat, the rest field. Switch fast' : 'An adult feeds, kids take quick turns';
+    if (h.k === 'O') return 'One at a time, quick turns';
     if (h.k === 'L') return 'A couple go at a time. Quick turns';
     if (h.k === 'X') return 'Fill the spots, then rotate the rest in every few reps';
     return 'All ' + size + ' at once';
