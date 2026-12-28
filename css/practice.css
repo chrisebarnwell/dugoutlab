@@ -48,8 +48,8 @@
 .pp-time b { display: block; font: var(--dl-w-head) 1.3125rem/1.2 var(--dl-head); font-variant-numeric: tabular-nums; }
 .pp-time i { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
 .pp-body { position: relative; }
-.pp-slot { min-height: 24px; padding-right: 76px; font-size: 14px; font-weight: 600; color: var(--gold); }
-.pp-name { padding-right: 70px; font-size: 1.3125rem; line-height: 1.15; }
+.pp-slot { min-height: 24px; font-size: 14px; font-weight: 600; color: var(--gold); }
+.pp-name { font-size: 1.3125rem; line-height: 1.15; }
 .pp-who { margin-top: 6px; font-weight: 600; font-size: 1rem; }
 .pp-run { margin-top: 6px; font-size: 1rem; color: var(--ink-soft); }
 .pp-cue, .run-cue { margin-top: 10px; padding: 10px 12px; border-radius: var(--dl-r-input); background: var(--cue-bg); color: var(--cue-ink); font-weight: 600; }
@@ -59,10 +59,8 @@
 .pp-how p { margin-bottom: 8px; font-size: 1rem; color: var(--ink-soft); }
 .pp-how p b { color: var(--ink); }
 .pp-how p:last-child { margin-bottom: 12px; }
-.pp-swap { position: absolute; right: 0; top: -4px; min-height: 48px; min-width: 64px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font-size: var(--dl-size-small); font-weight: 600; }
-@media (hover: hover) {
-  .pp-swap:hover { border-color: var(--fill); background: var(--tint); }
-}
+.pp-foot { position: relative; }
+.pp-swap { position: absolute; right: 0; top: 0; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--ink-soft); font-size: var(--dl-size-small); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .pp-note { margin-top: 14px; font-size: 14px; color: var(--ink-soft); }
 .pp-note a { text-decoration: underline; }
 .pp-print-notes { display: none; }
@@ -83,7 +81,8 @@
 .pp-safe { padding: 8px 12px; border-left: 3px solid var(--dl-gold); }
 .pp-gone { padding-block: 10px; background: var(--forest3); }
 .pp-gone p { padding: 10px 110px 10px 0; color: var(--ink-soft); }
-.pp-gone .pp-swap { top: 0; }
+.pp-gone .pp-body { position: relative; }
+.pp-how summary { padding-right: 84px; }
 .pp-note + .pp-note { margin-top: 6px; }
 .pp-others { margin-top: 32px; }
 .pp-others ul { display: grid; gap: 10px; margin: 12px 0; list-style: none; }

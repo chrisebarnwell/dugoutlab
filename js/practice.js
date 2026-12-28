@@ -135,7 +135,7 @@
   function bring() {
     var p = plan.p, a = p.bring.slice(), own = (p.bringOurs || []).slice(), have = a.join(' ').toLowerCase();
     plan.add.forEach(function (d) { K.gear(d).forEach(function (g) { if (have.indexOf(g.replace(/^an? /, '')) < 0 && own.indexOf(g) < 0) own.push(g); }); });
-    return '<b>Bring:</b> ' + esc(a.join(', ')) + '.' + (own.length ? ' <b>We would add:</b> ' + esc(own.join(', ')) + '.' : '');
+    return '<b>Bring:</b> ' + esc(a.join(' \u00b7 ')) + (own.length ? '. <b>We would add:</b> ' + esc(own.join(' \u00b7 ')) : '');
   }
   function coachText(n) { return n === 1 ? 'one coach can run it' : 'needs ' + n + ' coaches or helpers'; }
 
@@ -167,8 +167,8 @@
       return '<li class="pp-block"><div class="pp-time"><b>' + clock(s.start) + '</b><i>' + (s.mins ? s.mins + ' min' : 'no set time') + '</i></div><div class="pp-body">' +
         (d ? '<div class="pp-slot">Added by you</div>' : '') +
         '<h3 class="pp-name">' + esc(s.name) + '</h3>' + '<p class="pp-run">' + esc(d ? d.goal + '.' : x.what) + '</p>' + (d ? '' : who(x)) +
-        '<details class="pp-how"' + (openAll ? ' open' : '') + '><summary>How to run it</summary>' + (d ? drillHow(d) : how(x, p)) + '</details>' +
-        '<button type="button" class="pp-swap" ' + (d ? 'data-drop="' + d.id + '"' : 'data-out="' + s.i + '"') + ' aria-label="Take out ' + esc(s.name) + '">Take out</button></div></li>';
+        '<div class="pp-foot"><details class="pp-how"' + (openAll ? ' open' : '') + '><summary>How to run it</summary>' + (d ? drillHow(d) : how(x, p)) + '</details>' +
+        '<button type="button" class="pp-swap" ' + (d ? 'data-drop="' + d.id + '"' : 'data-out="' + s.i + '"') + ' aria-label="Take out ' + esc(s.name) + '">Take out</button></div></div></li>';
     }).join('');
     $('star').hidden = !p.blocks.some(function hasOurs(x) { return x.whoOurs || (x.parts || x.stations || []).some(hasOurs); });
     $('open-all').textContent = openAll ? 'Hide the steps' : 'Show every step';
@@ -183,7 +183,7 @@
     $('others').hidden = !all.length; $('next').disabled = !all.length;
     $('others-h').textContent = all.length + (all.length === 1 ? ' more real practice' : ' more real practices') + ' for ' + ageText(state.age);
     $('others-list').innerHTML = (moreOpen ? all : all.slice(0, OTHERS)).map(function (p) {
-      return '<li><button type="button" data-pick="' + p.id + '"><b>' + esc(p.name) + '</b><span>' + esc(p.blurb.replace(/\.$/, '')) + '.</span><em>' + [total(p) + ' min', pub(p), p.coaches ? (p.coaches === 1 ? '1 coach' : p.coaches + ' coaches') : '', had[p.id] ? 'saved' : ''].filter(Boolean).map(esc).join(' \u00b7 ') + '</em></button></li>';
+      return '<li><button type="button" data-pick="' + p.id + '"><b>' + esc(p.name) + '</b><span>' + esc(p.blurb.replace(/\.$/, '')) + '.</span><em>' + [total(p) + ' min', pub(p).replace(/^the /, ''), p.coaches ? (p.coaches === 1 ? '1 coach' : p.coaches + ' coaches') : '', had[p.id] ? 'saved' : ''].filter(Boolean).map(esc).join(' \u00b7 ') + '</em></button></li>';
     }).join('');
     $('others-more').hidden = moreOpen || all.length <= OTHERS; $('others-more').textContent = 'Show all ' + all.length;
   }
