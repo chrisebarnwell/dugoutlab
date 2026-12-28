@@ -101,7 +101,7 @@
     var p = mine(), i = p.indexOf(open);
     if (i >= 0) p.splice(i, 1); else { if (p.length >= MAX) { DL.toast('Four is plenty for one practice. Take one out first.'); return; } p.push(open); }
     store('dl_pp_picks', p); pickBtn(); mineBar();
-    DL.toast(i >= 0 ? 'Taken out.' : 'Added. Practice in a Pinch will build around it.');
+    DL.toast(i >= 0 ? 'Taken out.' : 'Added. Practice in a Pinch will put it in your plan.');
   });
   $('more').addEventListener('click', function () { st.all = true; draw(); var c = $('list').children[FIRST]; if (c) c.firstChild.focus({ preventScroll: true }); });
   $('d-close').addEventListener('click', function () { $('dlg').close(); });

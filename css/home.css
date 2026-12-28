@@ -42,7 +42,7 @@
 .hm-ton-h h2 { margin-right: 4px; font-size: 1.375rem; }
 .hm-ton-h p { flex-basis: 100%; color: var(--ink-soft); font-size: var(--dl-size-small); }
 .hm-ton ol { list-style: none; margin-bottom: 20px; }
-.hm-ton li { display: grid; grid-template-columns: 52px minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 12px 0; }
+.hm-ton li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 12px 0; }
 .hm-ton li + li { border-top: 1px solid var(--rule); }
 .hm-ton li > i, .hm-ton li > span { font-size: var(--dl-size-small); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .hm-ton li > b { font: 500 1rem/1.35 var(--dl-head); }
@@ -94,7 +94,6 @@
 @media (max-width: 560px) {
   .hm-ton { padding: 20px 18px 18px; }
   .hm-ton li { grid-template-columns: 42px minmax(0, 1fr) auto; }
-  .hm-ton li > span { display: none; }
   .hm-phil li { padding: 10px 0; }
   .hm-f { flex-direction: column; }
   .hm-f input[type=email] { flex: none; }

@@ -8,7 +8,7 @@
    ages       the ages or level in the source's words. Missing = the source gives none
    min        minutes from the source. Missing = duration is our estimate
    Ours, not the source's: band (which of the seven age groups in js/drill-kit.js we show it to, first and last),
-   minPlayers, how (group size code, see js/crew.js) and closer (short and fun enough to end practice)
+   minPlayers, how (group size code: A all at once, P pairs, T n small groups, S small sides, G n teams, F fed one at a time, L lines, X spots; used by js/drill-kit.js groupsNote) and closer (short and fun enough to end practice)
    and arrive (footwork and sprints older teams can start practice with). */
 var DRILLS = [
 {"id":"s-around-the-horn","name":"Around the Horn","category":"warmup","side":"team","sport":"both","band":[0,2],"ages":"On Deck and Home Plate levels (first two Rally Cap levels)","goal":"Learning names and catching a soft toss","equipment":"Up to 4 baseballs","setup":"Players stand in a circle.","run":["Give one player a ball. They toss it underhand to the player on their right and say that player's name.","Keep it going around the circle.","Add a second ball, then a third and a fourth, and see how many the group can handle."],"duration":5,"minPlayers":5,"how":"A","src":{"pub":"Baseball Canada","title":"Rally Cap Program Information (Mini Book), Revision 2022","url":"https://www.baseball.ca/uploads/files/RallyCap-CoachesManual-v04.pdf","page":"42"}},
