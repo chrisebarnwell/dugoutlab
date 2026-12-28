@@ -175,7 +175,7 @@
   }
   function drawTip() {
     var t = $('tip');
-    if (!sel) { t.innerHTML = (tipNote ? '<b>' + esc(tipNote) + '</b> ' : '') + 'To swap, tap two spots in the same inning. Tap a name to change the batting order or mark someone out.'; return; }
+    if (!sel) { t.innerHTML = tipNote ? '<b>' + esc(tipNote) + '</b>' : 'To swap, tap two spots in the same inning. Tap a name to change the batting order or mark someone out.'; return; }
     var n = R.names[sel.row];
     if (sel.col >= 0) { t.innerHTML = '<b>' + esc(n) + ', inning ' + (sel.col + 1) + '.</b> Now tap who trades with ' + esc(n) + ' that inning.'; return; }
     var o = ''; for (var i = 1; i < R.N; i++) o += '<option value="' + i + '">after inning ' + i + '</option>';
@@ -189,9 +189,10 @@
     else if (sel.row === r) sel = null;
     else {
       remember();
-      var a = R.names[sel.row], b = R.names[r];
+      var a = R.names[sel.row], b = R.names[r], had = F.rules(R.names, R.cells, R.N).map(function (x) { return x.text; });
       if (c < 0) { R.names = R.names.slice(); R.names[sel.row] = b; R.names[r] = a; tipNote = a + ' and ' + b + ' traded batting spots.'; }
       else { var x = R.cells[a][c]; R.cells[a][c] = R.cells[b][c]; R.cells[b][c] = x; tipNote = a + ' and ' + b + ' traded in inning ' + (c + 1) + '.'; }
+      if (c >= 0 && R.sport !== 'softball') F.rules(R.names, R.cells, R.N).forEach(function (x) { if (had.indexOf(x.text) < 0) tipNote += ' ' + x.text; }); /* a rule this swap runs into, said where the coach is looking */
       sel = null; touched(); focusAt(r, c); return;
     }
     tipNote = ''; draw(); focusAt(r, c);
