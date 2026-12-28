@@ -123,5 +123,5 @@
     st.skill = c === 'warmup' || c === 'game' ? 'games' : (c === 'speed' && !one() ? 'baserunning' : c === 'baserunning' && one() ? 'speed' : ok(c, kinds()) || st.skill);
     if (!K.covers(d, st.age)) st.age = K.BANDS[d.band[0]].k;
     draw(); show(h);
-  } else if (/^[a-z]+-/.test(h)) DL.toast('That drill is gone. Every drill here now comes from a published source.');
+  } else if (/^[a-z]+-/.test(h)) DL.toast('That drill is no longer here. Pick another below.');
 })();

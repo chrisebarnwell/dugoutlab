@@ -87,8 +87,8 @@
   var current = null;  /* the saved practice this is, when it is one */
   var why = '';        /* '' the coach picked it, 'asked' it answers the questions, 'old' it stands in for a mix we no longer make */
   function picked() { return load(KEY_PICKS, []).map(function (id) { return DRILL_INDEX[id]; }).filter(function (d) { return d && K.forTeam(d) && (d.sport === 'both' || d.sport === state.sport); }); }
-  function show(p, how, out, add) {
-    plan = { p: p, out: {}, add: add || [] }; (out || []).forEach(function (i) { if (p.blocks[i]) plan.out[i] = 1; });
+  function show(p, how, out, add, lost) { /* lost: how many added drills are no longer on the site */
+    plan = { p: p, lost: lost || 0, out: {}, add: add || [] }; (out || []).forEach(function (i) { if (p.blocks[i]) plan.out[i] = 1; });
     why = how || ''; current = null; render();
   }
   function build() { var r = ranked(); if (r.length) { show(r[0], 'asked', [], picked()); track('practice_built'); } }
@@ -146,6 +146,7 @@
     if (why && !full.some(function (x) { return x.ages; })) out.push('We have not found a practice written for ' + ageText(state.age) + ' ' + state.sport + '. This one prints no age, and it is the closest we have.');
     if (why && Math.abs(t - state.len) > 5) out.push('You asked for ' + state.len + ' minutes. The closest real practice we have for this age runs ' + t + ', and we did not ' + (t > state.len ? 'cut it to fit. Short on time? Take a part out.' : 'pad it out.'));
     if (why && state.coaches && state.coaches < 3 && p.coaches > state.coaches) out.push('It ' + coachText(p.coaches) + '. We have not found one near this length that needs fewer.');
+    if (plan.lost) out.push(plan.lost === 1 ? 'One drill in this plan is no longer on the site, so it is left out.' : plan.lost + ' drills in this plan are no longer on the site, so they are left out.');
     if (gone || plan.add.length) out.push('Changed by you: ' + [gone ? gone + (gone === 1 ? ' part' : ' parts') + ' out' : '', plan.add.length ? plan.add.length + (plan.add.length === 1 ? ' drill' : ' drills') + ' added' : ''].filter(Boolean).join(', ') + '. Now ' + now() + ' minutes.');
     return out;
   }
@@ -229,7 +230,7 @@
     if (sp.sport) state.sport = sp.sport === 'softball' ? 'softball' : 'baseball';
     state.age = ageKey(sp.age) || state.age; syncButtons();
     var p = P_INDEX[sp.pid], add = (sp.add || []).map(function (id) { return DRILL_INDEX[id]; }).filter(Boolean);
-    if (p) { if (!fits(p)) { state.age = K.BANDS[p.band[0]].k; if (p.sport !== 'both') state.sport = p.sport; syncButtons(); } show(p, '', sp.out, add); return true; }
+    if (p) { if (!fits(p)) { state.age = K.BANDS[p.band[0]].k; if (p.sport !== 'both') state.sport = p.sport; syncButtons(); } show(p, '', sp.out, add, (sp.add || []).filter(function (id) { return id && !DRILL_INDEX[id]; }).length); return true; }
     var r = ranked(); if (!r.length) return false;
     show(r[0], 'old', [], []); return true;
   }
