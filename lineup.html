@@ -4,164 +4,181 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Lineup Builder | DugoutLab</title>
-<meta name="description" content="Build a complete 5-inning position lineup matrix for your youth baseball or softball team. Handles tiers, pitching rotations, catching splits, EH slots, and development priorities. Roster saved in your browser. Free, no account.">
+<meta name="description" content="Paste your names and get a fair inning-by-inning lineup for youth baseball or softball. Everyone sits about the same, pitcher and catcher are filled in, and you tap two spots to swap them. Free, no account.">
 <!-- dl:head -->
 <link rel="canonical" href="https://dugoutlab.com/lineup">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DugoutLab">
 <meta property="og:title" content="Lineup Builder">
-<meta property="og:description" content="Build a complete 5-inning position lineup matrix for your youth baseball or softball team. Handles tiers, pitching rotations, catching splits, EH slots, and development priorities. Roster saved in your browser. Free, no account.">
+<meta property="og:description" content="Paste your names and get a fair inning-by-inning lineup for youth baseball or softball. Everyone sits about the same, pitcher and catcher are filled in, and you tap two spots to swap them. Free, no account.">
 <meta property="og:url" content="https://dugoutlab.com/lineup">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227t">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261228z">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="/assets/brand/favicon.svg?v=20261227t" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227t">
-<link rel="icon" href="/assets/brand/icon-32.png?v=20261227t" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261228z" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261228z">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261228z" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css?v=20261227t">
+<link rel="stylesheet" href="/css/tokens.css?v=20261228z">
 <!-- /dl:head -->
-<link rel="stylesheet" href="css/main.css?v=20261227t">
+<link rel="stylesheet" href="css/main.css?v=20261228z">
 <style>
-/* ── Lineup Builder. Shared parts come from css/main.css. ─────────── */
-.wizard-wrap { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 24px auto 40px; padding: 0 var(--dl-gutter); }
-.mode-switch { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 18px auto 0; padding: 0 var(--dl-gutter); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.mode-tab { display: block; padding: 14px 16px; border: 1px solid var(--choice); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-decoration: none; }
-@media (hover: hover) {
-  .mode-tab:hover { border-color: var(--fill); color: var(--ink); text-decoration: none; }
-}
-.mode-tab b { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: var(--dl-w-head) 1.0625rem/1.2 var(--dl-head); }
-.mode-tab b::after { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid var(--line-strong); border-radius: 50%; }
-.mode-tab span { display: block; margin-top: 4px; font-size: var(--dl-size-small); line-height: 1.35; color: var(--ink-soft); }
-.mode-tab.active { border-color: var(--fill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--fill); }
-.mode-tab.active b::after { border: 6px solid var(--fill); }
-.mode-switch + .wizard-wrap { margin-top: 16px; }
-.lu-hero .page-hero-inner { max-width: 820px; }
-
-/* Steps: tap any number to jump */
-.step-bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 24px 0 14px; }
-.step-pip { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 4px 0; border: 1px solid var(--choice); border-radius: 99px; background: var(--forest2); color: var(--ink-soft); font-size: 1rem; font-weight: var(--dl-w-bold); line-height: 1.2; cursor: pointer; user-select: none; }
-.step-pip span { font-size: 13px; font-weight: 500; }
-@media (hover: hover) {
-  .step-pip:hover { border-color: var(--fill); }
-}
-.step-pip.done { background: var(--tint); border-color: transparent; color: var(--gold); }
-.step-pip.active { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
-.wizard-card { margin-bottom: 16px; padding: 24px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); box-shadow: var(--shadow); }
-.wizard-card h2 { font-size: var(--dl-size-section); margin-bottom: 4px; }
-.wizard-card .step-desc { margin-bottom: 20px; color: var(--ink-soft); font-size: 1rem; }
-
-/* Form controls */
-.field-group { margin-bottom: 20px; }
-.field-label { display: block; margin-bottom: 8px; font-weight: var(--dl-w-bold); font-size: 1rem; color: var(--ink); }
-.field-hint { display: block; margin: 4px 0 8px; font-size: var(--dl-size-small); color: var(--ink-soft); }
-input[type="text"], input[type="number"], select, textarea { width: 100%; min-height: var(--dl-h-button-2); padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--dl-r-input); background: var(--forest2); color: var(--ink); font: 400 1rem/1.3 var(--dl-body); }
-input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: 1; }
-input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus { outline: 3px solid var(--fill); outline-offset: 0; border-color: var(--fill); }
-.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.input-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-.toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
-
-/* Roster */
-.roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-.player-row { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 2px 2px 2px 12px; border: 1.5px solid var(--border); border-radius: var(--dl-r-input); background: var(--forest2); }
-.player-row:focus-within { border-color: var(--fill); }
-.player-row input[type="text"] { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; }
-.player-row input[type="text"]:focus { outline: 0; }
-.tier-select { width: 74px; min-height: 48px; padding: 4px 8px; border-color: var(--border); font-size: var(--dl-size-small); }
-.remove-btn { width: 44px; height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); font-size: 1rem; }
-@media (hover: hover) {
-  .remove-btn:hover { color: var(--danger); }
-}
-
-.inning-assign { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 8px; }
-.inning-col { padding: 10px; border: 1px solid var(--rule); border-radius: var(--dl-r-input); background: var(--forest3); }
-.inning-col-head { margin-bottom: 6px; font-size: var(--dl-size-small); font-weight: var(--dl-w-bold); text-align: center; }
-.inning-col select { padding: 6px 8px; }
-.priority-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.priority-card { padding: 16px; border: 1px solid var(--choice); border-radius: var(--dl-r-card); background: var(--forest2); cursor: pointer; }
-@media (hover: hover) {
-  .priority-card:hover { border-color: var(--fill); }
-}
-.priority-card.active { border-color: var(--fill); background: var(--tint); box-shadow: inset 0 0 0 1px var(--fill); }
-.priority-card .pc-name { margin-bottom: 4px; font: var(--dl-w-head) var(--dl-size-tool)/1.2 var(--dl-head); }
-.priority-card .pc-desc { font-size: var(--dl-size-small); color: var(--ink-soft); line-height: 1.4; }
-.rule-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.rule-row select { width: auto; min-width: 140px; }
-.rule-row select.pos-select { min-width: 90px; }
-.rule-row .rule-verb { color: var(--ink-soft); white-space: nowrap; }
-.check-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-.check-row input[type="checkbox"] { flex: none; width: 24px; height: 24px; accent-color: var(--fill); }
-.check-label { font-size: 1rem; color: var(--ink-soft); }
-.check-label strong { color: var(--ink); }
-.eh-box { padding: 14px 16px; border-radius: var(--dl-r-card); background: var(--forest3); }
-.eh-box b { display: block; font: var(--dl-w-head) 1.5rem/1.2 var(--dl-head); }
-.eh-box .field-label { margin: 0; }
-.eh-box .field-hint { margin: 2px 0 0; }
-
-.wizard-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
-.generating-overlay { display: none; margin-bottom: 16px; padding: 48px 24px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); text-align: center; }
-.generating-overlay.show { display: block; }
-.spinner { width: 40px; height: 40px; margin: 0 auto 16px; border: 3px solid var(--rule); border-top-color: var(--fill); border-radius: 50%; animation: spin .8s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
+/* ── Lineup page: one form, one lineup under it. Shared parts come from css/main.css ── */
+.lf { max-width: calc(820px + 2 * var(--dl-gutter)); margin: 0 auto; padding: 8px var(--dl-gutter) 48px; }
+.lf-hero .page-hero-inner { max-width: 820px; }
+.lf-card { margin-bottom: 14px; padding: 18px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); }
+.lf-l { display: block; margin-bottom: 6px; font: var(--dl-w-head) var(--dl-size-tool)/1.25 var(--dl-head); color: var(--ink); }
+.lf-h { margin: 0 0 10px; font-size: var(--dl-size-small); color: var(--ink-soft); }
+.lf textarea, .lf select, .lf-in { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--dl-r-input); background: var(--input-bg); color: var(--ink); font: 400 1rem/1.45 var(--dl-body); }
+.lf textarea { min-height: 128px; max-height: 420px; resize: vertical; field-sizing: content; }
+.lf textarea::placeholder, .lf-in::placeholder { color: var(--ink-soft); opacity: 1; }
+.lf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.lf-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lf-3 .lf-l { font-size: 1rem; }
+.lf-count { margin-top: 8px; font-size: var(--dl-size-small); color: var(--ink-soft); }
+.lf-count b { color: var(--ink); }
+.lf-more { padding: 0; }
+.lf-more > summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 18px; cursor: pointer; list-style: none; }
+.lf-more > summary::-webkit-details-marker { display: none; }
+.lf-more > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 auto; border: solid var(--icon); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.lf-more[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.lf-more > summary b { display: block; font: var(--dl-w-head) var(--dl-size-tool)/1.25 var(--dl-head); }
+.lf-more > summary span span { font-weight: 400; font-size: var(--dl-size-small); color: var(--ink-soft); }
+.lf-in-more { padding: 2px 18px 18px; }
+.lf-in-more > * + .lf-l { margin-top: 18px; }
+.lf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lf-chips button { min-height: 48px; padding: 8px 14px; border: 1px solid var(--choice); border-radius: 99px; background: var(--forest2); color: var(--ink); font: 500 1rem/1.2 var(--dl-body); cursor: pointer; }
+.lf-chips button[aria-pressed="true"] { border-color: var(--select-bg); background: var(--select-bg); color: var(--select-ink); }
+.lf-chips i { font-style: normal; font-weight: 700; }
+.lf-link { min-height: 48px; padding: 8px 4px; border: 0; background: none; color: var(--gold); font: 600 1rem/1.2 var(--dl-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lf-go { width: 100%; margin: 4px 0 10px; }
+.lf-msg { margin-bottom: 14px; padding: 14px 16px; border: 1.5px solid var(--danger); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); }
+.pod-sw { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.pod-sw .tx { flex: 1; min-width: 0; }
+.pod-sw b { display: block; font: var(--dl-w-head) 1.0625rem/1.2 var(--dl-head); }
+.pod-sw .tx span { display: block; margin-top: 4px; font-size: var(--dl-size-small); line-height: 1.4; color: var(--ink-soft); }
+.sw { position: relative; flex: none; width: 52px; height: 32px; border: 2px solid var(--line-strong); border-radius: 99px; background: var(--input-bg); }
+.sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--line-strong); transition: transform .15s; }
+[aria-checked="true"] > .sw { border-color: var(--fill); background: var(--fill); }
+[aria-checked="true"] > .sw::after { background: var(--on-fill); transform: translateX(20px); }
+@media (prefers-reduced-motion: reduce) { .sw::after { transition: none; } }
+.pod-sw { margin-bottom: 14px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); }
 
 /* The lineup */
-.lineup-output { display: none; margin-bottom: 16px; padding: 20px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); box-shadow: var(--shadow); }
-.lineup-output.show { display: block; }
-.lh-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1rem; }
-.lineup-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-.lineup-header h3 { font-size: var(--dl-size-section); }
-.lineup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.lineup-table-wrap { overflow-x: auto; }
-.lineup-table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
-.lineup-table th { padding: 10px 8px; background: var(--forest3); font-size: 14px; font-weight: var(--dl-w-bold); text-align: center; }
-.lineup-table th.player-col { text-align: left; }
-.lineup-table td { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: center; }
-.lineup-table td.player-name { text-align: left; font-weight: 600; white-space: nowrap; }
-.pos-badge { display: inline-block; min-width: 40px; padding: 5px 6px; border-radius: var(--dl-r-input); font-size: var(--dl-size-small); font-weight: var(--dl-w-bold); line-height: 1.2; }
-.pos-P { background: var(--dl-green); color: #fff; }
-.pos-C { background: var(--dl-gold); color: var(--dl-forest); }
-.pos-SS, .pos-2B, .pos-1B, .pos-3B { background: var(--forest3); color: var(--ink); }
-.pos-LF, .pos-CF, .pos-RF, .pos-LC, .pos-RC { color: var(--ink); font-weight: 600; }
-.pos-EH { color: var(--ink-soft); font-weight: 400; }
-.error-box { display: none; margin-bottom: 16px; padding: 14px 16px; border: 1.5px solid var(--danger); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); font-size: 1rem; }
-.error-box.show { display: block; }
-.error-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.lineup-notes { margin-top: 14px; font-size: 1rem; }
-.lineup-notes ul { padding-left: 20px; }
-.lineup-notes li { margin-bottom: 4px; }
-
-@media (max-width: 768px) { .roster-grid { grid-template-columns: 1fr 1fr; } }
+#res { scroll-margin-top: 4px; }
+.lf-out { padding: 18px; }
+.lf-out h2 { margin: 0 0 4px; font-size: var(--dl-size-section); }
+.lf-fair { margin: 0 0 4px; font-weight: 600; }
+.lf-wrap { overflow-x: auto; margin: 12px -6px 0; }
+.lf-t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lf-t th { padding: 8px 2px; font-size: 14px; font-weight: 600; color: var(--ink-soft); text-align: center; }
+.lf-t th:first-child { padding-left: 6px; text-align: left; }
+.lf-t td { padding: 1px; border-top: 1px solid var(--rule); text-align: center; }
+.lf-t td:first-child { position: sticky; left: 0; background: var(--forest2); text-align: left; }
+.lf-t button { width: 100%; min-width: 38px; min-height: 46px; padding: 2px; border: 2px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: 600 .9375rem/1.1 var(--dl-body); cursor: pointer; }
+.lf-t .nm { display: flex; align-items: center; gap: 6px; min-width: 92px; padding: 2px 4px 2px 6px; text-align: left; }
+.lf-t .nm span { overflow-wrap: anywhere; }
+.lf-t .nm i { flex: none; min-width: 1.1em; font-style: normal; font-weight: 400; color: var(--ink-soft); }
+.lf-t .nm em { flex: none; margin-left: auto; font-style: normal; font-weight: 500; font-size: 13px; color: var(--ink-soft); }
+.lf-t .P { background: var(--dl-forest); color: #fff; }
+.lf-t .C { background: var(--dl-gold); color: var(--dl-forest); }
+.lf-t .in { background: var(--forest3); }
+.lf-t .off { color: var(--ink-soft); font-weight: 400; }
+.lf-t button.sel { border-color: var(--fill); box-shadow: 0 0 0 2px var(--forest2), 0 0 0 4px var(--fill); }
+.lf-t button.can { border-color: var(--line-strong); border-style: dashed; }
+/* stays in sight while the coach taps down a long list */
+.lf-tip { position: sticky; bottom: calc(var(--dl-tabbar) + env(safe-area-inset-bottom) + 8px); z-index: 2; min-height: 48px; margin: 10px 0 0; padding: 10px 14px; border: 1px solid var(--choice); border-radius: var(--dl-r-input); background: var(--forest3); font-size: var(--dl-size-small); }
+@media (min-width: 769px) { .lf-tip { bottom: 12px; } }
+.lf-tip .lf-row { margin-top: 8px; }
+.lf-tip select { width: auto; }
+.lf-warn { margin: 12px 0 0; padding: 12px 14px; border: 1.5px solid var(--dl-gold); border-radius: var(--dl-r-input); font-size: 1rem; }
+.lf-warn p { margin: 0 0 6px; } .lf-warn p:last-child { margin: 0; }
+.lf-acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.lf-acts .btn { padding-left: 8px; padding-right: 8px; }
+.lf-away { margin-top: 10px; font-size: var(--dl-size-small); }
 @media (max-width: 560px) {
-  .mode-switch { gap: 8px; }
-  .mode-tab { padding: 12px; }
-  .mode-tab b { font-size: 1.125rem; }
-  .wizard-card { padding: 18px 16px; }
-  .step-bar { gap: 4px; }
-  .step-pip span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .roster-grid, .priority-cards { grid-template-columns: minmax(0, 1fr); }
-  .inning-assign { grid-template-columns: 1fr 1fr; }
-  .btn-next, .btn-generate { flex: 1; }
-  /* The whole game on one phone screen: just the inning number, tighter cells */
-  .lineup-output { padding: 14px 10px; }
-  .lineup-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .lineup-actions .btn-pdf { grid-column: 1 / -1; order: -1; }
-  .btn-print { padding: 0 8px; }
-  .th-inn { display: none; }
-  .lineup-table th, .lineup-table td { padding: 7px 1px; }
-  .lineup-table td.player-name { max-width: 104px; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; font-size: var(--dl-size-small); }
-  .pos-badge { min-width: 34px; padding: 5px 2px; font-size: 14px; }
+  .lf-card { padding: 16px; } .lf-more { padding: 0; } .lf-more > summary { padding: 12px 16px; } .lf-in-more { padding: 2px 16px 16px; }
+  .lf-out { margin-left: calc(-1 * var(--dl-gutter) + 6px); margin-right: calc(-1 * var(--dl-gutter) + 6px); padding: 14px 10px; }
+  .lf-3 { gap: 8px; } .lf-3 select { padding: 10px 6px; }
+  .lf-acts { grid-template-columns: 1fr 1fr; }
+  .lf-t .nm { min-width: 84px; font-size: .9375rem; }
 }
+/* Pod explainer: right pod = sage, left pod = gold, P/C = plain ink ring */
+.podx { --pr: var(--sage); --pr-ink: var(--sage-ink); --pl: var(--fill); --pl-ink: var(--gold); }
+.podx-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.podx-print-title { display: none; }
+.podx-top { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 1.75rem; align-items: center; margin: 0.5rem 0 1.25rem; }
+.podx-field { width: 100%; height: auto; display: block; }
+.fx-zone-r { fill: var(--pr); fill-opacity: 0.14; }
+.fx-zone-l { fill: var(--pl); fill-opacity: 0.10; }
+.fx-line { fill: none; stroke: var(--ink-faint); stroke-opacity: 0.45; stroke-width: 1.2; }
+.fx-split { stroke: var(--ink-faint); stroke-opacity: 0.4; stroke-width: 1; stroke-dasharray: 3 4; }
+.fx-p circle { stroke-width: 1.5; }
+.fx-p text { font-family: var(--mono); font-size:13px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.fx-p.r circle { fill: var(--pr); fill-opacity: 0.30; stroke: var(--pr); }
+.fx-p.l circle { fill: var(--pl); fill-opacity: 0.24; stroke: var(--pl); }
+.fx-p.pc circle { fill: var(--bg); stroke: var(--ink-faint); }
+.fx-tag { font-family: var(--mono); font-size:13px;  font-weight: 600; text-anchor: middle; }
+.fx-tag.r { fill: var(--pr-ink); }
+.fx-tag.l { fill: var(--pl-ink); }
+.podx-key { border-left: 3px solid var(--rule); padding: 0.15rem 0 0.15rem 0.9rem; margin-bottom: 0.95rem; }
+.podx-key:last-child { margin-bottom: 0; }
+.podx-key.r { border-left-color: var(--pr); }
+.podx-key.l { border-left-color: var(--pl); }
+.podx-key.pc { border-left-color: var(--ink-faint); border-left-style: dashed; }
+.pk-name { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; }
+.pk-name span { font-family: var(--mono); font-size:0.8125rem; font-weight: 500;  color: var(--ink-faint); margin-left: 0.4rem; }
+.podx-key p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5; margin: 0.15rem 0 0; }
+.podx-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; margin-bottom: 1.25rem; }
+.podx-rules ul { list-style: none; margin: 0; padding: 0; }
+.podx-rules li { font-size: 0.9rem; color: var(--ink-soft); padding: 0.42rem 0; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.podx-rules li:last-child { border-bottom: 0; }
+.podx-strip { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+.ps-lbl { font-size:0.8125rem; font-weight: 600; width: 7.2rem; flex-shrink: 0; }
+.ps-lbl.r { color: var(--pr-ink); }
+.ps-lbl.l { color: var(--pl-ink); }
+.ch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.7rem; height: 2rem; padding: 0 0.55rem; border-radius: 99px; font-family: var(--mono); font-size:0.8125rem; font-weight: 600; color: var(--ink); border: 1.5px solid transparent; }
+.ch.r { background: color-mix(in srgb, var(--pr) 24%, transparent); border-color: color-mix(in srgb, var(--pr) 60%, transparent); }
+.ch.l { background: color-mix(in srgb, var(--pl) 18%, transparent); border-color: color-mix(in srgb, var(--pl) 55%, transparent); }
+.ch.pc { background: transparent; border-color: var(--ink-faint); }
+.ch.sit { background: transparent; border: 1.5px dashed var(--rule); color: var(--ink-faint); font-weight: 500;  }
+.ch.wide { min-width: 0; padding: 0 0.85rem; font-family: var(--sans); font-size: 0.82rem; }
+.podx-flip { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.podx-arrow { color: var(--ink-faint); }
+.podx-flip-t { font-size: 0.86rem; color: var(--ink-soft); margin-left: 0.4rem; }
+.podx-why { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; margin: 1rem 0 0; }
+.podx-why strong { color: var(--ink); }
+.podx-src { color: var(--ink-faint);  }
+@media (max-width: 640px) {
+  .podx-top, .podx-rules { grid-template-columns: 1fr; }
+  .podx-field { max-width: 300px; margin: 0 auto; }
+  .ps-lbl { width: 100%; }
+  .podx-flip-t { margin-left: 0; width: 100%; }
+  .ch { min-width: 2.15rem; padding: 0 0.3rem; font-size:0.8125rem; border-radius: 99px; }
+  .podx-strip { gap: 0.25rem; }
+  .pk-name span { display: block; margin-left: 0; }
+}
+.podx-body { padding: 0 18px 18px; }
 @media print {
-  .nav, .page-hero, .mode-switch, .wizard-wrap > *:not(.lineup-output), .lineup-actions, #history-slot, #email-slot { display: none !important; }
-  .wizard-wrap { max-width: none; margin: 0; padding: 0; }
-  .lineup-output { display: block; border: 0; padding: 0; box-shadow: none; }
-  .lineup-output, .lineup-output * { background: #fff !important; color: #000 !important; }
-  .lineup-table th, .lineup-table td { border: 1px solid #999; }
+  .nav, .mobile-menu, .page-hero, .footer, .fieldbar, .no-print, .lf > *:not(#res) { display: none !important; }
+  .lf { max-width: none; padding: 0; }
+  .lf-out { margin: 0; padding: 0; border: 0; }
+  .lf-out, .lf-out * { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+  .lf-t th, .lf-t td { border: 1px solid #999; } .lf-t button { min-height: 28px; border: 0; }
+  .lf-t .P, .lf-t .C { font-weight: 800; text-decoration: underline; }
+  /* Print this sheet: only how the pod system works */
+  html:has(body.print-podx), body.print-podx { background: #fff !important; color-scheme: light; }
+  body.print-podx #res { display: none !important; }
+  body.print-podx .lf > #podMore { display: block !important; border: 0; background: #fff;
+    --bg: #fff; --ink: #171A1D; --ink-soft: #4A5157; --ink-faint: #59616A; --rule: rgba(23,61,50,0.18); --gold: #173D32; --sage-ink: #4a6b50; color: #171A1D; }
+  body.print-podx #podMore > summary { display: none; }
+  body.print-podx .podx-print-title { display: block; font-size: 1.6rem; font-weight: 600; }
+  body.print-podx .podx-top { grid-template-columns: 260px 1fr; }
+  body.print-podx .podx-rules { grid-template-columns: 1fr 1fr; }
 }
 </style>
 </head>
@@ -186,289 +203,173 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
   <a href="tools.html">More</a>
 </div>
 
-<div class="page-hero lu-hero">
+<div class="page-hero lf-hero">
   <div class="page-hero-inner">
-    <h1>Build your game-day lineup.</h1>
-    <p>Create a complete inning-by-inning lineup with positions, pitching, catching and playing time automatically organized.</p>
+    <h1>A fair lineup in one tap.</h1>
+    <p>Add your names. We fill every inning, pitcher and catcher too, and share the sitting. Then tap to change anything.</p>
   </div>
 </div>
 
-<div class="mode-switch" role="group" aria-label="Kind of lineup">
-  <a href="pods.html" class="mode-tab">
-    <b>Development</b><span>Rotate positions and distribute playing time.</span>
-  </a>
-  <a href="lineup.html" class="mode-tab active" aria-current="page">
-    <b>Competitive</b><span>Balance player development and competitive priorities.</span>
-  </a>
-</div>
+<div class="lf">
 
-<div class="wizard-wrap">
-
-  <!-- ERROR -->
-  <div class="error-box" id="error-box"></div>
-
-  <!-- FIRST USE: see a finished lineup before typing a roster -->
-  <div class="lu-demo" id="lu-demo">
-    <div><b>See it work first</b><span>One tap builds a full five-inning lineup for a sample team of 11. Your saved roster is not touched.</span></div>
-    <button type="button" class="btn btn-primary" onclick="tryDemoTeam()">Try a sample team</button>
-  </div>
-
-  <!-- STEP PROGRESS BAR -->
-  <div class="step-bar" id="step-bar">
-    <div class="step-pip active" onclick="goToStep(1)">1<span>Roster</span></div>
-    <div class="step-pip" onclick="goToStep(2)">2<span>Format</span></div>
-    <div class="step-pip" onclick="goToStep(3)">3<span>Priority</span></div>
-    <div class="step-pip" onclick="goToStep(4)">4<span>Pitching</span></div>
-    <div class="step-pip" onclick="goToStep(5)">5<span>Catching</span></div>
-    <div class="step-pip" onclick="goToStep(6)">6<span>Rotation</span></div>
-    <div class="step-pip" onclick="goToStep(7)">7<span>EH Rules</span></div>
-    <div class="step-pip" onclick="goToStep(8)">8<span>Special</span></div>
-  </div>
-
-  <!-- ── STEP 1: ROSTER ─────────────────────────────────────────── -->
-  <div class="wizard-card" id="step-1">
-    <h2>Step 1: Roster</h2>
-    <p class="step-desc">Enter each player's name and assign a tier. Tier 1 = strongest, Tier 2 = developing, Tier 3 = beginners. Your roster stays in this browser. If you email a lineup, we send that lineup and your email address for delivery.</p>
-
-    <div class="field-group">
-      <div class="field-label">Team Name</div>
-      <input type="text" id="team-name" placeholder="e.g. Trash Pandas" style="max-width:280px">
-    </div>
-
-    <div class="field-group">
-      <div class="field-label">Players <span id="player-count" style="font-weight:400;color:var(--ink-soft)">(0 added)</span></div>
-      <div id="roster-import"></div>
-      <a href="lineups.html" class="lh-link">Use a roster or lineup from a past game&nbsp;&rarr;</a>
-      <div id="player-list" class="roster-grid"></div>
-      <button class="btn btn-secondary btn-full add-player-btn" onclick="addPlayer()">+ Add Player</button>
-      <div id="roster-saved-note" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:0.75rem;padding:10px 14px;background:var(--forest3);border:0;border-radius:var(--dl-r-input);font-size:0.82rem;color:var(--ink-soft);">
-        <span>&#10003; Roster saved in this browser. It will be here next time you open the builder.</span>
-        <button onclick="clearRoster()" class="btn btn-secondary btn-sm" style="white-space:nowrap">Clear roster</button>
-      </div>
+  <div class="lf-card">
+    <label class="lf-l" for="names">Who's playing?</label>
+    <p class="lf-h" id="names-h">One name per line, in batting order.</p>
+    <textarea id="names" aria-describedby="names-h count" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Sam&#10;Maya&#10;Theo B"></textarea>
+    <div class="lf-count" id="count" role="status"></div>
+    <div class="lf-row">
+      <button type="button" class="btn btn-sm btn-outline" id="useTeam" hidden></button>
+      <button type="button" class="btn btn-sm btn-outline" id="useFile">Upload a roster file</button>
+      <button type="button" class="btn btn-sm btn-outline" id="trySample">Try a sample team</button>
+      <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden>
     </div>
   </div>
 
-  <!-- ── STEP 2: FORMAT ─────────────────────────────────────────── -->
-  <div class="wizard-card" id="step-2" style="display:none">
-    <h2>Step 2: Game Format</h2>
-    <p class="step-desc">Set the game length and field configuration. EH slots are calculated automatically.</p>
-
-    <div class="input-row">
-      <div class="field-group">
-        <div class="field-label">Number of Innings</div>
-        <input type="number" id="innings" value="5" min="1" max="9">
-      </div>
-      <div class="field-group">
-        <div class="field-label">Field Positions</div>
-        <input type="number" id="field-pos" value="9" min="6" max="10" inputmode="numeric" oninput="syncFieldPos()">
-        <span class="field-hint">10 = four outfielders. Under 9 drops outfielders.</span>
-      </div>
-    </div>
-
-    <div class="field-group">
-      <div class="field-label">Outfield Format</div>
-      <div class="toggle-group" id="of-format-toggle">
-        <button class="toggle-btn active" onclick="setToggle('of-format','3of',this)">3 OF: LF / CF / RF</button>
-        <button class="toggle-btn" onclick="setToggle('of-format','4of',this)">4 OF: LF / LC / RC / RF</button>
-      </div>
-    </div>
-
-    <div class="field-group eh-box">
-      <div class="field-label">EH slots per inning</div>
-      <b id="eh-display">&ndash;</b>
-      <span class="field-hint">Roster size minus field positions. Updates automatically.</span>
-    </div>
+  <div class="lf-card lf-3">
+    <div><label class="lf-l" for="sport">Sport</label><select id="sport"><option value="baseball">Baseball</option><option value="softball">Softball</option></select></div>
+    <div><label class="lf-l" for="innings">Innings</label><select id="innings"></select></div>
+    <div><label class="lf-l" for="field">On the field</label><select id="field"><option value="9">9 kids</option><option value="10">10 kids</option><option value="8">8 kids</option><option value="7">7 kids</option><option value="6">6 kids</option><option value="all">Everyone</option></select></div>
   </div>
 
-  <!-- ── STEP 3: PRIORITY ───────────────────────────────────────── -->
-  <div class="wizard-card" id="step-3" style="display:none">
-    <h2>Step 3: Game Priority</h2>
-    <p class="step-desc">How should the lineup balance development and winning?</p>
-
-    <div class="priority-cards" id="priority-cards">
-      <div class="priority-card active" onclick="selectPriority('win',this)">
-        <div class="pc-name">Win Mode</div>
-        <div class="pc-desc">Tier 1 stays at premium IF positions. Tier 2/3 rotate through OF and EH.</div>
-      </div>
-      <div class="priority-card" onclick="selectPriority('balanced',this)">
-        <div class="pc-name">Balanced</div>
-        <div class="pc-desc">Tier 1 gets IF priority but Tier 2 gets meaningful IF reps.</div>
-      </div>
-      <div class="priority-card" onclick="selectPriority('dev',this)">
-        <div class="pc-name">Development</div>
-        <div class="pc-desc">Everyone rotates through IF. 3B used as a development slot.</div>
-      </div>
+  <details class="lf-card lf-more" id="pcMore">
+    <summary><span><b>Pitchers and catchers</b><span id="pcSum"></span></span></summary>
+    <div class="lf-in-more">
+      <div class="lf-l" id="pitL">Who's pitching?</div>
+      <p class="lf-h">Tap them in the order they'll pitch.</p>
+      <div class="lf-chips" id="pit" role="group" aria-labelledby="pitL"></div>
+      <div class="lf-l" id="catL">Who's catching?</div>
+      <div class="lf-chips" id="cat" role="group" aria-labelledby="catL"></div>
     </div>
+  </details>
+
+  <details class="lf-card lf-more" id="moreMore">
+    <summary><span><b>More choices</b><span>Team name, strongest infielders</span></span></summary>
+    <div class="lf-in-more">
+      <label class="lf-l" for="team">Team name</label>
+      <input class="lf-in" id="team" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Trash Pandas">
+      <div class="lf-l" id="strL">Want certain kids at short, second or first?</div>
+      <p class="lf-h">They'll play there most innings. They still sit as much as everyone else.</p>
+      <div class="lf-chips" id="strong" role="group" aria-labelledby="strL"></div>
+    </div>
+  </details>
+
+  <button type="button" class="pod-sw" id="podSw" role="switch" aria-checked="false">
+    <span class="tx"><b>Pod system</b><span>Each kid stays on one side of the field all game, then switches sides next game.</span></span>
+    <span class="sw" aria-hidden="true"></span>
+  </button>
+
+  <div class="lf-card" id="podCard" hidden>
+    <label class="lf-l" for="game">Which game?</label>
+    <select id="game"><option value="1">Game 1</option><option value="2">Game 2, everyone switches sides</option></select>
+    <div class="lf-l" id="sideL" style="margin-top:18px">Game 1 sides</div>
+    <p class="lf-h">Tap a name to move them to the other side.</p>
+    <div class="lf-chips" id="sides" role="group" aria-labelledby="sideL"></div>
   </div>
-
-  <!-- ── STEP 4: PITCHING ───────────────────────────────────────── -->
-  <div class="wizard-card" id="step-4" style="display:none">
-    <h2>Step 4: Pitching</h2>
-    <p class="step-desc">Assign pitchers to innings. One pitcher per inning by default.</p>
-
-    <div class="field-group">
-      <div class="field-label">Pitcher per Inning</div>
-      <div class="inning-assign" id="pitching-assign"></div>
+  <details class="lf-card lf-more podx" id="podMore" hidden>
+    <summary><span><b>How pods work</b><span>Two halves of the field, one page to print</span></span></summary>
+    <div class="podx-body">
+<div class="podx-head">
+      <div>
+        <div class="podx-print-title" id="podxTitle">DugoutLab.com Pod System</div>
+        
+      </div>
+      <button class="btn btn-outline btn-sm no-print" onclick="printPodSheet()">Print this sheet</button>
     </div>
 
-    <div class="field-group">
-      <div class="check-row">
-        <input type="checkbox" id="pitcher-eh-rule">
-        <label class="check-label" for="pitcher-eh-rule"><strong>Pitcher sits EH the inning before pitching</strong>: time to warm up before taking the mound.</label>
-      </div>
-      <div class="check-row">
-        <input type="checkbox" id="pitcher-2inn">
-        <label class="check-label" for="pitcher-2inn"><strong>Allow a pitcher to throw 2 innings</strong>: useful when you have one strong arm or fewer pitchers. Always stay within your league&#39;s pitch count and rest-day rules (Little League, or MLB and USA Baseball Pitch Smart).</label>
-      </div>
-    </div>
-
-    <div class="input-row">
-      <div class="field-group">
-        <div class="field-label">Emergency Pitcher #1</div>
-        <select id="emerg-p1"><option value="">None</option></select>
-      </div>
-      <div class="field-group">
-        <div class="field-label">Emergency Pitcher #2</div>
-        <select id="emerg-p2"><option value="">None</option></select>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── STEP 5: CATCHING ───────────────────────────────────────── -->
-  <div class="wizard-card" id="step-5" style="display:none">
-    <h2>Step 5: Catching</h2>
-    <p class="step-desc">Assign catchers to specific innings. You can use up to 3 different catchers.</p>
-
-    <div class="field-group">
-      <div class="field-label">Catcher per Inning</div>
-      <div class="inning-assign" id="catching-assign"></div>
-    </div>
-  </div>
-
-  <!-- ── STEP 6: ROTATION RULES ─────────────────────────────────── -->
-  <div class="wizard-card" id="step-6" style="display:none">
-    <h2>Step 6: Position Rotation Rules</h2>
-    <p class="step-desc">Control where your Tier 1 and Tier 2 players go.</p>
-
-    <div class="field-group">
-      <div class="field-label">Tier 1 Infield Positions</div>
-      <span class="field-hint">Which IF positions should Tier 1 players rotate through?</span>
-      <div class="toggle-group" id="t1-if-toggle">
-        <button class="toggle-btn active" data-val="SS" onclick="toggleMulti('t1-if',this)">SS</button>
-        <button class="toggle-btn active" data-val="2B" onclick="toggleMulti('t1-if',this)">2B</button>
-        <button class="toggle-btn active" data-val="1B" onclick="toggleMulti('t1-if',this)">1B</button>
-        <button class="toggle-btn" data-val="3B" onclick="toggleMulti('t1-if',this)">3B</button>
+    <div class="podx-top">
+      <svg class="podx-field" viewBox="0 0 300 278" role="img" aria-label="Field split into a right pod (first base, second base, right field, center field) and a left pod (third base, shortstop, left field), with pitcher and catcher in the middle">
+        <path class="fx-zone-r" d="M150 240 L288 102 A195 195 0 0 0 150 45 Z"/>
+        <path class="fx-zone-l" d="M150 240 L150 45 A195 195 0 0 0 12 102 Z"/>
+        <path class="fx-line" d="M150 240 L288 102 A195 195 0 0 0 12 102 Z"/>
+        <path class="fx-split" d="M150 240 L150 45"/>
+        <path class="fx-line" d="M150 240 L199 191 L150 142 L101 191 Z"/>
+        <g class="fx-p r"><circle cx="207" cy="176" r="14"/><text x="207" y="180">1B</text></g>
+        <g class="fx-p r"><circle cx="180" cy="148" r="14"/><text x="180" y="152">2B</text></g>
+        <g class="fx-p r"><circle cx="214" cy="104" r="14"/><text x="214" y="108">RF</text></g>
+        <g class="fx-p r"><circle cx="166" cy="78" r="14"/><text x="166" y="82">CF</text></g>
+        <g class="fx-p l"><circle cx="120" cy="148" r="14"/><text x="120" y="152">SS</text></g>
+        <g class="fx-p l"><circle cx="93" cy="176" r="14"/><text x="93" y="180">3B</text></g>
+        <g class="fx-p l"><circle cx="86" cy="104" r="14"/><text x="86" y="108">LF</text></g>
+        <g class="fx-p pc"><circle cx="150" cy="196" r="14"/><text x="150" y="200">P</text></g>
+        <g class="fx-p pc"><circle cx="150" cy="260" r="14"/><text x="150" y="264">C</text></g>
+        <text class="fx-tag r" x="276" y="62">RIGHT</text>
+        <text class="fx-tag l" x="24" y="62">LEFT</text>
+      </svg>
+      <div class="podx-keys">
+        <div class="podx-key r">
+          <div class="pk-name">Right pod <span>1B &middot; 2B &middot; RF &middot; CF</span></div>
+          <p>About 4 of every 7 kids. New spot every inning.</p>
+        </div>
+        <div class="podx-key l">
+          <div class="pk-name">Left pod <span>3B &middot; SS &middot; LF</span></div>
+          <p>About 3 of every 7 kids. New spot every inning.</p>
+        </div>
+        <div class="podx-key pc">
+          <div class="pk-name">Pitcher and catcher <span>a turn, not a pod</span></div>
+          <p>Step out of your pod to pitch or catch. Step back into the same pod when you are done. Not every kid pitches or catches every week.</p>
+        </div>
       </div>
     </div>
 
-    <div class="field-group">
-      <div class="field-label">Tier 1 Max Outfield Innings</div>
-      <div class="toggle-group" id="t1-of-max-toggle">
-        <button class="toggle-btn" onclick="setToggle('t1-of-max','0',this)">0: Never</button>
-        <button class="toggle-btn active" onclick="setToggle('t1-of-max','1',this)">1 inning max</button>
-        <button class="toggle-btn" onclick="setToggle('t1-of-max','any',this)">As needed</button>
+    <div class="podx-rules">
+      <div>
+        <div class="podx-k">Rotation</div>
+        <ul>
+          <li>Every kid stays in Right or Left all game</li>
+          <li>New spot every inning inside your pod</li>
+          <li>Only P and C can repeat an inning</li>
+          <li>Sitting before you pitch happens when it costs nobody a turn</li>
+        </ul>
+      </div>
+      <div>
+        <div class="podx-k">Sitting</div>
+        <ul>
+          <li>Each inning: P and C, 7 pod spots, the rest sit</li>
+          <li>Nobody sits two innings in a row if we can help it</li>
+                    <li>Sits spread as evenly as the roster allows</li>
+        </ul>
       </div>
     </div>
 
-    <div class="field-group">
-      <div class="check-row">
-        <input type="checkbox" id="3b-dev-slot" checked>
-        <label class="check-label" for="3b-dev-slot"><strong>3B as development slot</strong>: rotate a different Tier 2 player to 3B each inning.</label>
+    <div class="podx-k">One game, two kids</div>
+    <div class="podx-strip"><span class="ps-lbl r">Right pod kid</span><span class="ch r">1B</span><span class="ch r">2B</span><span class="ch r">RF</span><span class="ch sit">sit</span><span class="ch pc">P</span><span class="ch r">1B</span></div>
+    <div class="podx-strip"><span class="ps-lbl l">Left pod kid</span><span class="ch l">3B</span><span class="ch sit">sit</span><span class="ch pc">C</span><span class="ch pc">C</span><span class="ch l">SS</span><span class="ch l">LF</span></div>
+
+    <div class="podx-flip">
+      <span class="ch r wide">Game 1: Right</span><span class="podx-arrow">&rarr;</span><span class="ch l wide">Game 2: Left</span>
+      <span class="podx-flip-t">Every kid flips sides. Nobody owns a position.</span>
+    </div>
+
+    <p class="podx-why"><strong>Why pods.</strong> A kid needs a few innings on the same side of the field to stop thinking about where to stand and start reading the play. Right field backs up first. Left field backs up third. One side all game means the same angles and the same jobs. Flipping next game means they learn both. Nobody gets a permanent label. <span class="podx-src">Our coaching call from the dugout, not a study.</span></p>
+  
+    </div>
+  </details>
+
+  <div class="lf-msg" id="msg" role="alert" hidden></div>
+  <button type="button" class="btn btn-primary btn-lg lf-go" id="go">Make my lineup <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
+  <a href="lineups.html" class="lf-link" style="display:inline-flex;align-items:center">Past games</a>
+
+  <div id="res" hidden>
+    <section class="lf-card lf-out" aria-labelledby="ttl">
+      <div class="lu-sample-note no-print" id="note" hidden></div>
+      <h2 id="ttl" tabindex="-1"></h2>
+      <p class="lf-fair" id="fair"></p>
+      <div class="lf-wrap"><table class="lf-t" id="tbl"></table></div>
+      <p class="lf-h" id="legend" style="margin-top:8px"></p>
+      <div class="lf-tip no-print" id="tip" role="status"></div>
+      <div class="lf-warn no-print" id="warn" hidden></div>
+      <div class="lf-away no-print" id="away" hidden></div>
+      <div class="lf-acts no-print">
+        <button type="button" class="btn btn-outline btn-sm" id="undo" disabled>Undo</button>
+        <button type="button" class="btn btn-outline btn-sm" id="mix">Mix it up</button>
+        <button type="button" class="btn btn-outline btn-sm" id="print">Print or PDF</button>
+        <button type="button" class="btn btn-outline btn-sm" id="email">Email it</button>
       </div>
-    </div>
-  </div>
-
-  <!-- ── STEP 7: EH / BENCH RULES ──────────────────────────────── -->
-  <div class="wizard-card" id="step-7" style="display:none">
-    <h2>Step 7: EH and Bench Rules</h2>
-    <p class="step-desc">Control how sitting time is distributed.</p>
-
-    <div class="field-group">
-      <div class="field-label">Max Times a Player Can Sit (EH)</div>
-      <input type="number" id="max-sit" value="1" min="0" max="5" style="max-width:100px">
-    </div>
-
-    <div class="field-group">
-      <div class="check-row">
-        <input type="checkbox" id="t1-never-sit">
-        <label class="check-label" for="t1-never-sit"><strong>Tier 1 players never sit</strong>: they are in the field every inning.</label>
-      </div>
-      <div class="check-row">
-        <input type="checkbox" id="even-sit" checked>
-        <label class="check-label" for="even-sit"><strong>Auto-distribute EH slots evenly</strong> across Tier 2 and Tier 3 players.</label>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── STEP 8: SPECIAL RULES ──────────────────────────────────── -->
-  <div class="wizard-card" id="step-8" style="display:none">
-    <h2>Step 8: Special Rules <span style="font-size:0.8125rem;font-weight:400;color:var(--text-light)">(optional)</span></h2>
-    <p class="step-desc">Player-specific locks and inning-specific overrides.</p>
-
-    <div class="field-group">
-      <div class="field-label">Player Locks</div>
-      <span class="field-hint">e.g. "Will plays IF only" or "Maya must play CF every inning"</span>
-      <div id="player-locks"></div>
-      <button class="btn btn-secondary btn-full add-player-btn" onclick="addLock()" style="margin-top:0.4rem">+ Add Player Lock</button>
-    </div>
-
-    <div class="field-group">
-      <div class="field-label">Inning Overrides</div>
-      <span class="field-hint">Force a specific player to a specific position in a specific inning.</span>
-      <div id="inning-overrides"></div>
-      <button class="btn btn-secondary btn-full add-player-btn" onclick="addOverride()" style="margin-top:0.4rem">+ Add Inning Override</button>
-    </div>
-
-    <div class="field-group">
-      <div class="field-label">Additional Notes <span style="font-size:0.8125rem;font-weight:400;color:var(--text-light)">(optional)</span></div>
-      <textarea id="extra-notes" rows="3" placeholder="e.g. Start Tier 2 players at IF in inning 1 for development exposure..."></textarea>
-    </div>
-  </div>
-
-  <!-- ── WIZARD FOOTER ──────────────────────────────────────────── -->
-  <div class="wizard-footer" id="wizard-footer">
-    <button class="btn btn-secondary btn-prev" id="btn-prev" onclick="prevStep()" style="visibility:hidden">Back</button>
-    <button class="btn btn-primary btn-next" id="btn-next" onclick="nextStep()">Next <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
-  </div>
-
-  <!-- ── GENERATING OVERLAY ─────────────────────────────────────── -->
-  <div class="generating-overlay" id="generating">
-    <div class="spinner"></div>
-    <div style="font-family:var(--serif);font-size:1.2rem;color:var(--ink);margin-bottom:0.5rem;letter-spacing:-0.01em;font-weight:600">Building your lineup...</div>
-    <div style="font-size:0.88rem;color:var(--ink-soft)">Resolving all your constraints.<br>This takes a fraction of a second.</div>
-  </div>
-
-  <!-- ── LINEUP OUTPUT ──────────────────────────────────────────── -->
-  <div class="lineup-output" id="lineup-output">
-    <div class="lineup-header">
-      <h3 id="lineup-title">Your lineup</h3>
-      <div class="lineup-actions">
-        <button class="btn btn-secondary btn-print" onclick="window.print()">Print</button>
-        <button class="btn btn-primary btn-pdf" onclick="downloadPDF()">Download PDF</button>
-        <button class="btn btn-secondary btn-print" onclick="goEmail()">Email</button>
-        <button class="btn btn-secondary btn-print" onclick="resetWizard()">New Lineup</button>
-        <a class="btn btn-secondary btn-print" href="lineups.html">Past games</a>
-      </div>
-    </div>
-    <div class="lu-sample-note" id="lu-from-note" hidden role="status">
-      <div><b id="lu-from-h">From a past game.</b><span>This is the lineup exactly as you saved it. Tap New Lineup to change anything and build again.</span></div>
-    </div>
-    <div class="lu-sample-note" id="lu-sample-note" hidden role="status">
-      <div><b>This is a sample team.</b><span>Pitchers and catchers are set by inning, sitting is spread across the roster, and you can see every kid's spot each inning. Ready for yours?</span></div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="useMyRoster()">Enter my roster</button>
-    </div>
-    <div class="lineup-table-wrap">
-      <table class="lineup-table" id="lineup-table">
-        <thead id="lineup-thead"></thead>
-        <tbody id="lineup-tbody"></tbody>
-      </table>
-      <div class="lineup-notes" id="lineup-notes" hidden></div>
-    </div>
+    </section>
     <div id="history-slot"></div>
     <div id="email-slot"></div>
   </div>
-
-</div><!-- /wizard-wrap -->
+</div>
 
 <footer class="footer">
   <div class="footer-inner">
@@ -512,656 +413,11 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:foc
   </div>
 </footer>
 
-<script src="js/roster-import.js?v=20261227t"></script>
-<script>
-  /* Roster import: replace the rows with the uploaded names. Tier from the file, else keep the old tier, else 2. */
-  RosterImport.mount(document.getElementById('roster-import'), function (names, recs) {
-    var tiers = {};
-    state.players.forEach(function (p) { if (p.name && p.name.trim()) tiers[p.name.trim().toLowerCase()] = p.tier; });
-    state.players = [];
-    document.getElementById('player-list').innerHTML = '';
-    recs.forEach(function (r) { addPlayer(r.name, r.tier || tiers[r.name.toLowerCase()] || '2'); });
-    saveRoster(); updatePlayerCount(); showRosterSavedNote();
-  }, { template: {
-    file: 'dugoutlab-lineup-roster.csv',
-    cols: ['Name', 'Tier'],
-    rows: [['Example Maya', '1'], ['Example Theo', '2'], ['Example Nora', '3']],
-    note: 'Tier 1 = strongest, 2 = developing, 3 = beginner. Blank tier = 2.'
-  }, auto: {
-    key: 'lineup',
-    isEmpty: function () { return !loadRoster().length; },
-    onTeamName: function (n) { var el = document.getElementById('team-name'); if (el && !el.value.trim()) el.value = n; }
-  } });
-</script>
-<script src="js/site.js?v=20261228c"></script>
-<script src="js/lineup-engine.js?v=20261227t"></script>
-<script src="js/lineup-email.js?v=20261227t"></script>
-<script src="js/lineup-history.js?v=20261227t"></script>
-<script>
-// ── STATE ──────────────────────────────────────────────────────────
-var state = {
-  step: 1,
-  totalSteps: 8,
-  players: [],       // [{name, tier}]
-  teamName: '',
-  innings: 5,
-  fieldPos: 9,
-  ofFormat: '3of',   // '3of' | '4of'
-  priority: 'win',   // 'win' | 'balanced' | 'dev'
-  pitchers: [],      // [playerName per inning]
-  pitcherRest: false,
-  pitcher2Inn: false,
-  emergP1: '',
-  emergP2: '',
-  catchers: [],      // [playerName per inning]
-  t1IfPositions: ['SS','2B','1B'],
-  t1OfMax: '1',
-  threeBDev: true,
-  maxSit: 1,
-  t1NeverSit: false,
-  evenSit: true,
-  playerLocks: [],   // [{player, rule, position}]
-  inningOverrides: [], // [{player, inning, position}]
-  extraNotes: '',
-  lineup: null,      // generated lineup
-};
-
-// Toggle state maps
-var toggleVals = { 'of-format': '3of', 't1-of-max': '1' };
-var multiVals  = { 't1-if': ['SS','2B','1B'] };
-
-// ── INIT ───────────────────────────────────────────────────────────
-window.addEventListener('DOMContentLoaded', function() {
-  // Wipe any legacy API key from previous version of the site.
-  try { localStorage.removeItem('dugout_api_key'); } catch (e) {}
-
-  // Load a saved roster if one exists, otherwise start with 10 empty rows.
-  var saved = loadRoster();
-  if (saved && saved.length) {
-    saved.forEach(function(p){ addPlayer(p.name, p.tier); });
-    // pad to at least 9 rows for easy editing
-    while (state.players.length < 9) addPlayer();
-    showRosterSavedNote();
-  } else {
-    for (var i = 0; i < 10; i++) addPlayer();
-  }
-  loadFromHistory();
-});
-
-// ── FROM LINEUP HISTORY (lineups.html "Use this lineup" / "Use this roster") ──
-function loadFromHistory() {
-  var h = window.LineupHistory && LineupHistory.takeHandoff();
-  if (!h) return;
-  var r = h.rec, cfg = r.config || {};
-  var roster = (r.players && r.players.length ? r.players : r.rows).map(function (p) {
-    return { name: p.name, tier: String(p.tier || '2') };
-  });
-  state.players = []; document.getElementById('player-list').innerHTML = '';
-  roster.forEach(function (p) { addPlayer(p.name, p.tier); });
-  while (state.players.length < 9) addPlayer();
-  saveRoster(); updatePlayerCount(); showRosterSavedNote();
-  document.getElementById('team-name').value = r.team || '';
-  if (r.tool === 'compete') {
-    if (r.innings) document.getElementById('innings').value = r.innings;
-    if (cfg.fieldPos) { document.getElementById('field-pos').value = cfg.ofFormat === '4of' ? 10 : cfg.fieldPos; syncFieldPos(); }
-    state.pitchers = (cfg.pitchers || []).slice(); state.catchers = (cfg.catchers || []).slice();
-  }
-  var demo = document.getElementById('lu-demo'); if (demo) demo.style.display = 'none';
-  if (window.DL && DL.track) DL.track('lineup_reused');
-  if (h.mode !== 'lineup' || r.tool !== 'compete') {
-    setTimeout(function () { document.getElementById('step-1').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
-    return;
-  }
-  state.teamName = r.team || 'My Team';
-  state.innings = r.innings || (r.rows[0] && r.rows[0].cells.length) || 5;
-  state.historyId = r.id;
-  var rows = r.rows.slice().sort(function (a, b) { return (a.bat || 99) - (b.bat || 99); });
-  state.lineup = { lineup: rows.map(function (x) { return { name: x.name, positions: x.cells.slice() }; }), flags: [] };
-  document.getElementById('step-' + state.step).style.display = 'none';
-  document.getElementById('wizard-footer').style.display = 'none';
-  renderLineup(state.lineup, r);
-  document.getElementById('lu-from-h').textContent = 'From ' + LineupHistory.fmtDate(r.date) + (r.opp ? ' vs ' + r.opp : '') + '.';
-  document.getElementById('lu-from-note').hidden = false;
-  setTimeout(function () { document.getElementById('lineup-output').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
-}
-
-// The game as it will be kept in Lineup History.
-function lineupForHistory() {
-  var data = state.lineup; if (!data || window.LU_SAMPLE) return null;
-  return {
-    tool: 'compete', team: state.teamName, innings: state.innings,
-    title: document.getElementById('lineup-title').textContent,
-    rows: (data.lineup || []).map(function (p, i) { return { name: p.name, bat: i + 1, cells: (p.positions || []).map(function (x) { return x || 'EH'; }) }; }),
-    players: state.players.filter(function (p) { return p.name && p.name.trim(); }).map(function (p) { return { name: p.name.trim(), tier: p.tier }; }),
-    config: { fieldPos: state.fieldPos, ofFormat: state.ofFormat, priority: state.priority, pitchers: (state.pitchers || []).slice(), catchers: (state.catchers || []).slice() }
-  };
-}
-
-// ── ROSTER PERSISTENCE (saved on this device) ──────────────────────
-var ROSTER_KEY = 'dugout_roster_v1';
-function saveRoster() {
-  if (window.LU_SAMPLE) return; /* never overwrite a coach's roster with the sample team */
-  try {
-    var data = getNamedPlayers(); /* the rows on screen are the roster */
-    if (data.length) localStorage.setItem(ROSTER_KEY, JSON.stringify(data));
-    else localStorage.removeItem(ROSTER_KEY);
-  } catch (e) {}
-}
-function loadRoster() {
-  try { return JSON.parse(localStorage.getItem(ROSTER_KEY) || '[]'); }
-  catch (e) { return []; }
-}
-function clearRoster() {
-  if (!confirm('Clear the saved roster from this device? This cannot be undone.')) return;
-  try { localStorage.removeItem(ROSTER_KEY); } catch (e) {}
-  // reset rows
-  state.players = [];
-  document.getElementById('player-list').innerHTML = '';
-  for (var i = 0; i < 10; i++) addPlayer();
-  var note = document.getElementById('roster-saved-note');
-  if (note) note.style.display = 'none';
-}
-function showRosterSavedNote() {
-  var note = document.getElementById('roster-saved-note');
-  if (note) note.style.display = 'flex';
-}
-
-// ── PLAYER MANAGEMENT ──────────────────────────────────────────────
-function addPlayer(prefillName, prefillTier) {
-  var idx = state.players.length;
-  var nm = prefillName || '';
-  var tr = prefillTier || '2';
-  state.players.push({ name: nm, tier: tr });
-
-  var row = document.createElement('div');
-  row.className = 'player-row';
-  row.dataset.idx = idx;
-  var esc = nm.replace(/"/g, '&quot;');
-  row.innerHTML =
-    '<input type="text" placeholder="Player name" value="' + esc + '" onchange="updatePlayer(' + idx + ',\'name\',this.value)">' +
-    '<select class="tier-select" onchange="updatePlayer(' + idx + ',\'tier\',this.value)">' +
-    '<option value="1"' + (tr==='1'?' selected':'') + '>T1</option>' +
-    '<option value="2"' + (tr==='2'?' selected':'') + '>T2</option>' +
-    '<option value="3"' + (tr==='3'?' selected':'') + '>T3</option>' +
-    '</select>' +
-    '<button class="remove-btn" onclick="removePlayer(' + idx + ')">&#x2715;</button>';
-
-  document.getElementById('player-list').appendChild(row);
-  updatePlayerCount();
-}
-
-function updatePlayer(idx, field, val) {
-  if (state.players[idx]) state.players[idx][field] = val;
-  updatePlayerCount();
-  saveRoster();
-  showRosterSavedNote();
-}
-
-function removePlayer(idx) {
-  var rows = document.querySelectorAll('.player-row');
-  rows[idx] && rows[idx].remove();
-  state.players.splice(idx, 1);
-  // Re-index remaining rows
-  document.querySelectorAll('.player-row').forEach(function(r, i) {
-    r.dataset.idx = i;
-    var inp = r.querySelector('input');
-    var sel = r.querySelector('select');
-    var btn = r.querySelector('button');
-    inp.setAttribute('onchange', 'updatePlayer(' + i + ',\'name\',this.value)');
-    sel.setAttribute('onchange', 'updatePlayer(' + i + ',\'tier\',this.value)');
-    btn.setAttribute('onclick', 'removePlayer(' + i + ')');
-    state.players[i] = { name: inp.value, tier: sel.value };
-  });
-  updatePlayerCount();
-  saveRoster();
-}
-
-function updatePlayerCount() {
-  var named = getNamedPlayers().length;
-  document.getElementById('player-count').textContent = '(' + named + ' added)';
-  updateEHDisplay();
-}
-
-function updateEHDisplay() {
-  var named  = getNamedPlayers().length;
-  var fpos   = fieldCount();
-  var eh     = Math.max(0, named - fpos);
-  var el     = document.getElementById('eh-display');
-  if (el) el.textContent = named > 0 ? eh + ' EH per inning' : '\u2013';
-}
-
-// Every row on screen, blank ones included, so state.players[i] always matches row i.
-function getRows() {
-  return Array.prototype.map.call(document.querySelectorAll('.player-row'), function(r) {
-    return { name: r.querySelector('input').value.trim(), tier: r.querySelector('select').value };
-  });
-}
-function getNamedPlayers() {
-  return getRows().filter(function(p) { return p.name; });
-}
-// "Pick" lists: names are typed by hand, so escape them.
-function playerOptions(blank) {
-  return (blank ? '<option value="">' + blank + '</option>' : '') +
-    getNamedPlayers().map(function(p) { return '<option value="' + escHtml(p.name) + '">' + escHtml(p.name) + '</option>'; }).join('');
-}
-
-// ── TOGGLE HELPERS ─────────────────────────────────────────────────
-function setToggle(key, val, btn) {
-  toggleVals[key] = val;
-  var group = btn.closest('.toggle-group');
-  group.querySelectorAll('.toggle-btn').forEach(function(b){ b.classList.remove('active'); });
-  btn.classList.add('active');
-  if (key === 'of-format') { state.ofFormat = val; document.getElementById('field-pos').value = val === '4of' ? 10 : 9; updateEHDisplay(); }
-  if (key === 't1-of-max') state.t1OfMax = val;
-}
-
-// 10 on the field means four outfielders; 9 or fewer means three or less.
-function fieldCount() {
-  var n = parseInt(document.getElementById('field-pos').value, 10) || 9;
-  return Math.max(6, Math.min(10, n));
-}
-function syncFieldPos() {
-  var four = fieldCount() === 10, btns = document.querySelectorAll('#of-format-toggle .toggle-btn');
-  toggleVals['of-format'] = state.ofFormat = four ? '4of' : '3of';
-  btns[0].classList.toggle('active', !four); btns[1].classList.toggle('active', four);
-  updateEHDisplay();
-}
-
-function toggleMulti(key, btn) {
-  var val = btn.dataset.val;
-  var arr = multiVals[key] || [];
-  var idx = arr.indexOf(val);
-  if (idx === -1) { arr.push(val); btn.classList.add('active'); }
-  else { arr.splice(idx,1); btn.classList.remove('active'); }
-  multiVals[key] = arr;
-}
-
-function selectPriority(val, card) {
-  state.priority = val;
-  document.querySelectorAll('.priority-card').forEach(function(c){ c.classList.remove('active'); });
-  card.classList.add('active');
-}
-
-// ── PITCHER / CATCHER SELECTS ──────────────────────────────────────
-function buildPitchingStep() {
-  var inn = parseInt(document.getElementById('innings').value) || 5;
-  while (state.pitchers.length < inn) state.pitchers.push('');
-  var container = document.getElementById('pitching-assign');
-  container.innerHTML = '';
-  for (var i = 0; i < inn; i++) {
-    (function(idx) {
-      var col = document.createElement('div');
-      col.className = 'inning-col';
-      var sel = document.createElement('select');
-      sel.innerHTML = playerOptions('TBD');
-      sel.value = state.pitchers[idx] || '';
-      sel.addEventListener('change', function(){ state.pitchers[idx] = this.value; });
-      col.innerHTML = '<div class="inning-col-head">Inn ' + (idx+1) + '</div>';
-      col.appendChild(sel);
-      container.appendChild(col);
-    })(i);
-  }
-  // Emergency pitcher selects
-  ['emerg-p1','emerg-p2'].forEach(function(id) {
-    var sel = document.getElementById(id), was = sel.value;
-    sel.innerHTML = playerOptions('None');
-    sel.value = was; if (sel.selectedIndex < 0) sel.value = '';
-  });
-}
-
-function buildCatchingStep() {
-  var inn = parseInt(document.getElementById('innings').value) || 5;
-  while (state.catchers.length < inn) state.catchers.push('');
-  var container = document.getElementById('catching-assign');
-  container.innerHTML = '';
-  for (var i = 0; i < inn; i++) {
-    (function(idx) {
-      var col = document.createElement('div');
-      col.className = 'inning-col';
-      var sel = document.createElement('select');
-      sel.innerHTML = playerOptions('TBD');
-      sel.value = state.catchers[idx] || '';
-      sel.addEventListener('change', function(){ state.catchers[idx] = this.value; });
-      col.innerHTML = '<div class="inning-col-head">Inn ' + (idx+1) + '</div>';
-      col.appendChild(sel);
-      container.appendChild(col);
-    })(i);
-  }
-}
-
-// ── PLAYER LOCKS & OVERRIDES ───────────────────────────────────────
-function addLock() {
-  var div = document.createElement('div');
-  div.className = 'rule-row';
-  div.innerHTML =
-    '<select class="lock-player">' +
-      playerOptions() +
-    '</select>' +
-    '<span class="rule-verb">plays only</span>' +
-    '<select class="lock-pos pos-select">' +
-      ['SS','2B','1B','3B','LF','CF','RF','LC','RC','P','C','IF only','OF only'].map(function(p){ return '<option>' + p + '</option>'; }).join('') +
-    '</select>' +
-    '<button class="remove-btn" onclick="this.parentNode.remove()">&#x2715;</button>';
-  document.getElementById('player-locks').appendChild(div);
-}
-
-function addOverride() {
-  var inn = parseInt(document.getElementById('innings').value) || 5;
-  var div = document.createElement('div');
-  div.className = 'rule-row';
-  div.innerHTML =
-    '<span class="rule-verb">Inning</span>' +
-    '<select class="ovr-inn pos-select">' +
-      Array.from({length:inn},function(_,i){ return '<option value="' + (i+1) + '">' + (i+1) + '</option>'; }).join('') +
-    '</select>' +
-    '<select class="ovr-player">' +
-      playerOptions() +
-    '</select>' +
-    '<span class="rule-verb">at</span>' +
-    '<select class="ovr-pos pos-select">' +
-      ['SS','2B','1B','3B','LF','CF','RF','LC','RC','P','C','EH'].map(function(p){ return '<option>' + p + '</option>'; }).join('') +
-    '</select>' +
-    '<button class="remove-btn" onclick="this.parentNode.remove()">&#x2715;</button>';
-  document.getElementById('inning-overrides').appendChild(div);
-}
-
-// ── STEP NAVIGATION ────────────────────────────────────────────────
-function goToStep(n) {
-  if (n < 1 || n > state.totalSteps) return;
-
-  // Build dynamic step content when entering
-  if (n === 4) buildPitchingStep();
-  if (n === 5) buildCatchingStep();
-
-  document.getElementById('step-' + state.step).style.display = 'none';
-  state.step = n;
-  document.getElementById('step-' + n).style.display = 'block';
-  // Coming back to a step after a lineup is built: bring Back and Generate back too.
-  document.getElementById('wizard-footer').style.display = 'flex';
-
-  // Update progress bar
-  document.querySelectorAll('.step-pip').forEach(function(pip, i) {
-    pip.classList.remove('active','done');
-    if (i + 1 === n) pip.classList.add('active');
-    else if (i + 1 < n) pip.classList.add('done');
-  });
-
-  // Show/hide footer buttons
-  document.getElementById('btn-prev').style.visibility = n > 1 ? 'visible' : 'hidden';
-  var nextBtn = document.getElementById('btn-next');
-  if (n === state.totalSteps) {
-    nextBtn.textContent = 'Generate Lineup';
-    nextBtn.className = 'btn btn-primary btn-generate';
-    nextBtn.onclick = generateLineup;
-  } else {
-    nextBtn.innerHTML = 'Next <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg>';
-    nextBtn.className = 'btn btn-primary btn-next';
-    nextBtn.onclick = nextStep;
-  }
-
-  // EH display update
-  if (n === 2) updateEHDisplay();
-}
-
-function nextStep() { goToStep(state.step + 1); }
-function prevStep() { goToStep(state.step - 1); }
-
-// ── COLLECT STATE BEFORE GENERATE ─────────────────────────────────
-function collectState() {
-  state.teamName = document.getElementById('team-name').value.trim() || 'My Team';
-  state.innings  = parseInt(document.getElementById('innings').value) || 5;
-  state.innings  = Math.max(1, Math.min(9, state.innings));
-  state.fieldPos = fieldCount();
-  state.players  = getRows(); // blanks stay, so rows and state keep the same numbering
-  state.t1IfPositions = multiVals['t1-if'] || ['SS','2B','1B'];
-  state.t1OfMax  = toggleVals['t1-of-max'] || '1';
-  state.ofFormat = toggleVals['of-format'] || '3of';
-  state.pitcherRest = document.getElementById('pitcher-eh-rule').checked;
-  state.pitcher2Inn   = document.getElementById('pitcher-2inn').checked;
-  state.emergP1  = document.getElementById('emerg-p1').value;
-  state.emergP2  = document.getElementById('emerg-p2').value;
-  state.threeBDev = document.getElementById('3b-dev-slot').checked;
-  state.maxSit   = parseInt(document.getElementById('max-sit').value, 10);
-  if (isNaN(state.maxSit)) state.maxSit = 1;
-  state.t1NeverSit = document.getElementById('t1-never-sit').checked;
-  state.evenSit  = document.getElementById('even-sit').checked;
-  state.extraNotes = document.getElementById('extra-notes').value.trim();
-
-  // Player locks
-  state.playerLocks = [];
-  document.querySelectorAll('#player-locks .rule-row').forEach(function(row) {
-    state.playerLocks.push({
-      player: row.querySelector('.lock-player') ? row.querySelector('.lock-player').value : '',
-      position: row.querySelector('.lock-pos') ? row.querySelector('.lock-pos').value : ''
-    });
-  });
-
-  // Inning overrides
-  state.inningOverrides = [];
-  document.querySelectorAll('#inning-overrides .rule-row').forEach(function(row) {
-    state.inningOverrides.push({
-      inning: row.querySelector('.ovr-inn') ? row.querySelector('.ovr-inn').value : '',
-      player: row.querySelector('.ovr-player') ? row.querySelector('.ovr-player').value : '',
-      position: row.querySelector('.ovr-pos') ? row.querySelector('.ovr-pos').value : ''
-    });
-  });
-}
-
-// ── GENERATE (pure JS, no API) ─────────────────────────────────────
-// Build a position-by-inning matrix using a scored, constraint-aware
-// algorithm. Same input/output shape as the legacy API version, so the
-// existing renderLineup() works unchanged.
-function generateLineup(anyway) {
-  collectState();
-  var named = getNamedPlayers(), seen = {}, twice = '';
-  if (named.length < 2) {
-    showError('Please add at least 2 players before generating a lineup.');
-    return;
-  }
-  named.forEach(function (p) { var k = p.name.toLowerCase(); if (seen[k]) twice = p.name; seen[k] = 1; });
-  if (twice) {
-    showError('Two players are named ' + twice + '. Add a last initial in Step 1 so the lineup can tell them apart.');
-    return;
-  }
-  // A lineup with nobody pitching or catching is not finished. Say so before building it.
-  if (anyway !== true && !window.LU_SAMPLE) {
-    var noP = openInnings(state.pitchers, named), noC = openInnings(state.catchers, named);
-    if (noP.length || noC.length) {
-      showError([noP.length ? 'No pitcher picked for ' + inningList(noP) + '.' : '', noC.length ? 'No catcher picked for ' + inningList(noC) + '.' : ''].join(' ').trim(),
-        [[noP.length ? 'Pick pitchers' : 'Pick catchers', function () { showError(''); goToStep(noP.length ? 4 : 5); }],
-         ['Build it anyway', function () { generateLineup(true); }]]);
-      return;
-    }
-  }
-
-  showError('');
-  document.getElementById('generating').classList.add('show');
-  document.getElementById('lineup-output').classList.remove('show');
-  document.getElementById('wizard-footer').style.display = 'none';
-
-  // Run async-ish so the spinner renders. Tiny delay is plenty since
-  // the algorithm itself is sub-millisecond.
-  setTimeout(function() {
-    try {
-      var result = buildLineupMatrix(state);
-      state.lineup = result;
-      state.historyId = null;
-      document.getElementById('lu-from-note').hidden = true;
-      renderLineup(result);
-      if (!window.LU_SAMPLE && window.DL && DL.track) DL.track('lineup_built');
-    } catch (e) {
-      showError('Could not build lineup: ' + e.message);
-      document.getElementById('wizard-footer').style.display = 'flex';
-    } finally {
-      document.getElementById('generating').classList.remove('show');
-    }
-  }, 60);
-}
-
-function openInnings(list, named) {
-  var out = [];
-  for (var i = 0; i < state.innings; i++) if (!named.some(function (p) { return p.name === (list || [])[i]; })) out.push(i + 1);
-  return out;
-}
-function inningList(a) {
-  if (a.length === state.innings) return 'any inning';
-  return (a.length > 1 ? 'innings ' + a.slice(0, -1).join(', ') + ' and ' : 'inning ') + a[a.length - 1];
-}
-
-// ── CORE ALGORITHM: js/lineup-engine.js (buildLineupMatrix) ─────────
-
-// ── RENDER LINEUP ──────────────────────────────────────────────────
-function renderLineup(data, fromRec) {
-  var inn = state.innings;
-
-  // Header
-  var thead = document.getElementById('lineup-thead');
-  var headerRow = '<tr><th class="player-col">Player</th>';
-  for (var i = 1; i <= inn; i++) headerRow += '<th><span class="th-inn">Inning </span>' + i + '</th>';
-  headerRow += '</tr>';
-  thead.innerHTML = headerRow;
-
-  // Body
-  var tbody = document.getElementById('lineup-tbody');
-  tbody.innerHTML = '';
-  var players = data.lineup || [];
-
-  players.forEach(function(player, rowIdx) {
-    var tr = document.createElement('tr');
-    var batNum = rowIdx + 1;
-    var td = '<td class="player-name">' + batNum + '. ' + escHtml(player.name) + '</td>';
-    (player.positions || []).forEach(function(pos) {
-      td += '<td>' + positionBadge(pos) + '</td>';
-    });
-    tr.innerHTML = td;
-    tbody.appendChild(tr);
-  });
-
-  // Under the grid: anything still open, and what the coach asked us to keep in view
-  var notes = (data.flags || []).map(function (f) { return '<li>' + escHtml(f) + '</li>'; });
-  var emerg = fromRec ? [] : [state.emergP1, state.emergP2].filter(Boolean);
-  if (emerg.length) notes.push('<li><b>Emergency pitchers:</b> ' + escHtml(emerg.join(', ')) + '</li>');
-  if (!fromRec && state.extraNotes) notes.push('<li><b>Your notes:</b> ' + escHtml(state.extraNotes) + '</li>');
-  var box = document.getElementById('lineup-notes');
-  box.innerHTML = notes.length ? '<ul>' + notes.join('') + '</ul>' : '';
-  box.hidden = !notes.length;
-
-  // Title
-  document.getElementById('lineup-title').textContent = state.teamName + ': ' + inn + '-Inning Lineup';
-
-  document.getElementById('lineup-output').classList.add('show');
-  var hs = document.getElementById('history-slot');
-  if (window.LU_SAMPLE || !window.LineupHistory) hs.innerHTML = '';
-  else LineupHistory.saveBar(hs, function () {
-    var rec = lineupForHistory();
-    if (rec && fromRec) { rec.players = fromRec.players || rec.players; rec.config = fromRec.config || rec.config; }
-    return rec;
-  }, fromRec || null);
-  LineupEmail.mount(document.getElementById('email-slot'), lineupForEmail);
-}
-
-function escHtml(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-
-// The lineup exactly as shown: batting order, names, positions. No tiers, no notes.
-function lineupForEmail() {
-  var data = state.lineup || {}, inn = state.innings, cols = [];
-  for (var i = 1; i <= inn; i++) cols.push('Inning ' + i);
-  return {
-    title: document.getElementById('lineup-title').textContent,
-    mode: 'Compete Mode',
-    details: [inn + ' innings. Batting order is top to bottom.'],
-    firstCol: 'Batting order',
-    columns: cols,
-    rows: (data.lineup || []).map(function (p, idx) {
-      return { name: (idx + 1) + '. ' + p.name, cells: (p.positions || []).map(function (x) { return x || 'EH'; }) };
-    }),
-    legend: 'EH = extra hitter: bats in the order, off the field that inning.'
-  };
-}
-
-function goEmail() {
-  var slot = document.getElementById('email-slot');
-  slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  var f = slot.querySelector('.le-email'); if (f && !f.disabled) setTimeout(function () { f.focus(); }, 400);
-}
-
-function positionBadge(pos) {
-  if (!pos) return '<span class="pos-badge pos-EH">EH</span>';
-  var ifPos  = ['SS','2B','1B','3B'];
-  var ofPos  = ['LF','CF','RF','LC','RC'];
-  var cls = 'pos-' + pos;
-  if (pos === 'P')  return '<span class="pos-badge pos-P">P</span>';
-  if (pos === 'C')  return '<span class="pos-badge pos-C">C</span>';
-  if (ifPos.indexOf(pos) !== -1) return '<span class="pos-badge pos-SS">' + pos + '</span>';
-  if (ofPos.indexOf(pos) !== -1) return '<span class="pos-badge pos-LF">' + pos + '</span>';
-  if (pos === 'EH') return '<span class="pos-badge pos-EH">EH</span>';
-  return '<span class="pos-badge">' + pos + '</span>';
-}
-
-// ── PDF DOWNLOAD (client-side via print) ──────────────────────────
-function downloadPDF() {
-  window.print();
-}
-
-// ── RESET ─────────────────────────────────────────────────────────
-// ── SAMPLE TEAM: first-use demo, kept apart from the saved roster ──
-var luStash = null;
-var LU_SAMPLE_TEAM = [['Ava','1'],['Ben','1'],['Cam','1'],['Dev','2'],['Eli','2'],['Finn','2'],['Gus','2'],['Hana','2'],['Ivy','3'],['Jo','3'],['Kai','3']];
-function tryDemoTeam() {
-  if (!window.LU_SAMPLE) {
-    luStash = { players: state.players.map(function (p) { return { name: p.name, tier: p.tier }; }), team: document.getElementById('team-name').value,
-      pitchers: state.pitchers.slice(), catchers: state.catchers.slice() };
-  }
-  window.LU_SAMPLE = true;
-  document.getElementById('player-list').innerHTML = ''; state.players = [];
-  LU_SAMPLE_TEAM.forEach(function (p) { addPlayer(p[0], p[1]); });
-  document.getElementById('team-name').value = 'Sample Team';
-  state.pitchers = ['Ava', 'Ava', 'Ben', 'Ben', 'Cam'];
-  state.catchers = ['Gus', 'Gus', 'Hana', 'Hana', 'Dev'];
-  document.getElementById('pitcher-2inn').checked = true;
-  document.getElementById('lu-sample-note').hidden = false;
-  generateLineup();
-  if (window.DL && DL.track) DL.track('lineup_demo');
-  setTimeout(function () { document.getElementById('lineup-output').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 200);
-}
-function useMyRoster() {
-  window.LU_SAMPLE = false;
-  document.getElementById('lu-sample-note').hidden = true;
-  document.getElementById('player-list').innerHTML = ''; state.players = [];
-  var rows = luStash && luStash.players.some(function (p) { return p.name && p.name.trim(); }) ? luStash.players : null;
-  if (rows) rows.forEach(function (p) { addPlayer(p.name, p.tier); }); else for (var i = 0; i < 10; i++) addPlayer();
-  while (state.players.length < 9) addPlayer();
-  document.getElementById('team-name').value = luStash ? luStash.team : '';
-  state.pitchers = luStash ? luStash.pitchers : []; state.catchers = luStash ? luStash.catchers : [];
-  luStash = null;
-  document.getElementById('pitcher-2inn').checked = false;
-  resetWizard();
-  setTimeout(function () { var f = document.querySelector('#player-list input'); document.getElementById('step-1').scrollIntoView({ behavior: 'smooth', block: 'start' }); if (f) f.focus({ preventScroll: true }); }, 50);
-}
-
-function resetWizard() {
-  if (window.LU_SAMPLE) { window.LU_SAMPLE = false; useMyRoster(); return; }
-  document.getElementById('lineup-output').classList.remove('show');
-  document.getElementById('wizard-footer').style.display = 'flex';
-  goToStep(1);
-}
-
-// ── ERROR ─────────────────────────────────────────────────────────
-// actions: [[label, function], ...] shown as buttons under the message
-function showError(msg, actions) {
-  var el = document.getElementById('error-box');
-  if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
-  el.textContent = msg; el.classList.add('show');
-  if (actions) {
-    var row = document.createElement('div'); row.className = 'error-acts';
-    actions.forEach(function (a, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm ' + (i ? 'btn-outline' : 'btn-primary');
-      b.textContent = a[0]; b.addEventListener('click', a[1]); row.appendChild(b);
-    });
-    el.appendChild(row);
-  }
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-</script>
+<script src="js/roster-import.js?v=20261228z"></script>
+<script src="js/site.js?v=20261228z"></script>
+<script src="js/lineup-fair.js?v=20261228z"></script>
+<script src="js/lineup-email.js?v=20261228z"></script>
+<script src="js/lineup-history.js?v=20261228z"></script>
+<script src="js/lineup-page.js?v=20261228z"></script>
 </body>
 </html>

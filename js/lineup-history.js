@@ -1,11 +1,11 @@
-/* DugoutLab Lineup History: every game a coach saves from Compete Mode or Pod Rotation.
+/* DugoutLab Lineup History: every game a coach saves from the lineup page (lineup.html).
 
    Saved on this phone first (dl_lineups_v1). Signed in, each save also goes to the coach account
    (/api/team/lineups) so it follows the coach to any phone. Anything that fails waits and is sent again.
 
    LineupHistory.save(rec)      -> Promise of the saved record. rec = {
-       tool: 'compete' | 'pods', date: 'YYYY-MM-DD', team, opp, title, innings,
-       rows:    [{ name, bat (1-based, compete only), pod ('right'|'left', pods only), cells: ['P','SS','EH',...] }],
+       tool: 'compete' (pods off) | 'pods' (pods on), date: 'YYYY-MM-DD', team, opp, title, innings,
+       rows:    [{ name, bat (1-based; older pod games have none), pod ('right'|'left', pods only), cells: ['P','SS','EH',...] }],
        players: [{ name, tier?, pod? }]   the roster that built it
        config:  {...}                     what the tool needs to put the exact lineup back on screen }
    LineupHistory.list()         -> records on this phone, newest game first
@@ -18,7 +18,7 @@
 (function () {
   if (window.LineupHistory) return;
   var KEY = 'dl_lineups_v1', QUEUE = 'dl_lineups_queue', HAND = 'dl_lineup_handoff', MAX = 600;
-  var OFF = { EH: 1, sit: 1, warm: 1, '': 1 };
+  var OFF = { EH: 1, sit: 1, warm: 1, out: 1, '': 1 };
   var POS_ORDER = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'LC', 'CF', 'RC', 'RF'];
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -132,6 +132,7 @@
         if (!k) { k = kids[key.toLowerCase()] = { name: key, games: 0, innings: 0, off: 0, pos: {}, bat: {}, batGames: 0, batSum: 0, log: [] }; order.push(k); }
         k.games++;
         (row.cells || []).forEach(function (c) {
+          if (c === 'out') return; /* went home early: not an inning on the bench */
           k.innings++;
           if (OFF[c] || !c) { k.off++; return; }
           k.pos[c] = (k.pos[c] || 0) + 1; posSeen[c] = 1;
@@ -176,6 +177,7 @@
     var btn = el.querySelector('.lh-go'), msg = el.querySelector('.lh-msg'), savedId = existing ? existing.id : null;
     if (existing) { btn.disabled = true; btn.textContent = 'Saved'; msg.innerHTML = 'Already in your history. Change the date or opponent to update it.'; }
     function dirty() { if (savedId) { btn.disabled = false; btn.textContent = 'Save changes'; } }
+    el.lhChanged = dirty; /* the page calls this when the lineup itself changes */
     el.querySelector('.lh-date').addEventListener('change', dirty);
     el.querySelector('.lh-o').addEventListener('input', dirty);
     btn.addEventListener('click', function () {
@@ -187,6 +189,7 @@
       btn.disabled = true;
       save(rec).then(function (r) {
         savedId = r.id;
+        if (el.lhSaved) el.lhSaved(r);
         btn.textContent = 'Saved';
         msg.innerHTML = 'Saved for ' + esc(fmtDate(r.date)) + '. <a href="lineups.html">See every kid\'s totals &rarr;</a>'
           + (token() ? '' : ' <span style="color:var(--ink-faint)">On this phone only. Sign in to My Team to keep it on every phone.</span>');

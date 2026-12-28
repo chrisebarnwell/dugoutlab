@@ -1,37 +1,13 @@
 /* DugoutLab: the drill library and one drill. Shared by /drills and Practice in a Pinch. Tokens only. */
 
-/* The field drawing. Forest on screen, black on white on paper. */
-.dk-pic { margin: 0; }
-.dk-pic svg { display: block; width: 100%; height: auto; background: var(--dl-forest); border-radius: var(--dl-r-input); }
-.dk-pic figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
-.dk-pic figcaption span { display: inline-flex; align-items: center; gap: 6px; }
-.dk-pic figcaption i { flex: none; width: 12px; height: 12px; border: 1.5px solid var(--dl-forest); }
-.dk-pic .k-pl { border-radius: 50%; background: #F3F0E8; } .dk-pic .k-ru { border-radius: 50%; background: var(--dl-forest); }
-.dk-pic .k-co { width: 10px; height: 10px; margin: 0 1px; background: var(--dl-gold); transform: rotate(45deg); }
-.dk-pic .k-bl, .dk-pic .k-mv { width: 20px; height: 0; border: 0; border-top: 2.5px solid var(--dl-gold); }
-.dk-pic .k-mv { border-top: 2.5px dashed var(--ink-soft); }
-.dk-pic svg :is(path, rect, circle) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.dk-pic .ln { stroke: rgba(255,255,255,.42); stroke-width: 1.5; }
-.dk-pic .net { stroke: rgba(255,255,255,.2); stroke-width: 1; }
-.dk-pic svg .dirt { fill: rgba(255,255,255,.06); }
-.dk-pic svg .bs { fill: #fff; }
-.dk-pic .bl { stroke: #E3B75F; stroke-width: 2.6; }
-.dk-pic .mv { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 5; }
-.dk-pic .mv.tip { stroke-dasharray: none; }
-.dk-pic svg .pl { fill: #F3F0E8; }
-.dk-pic svg .ru { fill: var(--dl-forest); stroke: #fff; stroke-width: 2; }
-.dk-pic svg .co { fill: var(--dl-gold); }
-.dk-pic svg .cn { fill: #E08B4A; }
-.dk-pic .tg { stroke: #fff; stroke-width: 2.2; }
-.dk-pic .te { stroke: #fff; stroke-width: 2.2; }
-.dk-pic svg .ba { fill: #fff; }
-.dk-pic .sc { stroke: #fff; stroke-width: 5; }
-.dk-pic text { font: 700 11px var(--dl-body); text-anchor: middle; }
-.dk-pic :is(.pt, .ct) { fill: var(--dl-forest); }
-.dk-pic .rt { fill: #fff; }
-.dk-pic .nt { fill: #fff; font-weight: 500; font-size: 12px; }
+/* Where a drill comes from */
+.dk-src { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--rule); border-left: 3px solid var(--fill); border-radius: var(--dl-r-input); background: var(--forest2); }
+.dk-src b { font: var(--dl-w-head) 1rem/1.3 var(--dl-head); }
+.dk-src p { font-size: 1rem; line-height: 1.45; } .dk-src p + p { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+.dk-src a, .pp-src a { text-decoration: underline; overflow-wrap: anywhere; }
+.dk-src a { display: inline-block; padding: 4px 0; }
 
-/* Three levels, always in the same order */
+/* Easier, as written, harder: only what the source gives */
 .dk-lv { display: grid; gap: 0; border: 1px solid var(--rule); border-radius: var(--dl-r-card); overflow: hidden; background: var(--forest2); }
 .dk-l { padding: 12px 14px 12px 40px; position: relative; }
 .dk-l + .dk-l { border-top: 1px solid var(--rule); }
@@ -52,7 +28,7 @@
 .dk-kids li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
 .dk-kids span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .dk-kids li.gone span { color: var(--ink-soft); text-decoration: line-through; }
-.dk-pick { display: grid; grid-template-columns: repeat(4, 54px); gap: 4px; }
+.dk-pick { display: grid; gap: 4px; }
 .dk-pick button { min-height: 44px; padding: 0; border: 1px solid var(--choice); border-radius: var(--dl-r-input); background: var(--forest2); color: var(--ink); font: 500 14px var(--dl-body); cursor: pointer; }
 .dk-pick button[aria-pressed="true"] { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); font-weight: 600; }
 .dk-names-in { width: 100%; min-height: 104px; margin-top: 8px; padding: 12px; border: 1px solid var(--line-strong); border-radius: var(--dl-r-input); background: var(--input-bg); color: var(--ink); font: 400 1rem/1.5 var(--dl-body); }
@@ -67,6 +43,10 @@
 .dr-opts { display: flex; flex-wrap: wrap; gap: 6px; }
 .dr-opts button { min-height: 48px; min-width: 52px; padding: 6px 14px; border: 1px solid var(--choice); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font: 500 1rem/1.1 var(--dl-body); cursor: pointer; }
 .dr-opts button[aria-pressed="true"] { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); font-weight: 600; }
+.dr-who .dr-segs { grid-auto-columns: minmax(0, 1fr); margin-bottom: 0; max-width: 480px; }
+.dr-who .dr-segs button { min-height: 48px; font-size: 1rem; }
+#q-skill.dr-opts.seven button:last-child { grid-column: span 2; }
+.dr-foot[hidden], .dr-act[hidden] { display: none; }
 .dr-opts.grid { display: grid; gap: 5px; }
 #q-age.dr-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #q-age button:last-child { grid-column: span 2; }
@@ -86,7 +66,7 @@
 .dr-card b { display: block; font: var(--dl-w-head) 1.125rem/1.25 var(--dl-head); }
 .dr-card .meta { display: block; margin: 2px 0 4px; font-size: 14px; color: var(--ink-soft); }
 .dr-card .goal { display: block; font-size: var(--dl-size-small); line-height: 1.4; }
-.dr-card .goal i { font-style: normal; font-weight: 600; }
+.dr-card .from { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--gold); }
 .dr-empty { padding: 20px; border: 1.5px dashed var(--border); border-radius: var(--dl-r-card); }
 .dr-foot { margin-top: 28px; }
 .dr-foot p, .dr-foot li { font-size: var(--dl-size-small); color: var(--ink-soft); } .dr-foot ul { margin: 0 0 12px 18px; } .dr-foot a { text-decoration: underline; }
@@ -108,18 +88,13 @@
 .dr-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .dr-steps li { position: relative; padding: 0 0 10px 38px; font-size: 1.0625rem; line-height: 1.45; counter-increment: s; }
 .dr-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--fill); color: var(--on-fill); font: 600 14px/26px var(--dl-body); text-align: center; }
-.dr-say { margin-top: 16px; padding: 12px 16px; border-radius: var(--dl-r-input); background: var(--cue-bg); color: var(--cue-ink); font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
-.dr-say span { display: block; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
-.dr-fix { display: grid; gap: 0; margin: 0; }
-.dr-fix dt { font-size: 14px; font-weight: 600; color: var(--ink-soft); } .dr-fix dd { margin: 0 0 10px; font-size: 1.0625rem; line-height: 1.45; }
-.dr-safe { margin-top: 12px; padding-left: 14px; border-left: 3px solid var(--danger); }
+.dr-notes { margin-top: 14px; } .dr-notes p { margin-bottom: 8px; font-size: 1.0625rem; line-height: 1.5; }
+.dr-more { margin-top: 12px; } .dr-more[hidden] { display: none; }
 .dr-act { position: sticky; bottom: 0; margin: 20px -20px -28px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--rule); }
 @media (max-width: 560px) { .dr-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; } }
 
 /* Inside a practice plan */
-.pp-body .dk-pic { max-width: 420px; margin-top: 10px; }
 .pp-lv { margin-top: 12px; }
-.pp-body .dk-pic figcaption { font-size: 13px; }
 .pp-mine { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 10px 10px 10px 16px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); }
 .pp-mine[hidden] { display: none; }
 #dr-mine > div { flex: 1; } @media (max-width: 480px) { #dr-mine { flex-wrap: wrap; padding: 12px 16px; } #dr-mine > div { flex: 1 0 100%; } #dr-mine > a { flex: 1; } }
@@ -131,18 +106,13 @@
 .pp-how .dk-l p { margin: 0; color: var(--ink); } .pp-how .dk-l .dk-names { color: var(--gold); }
 .pp-paper { display: none; }
 .has-plan .pp-mine { display: none; } .has-plan.editing .pp-mine:not([hidden]) { display: flex; }
-.run-how .dk-pic { margin: 8px 0 12px; }
+.pp-src { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+.run-how p { margin: 0 0 10px; font-size: 1rem; }
 .run-grp .run-names { display: block; margin-top: 4px; font-size: 1rem; }
 .run-lv { margin: 12px 0; } .run-lv[hidden] { display: none; }
 
 @media print {
-  .dk-pic svg { background: #fff; border: 1px solid #999; }
-  .dk-pic .ln, .dk-pic .net { stroke: #999; } .dk-pic svg .dirt { fill: #f3f3f3; } .dk-pic svg .bs { fill: #fff; stroke: #000; }
-  .dk-pic .bl { stroke: #000; } .dk-pic .mv { stroke: #000; } .dk-pic svg .pl { fill: #fff; stroke: #000; } .dk-pic svg .ru { fill: #ddd; stroke: #000; } .dk-pic svg .co { fill: #ccc; stroke: #000; }
-  .dk-pic .rt, .dk-pic .pt, .dk-pic .ct, .dk-pic .nt { fill: #000; } .dk-pic .tg, .dk-pic .te, .dk-pic .sc { stroke: #000; } .dk-pic svg .ba { fill: #000; }
-  .dk-pic figcaption, .dk-split { display: none; }
-  .pp-paper { display: block; } .pp-paper .dr-steps { margin-top: 4px; } .pp-paper .dr-steps li { padding: 0 0 2px 22px; font-size: 10.500pt; line-height: 1.3; } .pp-paper .dr-steps li::before { width: 16px; height: 16px; line-height: 16px; font-size: 9pt; background: none; color: #000; text-align: left; }
-  .pp-body .pp-cue { display: flow-root; }
-  .pp-body .dk-pic { max-width: 2in; float: right; margin: 0 0 6px 12px; }
-  .dk-lv { border-color: #999; clear: none; } .dk-l { padding: 4px 8px 4px 28px; } .dk-l::before { left: 8px; top: 8px; } .dk-l p { font-size: 10.500pt; line-height: 1.3; }
+  .dk-split { display: none; }
+  .pp-paper { display: block; } .pp-paper p { font-size: 10.500pt; margin: 2px 0; } .pp-paper .dr-steps { margin-top: 4px; } .pp-paper .dr-steps li { padding: 0 0 2px 22px; font-size: 10.500pt; line-height: 1.3; } .pp-paper .dr-steps li::before { width: 16px; height: 16px; line-height: 16px; font-size: 9pt; background: none; color: #000; text-align: left; }
+    .dk-lv { border-color: #999; clear: none; } .dk-l { padding: 4px 8px 4px 28px; } .dk-l::before { left: 8px; top: 8px; } .dk-l p { font-size: 10.500pt; line-height: 1.3; }
 }

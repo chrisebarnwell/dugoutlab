@@ -2,8 +2,8 @@
    Layer 2: the athlete's reported information and history, stored per adult account.
 
    Accounts come from /api/signin-code and /api/signin-verify (adults only, parent or coach). Athletes are kids under an
-   adult account: first name or nickname, age (6 to 18), sport, and what the adult reported in the wizard, check-ins
-   and logs. No last names, no birthdates, no kid emails, no photos. Nothing here diagnoses or clears anyone to play.
+   adult account: first name or nickname, birth month and year or a plain age (6 to 18), sport, and what the adult reported in the
+   wizard, check-ins and logs. No last names, no full birthdates (never the day), no kid emails, no photos. Nothing here diagnoses or clears anyone to play.
 
    Local-first: the page saves to the browser first and backs up here when online. Every athlete row carries a
    revision number. A put must send the revision it last saw; a stale device gets 409 with the newer copy so the
@@ -16,6 +16,7 @@
      POST /api/plan/delete { id }        -> { ok: true }
    Account deletion in /api/pitch/account-delete also removes these rows. */
 
+import { ageFrom } from '../../_lib/age.js';
 import { auth } from '../../_lib/session.js';
 
 const SCHEMA = [
@@ -33,6 +34,8 @@ function bad(msg, status) { return json({ error: msg }, status || 400); }
 function id() { return crypto.randomUUID().replace(/-/g, '').slice(0, 20); }
 function clean(s, n) { return String(s || '').replace(/[<>]/g, '').trim().slice(0, n || 60); }
 function ageOK(n) { n = parseInt(n, 10); return n >= 6 && n <= 18 ? n : 0; }
+/* The birth month wins when there is one, so the saved age is never behind it. */
+function profileAge(p) { return ageFrom(p.born) || ageOK(p.age); }
 function sportOK(s) { return s === 'softball' ? 'softball' : 'baseball'; }
 async function ensure(db) { for (const s of SCHEMA) await db.prepare(s).run(); }
 async function own(db, acct, aid) {
@@ -49,8 +52,9 @@ function checkData(d) {
   if (!d || typeof d !== 'object' || Array.isArray(d)) return 'Nothing to save';
   const p = d.profile;
   if (!p || typeof p !== 'object') return 'Missing profile';
-  const nickname = clean(p.nickname, 24), age = ageOK(p.age);
+  const nickname = clean(p.nickname, 24), age = profileAge(p);
   if (nickname.length < 2) return 'Add a first name or nickname';
+  if (p.born && !/^\d{4}-(0[1-9]|1[0-2])$/.test(String(p.born))) return 'Check the birth month and year';
   if (!age) return 'Pick an age from 6 to 18';
   const raw = JSON.stringify(d);
   if (raw.length > MAX_BYTES) return 'That athlete file is too big to back up. Export it, then trim old entries.';
@@ -89,7 +93,7 @@ export async function onRequest(ctx) {
       const err = checkData(body.data);
       if (err) return bad(err);
       const p = body.data.profile;
-      const nickname = clean(p.nickname, 24), age = ageOK(p.age), sport = sportOK(p.sport);
+      const nickname = clean(p.nickname, 24), age = profileAge(p), sport = sportOK(p.sport);
       const raw = JSON.stringify(body.data);
       if (body.id) {
         const r = await own(db, me, body.id);

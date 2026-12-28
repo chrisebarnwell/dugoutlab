@@ -1,12 +1,12 @@
 /* DugoutLab: the "split the team" panel. Used on /drills and in Practice in a Pinch.
    DrillView.panel(el, drill, { onChange, adults })  draws the levels and the split into el. */
 (function (root) {
-  var K = root.DrillKit, esc = K.esc, PICK = [['b', 'Beg', 'Beginner'], ['i', 'Int', 'Intermediate'], ['a', 'Adv', 'Advanced'], ['x', 'Out', 'Not here']];
+  var K = root.DrillKit, esc = K.esc, PICK = [['b', 'Easier', 'Easier'], ['i', 'Same', 'As written'], ['a', 'Harder', 'Harder'], ['x', 'Out', 'Not here']];
   function panel(el, d, opt) {
-    opt = opt || {}; var open = false, typing = false;
+    opt = opt || {}; var open = false, typing = false, has = K.levelsOf(d).map(function (L) { return L[0]; }).concat('x'), pick = PICK.filter(function (p) { return has.indexOf(p[0]) >= 0; });
     function changed() { draw(); if (opt.onChange) opt.onChange(); }
     function draw() {
-      var s = K.split.get(d), have = s.names.length, html = K.levels(d, { split: s, sort: opt.sort !== false, first: opt.first });
+      var s = K.split.get(d), have = s.names.length, html = K.levels(d, { split: s });
       html += '<div class="dk-split">';
       if (typing || (open && !have)) {
         var k = K.split.known();
@@ -18,7 +18,7 @@
       } else if (open) {
         html += '<div class="dk-split-top"><b>Who does which version?</b><button type="button" class="btn btn-sm btn-outline" data-dk="names">Edit names</button></div><ul class="dk-kids">' +
           s.names.map(function (n, i) {
-            return '<li' + (s.by[n] === 'x' ? ' class="gone"' : '') + '><span>' + esc(n) + '</span><div class="dk-pick" role="group" aria-label="' + esc(n) + '">' + PICK.map(function (p) {
+            return '<li' + (s.by[n] === 'x' ? ' class="gone"' : '') + '><span>' + esc(n) + '</span><div class="dk-pick" style="grid-template-columns: repeat(' + pick.length + ', 60px)" role="group" aria-label="' + esc(n) + '">' + pick.map(function (p) {
               return '<button type="button" data-n="' + i + '" data-v="' + p[0] + '" aria-label="' + p[2] + '" aria-pressed="' + (s.by[n] === p[0]) + '">' + p[1] + '</button>'; }).join('') + '</div></li>';
           }).join('') + '</ul><p class="dk-fine">This split is for this drill. The next ' + esc((CAT_LABELS[d.category] || d.category).toLowerCase()) + ' drill starts from it. Kids hear labels, so call out names, not levels.</p>' +
           '<div class="dk-row"><button type="button" class="btn btn-primary" data-dk="done">Done</button><button type="button" class="btn btn-outline" data-dk="off">Do not split this one</button></div>';

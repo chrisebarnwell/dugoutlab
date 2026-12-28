@@ -20,15 +20,6 @@
   .pp-opt:hover { border-color: var(--fill); background: var(--tint); }
 }
 .pp-opt.active { background: var(--select-bg); border-color: var(--select-bg); color: var(--select-ink); }
-.pp-custom { margin-bottom: 20px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); }
-.pp-custom summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 10px 16px; border-radius: var(--dl-r-card); }
-.pp-custom summary b { display: block; font: var(--dl-w-head) var(--dl-size-tool)/1.2 var(--dl-head); }
-.pp-custom summary small { font-size: var(--dl-size-small); color: var(--ink-soft); }
-.pp-custom-in { padding: 2px 16px 16px; }
-.pp-custom .pp-opt { min-height: 48px; font-size: 1rem; }
-.pp-sub-l { display: block; margin: 0 0 8px; font-weight: 600; font-size: 1rem; }
-.pp-custom .pp-opts + div .pp-sub-l { margin-top: 16px; }
-.pp-custom-n { margin-top: 12px; font-size: var(--dl-size-small); color: var(--ink-soft); }
 .has-plan .pp-form { display: none; }
 .has-plan.editing .pp-form { display: block; }
 .has-plan .pp-hero { display: none; }
@@ -57,8 +48,8 @@
 .pp-time b { display: block; font: var(--dl-w-head) 1.3125rem/1.2 var(--dl-head); font-variant-numeric: tabular-nums; }
 .pp-time i { font-size: 14px; color: var(--ink-soft); white-space: nowrap; }
 .pp-body { position: relative; }
-.pp-slot { min-height: 24px; padding-right: 76px; font-size: 14px; font-weight: 600; color: var(--gold); }
-.pp-name { padding-right: 70px; font-size: 1.3125rem; line-height: 1.15; }
+.pp-slot { min-height: 24px; font-size: 14px; font-weight: 600; color: var(--gold); }
+.pp-name { font-size: 1.3125rem; line-height: 1.15; }
 .pp-who { margin-top: 6px; font-weight: 600; font-size: 1rem; }
 .pp-run { margin-top: 6px; font-size: 1rem; color: var(--ink-soft); }
 .pp-cue, .run-cue { margin-top: 10px; padding: 10px 12px; border-radius: var(--dl-r-input); background: var(--cue-bg); color: var(--cue-ink); font-weight: 600; }
@@ -68,14 +59,38 @@
 .pp-how p { margin-bottom: 8px; font-size: 1rem; color: var(--ink-soft); }
 .pp-how p b { color: var(--ink); }
 .pp-how p:last-child { margin-bottom: 12px; }
-.pp-swap { position: absolute; right: 0; top: -4px; min-height: 48px; min-width: 64px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--dl-r-button); background: var(--forest2); color: var(--ink); font-size: var(--dl-size-small); font-weight: 600; }
-@media (hover: hover) {
-  .pp-swap:hover { border-color: var(--fill); background: var(--tint); }
-}
-.pp-split { background: var(--forest3); padding-bottom: 16px; }
+.pp-foot { position: relative; }
+.pp-swap { position: absolute; right: 0; top: 0; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--ink-soft); font-size: var(--dl-size-small); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .pp-note { margin-top: 14px; font-size: 14px; color: var(--ink-soft); }
 .pp-note a { text-decoration: underline; }
 .pp-print-notes { display: none; }
+
+/* Whole practices: what each part holds, what the coach changed, and the other real ones */
+.pp-blurb { margin-top: 6px; font-size: 1.0625rem; }
+.pp-tell { margin-top: 12px; padding: 12px 14px; border-radius: var(--dl-r-input); background: var(--cue-bg); color: var(--cue-ink); font-size: 1rem; }
+.pp-tell[hidden], .pp-bring[hidden], .pp-others[hidden], #others-more[hidden] { display: none; }
+.pp-tell p + p { margin-top: 8px; }
+.pp-all { align-self: flex-end; margin: -6px 0 6px; font-weight: 500; }
+.pp-who sup { margin-left: 2px; color: var(--ink-soft); }
+.pp-how .dr-steps { margin-bottom: 10px; }
+.pp-subh { margin-top: 12px; font-weight: 600; color: var(--ink) !important; }
+.pp-subb { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--dl-r-input); background: var(--forest3); }
+.pp-subb h4 { font-size: 1.0625rem; line-height: 1.25; }
+.pp-subb h4 i { font-weight: 400; font-size: 14px; color: var(--ink-soft); }
+.pp-subb .pp-who { margin: 4px 0 8px; font-weight: 500; color: var(--ink); }
+.pp-safe { padding: 8px 12px; border-left: 3px solid var(--dl-gold); }
+.pp-gone { padding-block: 10px; background: var(--forest3); }
+.pp-gone p { padding: 10px 110px 10px 0; color: var(--ink-soft); }
+.pp-gone .pp-body { position: relative; }
+.pp-how summary { padding-right: 84px; }
+.pp-note + .pp-note { margin-top: 6px; }
+.pp-others { margin-top: 32px; }
+.pp-others ul { display: grid; gap: 10px; margin: 12px 0; list-style: none; }
+.pp-others li button { display: block; width: 100%; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); background: var(--forest2); color: var(--ink); text-align: left; font-size: 1rem; line-height: 1.4; }
+.pp-others li b { display: block; font: var(--dl-w-head) 1.0625rem/1.25 var(--dl-head); }
+.pp-others li span { display: block; margin-top: 2px; color: var(--ink-soft); }
+.pp-others li em { display: block; margin-top: 4px; font-size: 14px; font-style: normal; font-weight: 500; color: var(--gold); }
+@media (hover: hover) { .pp-others li button:hover { border-color: var(--fill); background: var(--tint); } }
 
 /* The main button stays under the thumb */
 .pp-sticky, .pp-runbar { position: sticky; bottom: 0; z-index: 5; padding: 12px 0; background: linear-gradient(to top, var(--bg) 78%, transparent); }
@@ -119,8 +134,6 @@
 .run-cue span { display: block; font-size: var(--dl-size-small); }
 .run-cue[hidden], .run-who[hidden], .run-how[hidden] { display: none; }
 .run-who { margin-top: 12px; font-size: 1.0625rem; font-weight: 600; }
-.run-grp { padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--rule); border-radius: var(--dl-r-card); font-weight: 400; }
-.run-grp b { display: block; font: var(--dl-w-head) 1.25rem/1.25 var(--dl-head); }
 .run-how { margin-top: 4px; margin-bottom: auto; }
 .run-how p { padding-bottom: 12px; font-size: 1.0625rem; }
 .run-up { padding: 12px 0; border-top: 1px solid var(--rule); font: var(--dl-w-head) 1.1875rem/1.25 var(--dl-head); }
@@ -147,7 +160,6 @@
 
 @media (max-width: 560px) {
   .pp-hero { padding-top: 18px; }
-  #q-kids { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .pp-item-act .btn { flex: 1 1 auto; }
   .pp-del { margin: 0 auto; }
   .pp-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
@@ -188,16 +200,18 @@ html[data-theme="dark"] .run-line i.done { background: var(--ok); }
 .pp-line i { border-radius: 99px; background: var(--dl-green); }
 html[data-theme="dark"] .pp-line i { background: #2F6352; }
 .pp-line i:nth-child(even), html[data-theme="dark"] .pp-line i:nth-child(even) { background: #E9E0CB; color: var(--dl-text); }
-.pp-custom summary { border-radius: var(--dl-r-card); }
 
 @media print {
-  .pp-hero, .pp-form, .pp-actions, .pp-swap, .pp-how, .pp-note, .pp-saved, .pp-more, .pp-resume, .pp-runbar, .pp-link, .pp-dialog { display: none !important; }
+  .pp-hero, .pp-form, .pp-actions, .pp-swap, .pp-how summary, .pp-gone, .pp-others,  .pp-saved, .pp-more, .pp-resume, .pp-runbar, .pp-link, .pp-dialog { display: none !important; }
   .pp-wrap { max-width: none; padding: 0; }
   #out-label::before { content: "DugoutLab \00b7 Practice in a Pinch \00b7 "; }
   .pp-wrap *, .pp-line i { color: #000 !important; }
   .pp-line i { background: #fff !important; border: 1px solid #777; }
   .pp-blocks { border-color: #999; box-shadow: none; overflow: visible; }
-  .pp-block { break-inside: avoid; padding: 9px 12px; background: #fff !important; }
+  .pp-block { padding: 9px 12px; background: #fff !important; }
+  .pp-name, .pp-subb, .dr-steps li { break-inside: avoid; }
+  .pp-block, .pp-how p, .dr-steps li, .pp-who, .pp-run { font-size: 10.5pt; line-height: 1.3; }
+  .pp-subb { padding: 6px 10px; background: #fff !important; }
   .pp-name { font-size: 15pt; }
   .pp-cue { background: #fff !important; border: 1px solid #999; padding: 4px 8px; margin-top: 5px; }
   .pp-print-notes { display: grid; gap: 4px; margin-top: 14px; }

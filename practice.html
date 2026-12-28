@@ -3,31 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Practice in a Pinch: Youth Baseball Practice Plan Generator | DugoutLab</title>
-<meta name="description" content="Tonight's youth baseball or softball practice in three taps: how long, which sport, what age. Games first, one focused fix, a closer. Save it, run it with a timer, print it, and reuse what worked.">
+<title>Practice in a Pinch: Real Youth Baseball and Softball Practice Plans | DugoutLab</title>
+<meta name="description" content="Whole practices published by Little League, MLB club programs, national teams and city leagues, for T-ball to high school. Pick a length and an age, and run it from your phone. Each one is named and linked.">
 <!-- dl:head -->
 <link rel="canonical" href="https://dugoutlab.com/practice">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DugoutLab">
-<meta property="og:title" content="Practice in a Pinch: Youth Baseball Practice Plan Generator">
-<meta property="og:description" content="Tonight&#x27;s youth baseball or softball practice in three taps: how long, which sport, what age. Games first, one focused fix, a closer. Save it, run it with a timer, print it, and reuse what worked.">
+<meta property="og:title" content="Practice in a Pinch: Real Youth Baseball and Softball Practice Plans">
+<meta property="og:description" content="Whole practices published by Little League, MLB club programs, national teams and city leagues, for T-ball to high school. Pick a length and an age, and run it from your phone. Each one is named and linked.">
 <meta property="og:url" content="https://dugoutlab.com/practice">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261227t">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261228z">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="/assets/brand/favicon.svg?v=20261227t" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261227t">
-<link rel="icon" href="/assets/brand/icon-32.png?v=20261227t" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261228z" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261228z">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261228z" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css?v=20261227t">
+<link rel="stylesheet" href="/css/tokens.css?v=20261228z">
 <!-- /dl:head -->
-<link rel="stylesheet" href="css/main.css?v=20261227t">
-<link rel="stylesheet" href="css/practice.css?v=20261227t">
-<link rel="stylesheet" href="css/drills.css?v=20261227t">
+<link rel="stylesheet" href="css/main.css?v=20261228z">
+<link rel="stylesheet" href="css/practice.css?v=20261228z">
+<link rel="stylesheet" href="css/drills.css?v=20261228z">
 </head>
 <body class="paper">
 
@@ -51,7 +51,7 @@
 <header class="page-hero pp-hero">
   <div class="page-hero-inner">
     <h1>Practice in a Pinch</h1>
-    <p>Three answers, and tonight's practice is ready to run.</p>
+    <p><span id="n-all">78</span> whole practices that real programs published. Four taps and you have tonight's.</p>
   </div>
 </header>
 
@@ -63,7 +63,7 @@
   <form class="pp-form" id="pp-form" onsubmit="return false">
     <fieldset class="pp-q">
       <legend>How long is practice?</legend>
-      <div class="pp-opts" id="q-len" role="radiogroup" aria-label="Practice length in minutes"><button type="button" class="pp-opt" role="radio" data-v="45">45 <small>min</small></button><button type="button" class="pp-opt" role="radio" data-v="60">60 <small>min</small></button><button type="button" class="pp-opt" role="radio" data-v="75">75 <small>min</small></button><button type="button" class="pp-opt" role="radio" data-v="90">90 <small>min</small></button></div>
+      <div class="pp-opts" id="q-len" role="radiogroup" aria-label="Practice length in minutes"><button type="button" class="pp-opt" role="radio" data-v="45">45 <small>min</small></button><button type="button" class="pp-opt" role="radio" data-v="60">60 <small>min</small></button><button type="button" class="pp-opt" role="radio" data-v="75">75 <small>min</small></button><button type="button" class="pp-opt" role="radio" data-v="90">90 <small>min</small></button><button type="button" class="pp-opt" role="radio" data-v="120">2 <small>hrs</small></button></div>
     </fieldset>
     <fieldset class="pp-q">
       <legend>How old are the players?</legend>
@@ -73,44 +73,44 @@
       <legend>Baseball or softball?</legend>
       <div class="pp-opts" id="q-sport" role="radiogroup" aria-label="Sport"><button type="button" class="pp-opt" role="radio" data-v="baseball">Baseball</button><button type="button" class="pp-opt" role="radio" data-v="softball">Softball</button></div>
     </fieldset>
-    <details class="pp-custom" id="q-who">
-      <summary><span><b>Customize practice</b><small id="custom-sum">Optional: a skill to work on, kids and helpers</small></span></summary>
-      <div class="pp-custom-in">
-        <span class="pp-sub-l" id="l-focus">What do they need tonight?</span>
-        <div class="pp-opts" id="q-focus" role="radiogroup" aria-labelledby="l-focus"><button type="button" class="pp-opt" role="radio" data-v="">Any</button><button type="button" class="pp-opt" role="radio" data-v="throwing">Throwing</button><button type="button" class="pp-opt" role="radio" data-v="fielding">Fielding</button><button type="button" class="pp-opt" role="radio" data-v="hitting">Hitting</button><button type="button" class="pp-opt" role="radio" data-v="baserunning">Running</button><button type="button" class="pp-opt" role="radio" data-v="catching">Catching</button><button type="button" class="pp-opt" role="radio" data-v="pitching">Pitching</button><button type="button" class="pp-opt" role="radio" data-v="team">Team</button></div>
-        <span class="pp-sub-l" id="l-kids">About how many players?</span>
-        <div class="pp-opts" id="q-kids" role="radiogroup" aria-labelledby="l-kids"><button type="button" class="pp-opt" role="radio" data-v="0">Any</button><button type="button" class="pp-opt" role="radio" data-v="6">6</button><button type="button" class="pp-opt" role="radio" data-v="8">8</button><button type="button" class="pp-opt" role="radio" data-v="10">10</button><button type="button" class="pp-opt" role="radio" data-v="12">12</button><button type="button" class="pp-opt" role="radio" data-v="14">14</button><button type="button" class="pp-opt" role="radio" data-v="16">16+</button></div>
-        <div id="helpers-row">
-        <span class="pp-sub-l" id="l-helpers">Coaches helping you</span>
-        <div class="pp-opts" id="q-helpers" role="radiogroup" aria-labelledby="l-helpers"><button type="button" class="pp-opt" role="radio" data-v="0">Just me</button><button type="button" class="pp-opt" role="radio" data-v="1">1 helper</button><button type="button" class="pp-opt" role="radio" data-v="2">2 or more</button></div>
-        </div>
-        <p class="pp-custom-n">Tell us who is there and the plan splits them into groups, so fewer kids stand around.</p>
-      </div>
-    </details>
+    <fieldset class="pp-q">
+      <legend>Coaches, counting you?</legend>
+      <div class="pp-opts" id="q-coaches" role="radiogroup" aria-label="Number of coaches and helpers"><button type="button" class="pp-opt" role="radio" data-v="0">Any</button><button type="button" class="pp-opt" role="radio" data-v="1">Just me</button><button type="button" class="pp-opt" role="radio" data-v="2">2</button><button type="button" class="pp-opt" role="radio" data-v="3">3+</button></div>
+    </fieldset>
     <div class="pp-sticky" id="build-wrap">
-      <button type="button" class="btn btn-primary btn-lg btn-full" id="build">Build my practice <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
+      <button type="button" class="btn btn-primary btn-lg btn-full" id="build">Get my practice <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button>
     </div>
   </form>
 
   <section class="pp-out" id="out" hidden aria-labelledby="out-title">
     <div class="pp-out-h">
-      <p class="eyebrow" id="out-label">Tonight's practice</p>
-      <h2 id="out-title" tabindex="-1">60 minutes, ages 7-9</h2>
+      <p class="eyebrow" id="out-label">A real practice</p>
+      <h2 id="out-title" tabindex="-1">Practice</h2>
+      <p class="pp-blurb" id="out-blurb"></p>
       <p class="pp-sum"><span id="out-sub"></span><button type="button" class="pp-link" id="change" aria-expanded="false" aria-controls="pp-form">Change</button></p>
     </div>
-    <p class="dk-fine" id="out-miss" hidden></p>
+    <div class="pp-tell" id="out-tell" role="status" hidden></div>
     <div class="pp-line" id="out-line" aria-hidden="true"></div>
     <div class="pp-actions" role="toolbar" aria-label="Practice actions">
       <button type="button" id="save"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16.500l-6-4.500-6 4.500z"/></svg><span>Save</span></button>
       <button type="button" id="share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v8h14v-8"/></svg><span>Share</span></button>
       <button type="button" id="print"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4.500V9h15v8H17M7 14h10v6H7z"/></svg><span>Print</span></button>
-      <button type="button" id="reshuffle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.500l9 10H20M4 17h3.500l2.600-2.900M13.900 9.900 16.500 7H20M17.500 4.500 20 7l-2.500 2.500M17.500 14.500 20 17l-2.500 2.500"/></svg><span>New mix</span></button>
+      <button type="button" id="next"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Next one</span></button>
     </div>
     <p class="pp-bring" id="out-bring"></p>
+    <p class="pp-bring" id="out-first" hidden></p>
+    <button type="button" class="pp-link pp-all" id="open-all">Show every step</button>
     <ol id="blocks" class="pp-blocks"></ol>
+    <p class="pp-note" id="star">* The page does not say who does what here, so we added the simplest way to split the kids.</p>
+    <p class="pp-note" id="out-src"></p>
+    <p class="pp-note">The parts, the order and the minutes are theirs. The steps are in our words.</p>
     <div class="pp-print-notes" aria-hidden="true"><b>After practice</b><span>What worked?</span><span>What would you change?</span><span>What should we do again?</span></div>
-    <p class="pp-note">Minutes follow the <a href="framework.html">Practice Framework</a> for this age. The activities are coach-designed, not lab-tested; the ideas behind them are on <a href="how-kids-learn.html">How Kids Actually Learn</a>. No throwing mechanics here on purpose.</p>
     <div class="pp-runbar"><button type="button" class="btn btn-primary btn-lg btn-full" id="run"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg>Run practice</button></div>
+    <div class="pp-others" id="others" hidden>
+      <h2 id="others-h"></h2>
+      <ul id="others-list"></ul>
+      <button type="button" class="btn btn-outline btn-full" id="others-more" hidden>Show all</button>
+    </div>
   </section>
 
   <section class="pp-saved" id="saved" aria-labelledby="saved-h">
@@ -122,18 +122,16 @@
   <section class="pp-more" aria-labelledby="more-h">
     <h2 id="more-h">More for planning practice</h2>
     <div class="rows">
-      <a href="drills.html"><span class="tx"><b>Drill Library</b><span>By age, in three levels.</span></span></a>
-      <a href="games.html"><span class="tx"><b>Games Library</b><span>Games that teach the skill.</span></span></a>
+      <a href="drills.html"><span class="tx"><b>Drill Library</b><span>By age, each with its source.</span></span></a>
       <a href="framework.html"><span class="tx"><b>Practice Framework</b><span>The shape of a practice, by age.</span></span></a>
       <a href="progression.html"><span class="tx"><b>Season Plan</b><span>Twelve weeks, five phases.</span></span></a>
-      <a href="practice-example.html"><span class="tx"><b>A real practice we ran</b><span>Sixty minutes, five games, and why.</span></span></a>
     </div>
   </section>
 </main>
 
 <dialog class="pp-dialog pp-runmode" id="run-dlg" aria-labelledby="run-name">
   <div class="run-top">
-    <span class="run-step" id="run-step">Activity 1 of 6</span>
+    <span class="run-step" id="run-step">Part 1 of 6</span>
     <button type="button" class="run-x" id="run-close" aria-label="Close the timer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="run-line" id="run-line" aria-hidden="true"></div>
@@ -144,7 +142,6 @@
     <div class="run-bar" aria-hidden="true"><i id="run-bar"></i></div>
     <p class="run-cue" id="run-cue"></p>
     <div class="run-who" id="run-who" hidden></div>
-    <div class="run-lv" id="run-lv" hidden></div>
     <details class="run-how" id="run-how"><summary>How to run it</summary><div id="run-setup"></div></details>
   </div>
   <p class="run-up" id="run-up"></p>
@@ -161,10 +158,10 @@
     <h2 id="ref-h">How did it go?</h2>
     <p class="ref-sub" id="ref-sub">Thirty seconds. Skip anything you like.</p>
     <label for="ref-worked">What worked?</label>
-    <input type="text" id="ref-worked" maxlength="160" placeholder="Kids loved the relay, nobody stood around">
+    <input type="text" id="ref-worked" maxlength="160" placeholder="Kids loved the relay">
     <label for="ref-change">What would you change?</label>
     <input type="text" id="ref-change" maxlength="160" placeholder="Stations ran long, cut to 15">
-    <fieldset>
+    <fieldset id="ref-again">
       <legend>What should we do again?</legend>
       <div class="ref-chips" id="ref-chips"></div>
     </fieldset>
@@ -217,14 +214,12 @@
   </div>
 </footer>
 
-<script src="js/email-gate.js?v=20261228c" data-mode="actions"></script>
-<script src="js/drills-data.js?v=20261228a"></script>
-<script src="js/site.js?v=20261228c"></script>
-<script src="js/crew.js?v=20261228a"></script>
-<script src="js/drill-kit.js?v=20261227t"></script>
-<script src="js/drills-levels.js?v=20261227u"></script>
-<script src="js/drill-view.js?v=20261227t"></script>
-<script src="js/sample-practice.js?v=20261227t"></script>
-<script src="js/practice.js?v=20261227t"></script>
+<script src="js/email-gate.js?v=20261228z" data-mode="actions"></script>
+<script src="js/drills-data.js?v=20261228z"></script>
+<script src="js/site.js?v=20261228z"></script>
+<script src="js/drill-kit.js?v=20261228z"></script>
+<script src="js/practices-data.js?v=20261228z"></script>
+<script src="js/sample-practice.js?v=20261228z"></script>
+<script src="js/practice.js?v=20261228z"></script>
 </body>
 </html>
