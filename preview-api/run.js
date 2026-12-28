@@ -2,7 +2,7 @@
    Previews have no database, so this runs the site's real sign-in code inside this browser, on a pretend database kept on this phone.
    No email is sent. The code shows at the top of the page instead. */
 (function () {
-  var KEY = 'dl_preview_db', real = window.fetch.bind(window), ready;
+  var KEY = 'dl_preview_db2', real = window.fetch.bind(window), ready;
   /* A pretend parent who is already signed in, with one player saved before birth months were asked. */
   var TOKEN = 's2_' + new Array(65).join('0');
   try { if (!localStorage.getItem(KEY)) { localStorage.setItem('dl_pitch', JSON.stringify({ token: TOKEN, account: { id: 'pv', name: 'Pretend Parent', role: 'parent', plan: 'free' } })); localStorage.setItem('dl_pitch_sport', '{"pvkid":"baseball"}'); } } catch (e) {}
@@ -23,6 +23,7 @@
             await m[0].onRequest({ request: new Request(location.origin + '/api/setup', { method: 'POST', body: '{}' }), env: env, params: { route: ['setup'] }, waitUntil: function () {} });
             var S = await import('/preview-api/_lib/session.js'), t = Date.now();
             db.run("INSERT INTO accounts (id,email,name,role,plan,token,created) VALUES ('pv','pretend@example.com','Pretend Parent','parent','free','x',?)", [t]);
+            db.run('CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL, created INTEGER NOT NULL, used INTEGER NOT NULL, expires INTEGER NOT NULL)');
             db.run('INSERT INTO sessions (token_hash,account_id,created,used,expires) VALUES (?,?,?,?,?)', [await S.sha256(TOKEN), 'pv', t, t, t + 9e9]);
             db.run("INSERT INTO pitch_kids (id,account_id,kind,team_id,nickname,age,jersey,own,created) VALUES ('pvkid','pv','kid',NULL,'Ace',9,'',0,?)", [t]); keep();
           }
