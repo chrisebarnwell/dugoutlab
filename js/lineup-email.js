@@ -1,7 +1,7 @@
-/* "Email me my lineup" box, shared by pods.html (Mode A) and lineup.html (Mode B).
+/* "Email me my lineup" box, used by lineup.html.
    LineupEmail.mount(el, getLineup): getLineup() returns the lineup exactly as shown
    { title, mode, details[], firstCol, columns[], rows[{name, cells[]} | {group}], legend }.
-   Only names and positions are sent. Tiers and notes never leave the page. */
+   Only names and positions are sent. Nothing else on the page is sent. */
 (function () {
   var statusP = null;
   function status() {

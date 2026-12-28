@@ -67,7 +67,7 @@
     return o;
   }
 
-  function recordsFromRows(rows) {
+  function recordsFromRows(rows, twins) { /* twins: keep two kids with the same name, for tools that can tell them apart */
     if (!rows.length) return [];
     var hdr = rows[0].map(function (h) { return h.toLowerCase(); });
     var first = -1, last = -1, name = -1;
@@ -92,7 +92,7 @@
     var res = out.filter(function (o) {
       var k = o.name.toLowerCase();
       if (/^example\b/.test(k)) { ex++; return false; } /* template sample rows */
-      if (!o.name || seen[k]) return false;
+      if (!o.name || (seen[k] && !twins)) return false;
       seen[k] = 1; return true;
     }).slice(0, 40);
     if (!res.length && ex) res.examplesOnly = true;
@@ -151,6 +151,9 @@
     parse: function (text) { return namesFromRows(parseDelimited(text)); },
     records: function (text) { return recordsFromRows(parseDelimited(text)); },
     template: downloadTemplate,
+    all: function (text) { return recordsFromRows(parseDelimited(text), true); },
+    file: function (f) { return readFile(f).then(function (rows) { return recordsFromRows(rows, true); }); },
+    myTeam: myTeamFull,
     /* opts.template = { file, cols, rows, note }: adds "Download template". opts.noTeam hides "Use My Team". opts.noPaste hides the paste box (page has its own).
        opts.auto = { key, isEmpty(), onTeamName(name) }: a signed-in coach's My Team fills the tool on its own when the roster is empty,
        and stays in sync while the roster came from My Team. A file or paste the coach loads is never overwritten. */

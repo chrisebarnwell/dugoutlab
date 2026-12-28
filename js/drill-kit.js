@@ -74,7 +74,7 @@
     var seen = {}; return (list || []).map(function (n) { return String(n).trim().replace(/\s+/g, ' ').slice(0, 24); })
       .filter(function (n) { var k = n.toLowerCase(); if (!n || seen[k]) return false; seen[k] = 1; return true; }).slice(0, 30);
   }
-  /* A roster this phone already has: My Team first, then the Lineup Builder, then Pod Rotation */
+  /* A roster this phone already has: My Team first, then the lineup page */
   function known() {
     function j(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
     var t = root.DLTeam && root.DLTeam.players ? root.DLTeam.players().map(function (p) { return p.name; }) : [];
