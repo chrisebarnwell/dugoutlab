@@ -1,7 +1,8 @@
 /* DugoutLab Hit Window game API. Cloudflare Pages Function + D1 binding named DB.
    Accounts belong to adults (parents or coaches). Kids are hitters under a parent account:
-   nickname and age group only. No kid email, no exact age. */
+   nickname and age group only. No kid email, never a full birth date. (Pitch Tracker keeps a birth month and year, see below.) */
 
+import { ageFrom, bornOK } from '../_lib/age.js';
 import { auth, requestCode, checkCode, holdCode, spendCode, startSession, endSession, endAllSessions } from '../_lib/session.js';
 
 const SCHEMA = [
@@ -31,7 +32,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS rounds_level ON rounds(level, score)`,
   `CREATE INDEX IF NOT EXISTS matches_a ON matches(a_hitter, status)`,
   `CREATE INDEX IF NOT EXISTS matches_b ON matches(b_hitter, status)`,
-  /* Pitch Tracker. Kids and players: nickname + age only (plus jersey for coach rosters). No other child data. */
+  /* Pitch Tracker. A parent's own kid: nickname plus birth month and year (never the day), or the plain age saved before that was asked.
+     Players a coach adds: nickname, age and jersey. No other child data. */
   `CREATE TABLE IF NOT EXISTS pitch_teams (
     id TEXT PRIMARY KEY, account_id TEXT NOT NULL, name TEXT NOT NULL, age INTEGER NOT NULL, created INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS pitch_kids (
@@ -82,7 +84,7 @@ function allowedTags(env, acct, k) {
   return needsPick(env, acct, k) ? PT_TAGS : ['Practice', 'Game'];
 }
 function pubKid(env, acct, k) {
-  return { id: k.id, kind: k.kind, team_id: k.team_id || null, nickname: k.nickname, age: k.age, jersey: k.jersey, own: k.own === 1, tags: allowedTags(env, acct, k), pick: needsPick(env, acct, k) };
+  return { id: k.id, kind: k.kind, team_id: k.team_id || null, nickname: k.nickname, age: ageFrom(k.born) || k.age, born: k.born || '', jersey: k.jersey, own: k.own === 1, tags: allowedTags(env, acct, k), pick: needsPick(env, acct, k) };
 }
 
 const ZONE_PTS = { mid: 30, lg: 20, rg: 20, ll: 10, rl: 10, miss: 0 };
@@ -106,7 +108,9 @@ const MJOIN = `SELECT m.*, ha.nickname AS a_name, ha.account_id AS a_acct, COALE
 const MIGRATIONS = [
   `ALTER TABLE pitch_sessions ADD COLUMN types TEXT NOT NULL DEFAULT ''`,
   `ALTER TABLE pitch_sessions ADD COLUMN locs TEXT NOT NULL DEFAULT ''`,
-  `ALTER TABLE rounds ADD COLUMN source TEXT NOT NULL DEFAULT ''`
+  `ALTER TABLE rounds ADD COLUMN source TEXT NOT NULL DEFAULT ''`,
+  /* birth month and year, like 2017-08, only for an account's own kids. Empty = the saved age stands. */
+  `ALTER TABLE pitch_kids ADD COLUMN born TEXT NOT NULL DEFAULT ''`
 ];
 let migrated = false, metricsReady = false;
 async function ensure(db) {
@@ -559,8 +563,10 @@ export async function onRequest(ctx) {
       }
 
       if (sub === 'kid' && method === 'POST') {
-        const nickname = clean(body.nickname, 24), age = ageOK(body.age);
+        /* born: birth month and year, for the account's own kids. Pages still open from before send age instead. */
+        const nickname = clean(body.nickname, 24), born = bornOK(body.born, now), age = ageFrom(born, now) || ageOK(body.age);
         if (nickname.length < 2) return bad('Add a first name or nickname');
+        if (body.born && !born) return bad('Check the birth month and year. Players here are ages 6 to 18');
         if (!age) return bad('Pick an age from 6 to 18');
         let teamId = null, jersey = '', kind = 'kid', own = 0;
         if (body.team_id) {
@@ -573,18 +579,29 @@ export async function onRequest(ctx) {
         if (body.id) {
           const k = await ownKid(db, me, body.id);
           if (!k) return bad('Not your player', 403);
-          await db.prepare('UPDATE pitch_kids SET nickname = ?, age = ?, jersey = ?, own = ? WHERE id = ?')
-            .bind(nickname, age, k.kind === 'player' ? jersey : '', k.kind === 'player' ? own : 0, k.id).run();
+          await db.prepare('UPDATE pitch_kids SET nickname = ?, age = ?, jersey = ?, own = ?, born = ? WHERE id = ?')
+            .bind(nickname, age, k.kind === 'player' ? jersey : '', k.kind === 'player' ? own : 0, k.kind === 'player' && !own ? '' : born || k.born || '', k.id).run();
           return json({ kid: pubKid(env, me, await ownKid(db, me, k.id)) });
         }
         const cnt = teamId
           ? await db.prepare('SELECT COUNT(*) AS n FROM pitch_kids WHERE team_id = ?').bind(teamId).first()
           : await db.prepare("SELECT COUNT(*) AS n FROM pitch_kids WHERE account_id = ? AND kind = 'kid'").bind(me.id).first();
         if (cnt.n >= (teamId ? 30 : 8)) return bad(teamId ? 'Up to 30 players per team' : 'Up to 8 kids per account');
-        const k = { id: id(), account_id: me.id, kind, team_id: teamId, nickname, age, jersey, own, created: now };
-        await db.prepare('INSERT INTO pitch_kids (id,account_id,kind,team_id,nickname,age,jersey,own,created) VALUES (?,?,?,?,?,?,?,?,?)')
-          .bind(k.id, k.account_id, k.kind, k.team_id, k.nickname, k.age, k.jersey, k.own, k.created).run();
+        const k = { id: id(), account_id: me.id, kind, team_id: teamId, nickname, age, jersey, own, created: now, born: kind === 'kid' || own ? born : '' };
+        await db.prepare('INSERT INTO pitch_kids (id,account_id,kind,team_id,nickname,age,jersey,own,created,born) VALUES (?,?,?,?,?,?,?,?,?,?)')
+          .bind(k.id, k.account_id, k.kind, k.team_id, k.nickname, k.age, k.jersey, k.own, k.created, k.born).run();
         return json({ kid: pubKid(env, me, k) });
+      }
+
+      if (sub === 'kid-born' && method === 'POST') {
+        /* Add, change or clear the birth month of your own kid. Cleared, the age stays where it is and stops moving. */
+        const k = await ownKid(db, me, body.kid_id);
+        if (!k) return bad('Not your player', 404);
+        if (k.kind !== 'kid' && k.own !== 1) return bad('Birth months are only for your own kids', 403);
+        const born = bornOK(body.born, now);
+        if (body.born && !born) return bad('Check the birth month and year. Players here are ages 6 to 18');
+        await db.prepare('UPDATE pitch_kids SET born = ?, age = ? WHERE id = ?').bind(born, ageFrom(born, now) || ageFrom(k.born, now) || k.age, k.id).run();
+        return json({ kid: pubKid(env, me, await ownKid(db, me, k.id)) });
       }
 
       if (sub === 'kid' && method === 'GET') {

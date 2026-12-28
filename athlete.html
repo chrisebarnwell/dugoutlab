@@ -12,20 +12,20 @@
 <meta property="og:title" content="Athlete Plan">
 <meta property="og:description" content="Eight quick questions build a youth baseball or softball athlete plan from DugoutLab&#x27;s guidelines: good form first, land and stick, play on purpose. Log every set, check in weekly, and the plan adjusts with a reason you can read.">
 <meta property="og:url" content="https://dugoutlab.com/athlete">
-<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261228y">
+<meta property="og:image" content="https://dugoutlab.com/assets/brand/og-default.png?v=20261228z">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="/assets/brand/favicon.svg?v=20261228y" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261228y">
-<link rel="icon" href="/assets/brand/icon-32.png?v=20261228y" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon.svg?v=20261228z" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261228z">
+<link rel="icon" href="/assets/brand/icon-32.png?v=20261228z" sizes="32x32" type="image/png">
 <link rel="manifest" href="/site.webmanifest">
 <script>(function(d,t){try{t=localStorage.getItem("dl_theme")}catch(e){}if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t==="dark"?"dark":"light")})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css?v=20261228y">
+<link rel="stylesheet" href="/css/tokens.css?v=20261228z">
 <!-- /dl:head -->
-<link rel="stylesheet" href="css/main.css?v=20261228y">
+<link rel="stylesheet" href="css/main.css?v=20261228z">
 <style>
   body, .hero, .rest {
     --bg2: var(--forest-deep); --card: var(--forest2); --card2: var(--forest3); --line: var(--rule); --line2: var(--border);
@@ -181,6 +181,9 @@
   .sheet { width: 100%; max-width: 560px; background: var(--card); border-radius: var(--dl-r-card) var(--dl-r-card) 0 0; padding: 26px 20px calc(26px + env(safe-area-inset-bottom)); }
   .feel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
   .in { width: 100%; background: var(--input-bg); border: 1px solid var(--line-strong); border-radius: var(--dl-r-input); padding: 14px; font-size: 1rem; }
+  .born { display: flex; flex-wrap: wrap; gap: 10px; }
+  .born .field label { display: block; margin-bottom: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-faint); }
+  .born select { width: 100%; min-height: 48px; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--line-strong); border-radius: var(--dl-r-input); font-size: 1rem; }
   textarea.in { min-height: 130px; resize: vertical; line-height: 1.5; }
   .err { color: var(--warn); font-size: 0.92rem; min-height: 1.3em; margin-top: 8px; }
   .opts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -404,11 +407,12 @@
 
 <div class="sheet-bg hidden" id="sheet"><div class="sheet" id="sheet-body"></div></div>
 
-<script src="js/site.js?v=20261228y"></script>
-<script src="js/athlete-rules.js?v=20261228y"></script>
-<script src="js/athlete-parse.js?v=20261228y"></script>
-<script src="js/athlete-demos.js?v=20261228y"></script>
-<script src="js/athlete-howto.js?v=20261228y"></script>
+<script src="js/site.js?v=20261228z"></script>
+<script src="js/age.js?v=20261228z"></script>
+<script src="js/athlete-rules.js?v=20261228z"></script>
+<script src="js/athlete-parse.js?v=20261228z"></script>
+<script src="js/athlete-demos.js?v=20261228z"></script>
+<script src="js/athlete-howto.js?v=20261228z"></script>
 <script>
 (function () {
   'use strict';
@@ -445,6 +449,15 @@
   function cur() { return S.current ? S.athletes[S.current] : null; }
   function list() { return Object.keys(S.athletes).map(function (k) { return S.athletes[k]; }).sort(function (a, b) { return a.created - b.created; }); }
   function planOf(a) { return R.buildPlan(a.profile, a.state); }
+  /* With a birth month the age keeps itself up to date. A finished birthday is written in the log, so a changed plan has a reason.
+     Not marked as a change to back up: the server and every other phone do the same sum. A session in progress finishes first. */
+  function grow(a) {
+    var p = a && a.profile, n = p && !a.live ? DLAge.of(p.born) : 0;
+    if (!n || n === p.age) return;
+    var up = p.age && n > p.age; p.age = n;
+    if (up) (a.history = a.history || []).push({ version: a.state.version, date: today(), weekNo: a.state.weekNo, blockNo: a.state.blockNo, changes: [{ rule: 'edit', text: 'Birthday month. Age is now ' + n + '.', sources: ['ours'] }], flags: [], summary: null });
+    save();
+  }
   function touch(a) { a.updated = Date.now(); a.dirty = true; save(); sync(a); }
   function status() {
     var a = cur(), el = $('status'), t = $('status-t');
@@ -462,7 +475,7 @@
     each($('tabs').querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
     $('finish').classList.add('hidden');
     var a = cur(); if (!a) { startScreen(); return; }
-    shell(true); $('who').textContent = a.profile.nickname;
+    grow(a); shell(true); $('who').textContent = a.profile.nickname;
     try { ({ today: viewToday, train: viewTrain, log: viewLog, progress: viewProgress, plan: viewPlan })[tab](a); }
     catch (err) {
       try { console.error(err); } catch (e) {}
@@ -526,9 +539,19 @@
       });
     });
   }
+  /* Birth month and year first. A coach who does not know it can still pick an age, and that age stays put. */
+  function bornQ(p) {
+    return q('Birth month and year', '<div class="born">' + DLAge.fields('w', p.born) + '</div><details class="src" id="w-agebox"' + (p.age && !p.born ? ' open' : '') + '><summary>Don\'t know it? Pick an age</summary>' + opts('age', range(6, 18), p.born ? null : p.age) + '</details>', 'Never the day. The age, and the plan, move up by themselves.');
+  }
+  function readBorn(p) { var b = DLAge.read('w'); if (b) { p.born = b; p.age = DLAge.of(b); } else if (p.born) { delete p.born; p.age = null; } }
+  function wireBorn() {
+    var box = $('w-agebox');
+    each(box.querySelectorAll('.opt'), function (b) { b.addEventListener('click', function () { $('w-m').value = ''; $('w-y').value = ''; delete W.born; }); });
+    each([$('w-m'), $('w-y')], function (s) { s.addEventListener('change', function () { if (DLAge.read('w')) each(box.querySelectorAll('.opt'), function (x) { x.classList.remove('on'); }); }); });
+  }
   var STEPS = [
-    { t: 'Who', r: function (p) { return q('First name or nickname', '<input type="text" class="in" id="w-nick" maxlength="24" placeholder="e.g. Sam" value="' + esc(p.nickname) + '">', 'No last names. Just enough to tell kids apart.') + q('Age', opts('age', range(6, 18), p.age)) + q('Sport', opts('sport', R.OPTIONS.sport, p.sport)); },
-      read: function (p) { p.nickname = String($('w-nick').value || '').trim(); }, ok: function (p) { if (p.nickname.length < 2) return 'Add a first name or nickname'; if (!p.age) return 'Pick an age'; if (!p.sport) return 'Pick a sport'; } },
+    { t: 'Who', r: function (p) { return q('First name or nickname', '<input type="text" class="in" id="w-nick" maxlength="24" placeholder="e.g. Sam" value="' + esc(p.nickname) + '">', 'No last names. Just enough to tell kids apart.') + bornQ(p) + q('Sport', opts('sport', R.OPTIONS.sport, p.sport)); },
+      read: function (p) { p.nickname = String($('w-nick').value || '').trim(); readBorn(p); }, wire: wireBorn, ok: function (p) { if (p.nickname.length < 2) return 'Add a first name or nickname'; if (!$('w-m').value !== !$('w-y').value) return 'Pick both the month and the year'; if (p.born && !DLAge.ok(p.born)) return DLAge.RANGE + '. Check the month and year'; if (!p.age) return DLAge.ASK; if (!p.sport) return 'Pick a sport'; } },
     { t: 'Position', r: function (p) { return q('Where do they play?', opts('positions', R.OPTIONS.position, p.positions, true), 'Tap all that apply. Young kids: "Everywhere" is the right answer.') + q('Training experience', opts('exp', R.OPTIONS.exp, p.exp), 'Any planned training, not just baseball or softball.'); },
       ok: function (p) { if (!p.positions.length) return 'Pick at least one spot'; if (!p.exp) return 'Pick one'; } },
     { t: 'Season', r: function (p) { return q('Where is the season?', opts('season', R.OPTIONS.season, p.season), 'Training in season is worth keeping. You pick the size in a minute, and nothing is capped.') + q('What matters most right now?', opts('goal', R.OPTIONS.goal, p.goal)); },
@@ -552,7 +575,7 @@
       '<div class="prog"><span style="width:' + Math.round(((step + 1) / STEPS.length) * 100) + '%"></span></div>' +
       '<div class="card" style="margin-top:20px">' + st.r(W) + '</div><div class="err" id="w-err"></div>' +
       '<div class="wiz-nav"><div class="in2"><button type="button" class="btn btn-secondary btn-full" id="w-back">' + (step ? 'Back' : 'Cancel') + '</button><button type="button" class="btn btn-primary btn-full" id="w-next">' + (step === STEPS.length - 1 ? 'Build the plan' : 'Next') + '</button></div></div>';
-    wireOpts(M, W);
+    wireOpts(M, W); if (st.wire) st.wire();
     $('w-back').addEventListener('click', function () { if (st.read) st.read(W); if (!step) { list().length ? go(TAB) : startScreen(); return; } step--; renderStep(); });
     $('w-next').addEventListener('click', function () {
       if (st.read) st.read(W); var e = st.ok ? st.ok(W) : null; if (e) { $('w-err').textContent = e; return; }
@@ -604,6 +627,7 @@
   }
   function diff(a, b) {
     var o = []; ['age', 'sport', 'exp', 'season', 'goal', 'spurt', 'days', 'minutes', 'discomfort', 'who'].forEach(function (k) { if (String(a[k]) !== String(b[k])) o.push(k + ': ' + R.label(k, b[k])); });
+    if ((a.born || '') !== (b.born || '')) o.push('birth month');
     if (JSON.stringify(a.gear) !== JSON.stringify(b.gear)) o.push('gear'); if (JSON.stringify(a.workload) !== JSON.stringify(b.workload)) o.push('workload');
     return o.length ? o : ['no changes'];
   }
@@ -1107,12 +1131,17 @@
   }
 
   /* ---------- PLAN ---------- */
+  function ageCard(p) {
+    if (p.born) return '<div class="eb">Age</div><p class="muted" style="margin-top:8px"><b>' + p.age + '</b>, born ' + DLAge.text(p.born) + '.' + (p.age < 18 ? (DLAge.thisMonth(p.born) ? ' A new age this month.' : ' Turns ' + (p.age + 1) + ' in ' + DLAge.month(p.born) + ', and the plan keeps up.') : '') + '</p>';
+    return '<div class="eb">Age</div><p class="muted" style="margin-top:8px"><b>' + p.age + '</b> is the age you picked, so it stays the same. Add the birth month and year and it moves up by itself. Never the day.</p><div class="born" style="margin-top:12px">' + DLAge.fields('pb', '') + '</div><div class="err" id="pb-err"></div><button type="button" class="btn btn-secondary btn-sm" id="pb-go">Save</button>';
+  }
   function viewPlan(a) {
     var plan = planOf(a);
     M.innerHTML = '<div class="eb acc">The plan</div><div class="h1">' + esc(a.profile.nickname) + '\'s pathway.</div>' +
       '<div class="chips">' + list().map(function (x) { return '<button type="button" class="chip' + (x.localId === S.current ? ' on' : '') + '" data-id="' + x.localId + '">' + esc(x.profile.nickname) + '</button>'; }).join('') + '<button type="button" class="chip" id="p-add">+ Add athlete</button></div>' +
       '<div class="banner on-dark"><div class="eb">Week ' + pad2(plan.weekNo) + ' of 04 &middot; plan v' + a.state.version + '</div><b>' + esc(plan.stage.name) + '</b><span>' + esc(plan.stage.goal) + '</span></div>' +
       '<div class="grid2"><button type="button" class="card" id="p-ci" style="text-align:left"><span class="eb acc">Weekly</span><span class="h2" style="margin-top:8px">Check in</span></button><button type="button" class="card" id="p-edit" style="text-align:left"><span class="eb">Answers</span><span class="h2" style="margin-top:8px">Edit</span></button></div>' +
+      '<div class="card noprint">' + ageCard(a.profile) + '</div>' +
       '<div class="card"><div class="eb">Why this plan</div>' + whyList(plan.why, 4) + (plan.why.length > 4 ? '<details class="src"><summary>All ' + plan.why.length + ' reasons</summary>' + whyList(plan.why.slice(4)) + '</details>' : '') + sources(plan) + '</div>' +
       '<a href="moves.html" class="card noprint" style="display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)"><span><span class="eb acc">Movement Library</span><span class="h2" style="display:block;margin-top:6px">Build your own workout</span></span><span style="color:var(--acc);font-size:1.4rem">&rarr;</span></a>' +
       '<div class="card noprint"><div class="eb">Backup</div><p class="muted" style="margin-top:8px" id="p-bk"></p><div class="chips">' +
@@ -1120,6 +1149,13 @@
       '<button type="button" class="btn btn-secondary btn-sm" id="p-exp">Export</button><button type="button" class="btn btn-secondary btn-sm" id="p-imp">Import</button><button type="button" class="btn btn-secondary btn-sm" id="p-print">Print</button></div><input type="file" id="p-file" accept="application/json" class="hidden"></div>' +
       '<div class="card noprint"><button type="button" class="btn btn-secondary btn-sm" id="p-del">Delete ' + esc(a.profile.nickname) + ' and every log</button></div>' + foot();
     each(M.querySelectorAll('.chip[data-id]'), function (b) { b.addEventListener('click', function () { S.current = b.getAttribute('data-id'); save(); go('plan'); }); });
+    if ($('pb-go')) $('pb-go').addEventListener('click', function () {
+      var b = DLAge.read('pb'), old = JSON.parse(JSON.stringify(a.profile));
+      if (!b || !DLAge.ok(b)) { $('pb-err').textContent = (b ? DLAge.RANGE + '. Check the month and year' : DLAge.ASK) + '.'; return; }
+      a.profile.born = b; a.profile.age = DLAge.of(b); a.live = null; a.state.version += 1;
+      a.history.push({ version: a.state.version, date: today(), weekNo: a.state.weekNo, blockNo: a.state.blockNo, changes: [{ rule: 'edit', text: 'Answers updated by you (' + diff(old, a.profile).join(', ') + ').', sources: ['ours'] }], flags: [], summary: null });
+      touch(a); go('plan');
+    });
     $('p-add').addEventListener('click', function () { editingId = null; startWizard(null); });
     $('p-ci').addEventListener('click', function () { checkin(a); });
     $('p-edit').addEventListener('click', function () { editingId = a.localId; startWizard(a.profile); });
