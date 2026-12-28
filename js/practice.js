@@ -137,7 +137,7 @@
     plan.add.forEach(function (d) { K.gear(d).forEach(function (g) { if (have.indexOf(g.replace(/^an? /, '')) < 0 && own.indexOf(g) < 0) own.push(g); }); });
     return '<b>Bring:</b> ' + esc(a.join(' \u00b7 ')) + (own.length ? '. <b>We would add:</b> ' + esc(own.join(' \u00b7 ')) : '');
   }
-  function coachText(n) { return n === 1 ? 'one coach can run it' : 'needs ' + n + ' coaches or helpers'; }
+  function coachText(n) { return n === 1 ? 'one coach can run it' : 'needs ' + n + ' coaches'; }
 
   /* The honest line above the plan: what does not match what was asked, and what the coach changed */
   function tell() {
