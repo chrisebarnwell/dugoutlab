@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>check</title><style>body{margin:0;background:#888;font:14px sans-serif}iframe{border:0;display:block;margin:2px 0 8px;background:#fff}</style><script>
+var q=new URLSearchParams(location.search);if(q.get('in'))localStorage.setItem('dl_pitch',JSON.stringify({token:'s2_test',account:{id:'1',name:'Kay'}}));else localStorage.removeItem('dl_pitch');
+var p=q.get('p')||'/',h=q.get('h')||180;if(q.get('dark'))localStorage.setItem('dl_theme','dark');
+(q.get('w')||'320,360,390,430').split(',').forEach(function(w){document.write('<div>'+w+' px</div><iframe src="'+p+'" width="'+w+'" height="'+h+'"></iframe>')});</script>

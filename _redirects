@@ -71,3 +71,5 @@
 /articles/arm-care.html /articles 301
 /articles/driveline /articles 301
 /articles/driveline.html /articles 301
+/mickey / 301
+/mickey/* / 301
