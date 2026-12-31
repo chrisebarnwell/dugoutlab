@@ -24,7 +24,6 @@ nobody can see it. If a page looks like a neon design, there is too much.
 | `css/tokens.css` | Every color, size, radius, height and space (`--dl-*`), and the three surfaces |
 | `css/main.css` | Shared parts: header, footer, buttons, cards, rows, choices, inputs, dialogs, reading pages, tab bar, print |
 | `css/home.css`, `css/practice.css`, `css/team.css` | One page each |
-| `design.html` | The style page (not linked, not indexed) |
 | `.github/scripts/restyle.py` | Moves an older page or branch onto the system |
 | `.github/scripts/check_site.py` | Keeps nav, footer and head the same, and blocks old colors and fonts |
 
@@ -48,7 +47,7 @@ button. Gold there is only a small drawn detail, never a button. `--on-fill` is 
 ## What gets a menu spot
 
 Four things: Practice, Lineups, Drills, More. The first three are what a coach uses
-every week. Every other tool lives on `tools.html` (More), in one of its five groups.
+every week. Every other tool lives on `tools.html` (More), in one of its four groups.
 The menu, footer and bottom bar come from `NAV` in `check_site.py` and `tabs` in
 `js/site.js`. A new tool gets a line on More, not a menu spot.
 
