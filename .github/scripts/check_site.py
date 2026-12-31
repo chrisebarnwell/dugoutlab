@@ -33,7 +33,7 @@ FOOTER = '''<footer class="footer">
       <ul>
         <li><a href="{p}tools.html">More tools</a></li>
         <li><a href="{p}articles.html">Field Notes</a></li>
-        <li><a href="{p}training.html">Train</a></li>
+        <li><a href="{p}athlete.html">Athlete Plan</a></li>
         <li><a href="{p}parents.html">For parents</a></li>
       </ul>
     </div>
@@ -72,8 +72,10 @@ MOBILE_RE = re.compile(r'<div class="mobile-menu" id="mobile-menu">.*?</div>', r
 TLDR_PAGES = ['how-kids-learn.html', 'coach-dad.html']
 
 # Pages that are redirect stubs or special: no inbound link needed
-NO_INBOUND_NEEDED = {'index.html', '404.html', 'design.html',
-                     'strike-zone.html'}  # shelved by Chris 2026-11-07: live by URL, unlisted
+# UNLISTED pages work at their address but are off every menu and list (page trim, Dec 2026)
+UNLISTED = {'coach-dad.html', 'coach-dad-stay-loose.html', 'game.html', 'arena.html', 'launch-lab.html',
+            'skipper.html', 'moves.html', 'articles/kid-in-the-dugout.html'}
+NO_INBOUND_NEEDED = {'index.html', '404.html'} | UNLISTED
 
 # (label, regex) checked against every .html / .js / .css file
 BANNED = [
@@ -104,7 +106,7 @@ FOOTER_RE = re.compile(r'<footer class="footer">.*?</footer>', re.S)
 # Generated from each page's own <title> and description, so a new page only needs those two.
 SITE = 'https://dugoutlab.com'
 # Bump V when icons, the share image or css/tokens.css change, so phones do not keep a saved old copy
-V = '?v=20261228z'
+V = '?v=20261231a'
 HEAD_RE = re.compile(r'\n?<!-- dl:head -->.*?<!-- /dl:head -->', re.S)
 def head_block(f, s):
     import html as H, json
@@ -191,7 +193,7 @@ def main():
             problems.append(f'{f}: TL;DR needs 2 to 4 bullet points, found {n}')
     idx = open('articles.html', encoding='utf-8').read()
     for f in glob.glob('articles/*.html'):
-        if f not in stubs and f not in idx:
+        if f not in stubs and f not in UNLISTED and f not in idx:
             problems.append(f'{f}: missing from the Field Notes index (articles.html)')
     for f in files:
         s = open(f, encoding='utf-8').read()
