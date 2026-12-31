@@ -365,11 +365,14 @@ var DL_SECTION = (function () {
   }
   var links = document.querySelector('.nav-links');
   if (links) { var li = document.createElement('li'); li.innerHTML = '<button type="button" class="nav-acct" data-acct>' + (s ? 'Sign out' : 'Sign in') + '</button>'; links.appendChild(li); }
+  /* Phones: a quiet "Sign in" beside the menu button, only while signed out. Signed in, the menu holds My Team and Sign out. */
+  var mb = document.getElementById('menu-btn');
+  if (mb && !s) { var pi = document.createElement('button'); pi.type = 'button'; pi.className = 'nav-in'; pi.textContent = 'Sign in'; pi.addEventListener('click', openSignIn); mb.parentNode.insertBefore(pi, mb); }
   document.querySelectorAll('#acct-out, .nav-acct').forEach(function (b) { b.addEventListener('click', function () { s ? signOut() : openSignIn(); }); });
   var bi = document.getElementById('acct-in'); if (bi) bi.addEventListener('click', openSignIn);
   // My Team roster and the run save queue, on every page for anyone signed in (js/team.js).
   if (s && !window.DLTeam && !document.querySelector('script[src*="js/team.js"]')) {
-    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261231a'; ts.defer = true; document.head.appendChild(ts);
+    var ts = document.createElement('script'); ts.src = '/js/team.js?v=20261231b'; ts.defer = true; document.head.appendChild(ts);
   }
 })();
 

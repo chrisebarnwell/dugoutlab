@@ -46,6 +46,7 @@ button { font: inherit; cursor: pointer; }
 @media (hover: hover) {
   .nav-acct:hover { border-color: #fff; }
 }
+.nav-in { display: none; }
 .nav-mobile-btn { display: none; width: 48px; height: 48px; margin-right: -12px; padding: 0; background: none; border: 0; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
 .nav-mobile-btn span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; }
 .mobile-menu { display: none; background: var(--dl-forest); padding: 8px var(--dl-gutter) 24px; border-top: 1px solid var(--rule); }
@@ -319,6 +320,7 @@ a.card, .card-link, .hub-card, .kid-card { text-decoration: none; transition: bo
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .nav-mobile-btn { display: flex; }
+  .nav-in { display: inline-flex; }
   .grid-2, .grid-3, .grid-4, .rows-2, .try-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .section { padding: 28px var(--dl-gutter); }
   .page-hero { padding-top: 20px; }
@@ -393,6 +395,7 @@ h3, .rows b { letter-spacing: -.01em; }
   .nav-acct:hover { border-color: var(--ink); }
 }
 /* Menu button: two forest lines, and a neon one held in a forest edge so it shows on cream */
+.nav-in { align-items: center; min-height: 48px; margin-left: auto; padding: 0 12px; border: 0; background: none; color: var(--ink); font-size: 1rem; font-weight: 600; white-space: nowrap; }
 .nav-mobile-btn { gap: 4px; }
 .nav-mobile-btn span { width: 24px; height: 2px; background: var(--title); }
 .nav-mobile-btn span:nth-child(2) { height: 5px; border: 1px solid var(--dl-forest); border-radius: 99px; background: var(--dl-neon); }
